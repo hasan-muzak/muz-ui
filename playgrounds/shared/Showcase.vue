@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { AccentFamily, ButtonSize, ButtonVariant, IconStyle, RippleMode, ShapeName, ThemeName } from '@muz/ui'
-import { MAccordion, MAccordionItem, MButton, MDialog, MDrawer, MIcon, MPopover, MProvider, MTooltip, useColorScheme, useMuzConfig } from '@muz/ui'
+import { MAccordion, MAccordionItem, MButton, MCheckbox, MCheckboxGroup, MDialog, MDrawer, MIcon, MPopover, MProvider, MRadio, MRadioGroup, MTooltip, useColorScheme, useMuzConfig } from '@muz/ui'
 import { computed, ref } from 'vue'
 
 /**
@@ -67,6 +67,9 @@ function applyIcons(): void {
     fill: fill.value,
   }
 }
+
+const channels = ref(['email'])
+const plan = ref('free')
 
 const loading = ref(false)
 function simulate(): void {
@@ -174,9 +177,7 @@ function simulate(): void {
         <label class="flex items-center gap-2">Grade {{ grade }}
           <input v-model.number="grade" type="range" min="-25" max="200" step="25" @input="applyIcons">
         </label>
-        <label class="flex items-center gap-2">
-          <input v-model="fill" type="checkbox" @change="applyIcons"> Fill
-        </label>
+        <MCheckbox v-model="fill" size="sm" label="Fill" @update:model-value="applyIcons" />
       </div>
       <div class="flex flex-wrap items-center gap-4 text-on-surface">
         <MIcon v-for="name in ['home', 'search', 'settings', 'favorite', 'notifications', 'person', 'dashboard', 'bar_chart']" :key="name" :name="name" :size="28" />
@@ -244,6 +245,18 @@ function simulate(): void {
         <MAccordionItem value="reka" icon="settings" title="Reka UI" content="Behaviour comes from a dependency of the built package." />
         <MAccordionItem value="ssr" icon="search" title="Server render" content="Closed panels are in the HTML." />
       </MAccordion>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="text-title-md">
+        Checkbox and radio
+      </h2>
+      <MCheckboxGroup v-model="channels" label="Notify me by" select-all="Everything" :options="[{ value: 'email', label: 'Email' }, { value: 'sms', label: 'SMS', badge: 'New' }]" />
+      <MRadioGroup v-model="plan" label="Plan" variant="card" control-position="end" :columns="2">
+        <MRadio value="free" label="Free" description="One project." />
+        <MRadio value="pro" label="Pro" description="As many as you like." />
+      </MRadioGroup>
+      <output class="font-mono text-xs">{{ plan }} {{ channels }}</output>
     </section>
 
     <section class="flex flex-col items-start gap-4">

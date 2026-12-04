@@ -30,7 +30,9 @@ const LOOK_CLASS: Record<string, string> = {
   sweep: 'before:origin-left before:scale-x-0 before:opacity-hover before:transition-transform before:motion-300 before:ease-emphasized rtl:before:origin-right host-hover:before:scale-x-100 host-focus-visible:before:scale-x-100 host-active:before:opacity-pressed',
 }
 
-const host = useParentElement()
+const parent = useParentElement()
+/** The parent, or the input in front of it that covers more than the parent. */
+const host = computed(() => parent.value?.parentElement?.querySelector<HTMLElement>(':scope > input[data-mz-host]') ?? parent.value)
 const wave = useTemplateRef<HTMLElement>('wave')
 const reducedMotion = usePreferredReducedMotion()
 const pressed = ref(false)
@@ -75,7 +77,9 @@ function startPress(event?: PointerEvent): void {
   const softEdge = Math.max(0.35 * largest, 75)
   const initial = Math.max(Math.floor(largest * 0.2), 1)
   const scale = (Math.hypot(width, height) + 10 + softEdge) / initial
-  const origin = event
+  // A press on the label next to a control starts the wave in the middle of it.
+  const inside = event && event.clientX >= left && event.clientX <= left + width && event.clientY >= top && event.clientY <= top + height
+  const origin = inside
     ? { x: event.clientX - left, y: event.clientY - top }
     : { x: width / 2, y: height / 2 }
 

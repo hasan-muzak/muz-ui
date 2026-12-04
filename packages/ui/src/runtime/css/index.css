@@ -28,21 +28,23 @@
 /*
  * `host-*`: style an overlay child from the state of its parent control.
  * Used by state layers (MRipple) so hover / focus / press feedback needs no JS.
+ * An input marked `data-mz-host` is the control for the elements after it, when
+ * the input covers more than the part that shows the feedback (a checkbox).
  */
 @custom-variant host-hover {
   @media (hover: hover) {
-    :where(:hover:not(:disabled, [data-disabled])) > & {
+    :where(:hover:not(:disabled, [data-disabled]), [data-mz-host]:hover:not(:disabled) ~ *) > & {
       @slot;
     }
   }
 }
 @custom-variant host-focus-visible {
-  :where(:focus-visible:not(:disabled, [data-disabled])) > & {
+  :where(:focus-visible:not(:disabled, [data-disabled]), [data-mz-host]:focus-visible:not(:disabled) ~ *) > & {
     @slot;
   }
 }
 @custom-variant host-active {
-  :where(:active:not(:disabled, [data-disabled])) > & {
+  :where(:active:not(:disabled, [data-disabled]), [data-mz-host]:active:not(:disabled) ~ *) > & {
     @slot;
   }
 }
@@ -480,6 +482,10 @@
 @utility focus-ring {
   outline: var(--mz-focus-ring-width) solid transparent;
   outline-offset: var(--mz-focus-ring-offset);
+  /* Forced colours paint a transparent outline as well. A system colour is left alone. */
+  @media (forced-colors: active) {
+    outline-color: Canvas;
+  }
   &:focus-visible {
     outline-color: var(--mz-focus-ring-color);
   }

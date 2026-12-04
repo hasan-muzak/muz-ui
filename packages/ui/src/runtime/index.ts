@@ -17,8 +17,23 @@ export { default as MAccordion } from './components/accordion/Accordion.vue'
 export { default as MAccordionItem } from './components/accordion/AccordionItem.vue'
 export type { AlertLayout, AlertLive, AlertProps, AlertSize, AlertSlots, AlertVariant } from './components/alert/alert'
 export { default as MAlert } from './components/alert/Alert.vue'
+export type { BadgeProps, BadgeSize, BadgeSlots, BadgeVariant } from './components/badge/badge'
+export { default as MBadge } from './components/badge/Badge.vue'
 export type { ButtonProps, ButtonSize, ButtonSlots, ButtonVariant } from './components/button/button'
 export { default as MButton } from './components/button/Button.vue'
+export type { CheckboxGroupProps, CheckboxProps } from './components/checkbox/checkbox'
+export { default as MCheckbox } from './components/checkbox/Checkbox.vue'
+export { default as MCheckboxGroup } from './components/checkbox/CheckboxGroup.vue'
+export type {
+  ChoiceControlPosition,
+  ChoiceGroupSlots,
+  ChoiceOption,
+  ChoiceOrientation,
+  ChoiceSize,
+  ChoiceSlots,
+  ChoiceValue,
+  ChoiceVariant,
+} from './components/choice/choice'
 export type {
   DialogCloseEvent,
   DialogCloseReason,
@@ -52,6 +67,9 @@ export type {
 export { default as MPopover } from './components/popover/Popover.vue'
 export type { ProviderProps } from './components/provider/provider'
 export { default as MProvider } from './components/provider/Provider.vue'
+export type { RadioGroupProps, RadioProps } from './components/radio/radio'
+export { default as MRadio } from './components/radio/Radio.vue'
+export { default as MRadioGroup } from './components/radio/RadioGroup.vue'
 export type { RippleProps } from './components/ripple/ripple'
 export { default as MRipple } from './components/ripple/Ripple.vue'
 export type {

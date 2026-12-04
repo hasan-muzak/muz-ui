@@ -2,12 +2,15 @@ import type { ComputedRef, InjectionKey, Ref } from 'vue'
 import type { ColorTokenName } from './color/roles'
 import type { AccordionItemProps, AccordionProps } from './components/accordion/accordion'
 import type { AlertProps } from './components/alert/alert'
+import type { BadgeProps } from './components/badge/badge'
 import type { ButtonProps } from './components/button/button'
+import type { CheckboxGroupProps, CheckboxProps } from './components/checkbox/checkbox'
 import type { CodeBlockProps } from './components/code-block/code-block'
 import type { DialogProps } from './components/dialog/dialog'
 import type { DrawerProps } from './components/drawer/drawer'
 import type { IconProps } from './components/icon/icon'
 import type { PopoverProps } from './components/popover/popover'
+import type { RadioGroupProps, RadioProps } from './components/radio/radio'
 import type { RippleProps } from './components/ripple/ripple'
 import type { TooltipProps } from './components/tooltip/tooltip'
 
@@ -45,12 +48,17 @@ export interface ComponentDefaults {
   MAccordion?: Partial<AccordionProps>
   MAccordionItem?: Partial<AccordionItemProps>
   MAlert?: Partial<AlertProps>
+  MBadge?: Partial<BadgeProps>
   MButton?: Partial<ButtonProps>
+  MCheckbox?: Partial<CheckboxProps>
+  MCheckboxGroup?: Partial<CheckboxGroupProps>
   MCodeBlock?: Partial<CodeBlockProps>
   MDialog?: Partial<DialogProps>
   MDrawer?: Partial<DrawerProps>
   MIcon?: Partial<IconProps>
   MPopover?: Partial<PopoverProps>
+  MRadio?: Partial<RadioProps>
+  MRadioGroup?: Partial<RadioGroupProps>
   MRipple?: Partial<RippleProps>
   MTooltip?: Partial<TooltipProps>
 }

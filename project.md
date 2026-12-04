@@ -402,6 +402,8 @@ Rules:
 7. Add the component to `build/manifest.ts` and `runtime/index.ts`. A test
    fails if they disagree.
 8. Tests: behaviour, both themes, provider defaults, server render, hydration.
+   `test/server.test.ts` renders every component without a DOM; the other tests
+   have one even when they render for the server.
 9. Every component has `disableAnimation` (default `undefined`) resolved by
    `useMotionSetting`, binds `motionAttr` on its root, and uses `motion-*`
    instead of `duration-*`. `test/motion.test.ts` fails otherwise.
@@ -421,6 +423,26 @@ uncontrolled), a `close` event that `preventDefault()` can veto, and a `closed`
 event after the exit animation. Slots that can dismiss receive `close`.
 
 ### 5.10 Forms (Phase 2)
+
+**Checkbox and radio (built)** are native inputs, not Reka's. The browser then
+does form submission, validation, labels and arrow keys, and they work before
+hydration. How it fits together:
+
+- `internal/Choice.vue` draws both, from one recipe in `components/choice/`.
+  `useChoice` keeps the native input and the model equal, `useChoiceGroup` is
+  the state of the two groups. A switch should be a third `type`.
+- The input is invisible and covers the whole component. Every press is one
+  native click, and links and buttons sit above it (`z-2`). A `<label>` around
+  everything could not contain buttons.
+- State styles use `peer-*` and `has-*` on the native input, so a click shows
+  before hydration. On mount the model adopts such a click. `checked` is bound
+  through `v-bind="object"`, because Vue resets a plain `:checked` on hydration.
+- A control whose input covers more than its state layer marks the input
+  `data-mz-host`, and `MRipple` then follows the input.
+- `error`, `invalid`, `required` and `disabled` are plain props. `MField` will
+  set them from Regle.
+- A group hands its look down through `MProvider` defaults, so one choice can
+  still differ. A checkbox with its own `v-model` inside a group is not part of it.
 
 - Regle owns validation state. `useRegle` and its helpers are auto-imported in
   both Nuxt and Vite; individual rules are imported from `@regle/rules`.
@@ -612,7 +634,7 @@ The CSS file is the same three imports as above.
 |---|---|---|
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
-| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), IconButton, FAB, Checkbox, Radio, Switch, Chip, Divider, Progress (linear, circular), Card, Badge, Avatar, List | Next |
+| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio and Badge (**done**), IconButton, FAB, Switch, Chip, Divider, Progress (linear, circular), Card, Avatar, List | Next |
 | **2. Forms** | Field, TextField (filled, outlined), Textarea, Select, Slider, Form with Regle, Combobox, DatePicker, file drop (VueUse `useDropZone`) | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip and Popover (**done**), Menu, Snackbar, Tabs, command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
