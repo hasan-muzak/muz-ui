@@ -1,9 +1,11 @@
 import type { App, ComputedRef, EffectScope, Reactive, Ref } from 'vue'
+import type { SnackbarQueue } from './components/snackbar/queue'
 import type { ColorSchemeController, IconConfig, MuzConfig, MuzContext, ResolvedScheme, SchemePreference } from './config'
 import type { CssVars } from './utils/tokens'
 import { useColorMode } from '@vueuse/core'
 import { computed, effectScope, reactive, ref, watchEffect } from 'vue'
-import { DEFAULT_ICONS, DEFAULT_RIPPLE, DEFAULT_STORAGE_KEY, MUZ_CONFIG, MUZ_CONTEXT, MUZ_SCHEME } from './config'
+import { createSnackbarQueue } from './components/snackbar/queue'
+import { DEFAULT_ICONS, DEFAULT_RIPPLE, DEFAULT_STORAGE_KEY, MUZ_CONFIG, MUZ_CONTEXT, MUZ_SCHEME, MUZ_SNACKBARS } from './config'
 import { iconVars, tokensToVars } from './utils/tokens'
 
 export interface MuzPluginOptions extends MuzConfig {
@@ -29,6 +31,8 @@ export interface Muz {
   config: Reactive<MuzConfig>
   context: MuzContext
   scheme: ColorSchemeController
+  /** Show messages from outside components: `muz.snackbar.error('Offline')`. In components, `useSnackbar()`. */
+  snackbar: SnackbarQueue
   /** Attributes the document root must carry. */
   rootAttrs: ComputedRef<RootAttrs>
   /** Custom properties the document root must carry. */
@@ -134,10 +138,13 @@ export function createMuz(options: MuzPluginOptions = {}): Muz {
       })
     }
 
+    const snackbar = createSnackbarQueue()
+
     return {
       config,
       context,
       scheme,
+      snackbar,
       rootAttrs,
       rootVars,
       dispose: () => scope.stop(),
@@ -145,6 +152,7 @@ export function createMuz(options: MuzPluginOptions = {}): Muz {
         app.provide(MUZ_CONFIG, config)
         app.provide(MUZ_CONTEXT, context)
         app.provide(MUZ_SCHEME, scheme)
+        app.provide(MUZ_SNACKBARS, snackbar)
 
         if (typeof document === 'undefined')
           return

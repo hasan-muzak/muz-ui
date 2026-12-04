@@ -27,6 +27,8 @@ export const COMPONENTS = [
   'Radio',
   'RadioGroup',
   'Ripple',
+  'Snackbar',
+  'SnackbarHost',
   'Switch',
   'Tab',
   'TabPanel',
@@ -47,6 +49,7 @@ export const COMPOSABLES = [
   'useMotionSetting',
   'useMuzConfig',
   'useMuzContext',
+  'useSnackbar',
   'useThemeRecipe',
 ] as const
 

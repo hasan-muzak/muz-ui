@@ -99,6 +99,21 @@ export { default as MRadio } from './components/radio/Radio.vue'
 export { default as MRadioGroup } from './components/radio/RadioGroup.vue'
 export type { RippleProps } from './components/ripple/ripple'
 export { default as MRipple } from './components/ripple/Ripple.vue'
+export { createSnackbarQueue } from './components/snackbar/queue'
+export type { SnackbarHandle, SnackbarOptions, SnackbarPromiseMessages, SnackbarQueue } from './components/snackbar/queue'
+export type {
+  SnackbarAction,
+  SnackbarCloseReason,
+  SnackbarHostProps,
+  SnackbarHostSlots,
+  SnackbarPosition,
+  SnackbarProps,
+  SnackbarSize,
+  SnackbarSlots,
+  SnackbarVariant,
+} from './components/snackbar/snackbar'
+export { default as MSnackbar } from './components/snackbar/Snackbar.vue'
+export { default as MSnackbarHost } from './components/snackbar/SnackbarHost.vue'
 export type { SwitchProps, SwitchTrack } from './components/switch/switch'
 export { default as MSwitch } from './components/switch/Switch.vue'
 export { default as MTab } from './components/tabs/Tab.vue'
@@ -131,7 +146,7 @@ export type {
 export { default as MTooltip } from './components/tooltip/Tooltip.vue'
 
 // Composables
-export { useColorScheme, useDefaults, useMotionSetting, useMuzConfig, useMuzContext, useThemeRecipe } from './composables'
+export { useColorScheme, useDefaults, useMotionSetting, useMuzConfig, useMuzContext, useSnackbar, useThemeRecipe } from './composables'
 
 // Configuration
 export type {

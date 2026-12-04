@@ -16,6 +16,8 @@ import type { MenuProps } from './components/menu/menu'
 import type { PopoverProps } from './components/popover/popover'
 import type { RadioGroupProps, RadioProps } from './components/radio/radio'
 import type { RippleProps } from './components/ripple/ripple'
+import type { SnackbarQueue } from './components/snackbar/queue'
+import type { SnackbarHostProps, SnackbarProps } from './components/snackbar/snackbar'
 import type { SwitchProps } from './components/switch/switch'
 import type { TabPanelProps, TabProps, TabsProps } from './components/tabs/tabs'
 import type { TagGroupProps, TagProps } from './components/tag/tag'
@@ -74,6 +76,8 @@ export interface ComponentDefaults {
   MRadio?: Partial<RadioProps>
   MRadioGroup?: Partial<RadioGroupProps>
   MRipple?: Partial<RippleProps>
+  MSnackbar?: Partial<SnackbarProps>
+  MSnackbarHost?: Partial<SnackbarHostProps>
   MSwitch?: Partial<SwitchProps>
   MTab?: Partial<TabProps>
   MTabPanel?: Partial<TabPanelProps>
@@ -178,4 +182,5 @@ export interface ColorSchemeController {
 
 export const MUZ_CONTEXT: InjectionKey<MuzContext> = Symbol('muz.context')
 export const MUZ_SCHEME: InjectionKey<ColorSchemeController> = Symbol('muz.scheme')
+export const MUZ_SNACKBARS: InjectionKey<SnackbarQueue> = Symbol('muz.snackbars')
 export const MUZ_CONFIG: InjectionKey<MuzConfig> = Symbol('muz.config')

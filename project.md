@@ -473,10 +473,26 @@ one row, `MListItem`, and what is around it decides what it is:
 - `primary` and `secondary` are from the spec. `tonal` and `segmented` are ours,
   for toolbars and cards. Their mark is a box that slides, so they have no
   state layer: it would show as a second box under it. Hover changes the text.
-- Tabs on a line are round away from it only, also with `radius`.
+- Tabs on a line are square. `radius` rounds the corners away from it.
 - `useDirection` gives Reka the page's direction, which it otherwise takes to be
   left to right. Anything on Reka with arrow keys to the side needs it.
 - `useLink` turns `to` and `href` into an element, for tabs and list rows.
+
+**Snackbars.** `useSnackbar()` gives the app's queue, `<MSnackbarHost />` in the
+root component shows it, and `MSnackbar` is the bar alone.
+
+- `components/snackbar/queue.ts` decides who is shown. It belongs to the app
+  (`createMuz`), never to the module, or server requests would share it. Outside
+  components it is `muz.snackbar`. On the server it takes no messages.
+- Three at once, the others wait. One leaves completely before the next comes.
+  The same plain message starts its time again instead of repeating, an error
+  passes others that wait, and an `id` replaces a message in place.
+- Reka's Toast does the timers and their pauses, swipes, F8 and what is read out.
+  Its own list has a limit but hides what is over it, so it is not used: each
+  `ToastRoot` gets an object of ours in the `toast` prop.
+- The host is `z-60`, above dialogs. It is inside an element with `aria-live`,
+  which a modal does not hide. A press on it does not close what is open.
+- Focus goes back to where it was before someone pressed something in a snackbar.
 
 ### 5.10 Forms (Phase 2)
 
@@ -576,7 +592,8 @@ storage adapter.
    component's own parts (the alert's smaller buttons) is marked `local`, so a
    dialog opened from there does not inherit it.
 5. Overlays do not exist while closed, leave nothing in `<body>`, and all use
-   `z-50`: they stack in the order they open.
+   `z-50`: they stack in the order they open. Only snackbars are above them, at
+   `z-60`.
 6. A modal overlay covers the page with `bg-overlay backdrop-blur-overlay`:
    white at 70% in light, black at 70% in dark, 8px blur (`--mz-overlay`,
    `--mz-overlay-blur`). This is the owner's choice over Material's 32% scrim.
@@ -714,7 +731,7 @@ The CSS file is the same three imports as above.
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
 | **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider and List (**done**), IconButton, FAB, Progress (linear, circular), Card, Avatar | Next |
 | **2. Forms** | Field, TextField (filled, outlined), Textarea, Select, Slider, Form with Regle, Combobox, a field for tags (Reka's TagsInput with `MTag`), DatePicker, file drop (VueUse `useDropZone`) | |
-| **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu and Tabs (**done**), Snackbar, command palette | |
+| **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Skeleton, Empty state, sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | `@muz/ui/charts`; inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |

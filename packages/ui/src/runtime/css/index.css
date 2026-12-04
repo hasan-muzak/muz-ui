@@ -456,6 +456,24 @@
     scale: 0.97;
   }
 }
+/* A grid with one row. It takes the gap along as well. */
+@keyframes mz-snackbar-in {
+  from {
+    grid-template-rows: 0fr;
+    margin-block: 0;
+    opacity: 0;
+  }
+}
+@keyframes mz-snackbar-out {
+  50% {
+    opacity: 0;
+  }
+  to {
+    grid-template-rows: 0fr;
+    margin-block: 0;
+    opacity: 0;
+  }
+}
 @keyframes mz-spinner-turn {
   to {
     rotate: 360deg;
@@ -508,6 +526,13 @@
 
 @utility animate-pop-out {
   animation: mz-pop-out calc(200ms * var(--mz-motion-scale)) var(--mz-ease-standard-accelerate) forwards;
+}
+
+@utility animate-snackbar-in {
+  animation: mz-snackbar-in calc(250ms * var(--mz-motion-scale)) var(--mz-ease-emphasized-decelerate);
+}
+@utility animate-snackbar-out {
+  animation: mz-snackbar-out calc(200ms * var(--mz-motion-scale)) var(--mz-ease-standard) forwards;
 }
 
 /* `shadow-elevation-*` for a shape with an arrow, where a box shadow would leave the arrow out. */
