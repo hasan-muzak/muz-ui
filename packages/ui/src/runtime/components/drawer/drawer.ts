@@ -1,5 +1,5 @@
 import type { AccentFamily } from '../../color/roles'
-import type { ModalCloseEvent } from '../../internal/useModal'
+import type { OverlayCloseEvent } from '../../internal/useOverlay'
 import type { Radius } from '../../utils/radius'
 import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
@@ -20,7 +20,7 @@ export type DrawerSize = 'sm' | 'md' | 'lg' | 'xl' | 'full'
 export type DrawerCloseReason = 'escape' | 'outside' | 'swipe' | 'button' | 'action' | 'trigger'
 
 /** Sent before the drawer closes. `event.detail.reason` says why; `event.preventDefault()` keeps it open. */
-export type DrawerCloseEvent = ModalCloseEvent<DrawerCloseReason>
+export type DrawerCloseEvent = OverlayCloseEvent<DrawerCloseReason>
 
 /** Named parts of the drawer that accept extra classes through the `ui` prop. */
 export interface DrawerSlots extends DialogSlots {

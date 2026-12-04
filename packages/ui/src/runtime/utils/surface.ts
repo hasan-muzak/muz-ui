@@ -19,11 +19,32 @@ const ELEVATION_CLASS: Record<Elevation, string> = {
   5: 'shadow-elevation-5',
 }
 
+/** For a container with an arrow, whose shadow has to follow both. */
+const DROP_CLASS: Record<Elevation, string> = {
+  0: 'shadow-none',
+  1: 'drop-elevation-1',
+  2: 'drop-elevation-2',
+  3: 'drop-elevation-3',
+  4: 'drop-elevation-4',
+  5: 'drop-elevation-5',
+}
+
 /** `elevation` and `bordered` props → classes. Nothing for a prop that is not set, so the recipe's stay. */
-export function surfaceClass(props: SurfaceProps, line = 'border border-outline-variant', noLine = 'border-0'): (string | false)[] {
+export function surfaceClass(
+  props: SurfaceProps & { arrow?: boolean },
+  { line = 'border border-outline-variant', noLine = 'border-0' } = {},
+): (string | false)[] {
   return [
-    props.elevation !== undefined && ELEVATION_CLASS[props.elevation],
+    props.elevation !== undefined && (props.arrow ? DROP_CLASS : ELEVATION_CLASS)[props.elevation],
     props.bordered === true && line,
     props.bordered === false && noLine,
+  ]
+}
+
+/** The same line on an arrow, which is drawn and has no border. */
+export function arrowClass(props: SurfaceProps): (string | false)[] {
+  return [
+    props.bordered === true && 'stroke-outline-variant',
+    props.bordered === false && 'stroke-transparent',
   ]
 }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { AccentFamily, ButtonSize, ButtonVariant, IconStyle, RippleMode, ShapeName, ThemeName } from '@muz/ui'
-import { MAccordion, MAccordionItem, MButton, MDialog, MDrawer, MIcon, MProvider, MTooltip, useColorScheme, useMuzConfig } from '@muz/ui'
+import { MAccordion, MAccordionItem, MButton, MDialog, MDrawer, MIcon, MPopover, MProvider, MTooltip, useColorScheme, useMuzConfig } from '@muz/ui'
 import { computed, ref } from 'vue'
 
 /**
@@ -260,6 +260,11 @@ function simulate(): void {
           <template #trigger>
             <MButton>Open dialog</MButton>
           </template>
+          <MPopover title="Popover in a dialog" arrow>
+            <template #trigger>
+              <MButton>Open popover</MButton>
+            </template>
+          </MPopover>
           <MDrawer title="Drawer in a dialog" side="bottom">
             <template #trigger>
               <MButton>Open another drawer</MButton>

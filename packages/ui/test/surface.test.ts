@@ -1,7 +1,7 @@
 import { enableAutoUnmount, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { h } from 'vue'
-import { MAccordion, MAccordionItem, MAlert, MButton, MDialog, MDrawer, MTooltip } from '../src/runtime'
+import { MAccordion, MAccordionItem, MAlert, MButton, MDialog, MDrawer, MPopover, MTooltip } from '../src/runtime'
 import MCodeBlock from '../src/runtime/components/code-block/CodeBlock.vue'
 import { settle, withMuz } from './overlay-utils'
 
@@ -28,6 +28,11 @@ const surfaces = {
   MDrawer: [
     MDrawer,
     '[role="dialog"]',
+    { open: true, title: 'x' },
+  ],
+  MPopover: [
+    MPopover,
+    '[data-reka-popper-content-wrapper] > [role="dialog"]',
     { open: true, title: 'x' },
   ],
   MTooltip: [
@@ -89,6 +94,20 @@ describe('elevation and bordered', () => {
   it('leaves the theme alone when not set', async () => {
     expect(await classes('MDialog', {})).toContain('shadow-elevation-3')
     expect(await classes('MDialog', {}, { theme: 'normal' })).toContain('border')
+  })
+
+  it('casts a shadow from the arrow too', async () => {
+    for (const name of ['MPopover', 'MTooltip'] as const) {
+      const base = { arrow: true, variant: 'surface' }
+      const of = async (props: object) => (await classes(name, {
+        ...base,
+        ...props,
+      })).filter(item => /^(?:shadow|drop)-/.test(item))
+      expect(await of({})).toEqual(['drop-elevation-2'])
+      expect(await of({ elevation: 5 })).toEqual(['drop-elevation-5'])
+      expect(await of({ elevation: 0 })).toEqual(['shadow-none'])
+      expect(await of({ elevation: 5, class: 'shadow-none' })).toEqual(['shadow-none'])
+    }
   })
 
   it('works with a ring from `class`', async () => {

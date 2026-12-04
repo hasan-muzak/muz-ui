@@ -39,6 +39,17 @@ export type {
 export { default as MDrawer } from './components/drawer/Drawer.vue'
 export type { IconProps } from './components/icon/icon'
 export { default as MIcon } from './components/icon/Icon.vue'
+export type {
+  PopoverAlign,
+  PopoverAnchor,
+  PopoverCloseEvent,
+  PopoverCloseReason,
+  PopoverProps,
+  PopoverSide,
+  PopoverSize,
+  PopoverSlots,
+} from './components/popover/popover'
+export { default as MPopover } from './components/popover/Popover.vue'
 export type { ProviderProps } from './components/provider/provider'
 export { default as MProvider } from './components/provider/Provider.vue'
 export type { RippleProps } from './components/ripple/ripple'

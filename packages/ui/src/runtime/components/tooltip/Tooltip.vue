@@ -8,7 +8,7 @@ import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { isFocusReturning } from '../../internal/focusReturn'
 import Portal from '../../internal/Portal.vue'
 import { RADIUS_CLASS } from '../../utils/radius'
-import { surfaceClass } from '../../utils/surface'
+import { arrowClass, surfaceClass } from '../../utils/surface'
 import { isBrowsingTooltips, trackTooltip } from './recent'
 import { tooltipMaterial } from './tooltip.material'
 import { tooltipNormal } from './tooltip.normal'
@@ -41,8 +41,7 @@ const recipe = useThemeRecipe({ material: tooltipMaterial, normal: tooltipNormal
 const instant = ref(false)
 const ui = computed(() => recipe.value({
   variant: props.variant,
-  bordered: props.bordered === true,
-  borderless: props.bordered === false,
+  hasArrow: props.arrow ?? false,
   animated: !animationDisabled.value,
 }))
 
@@ -99,7 +98,10 @@ function onEnter(): void {
           <slot name="content">
             {{ props.text }}
           </slot>
-          <TooltipArrow v-if="props.arrow" :width="10" :height="5" :class="ui.arrow({ class: props.ui?.arrow })" />
+          <TooltipArrow v-if="props.arrow" :width="12" :height="6" :class="ui.arrow({ class: [arrowClass(props), props.ui?.arrow] })">
+            <path d="M0 0L6 6L12 0" stroke="none" />
+            <path d="M0 0L6 6L12 0" fill="none" />
+          </TooltipArrow>
         </TooltipContent>
       </Portal>
     </TooltipRoot>

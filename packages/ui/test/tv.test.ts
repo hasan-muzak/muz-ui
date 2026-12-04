@@ -21,6 +21,9 @@ describe('tv class merging', () => {
   it('resolves elevation against Tailwind shadows', () => {
     expect(merge('shadow-elevation-1', 'shadow-none')).toBe('shadow-none')
     expect(merge('shadow-sm', 'shadow-elevation-3')).toBe('shadow-elevation-3')
+    expect(merge('shadow-elevation-2', 'drop-elevation-2')).toBe('drop-elevation-2')
+    expect(merge('drop-elevation-2', 'shadow-none')).toBe('shadow-none')
+    expect(merge('drop-elevation-2', 'drop-elevation-4 ring-2')).toBe('drop-elevation-4 ring-2')
   })
 
   it('keeps only the last tone', () => {

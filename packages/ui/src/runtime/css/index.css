@@ -426,6 +426,12 @@
     scale: 0.94;
   }
 }
+@keyframes mz-pop-out {
+  to {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
 @utility animate-fade-in {
   animation: mz-fade-in calc(200ms * var(--mz-motion-scale)) linear;
 }
@@ -447,6 +453,27 @@
 }
 @utility animate-pop-in {
   animation: mz-pop-in calc(150ms * var(--mz-motion-scale)) var(--mz-ease-standard-decelerate);
+}
+
+@utility animate-pop-out {
+  animation: mz-pop-out calc(200ms * var(--mz-motion-scale)) var(--mz-ease-standard-accelerate) forwards;
+}
+
+/* `shadow-elevation-*` for a shape with an arrow, where a box shadow would leave the arrow out. */
+@utility drop-elevation-1 {
+  filter: var(--mz-elevation-drop-1);
+}
+@utility drop-elevation-2 {
+  filter: var(--mz-elevation-drop-2);
+}
+@utility drop-elevation-3 {
+  filter: var(--mz-elevation-drop-3);
+}
+@utility drop-elevation-4 {
+  filter: var(--mz-elevation-drop-4);
+}
+@utility drop-elevation-5 {
+  filter: var(--mz-elevation-drop-5);
 }
 
 /* Keyboard focus indicator. Width, offset and colour come from the theme. */

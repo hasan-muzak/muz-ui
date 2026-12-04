@@ -7,7 +7,7 @@ import { tv } from '../../utils/tv'
 export const tooltipMaterial = tv({
   slots: {
     root: 'z-50 max-w-[min(var(--reka-tooltip-content-available-width),20rem)] text-start wrap-break-word select-none',
-    arrow: '',
+    arrow: 'overflow-visible stroke-transparent',
   },
   variants: {
     variant: {
@@ -20,10 +20,7 @@ export const tooltipMaterial = tv({
         arrow: 'fill-surface-container',
       },
     },
-    bordered: {
-      true: { arrow: 'fill-outline-variant' },
-    },
-    borderless: {
+    hasArrow: {
       true: {},
     },
     animated: {
@@ -32,6 +29,13 @@ export const tooltipMaterial = tv({
       },
     },
   },
+  compoundVariants: [
+    {
+      variant: 'surface',
+      hasArrow: true,
+      class: { root: 'drop-elevation-2' },
+    },
+  ],
   defaultVariants: {
     variant: 'plain',
   },

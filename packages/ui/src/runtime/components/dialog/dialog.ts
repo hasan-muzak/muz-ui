@@ -1,5 +1,5 @@
 import type { AccentFamily } from '../../color/roles'
-import type { ModalCloseEvent } from '../../internal/useModal'
+import type { OverlayCloseEvent } from '../../internal/useOverlay'
 import type { Radius } from '../../utils/radius'
 import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
@@ -17,7 +17,7 @@ export type DialogPosition = 'center' | 'top'
 export type DialogCloseReason = 'escape' | 'outside' | 'button' | 'action'
 
 /** Sent before the dialog closes. `event.detail.reason` says why; `event.preventDefault()` keeps it open. */
-export type DialogCloseEvent = ModalCloseEvent<DialogCloseReason>
+export type DialogCloseEvent = OverlayCloseEvent<DialogCloseReason>
 
 /** Named parts of the dialog that accept extra classes through the `ui` prop. */
 export interface DialogSlots {

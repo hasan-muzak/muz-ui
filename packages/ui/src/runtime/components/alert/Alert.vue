@@ -124,7 +124,7 @@ function close(): void {
       v-if="open"
       v-bind="$attrs"
       :role="role"
-      :class="ui.root({ class: [TONE_CLASS[color], props.radius && RADIUS_CLASS[props.radius], surfaceClass(props, 'border-tone/50', 'border-transparent'), props.ui?.root, props.class] })"
+      :class="ui.root({ class: [TONE_CLASS[color], props.radius && RADIUS_CLASS[props.radius], surfaceClass(props, { line: 'border-tone/50', noLine: 'border-transparent' }), props.ui?.root, props.class] })"
       :data-variant="props.variant"
       :data-color="color"
       :data-mz-motion="motionAttr"

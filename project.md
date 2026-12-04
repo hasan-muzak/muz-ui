@@ -229,6 +229,7 @@ surface instead.
 |---|---|---|
 | Shape | `--mz-shape-xs … 4xl`, `--mz-shape-full` | `rounded-xs … rounded-4xl`, `rounded-pill` |
 | Elevation | `--mz-elevation-1 … 5` | `shadow-elevation-1 … 5` |
+| Elevation of a panel with an arrow | `--mz-elevation-drop-1 … 5` | `drop-elevation-1 … 5` |
 | State layers | `--mz-state-hover / focus / pressed / dragged` | `opacity-hover` … |
 | Focus ring | `--mz-focus-ring-width / offset / color` | `focus-ring` |
 | Easing | `--mz-ease-standard`, `--mz-ease-emphasized` (+ accelerate / decelerate) | `ease-standard` … |
@@ -479,8 +480,8 @@ storage adapter.
 6. A modal overlay covers the page with `bg-overlay backdrop-blur-overlay`:
    white at 70% in light, black at 70% in dark, 8px blur (`--mz-overlay`,
    `--mz-overlay-blur`). This is the owner's choice over Material's 32% scrim.
-7. Dialogs and drawers nest in one another to any depth. Their common part is
-   `internal/useModal.ts` (closing, focus, nesting) and `internal/ModalPanel.vue`
+7. Dialogs, drawers and popovers nest in one another to any depth. Their common part is
+   `internal/useOverlay.ts` (closing, focus, nesting) and `internal/OverlayPanel.vue`
    (header, scrolling body, actions). The rules:
    - Escape and a press outside close the top one, and focus goes back one step.
    - Closing one closes everything inside it, without asking each. All exits take
@@ -488,7 +489,13 @@ storage adapter.
    - Only the first overlay is full strength. The ones over it are half, so the
      modal below stays visible.
    - A drawer moves 24px away from its edge for every drawer on top of it.
-8. Focus returned by a closing modal never opens a tooltip
+   - A press outside closes every open popover, but not the dialog or drawer
+     they are in.
+   - A press on the button that opened a popover is left to that button.
+8. A panel with an arrow casts its shadow with `drop-elevation-*`, a filter,
+   because a box shadow ignores the arrow. Filters have no spread, so the values
+   are fitted to the box shadows; refit them when a theme's elevation changes.
+9. Focus returned by a closing overlay never opens a tooltip
    (`internal/focusReturn.ts`). It would take the next Escape.
 
 ### 5.14 Packaging
@@ -607,7 +614,7 @@ The CSS file is the same three imports as above.
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
 | **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), IconButton, FAB, Checkbox, Radio, Switch, Chip, Divider, Progress (linear, circular), Card, Badge, Avatar, List | Next |
 | **2. Forms** | Field, TextField (filled, outlined), Textarea, Select, Slider, Form with Regle, Combobox, DatePicker, file drop (VueUse `useDropZone`) | |
-| **3. Overlays** | Overlay portal, Dialog, Drawer and Tooltip (**done**), Menu, Popover, Snackbar, Tabs, command palette | |
+| **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip and Popover (**done**), Menu, Snackbar, Tabs, command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Skeleton, Empty state, sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | `@muz/ui/charts`; inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |

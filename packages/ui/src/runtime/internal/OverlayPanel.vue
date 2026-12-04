@@ -3,13 +3,13 @@ import type { Component } from 'vue'
 import type { ComponentDefaults } from '../config'
 import type { ClassValue } from '../utils/tv'
 import { useIntersectionObserver } from '@vueuse/core'
-import { ref, useTemplateRef } from 'vue'
+import { computed, ref, useTemplateRef } from 'vue'
 import MIcon from '../components/icon/Icon.vue'
 import MProvider from '../components/provider/Provider.vue'
 import MRipple from '../components/ripple/Ripple.vue'
 
 /**
- * The inside of a dialog or drawer: a header and actions that stay, content
+ * The inside of a dialog, drawer or popover: a header and actions that stay, content
  * that scrolls between them, and the close button. Not exported.
  */
 type Part = 'inner' | 'header' | 'icon' | 'text' | 'title' | 'description' | 'body' | 'actions' | 'close'
@@ -24,12 +24,12 @@ const props = defineProps<{
   icon?: string
   closable?: boolean
   closeLabel?: string
-  /** Reka's title and description, which connect themselves to the panel. */
+  /** Title and description elements that connect themselves to the panel. */
   titleAs: Component
   descriptionAs: Component
 }>()
 const emit = defineEmits<{ close: [reason: 'button' | 'action'] }>()
-defineSlots<{
+const slots = defineSlots<{
   default?: (props: { close: () => void }) => unknown
   title?: () => unknown
   description?: () => unknown
@@ -40,6 +40,7 @@ defineSlots<{
 const ACTION_DEFAULTS: ComponentDefaults = {
   MButton: { variant: 'text' },
 }
+const hasHeader = computed(() => !!(slots.title || props.title || slots.description || props.description || slots.icon || props.icon))
 const close = (): void => emit('close', 'action')
 
 const body = useTemplateRef<HTMLElement>('body')
@@ -58,7 +59,7 @@ useIntersectionObserver(end, ([entry]) => {
 <template>
   <div :class="props.recipe.inner({ class: props.ui?.inner })">
     <div
-      v-if="$slots.title || props.title || $slots.description || props.description || $slots.icon || props.icon"
+      v-if="hasHeader"
       :class="props.recipe.header({
         hasIcon: !!($slots.icon || props.icon),
         hasClose: props.closable,
@@ -85,7 +86,7 @@ useIntersectionObserver(end, ([entry]) => {
       </div>
     </div>
 
-    <div v-if="$slots.default" ref="body" :class="props.recipe.body({ class: props.ui?.body })">
+    <div v-if="$slots.default" ref="body" :class="props.recipe.body({ hasClose: props.closable && !hasHeader, class: props.ui?.body })">
       <div ref="start" class="-mb-px h-px" />
       <slot :close="close" />
       <div ref="end" class="-mt-px h-px" />

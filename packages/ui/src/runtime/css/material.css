@@ -37,6 +37,24 @@
       0 4px 4px 0 color-mix(in srgb, var(--mz-color-shadow) 30%, transparent),
       0 8px 12px 6px color-mix(in srgb, var(--mz-color-shadow) 15%, transparent);
 
+    /* The same shadows for a shape a box shadow cannot follow: a panel with an arrow.
+       Filters have no spread and blur twice as much per pixel; these are fitted to look the same. */
+    --mz-elevation-drop-1:
+      drop-shadow(0 1px 1.75px color-mix(in srgb, var(--mz-color-shadow) 32%, transparent))
+      drop-shadow(0 1px 1px color-mix(in srgb, var(--mz-color-shadow) 20%, transparent));
+    --mz-elevation-drop-2:
+      drop-shadow(0 1px 1px color-mix(in srgb, var(--mz-color-shadow) 27%, transparent))
+      drop-shadow(0 2px 3.75px color-mix(in srgb, var(--mz-color-shadow) 26%, transparent));
+    --mz-elevation-drop-3:
+      drop-shadow(0 1px 1.5px color-mix(in srgb, var(--mz-color-shadow) 28%, transparent))
+      drop-shadow(0 4px 5.5px color-mix(in srgb, var(--mz-color-shadow) 24%, transparent));
+    --mz-elevation-drop-4:
+      drop-shadow(0 1.5px 1.5px color-mix(in srgb, var(--mz-color-shadow) 29%, transparent))
+      drop-shadow(0 6px 7.25px color-mix(in srgb, var(--mz-color-shadow) 23%, transparent));
+    --mz-elevation-drop-5:
+      drop-shadow(0 3.5px 2.25px color-mix(in srgb, var(--mz-color-shadow) 26%, transparent))
+      drop-shadow(0 8px 9.25px color-mix(in srgb, var(--mz-color-shadow) 27%, transparent));
+
     /* State layers. */
     --mz-state-hover: 0.08;
     --mz-state-focus: 0.12;

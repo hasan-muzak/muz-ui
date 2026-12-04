@@ -5,9 +5,9 @@ import { computed } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
-import ModalPanel from '../../internal/ModalPanel.vue'
+import OverlayPanel from '../../internal/OverlayPanel.vue'
 import Portal from '../../internal/Portal.vue'
-import { useModal } from '../../internal/useModal'
+import { useOverlay } from '../../internal/useOverlay'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { surfaceClass } from '../../utils/surface'
 import { TONE_CLASS } from '../../utils/tone'
@@ -52,7 +52,8 @@ const open = defineModel<boolean>('open', { default: false })
 const props = useDefaults(_props, 'MDialog')
 const { animationDisabled } = useMotionSetting(props)
 
-const { present, covered, onAfterLeave, onCloseAutoFocus, close } = useModal<DialogCloseReason>(open, {
+const { present, covered, popups, onAfterLeave, onCloseAutoFocus, close } = useOverlay<DialogCloseReason>(open, {
+  kind: 'dialog',
   onClose: event => emit('close', event),
   onClosed: () => emit('closed'),
 })
@@ -70,7 +71,8 @@ const ui = computed(() => recipe.value({
 let dismissedBy: DialogCloseReason = 'escape'
 function onDismiss(event: Event, reason: DialogCloseReason): void {
   dismissedBy = reason
-  if (!props.dismissible)
+  // A press that closes a popover in the dialog does not close the dialog too.
+  if (!props.dismissible || (reason === 'outside' && popups.value > 0))
     event.preventDefault()
 }
 function onOpenChange(isOpen: boolean): void {
@@ -102,7 +104,7 @@ function onOpenChange(isOpen: boolean): void {
         @close-auto-focus="onCloseAutoFocus"
         @after-leave="onAfterLeave"
       >
-        <ModalPanel
+        <OverlayPanel
           :recipe="ui"
           :ui="props.ui"
           :title="props.title"
@@ -129,7 +131,7 @@ function onOpenChange(isOpen: boolean): void {
           <template v-if="$slots.actions" #actions="scope">
             <slot name="actions" :close="scope.close" />
           </template>
-        </ModalPanel>
+        </OverlayPanel>
       </DialogContent>
     </Portal>
   </DialogRoot>

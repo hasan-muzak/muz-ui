@@ -7,6 +7,7 @@ import type { CodeBlockProps } from './components/code-block/code-block'
 import type { DialogProps } from './components/dialog/dialog'
 import type { DrawerProps } from './components/drawer/drawer'
 import type { IconProps } from './components/icon/icon'
+import type { PopoverProps } from './components/popover/popover'
 import type { RippleProps } from './components/ripple/ripple'
 import type { TooltipProps } from './components/tooltip/tooltip'
 
@@ -49,6 +50,7 @@ export interface ComponentDefaults {
   MDialog?: Partial<DialogProps>
   MDrawer?: Partial<DrawerProps>
   MIcon?: Partial<IconProps>
+  MPopover?: Partial<PopoverProps>
   MRipple?: Partial<RippleProps>
   MTooltip?: Partial<TooltipProps>
 }
@@ -58,6 +60,7 @@ type KnownToken
   = | (ColorTokenName extends `--mz-${infer T}` ? T : never)
     | ShapeToken
     | `elevation-${1 | 2 | 3 | 4 | 5}`
+    | `elevation-drop-${1 | 2 | 3 | 4 | 5}`
     | 'tint-opacity'
     | 'overlay'
     | 'overlay-blur'

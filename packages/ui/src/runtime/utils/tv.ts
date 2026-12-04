@@ -44,6 +44,7 @@ export const twMergeConfig = {
         'slide-in',
         'slide-out',
         'pop-in',
+        'pop-out',
       ],
       shadow: [
         'elevation-1',
@@ -93,8 +94,19 @@ export const twMergeConfig = {
           ],
         },
       ],
+      'drop-elevation': [
+        {
+          'drop-elevation': ['1', '2', '3', '4', '5'],
+        },
+      ],
       'focus-ring': ['focus-ring'],
       'icon-symbols': ['icon-symbols'],
+    },
+    // Both are the shadow of the same thing, so either replaces the other.
+    conflictingClassGroups: {
+      'shadow': ['drop-elevation'],
+      'drop-elevation': ['shadow', 'drop-shadow'],
+      'drop-shadow': ['drop-elevation'],
     },
   },
 } satisfies TWMergeConfig

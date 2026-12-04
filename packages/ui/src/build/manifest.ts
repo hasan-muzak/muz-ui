@@ -12,6 +12,7 @@ export const COMPONENTS = [
   'Dialog',
   'Drawer',
   'Icon',
+  'Popover',
   'Provider',
   'Ripple',
   'Tooltip',

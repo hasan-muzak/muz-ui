@@ -6,9 +6,9 @@ import { computed } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
-import ModalPanel from '../../internal/ModalPanel.vue'
+import OverlayPanel from '../../internal/OverlayPanel.vue'
 import Portal from '../../internal/Portal.vue'
-import { useModal } from '../../internal/useModal'
+import { useOverlay } from '../../internal/useOverlay'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { surfaceClass } from '../../utils/surface'
 import { TONE_CLASS } from '../../utils/tone'
@@ -56,11 +56,11 @@ const props = useDefaults(_props, 'MDrawer')
 const { animationDisabled } = useMotionSetting(props)
 
 const side = computed<DrawerSide>(() => props.side ?? 'right')
-const { present, opener, stacked, covered, onAfterLeave, onCloseAutoFocus, close } = useModal<DrawerCloseReason>(open, {
+const { present, opener, stacked, covered, popups, onAfterLeave, onCloseAutoFocus, close } = useOverlay<DrawerCloseReason>(open, {
+  kind: 'drawer',
   onClose: event => emit('close', event),
   onClosed: () => emit('closed'),
-  overlay: () => props.modal ?? true,
-  stacks: true,
+  covers: () => props.modal ?? true,
 })
 
 const recipe = useThemeRecipe({ material: drawerMaterial, normal: drawerNormal })
@@ -102,9 +102,9 @@ function onEscape(event: Event): void {
   if (!props.dismissible)
     event.preventDefault()
 }
-/** Beside a non-modal drawer the page is in use, so a press there does not mean "close". */
+/** Beside a non-modal drawer the page is in use, so a press there does not mean "close". Nor does one that closes a popover. */
 function onOutside(event: Event): void {
-  if (!props.dismissible || !props.modal)
+  if (!props.dismissible || !props.modal || popups.value > 0)
     event.preventDefault()
 }
 
@@ -152,7 +152,7 @@ function onPointerDown(event: PointerEvent): void {
           :class="ui.handle({ class: props.ui?.handle })"
         />
         <div class="relative flex min-h-0 grow flex-col" @pointerdown.capture="onPointerDown">
-          <ModalPanel
+          <OverlayPanel
             :recipe="ui"
             :ui="props.ui"
             :title="props.title"
@@ -179,7 +179,7 @@ function onPointerDown(event: PointerEvent): void {
             <template v-if="$slots.actions" #actions="scope">
               <slot name="actions" :close="scope.close" />
             </template>
-          </ModalPanel>
+          </OverlayPanel>
         </div>
       </DrawerContent>
     </Portal>
