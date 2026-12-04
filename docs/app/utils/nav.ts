@@ -44,6 +44,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'star',
   },
   {
+    title: 'Popover',
+    to: '/components/popover',
+    description: 'A small panel next to its button.',
+    icon: 'chat_bubble',
+  },
+  {
     title: 'Ripple',
     to: '/components/ripple',
     description: 'Hover and press feedback: wave or sweep.',
