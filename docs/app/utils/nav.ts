@@ -8,6 +8,12 @@ export interface NavItem {
 /** Component pages, in the order they appear in navigation. */
 export const COMPONENT_PAGES: NavItem[] = [
   {
+    title: 'Accordion',
+    to: '/components/accordion',
+    description: 'Sections that open and close under their headings.',
+    icon: 'expand_circle_down',
+  },
+  {
     title: 'Alert',
     to: '/components/alert',
     description: 'Messages about status, problems and results, with actions.',

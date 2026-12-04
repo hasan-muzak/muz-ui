@@ -2,13 +2,23 @@
 import meta from 'virtual:muz-docs-meta'
 
 /** Props, slots, events and `ui` parts of a component, read from its source. */
-const props = defineProps<{ component: string }>()
+const props = defineProps<{
+  component: string
+  /** A further component on the same page: titled and linked by its own name. */
+  secondary?: boolean
+}>()
 
 const component = meta[props.component]
 if (!component)
   throw new Error(`No metadata for "${props.component}".`)
 
-useTocEntry({ id: 'api', title: 'API', level: 2 })
+const id = props.secondary
+  ? `api-${props.component.toLowerCase()}`
+  : 'api'
+const title = props.secondary
+  ? `${props.component} API`
+  : 'API'
+useTocEntry({ id, title, level: 2 })
 
 const table = 'w-full border-collapse text-left text-xs'
 const th = 'border-b border-outline-variant px-3 py-2 text-label-md text-on-surface-variant'
@@ -16,9 +26,9 @@ const td = 'border-b border-outline-variant px-3 py-2 align-top'
 </script>
 
 <template>
-  <section id="api" class="mt-12">
+  <section :id="id" class="mt-12">
     <h2 class="mb-2 text-title-lg">
-      API
+      {{ title }}
     </h2>
     <p>
       Generated from <code>{{ component.file }}</code>. Native attributes and listeners (<code>class</code>, <code>@click</code>, <code>aria-*</code>) pass through to the root element.
