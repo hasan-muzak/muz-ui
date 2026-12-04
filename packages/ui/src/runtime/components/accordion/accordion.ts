@@ -1,6 +1,7 @@
 import type { ComputedRef, InjectionKey } from 'vue'
 import type { AccentFamily } from '../../color/roles'
 import type { Radius } from '../../utils/radius'
+import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
 import type { accordionMaterial } from './accordion.material'
 
@@ -41,7 +42,7 @@ export interface AccordionItemData {
   [key: string]: unknown
 }
 
-export interface AccordionProps {
+export interface AccordionProps extends SurfaceProps {
   /** Builds the items from data. Leave out to write `MAccordionItem`s in the default slot. */
   items?: AccordionItemData[]
   /** Allow several open items. The model is then an array. */

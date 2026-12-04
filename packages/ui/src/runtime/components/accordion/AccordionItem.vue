@@ -4,6 +4,7 @@ import { AccordionContent, AccordionHeader, AccordionItem, AccordionTrigger } fr
 import { computed, inject, useId } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
+import { surfaceClass } from '../../utils/surface'
 import MIcon from '../icon/Icon.vue'
 import MProvider from '../provider/Provider.vue'
 import MRipple from '../ripple/Ripple.vue'
@@ -55,7 +56,7 @@ const indicatorIcon = (open: boolean): string => (open && root.indicatorOpen) ||
     :value="value"
     :disabled="props.disabled"
     :unmount-on-hide="props.unmountOnHide"
-    :class="ui.item({ class: [...part('item'), props.class] })"
+    :class="ui.item({ class: [root.separated && surfaceClass(root), ...part('item'), props.class] })"
     :data-mz-motion="motionAttr"
   >
     <!-- The provider renders an element, which has to hand the corners on. -->

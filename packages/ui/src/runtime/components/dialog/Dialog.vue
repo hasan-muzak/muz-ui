@@ -9,6 +9,7 @@ import ModalPanel from '../../internal/ModalPanel.vue'
 import Portal from '../../internal/Portal.vue'
 import { useModal } from '../../internal/useModal'
 import { RADIUS_CLASS } from '../../utils/radius'
+import { surfaceClass } from '../../utils/surface'
 import { TONE_CLASS } from '../../utils/tone'
 import { dialogMaterial } from './dialog.material'
 import { dialogNormal } from './dialog.normal'
@@ -22,6 +23,7 @@ const _props = withDefaults(defineProps<DialogProps>(), {
   dismissible: true,
   closable: undefined,
   closeLabel: 'Close',
+  bordered: undefined,
   disableAnimation: undefined,
 })
 const emit = defineEmits<{
@@ -91,7 +93,7 @@ function onOpenChange(isOpen: boolean): void {
         v-bind="{ ...(!$slots.description && !props.description && { 'aria-describedby': undefined }), ...$attrs }"
         :class="ui.root({ class: [
           TONE_CLASS[props.color ?? 'primary'],
-          props.fullscreen !== true && props.radius && RADIUS_CLASS[props.radius],
+          props.fullscreen !== true && [props.radius && RADIUS_CLASS[props.radius], surfaceClass(props)],
           props.ui?.root,
           props.class,
         ] })"

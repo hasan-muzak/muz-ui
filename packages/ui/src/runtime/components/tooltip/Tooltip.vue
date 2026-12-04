@@ -8,6 +8,7 @@ import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { isFocusReturning } from '../../internal/focusReturn'
 import Portal from '../../internal/Portal.vue'
 import { RADIUS_CLASS } from '../../utils/radius'
+import { surfaceClass } from '../../utils/surface'
 import { isBrowsingTooltips, trackTooltip } from './recent'
 import { tooltipMaterial } from './tooltip.material'
 import { tooltipNormal } from './tooltip.normal'
@@ -20,6 +21,7 @@ const _props = withDefaults(defineProps<TooltipProps>(), {
   align: 'center',
   offset: 6,
   delay: 500,
+  bordered: undefined,
   disableAnimation: undefined,
 })
 defineSlots<{
@@ -39,6 +41,8 @@ const recipe = useThemeRecipe({ material: tooltipMaterial, normal: tooltipNormal
 const instant = ref(false)
 const ui = computed(() => recipe.value({
   variant: props.variant,
+  bordered: props.bordered === true,
+  borderless: props.bordered === false,
   animated: !animationDisabled.value,
 }))
 
@@ -84,6 +88,7 @@ function onEnter(): void {
           :arrow-padding="8"
           :class="ui.root({ class: [
             props.radius && RADIUS_CLASS[props.radius],
+            surfaceClass(props),
             instant && 'data-[state=delayed-open]:animate-none',
             props.ui?.root,
             props.class,

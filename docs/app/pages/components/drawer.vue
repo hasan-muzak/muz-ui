@@ -88,6 +88,13 @@
       <DocsDemo name="drawer/Radius" />
     </DocsSection>
 
+    <DocsSection title="Elevation and border">
+      <p>
+        <code>elevation</code> is the depth of the shadow, from <code>0</code> to <code>5</code>. <code>bordered</code> turns the line around the drawer on or off; there is never one along the edge of the screen. For a thicker or coloured ring, use <code>class</code>.
+      </p>
+      <DocsDemo name="drawer/Elevation" />
+    </DocsSection>
+
     <DocsSection title="Animation">
       <DocsDemo name="drawer/Animation" />
     </DocsSection>

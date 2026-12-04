@@ -20,12 +20,25 @@ export const tooltipNormal = tv({
         arrow: 'fill-outline-variant',
       },
     },
+    bordered: {
+      true: { arrow: 'fill-outline-variant' },
+    },
+    borderless: {
+      true: {},
+    },
     animated: {
       true: {
         root: 'origin-(--reka-tooltip-content-transform-origin) data-[state=closed]:animate-fade-out data-[state=delayed-open]:animate-pop-in',
       },
     },
   },
+  compoundVariants: [
+    {
+      variant: 'surface',
+      borderless: true,
+      class: { arrow: 'fill-surface' },
+    },
+  ],
   defaultVariants: {
     variant: 'plain',
   },

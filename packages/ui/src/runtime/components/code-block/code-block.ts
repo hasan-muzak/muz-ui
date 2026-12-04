@@ -1,4 +1,5 @@
 import type { Radius } from '../../utils/radius'
+import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
 
 /** Named parts that accept extra classes through the `ui` prop. */
@@ -10,7 +11,7 @@ export interface CodeBlockSlots {
   copy?: string
 }
 
-export interface CodeBlockProps {
+export interface CodeBlockProps extends SurfaceProps {
   /** The source code to show. */
   code: string
   /** Grammar: `vue` (a whole SFC), `vue-html` (a template fragment), `html`, `css`, `js`, `ts`, `json`, `bash`, or any registered language. @default 'vue' */

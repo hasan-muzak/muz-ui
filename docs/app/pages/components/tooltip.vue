@@ -76,6 +76,13 @@
       <DocsDemo name="tooltip/Radius" />
     </DocsSection>
 
+    <DocsSection title="Elevation and border">
+      <p>
+        <code>elevation</code> is the depth of the shadow, from <code>0</code> to <code>5</code>, and <code>bordered</code> turns the line around it on or off.
+      </p>
+      <DocsDemo name="tooltip/Elevation" />
+    </DocsSection>
+
     <DocsSection title="Animation">
       <DocsDemo name="tooltip/Animation" />
     </DocsSection>

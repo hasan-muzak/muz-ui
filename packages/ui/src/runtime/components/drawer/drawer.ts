@@ -1,6 +1,7 @@
 import type { AccentFamily } from '../../color/roles'
 import type { ModalCloseEvent } from '../../internal/useModal'
 import type { Radius } from '../../utils/radius'
+import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
 import type { DialogSlots } from '../dialog/dialog'
 
@@ -26,7 +27,7 @@ export interface DrawerSlots extends DialogSlots {
   handle?: string
 }
 
-export interface DrawerProps {
+export interface DrawerProps extends SurfaceProps {
   /** Headline. It also names the drawer for screen readers, so always set it; `:ui="{ header: 'sr-only' }"` hides it. */
   title?: string
   /** Supporting text under the title. Use the default slot for other content. */

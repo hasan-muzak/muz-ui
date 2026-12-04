@@ -1,5 +1,6 @@
 import type { AccentFamily } from '../../color/roles'
 import type { Radius } from '../../utils/radius'
+import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
 
 export type AlertVariant = 'tonal' | 'filled' | 'outlined' | 'elevated' | 'text'
@@ -20,7 +21,7 @@ export interface AlertSlots {
   close?: string
 }
 
-export interface AlertProps {
+export interface AlertProps extends SurfaceProps {
   /** Emphasis. `tonal` for most messages, `filled` for the ones that must be seen. @default 'tonal' */
   variant?: AlertVariant
   /** Accent family. Also selects the default icon and how the alert is announced. @default 'info' */

@@ -10,6 +10,7 @@ import ModalPanel from '../../internal/ModalPanel.vue'
 import Portal from '../../internal/Portal.vue'
 import { useModal } from '../../internal/useModal'
 import { RADIUS_CLASS } from '../../utils/radius'
+import { surfaceClass } from '../../utils/surface'
 import { TONE_CLASS } from '../../utils/tone'
 import { drawerMaterial } from './drawer.material'
 import { drawerNormal } from './drawer.normal'
@@ -25,6 +26,7 @@ const _props = withDefaults(defineProps<DrawerProps>(), {
   handle: undefined,
   closable: undefined,
   closeLabel: 'Close',
+  bordered: undefined,
   disableAnimation: undefined,
 })
 const emit = defineEmits<{
@@ -76,12 +78,12 @@ const SWIPE = {
   top: 'up',
   bottom: 'down',
 } as const
-/** Corners on the edge of the screen stay square, whatever the radius. */
+/** No corners and no line along the edges of the screen, whatever the props say. */
 const EDGE_CLASS: Record<DrawerSide, string> = {
-  left: 'rounded-l-none',
-  right: 'rounded-r-none',
-  top: 'rounded-t-none',
-  bottom: 'rounded-b-none',
+  left: 'rounded-l-none border-y-0 border-l-0',
+  right: 'rounded-r-none border-y-0 border-r-0',
+  top: 'rounded-t-none border-t-0',
+  bottom: 'rounded-b-none border-b-0',
 }
 const REASONS: Partial<Record<DrawerOpenChangeReason, DrawerCloseReason>> = {
   'escape-key': 'escape',
@@ -129,6 +131,7 @@ function onPointerDown(event: PointerEvent): void {
         :class="ui.root({ class: [
           TONE_CLASS[props.color ?? 'primary'],
           props.radius && RADIUS_CLASS[props.radius],
+          surfaceClass(props),
           !props.inset && EDGE_CLASS[side],
           props.ui?.root,
           props.class,

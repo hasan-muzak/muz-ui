@@ -41,7 +41,7 @@
 
     <DocsSection title="Default props">
       <p>
-        <code>defaults</code> changes default props per component, for example <code>radius</code> for every button. A prop passed explicitly still wins.
+        <code>defaults</code> changes default props per component, for example <code>radius</code> for every button, or <code>MDialog: { elevation: 0, bordered: true }</code> for dialogs with a line instead of a shadow. A prop passed explicitly still wins.
       </p>
       <DocsDemo name="provider/Defaults" />
     </DocsSection>

@@ -92,6 +92,13 @@
       <DocsDemo name="dialog/Radius" />
     </DocsSection>
 
+    <DocsSection title="Elevation and border">
+      <p>
+        <code>elevation</code> is the depth of the shadow, from <code>0</code> to <code>5</code>. <code>bordered</code> draws a thin line, or removes the theme's with <code>false</code>. Without them the theme decides. For a thicker or coloured ring, use <code>class</code>.
+      </p>
+      <DocsDemo name="dialog/Elevation" />
+    </DocsSection>
+
     <DocsSection title="Inside a provider">
       <p>
         A dialog renders at the end of <code>&lt;body&gt;</code>, so nothing on the page can clip or cover it. It still has the theme, scheme, tokens and default props of the place it is written in.

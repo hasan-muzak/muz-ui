@@ -1,6 +1,7 @@
 import type { AccentFamily } from '../../color/roles'
 import type { ModalCloseEvent } from '../../internal/useModal'
 import type { Radius } from '../../utils/radius'
+import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
 
 export type DialogSize = 'sm' | 'md' | 'lg' | 'xl'
@@ -33,7 +34,7 @@ export interface DialogSlots {
   close?: string
 }
 
-export interface DialogProps {
+export interface DialogProps extends SurfaceProps {
   /** Headline. It also names the dialog for screen readers, so always set it; `:ui="{ header: 'sr-only' }"` hides it. */
   title?: string
   /** Supporting text under the title. Use the default slot for other content. */

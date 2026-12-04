@@ -1,4 +1,5 @@
 import type { Radius } from '../../utils/radius'
+import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
 
 export type TooltipVariant = 'plain' | 'surface'
@@ -11,7 +12,7 @@ export interface TooltipSlots {
   arrow?: string
 }
 
-export interface TooltipProps {
+export interface TooltipProps extends SurfaceProps {
   /** What the tooltip says. Without text and without a `content` slot there is no tooltip. */
   text?: string
   /** `plain` is inverted and suits a few words. `surface` looks like a card and suits a sentence or two. @default 'plain' */

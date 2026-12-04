@@ -95,6 +95,13 @@
       <DocsDemo name="alert/Radius" />
     </DocsSection>
 
+    <DocsSection title="Elevation and border">
+      <p>
+        <code>elevation</code> is the depth of the shadow, from <code>0</code> to <code>5</code>. <code>bordered</code> draws a line in the alert's colour, or removes the theme's with <code>false</code>. Both work with every variant.
+      </p>
+      <DocsDemo name="alert/Elevation" />
+    </DocsSection>
+
     <DocsSection title="Banner">
       <p>
         <code>banner</code> squares the corners and keeps only the bottom border, for a strip across the top of a page or panel.

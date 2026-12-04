@@ -6,6 +6,7 @@ import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { RADIUS_CLASS } from '../../utils/radius'
+import { surfaceClass } from '../../utils/surface'
 import { TONE_CLASS } from '../../utils/tone'
 import MProvider from '../provider/Provider.vue'
 import { ACCORDION_CONTEXT } from './accordion'
@@ -24,6 +25,7 @@ const _props = withDefaults(defineProps<AccordionProps>(), {
   indicator: 'expand_more',
   indicatorPosition: 'end',
   headingLevel: 3,
+  bordered: undefined,
   disableAnimation: undefined,
 })
 defineSlots<{
@@ -83,7 +85,7 @@ provide(ACCORDION_CONTEXT, {
     :collapsible="props.collapsible"
     :disabled="props.disabled"
     :unmount-on-hide="props.unmountOnHide"
-    :class="ui.root({ class: [TONE_CLASS[props.color ?? 'primary'], props.radius && RADIUS_CLASS[props.radius], props.ui?.root, props.class] })"
+    :class="ui.root({ class: [TONE_CLASS[props.color ?? 'primary'], props.radius && RADIUS_CLASS[props.radius], !props.separated && surfaceClass(props), props.ui?.root, props.class] })"
     :data-variant="props.variant"
     :data-mz-motion="motionAttr"
     @update:model-value="model = $event as T"

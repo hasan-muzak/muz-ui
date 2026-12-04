@@ -20,6 +20,12 @@ export const tooltipMaterial = tv({
         arrow: 'fill-surface-container',
       },
     },
+    bordered: {
+      true: { arrow: 'fill-outline-variant' },
+    },
+    borderless: {
+      true: {},
+    },
     animated: {
       true: {
         root: 'origin-(--reka-tooltip-content-transform-origin) data-[state=closed]:animate-fade-out data-[state=delayed-open]:animate-pop-in',

@@ -390,7 +390,11 @@ Rules:
 4. State is exposed as `data-*` attributes (`data-disabled`, `data-loading`,
    `data-selected`) and styled with Tailwind's `data-*:` variants.
 5. Colour comes from a `color` prop mapped through `TONE_CLASS`, corners from
-   a `radius` prop mapped through `RADIUS_CLASS`.
+   a `radius` prop mapped through `RADIUS_CLASS`. A component with a container
+   of its own also extends `SurfaceProps` (`elevation`, `bordered`) and merges
+   `surfaceClass(props)` after the recipe. Buttons do not: their variants are
+   that choice, and their shadow reacts to hovering. There is no `ring` option,
+   because a ring is the same line; `class="ring-2 ring-primary"` works.
 6. New utilities added to `css/index.css` must also be registered in
    `utils/tv.ts`, or the class merger will mis-resolve them. `test/tv.test.ts`
    covers this.

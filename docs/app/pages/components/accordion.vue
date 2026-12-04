@@ -96,6 +96,13 @@
       <DocsDemo name="accordion/Radius" />
     </DocsSection>
 
+    <DocsSection title="Elevation and border">
+      <p>
+        <code>elevation</code> is the depth of the shadow, from <code>0</code> to <code>5</code>, and <code>bordered</code> turns the line around it on or off. With <code>separated</code> they apply to each item.
+      </p>
+      <DocsDemo name="accordion/Elevation" />
+    </DocsSection>
+
     <DocsSection title="Nesting">
       <DocsDemo name="accordion/Nested" />
     </DocsSection>
