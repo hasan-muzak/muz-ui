@@ -1,0 +1,69 @@
+import type { TWMergeConfig } from 'tailwind-variants/config'
+import { createTV } from 'tailwind-variants/config'
+
+/**
+ * The class merger has to know about every utility this library adds to
+ * Tailwind (see css/index.css). Without this, `text-label-md` would be
+ * mistaken for a text colour and dropped next to `text-on-primary`, and a
+ * consumer's `class="rounded-none"` could not override `rounded-pill`.
+ */
+const TYPE_SCALE = [
+  'display',
+  'headline',
+  'title',
+  'body',
+  'label',
+].flatMap(role =>
+  ['lg', 'md', 'sm'].map(size => `${role}-${size}`),
+)
+
+export const twMergeConfig = {
+  extend: {
+    theme: {
+      text: TYPE_SCALE,
+      radius: ['pill'],
+      shadow: [
+        'elevation-1',
+        'elevation-2',
+        'elevation-3',
+        'elevation-4',
+        'elevation-5',
+      ],
+      ease: [
+        'standard',
+        'standard-accelerate',
+        'standard-decelerate',
+        'emphasized',
+        'emphasized-accelerate',
+        'emphasized-decelerate',
+      ],
+    },
+    classGroups: {
+      'opacity': [
+        {
+          opacity: ['hover', 'focus', 'pressed', 'dragged'],
+        },
+      ],
+      'tone': [
+        {
+          tone: [
+            'primary',
+            'secondary',
+            'tertiary',
+            'error',
+            'success',
+            'warning',
+            'info',
+          ],
+        },
+      ],
+      'focus-ring': ['focus-ring'],
+      'icon-symbols': ['icon-symbols'],
+    },
+  },
+} satisfies TWMergeConfig
+
+/** `tv()` for recipes: variants + slots, with conflict-aware class merging. */
+export const tv = createTV({ twMergeConfig })
+
+export type { VariantProps } from 'tailwind-variants/config'

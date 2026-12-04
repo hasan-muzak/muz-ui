@@ -1,0 +1,108 @@
+import type { ComputedRef, InjectionKey, Ref } from 'vue'
+import type { ColorTokenName } from './color/roles'
+import type { ButtonProps } from './components/button/button'
+import type { IconProps } from './components/icon/icon'
+import type { RippleProps } from './components/ripple/ripple'
+
+/** The visual language. Each theme supplies tokens and one recipe per component. */
+export type ThemeName = 'material' | 'normal'
+
+/** What the user asked for. `auto` follows the operating system. */
+export type SchemePreference = 'light' | 'dark' | 'auto'
+/** What is actually shown. */
+export type ResolvedScheme = 'light' | 'dark'
+/** `rounded` uses the theme's shape scale; `sharp` squares every corner. */
+export type ShapeName = 'rounded' | 'sharp'
+/**
+ * Press / hover feedback on interactive controls.
+ * - `wave`: Material ripple growing from the pointer.
+ * - `sweep`: a low-opacity bar sliding in from the leading edge.
+ * - `none`: the theme's own hover styles only.
+ */
+export type RippleMode = 'wave' | 'sweep' | 'none'
+export type IconStyle = 'outlined' | 'rounded' | 'sharp'
+
+export interface IconConfig {
+  /** Which Material Symbols family to draw with. Its CSS file must be imported. */
+  style: IconStyle
+  /** Stroke weight, 100–700. */
+  weight: number
+  /** Fine thickness adjustment, -50–200. Use a negative grade on dark surfaces. */
+  grade: number
+  /** Filled glyphs by default. */
+  fill: boolean
+}
+
+/** Per-component default props, e.g. `{ MButton: { variant: 'tonal' } }`. */
+export interface ComponentDefaults {
+  MButton?: Partial<ButtonProps>
+  MIcon?: Partial<IconProps>
+  MRipple?: Partial<RippleProps>
+}
+
+type ShapeToken = `shape-${'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'}`
+type KnownToken
+  = | (ColorTokenName extends `--mz-${infer T}` ? T : never)
+    | ShapeToken
+    | `elevation-${1 | 2 | 3 | 4 | 5}`
+    | `state-${'hover' | 'focus' | 'pressed' | 'dragged'}`
+    | `focus-ring-${'width' | 'offset' | 'color'}`
+
+/**
+ * Raw design-token overrides, written without the `--mz-` prefix:
+ * `{ 'color-primary': '#00b96b', 'shape-md': '2px' }`.
+ */
+export type TokenOverrides = Partial<Record<KnownToken, string | number>> & Record<string, string | number | undefined>
+
+export interface MuzConfig {
+  /** Visual language. @default 'material' */
+  theme?: ThemeName
+  /** Colour scheme used until the visitor chooses one. @default 'auto' */
+  scheme?: SchemePreference
+  /** @default 'rounded' */
+  shape?: ShapeName
+  /** @default 'wave' for Material, 'none' for Normal */
+  ripple?: RippleMode
+  icons?: Partial<IconConfig>
+  defaults?: ComponentDefaults
+  tokens?: TokenOverrides
+  /** localStorage key for the visitor's scheme choice. @default 'mz-color-scheme' */
+  storageKey?: string
+}
+
+export const DEFAULT_STORAGE_KEY = 'mz-color-scheme'
+
+export const DEFAULT_ICONS: IconConfig = {
+  style: 'outlined',
+  weight: 400,
+  grade: 0,
+  fill: false,
+}
+
+export const DEFAULT_RIPPLE: Record<ThemeName, RippleMode> = {
+  material: 'wave',
+  normal: 'none',
+}
+
+/** Settings that cascade through `<MProvider>`. */
+export interface MuzContext {
+  theme: Readonly<Ref<ThemeName>>
+  shape: Readonly<Ref<ShapeName>>
+  ripple: Readonly<Ref<RippleMode>>
+  icons: Readonly<Ref<IconConfig>>
+  defaults: Readonly<Ref<ComponentDefaults>>
+}
+
+export interface ColorSchemeController {
+  /** The stored choice: 'light', 'dark' or 'auto'. Writable. */
+  preference: Ref<SchemePreference>
+  /** The scheme currently shown. */
+  resolved: ComputedRef<ResolvedScheme>
+  /** Writable shortcut: `isDark.value = true`. */
+  isDark: Ref<boolean>
+  toggle: () => void
+}
+
+export const MUZ_CONTEXT: InjectionKey<MuzContext> = Symbol('muz.context')
+export const MUZ_SCHEME: InjectionKey<ColorSchemeController> = Symbol('muz.scheme')
+export const MUZ_CONFIG: InjectionKey<MuzConfig> = Symbol('muz.config')
