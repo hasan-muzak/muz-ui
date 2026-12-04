@@ -1,39 +1,14 @@
 import type { DialogCloseEvent } from '../src/runtime'
-import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
+import { enableAutoUnmount, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
 import { createSSRApp, h, nextTick, ref } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { createMuz, MAlert, MButton, MDialog, MProvider } from '../src/runtime'
+import { button, press, settle, withMuz } from './overlay-utils'
 
 enableAutoUnmount(afterEach)
 
-function withMuz(options = {}) {
-  return {
-    attachTo: document.body,
-    global: {
-      plugins: [
-        createMuz({ syncRoot: false, ...options }),
-      ],
-    },
-  }
-}
-
 const panel = () => document.querySelector<HTMLElement>('[role="dialog"]')
-function button(label: string) {
-  return [
-    ...document.querySelectorAll<HTMLButtonElement>('button'),
-  ].find(el => (el.ariaLabel ?? el.getAttribute('aria-label') ?? '') === label || el.textContent!.trim() === label)!
-}
-async function settle() {
-  await flushPromises()
-  await new Promise(resolve => setTimeout(resolve, 5))
-  await flushPromises()
-}
-async function press(key: string) {
-  window.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
-  await settle()
-}
-
 async function dialog(props: Record<string, unknown> = {}, slots = {}, options = {}) {
   const wrapper = mount(MDialog, {
     props: { title: 'Title', disableAnimation: true, ...props } as any,

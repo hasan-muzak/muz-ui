@@ -10,9 +10,11 @@ export const COMPONENTS = [
   'Alert',
   'Button',
   'Dialog',
+  'Drawer',
   'Icon',
   'Provider',
   'Ripple',
+  'Tooltip',
 ] as const
 
 /** Components that live in a separate entry so their dependencies stay out of the main bundle. */

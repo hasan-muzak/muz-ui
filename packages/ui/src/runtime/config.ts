@@ -5,8 +5,10 @@ import type { AlertProps } from './components/alert/alert'
 import type { ButtonProps } from './components/button/button'
 import type { CodeBlockProps } from './components/code-block/code-block'
 import type { DialogProps } from './components/dialog/dialog'
+import type { DrawerProps } from './components/drawer/drawer'
 import type { IconProps } from './components/icon/icon'
 import type { RippleProps } from './components/ripple/ripple'
+import type { TooltipProps } from './components/tooltip/tooltip'
 
 /** The visual language. Each theme supplies tokens and one recipe per component. */
 export type ThemeName = 'material' | 'normal'
@@ -45,8 +47,10 @@ export interface ComponentDefaults {
   MButton?: Partial<ButtonProps>
   MCodeBlock?: Partial<CodeBlockProps>
   MDialog?: Partial<DialogProps>
+  MDrawer?: Partial<DrawerProps>
   MIcon?: Partial<IconProps>
   MRipple?: Partial<RippleProps>
+  MTooltip?: Partial<TooltipProps>
 }
 
 type ShapeToken = `shape-${'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'}`

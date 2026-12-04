@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { AccentFamily, ButtonSize, ButtonVariant, IconStyle, RippleMode, ShapeName, ThemeName } from '@muz/ui'
-import { MAccordion, MAccordionItem, MButton, MIcon, MProvider, useColorScheme, useMuzConfig } from '@muz/ui'
+import { MAccordion, MAccordionItem, MButton, MDialog, MDrawer, MIcon, MProvider, MTooltip, useColorScheme, useMuzConfig } from '@muz/ui'
 import { computed, ref } from 'vue'
 
 /**
@@ -244,6 +244,29 @@ function simulate(): void {
         <MAccordionItem value="reka" icon="settings" title="Reka UI" content="Behaviour comes from a dependency of the built package." />
         <MAccordionItem value="ssr" icon="search" title="Server render" content="Closed panels are in the HTML." />
       </MAccordion>
+    </section>
+
+    <section class="flex flex-col items-start gap-4">
+      <h2 class="text-title-md">
+        Overlays
+      </h2>
+      <MDrawer title="Drawer">
+        <template #trigger>
+          <MTooltip text="Opens a drawer" arrow>
+            <MButton>Open drawer</MButton>
+          </MTooltip>
+        </template>
+        <MDialog title="Dialog in a drawer">
+          <template #trigger>
+            <MButton>Open dialog</MButton>
+          </template>
+          <MDrawer title="Drawer in a dialog" side="bottom">
+            <template #trigger>
+              <MButton>Open another drawer</MButton>
+            </template>
+          </MDrawer>
+        </MDialog>
+      </MDrawer>
     </section>
 
     <section class="flex flex-col gap-2">

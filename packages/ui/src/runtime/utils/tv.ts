@@ -41,6 +41,9 @@ export const twMergeConfig = {
         'fade-out',
         'dialog-in',
         'dialog-out',
+        'slide-in',
+        'slide-out',
+        'pop-in',
       ],
       shadow: [
         'elevation-1',

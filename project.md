@@ -44,7 +44,7 @@ and why. Rows marked **changed** are where the original idea was adjusted.
 | Dark / light | Every colour token is a CSS `light-dark()` pair. The scheme is the `color-scheme` property, set by a class on `<html>`. | No JavaScript runs to switch colours, no flash on server-rendered pages, and any subtree can be forced dark or light. |
 | VueUse | A direct dependency, used for everything it covers (`useColorMode`, `useEventListener`, `useParentElement`, `usePreferredReducedMotion` so far). The Nuxt module installs `@vueuse/nuxt`; the Vite plugin auto-imports `@vueuse/core`. | As requested. Rule: before writing a composable, check VueUse. |
 | Accessible behaviour (**added**) | [Reka UI](https://reka-ui.com) for complex primitives: dialog, menu, popover, tooltip, select, combobox, tabs, slider, date picker. | VueUse does not provide focus traps, roving focus, typeahead or ARIA wiring. Writing those by hand is the largest source of bugs in UI libraries. Reka is unstyled, SSR-safe, built on VueUse, and is what Nuxt UI and shadcn-vue use. Simple components (button, card, badge) do not use it. |
-| Floating elements (**your Popper suggestion**) | Floating UI, through Reka UI. Not Popper. | Popper's last release was in May 2023; Floating UI is its successor by the same authors, and Reka UI already depends on it (`@floating-ui/vue`). Tooltips, popovers, menus and selects get positioning, flipping and collision handling from it with no extra dependency. Dialogs and drawers are not positioned against an anchor, so they need no positioning library; what they need is focus trapping, scroll locking and dismissal, which Reka's Dialog provides. |
+| Floating elements (**your Popper suggestion**) | Floating UI, through Reka UI. Not Popper. | Popper's last release was in May 2023; Floating UI is its successor by the same authors, and Reka UI already depends on it (`@floating-ui/vue`). Tooltips, popovers, menus and selects get positioning, flipping and collision handling from it with no extra dependency. Dialogs and drawers are not positioned against an anchor, so they need no positioning library; what they need is focus trapping, scroll locking and dismissal, which Reka's Dialog and Drawer provide. |
 | Icons | Material Symbols **variable font** with ligatures, via `<MIcon>`. Fill, weight and grade are supported and animatable. | SVG icon sets only ship fixed weights and no grade, so they cannot meet the requirement. |
 | Icon font size (**problem fixed**) | Full symbol fonts are 3.5–5.4 MB each (measured). `icons.names` subsets the font to the listed icons at build time. | Without subsetting the icon font would be the heaviest asset in every app. Automatic detection of used names is on the roadmap. |
 | Fonts | Google Sans Flex and JetBrains Mono, self-hosted automatically: `@nuxt/fonts` in Nuxt, `fontless` in Vite (same engine). | No requests to Google at runtime, fallback metrics to avoid layout shift. |
@@ -475,6 +475,17 @@ storage adapter.
 6. A modal overlay covers the page with `bg-overlay backdrop-blur-overlay`:
    white at 70% in light, black at 70% in dark, 8px blur (`--mz-overlay`,
    `--mz-overlay-blur`). This is the owner's choice over Material's 32% scrim.
+7. Dialogs and drawers nest in one another to any depth. Their common part is
+   `internal/useModal.ts` (closing, focus, nesting) and `internal/ModalPanel.vue`
+   (header, scrolling body, actions). The rules:
+   - Escape and a press outside close the top one, and focus goes back one step.
+   - Closing one closes everything inside it, without asking each. All exits take
+     200ms, so none is cut off.
+   - Only the first overlay is full strength. The ones over it are half, so the
+     modal below stays visible.
+   - A drawer moves 24px away from its edge for every drawer on top of it.
+8. Focus returned by a closing modal never opens a tooltip
+   (`internal/focusReturn.ts`). It would take the next Escape.
 
 ### 5.14 Packaging
 
@@ -592,7 +603,7 @@ The CSS file is the same three imports as above.
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
 | **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), IconButton, FAB, Checkbox, Radio, Switch, Chip, Divider, Progress (linear, circular), Card, Badge, Avatar, List | Next |
 | **2. Forms** | Field, TextField (filled, outlined), Textarea, Select, Slider, Form with Regle, Combobox, DatePicker, file drop (VueUse `useDropZone`) | |
-| **3. Overlays** | Overlay portal and Dialog (**done**), Menu, Popover, Tooltip, Snackbar, Sheet / Drawer, Tabs, command palette | |
+| **3. Overlays** | Overlay portal, Dialog, Drawer and Tooltip (**done**), Menu, Popover, Snackbar, Tabs, command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Skeleton, Empty state, sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | `@muz/ui/charts`; inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |

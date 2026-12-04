@@ -28,12 +28,29 @@ export type {
   DialogSlots,
 } from './components/dialog/dialog'
 export { default as MDialog } from './components/dialog/Dialog.vue'
+export type {
+  DrawerCloseEvent,
+  DrawerCloseReason,
+  DrawerProps,
+  DrawerSide,
+  DrawerSize,
+  DrawerSlots,
+} from './components/drawer/drawer'
+export { default as MDrawer } from './components/drawer/Drawer.vue'
 export type { IconProps } from './components/icon/icon'
 export { default as MIcon } from './components/icon/Icon.vue'
 export type { ProviderProps } from './components/provider/provider'
 export { default as MProvider } from './components/provider/Provider.vue'
 export type { RippleProps } from './components/ripple/ripple'
 export { default as MRipple } from './components/ripple/Ripple.vue'
+export type {
+  TooltipAlign,
+  TooltipProps,
+  TooltipSide,
+  TooltipSlots,
+  TooltipVariant,
+} from './components/tooltip/tooltip'
+export { default as MTooltip } from './components/tooltip/Tooltip.vue'
 
 // Composables
 export { useColorScheme, useDefaults, useMotionSetting, useMuzConfig, useMuzContext, useThemeRecipe } from './composables'
