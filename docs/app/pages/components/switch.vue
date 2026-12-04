@@ -17,6 +17,16 @@
       <DocsDemo name="switch/Basic" />
     </DocsSection>
 
+    <DocsSection title="Track">
+      <p>
+        <code>track="thin"</code> puts a larger thumb on a thin track. The default is <code>inset</code>, with the thumb in the track.
+      </p>
+      <DocsDemo name="switch/Track" />
+      <p>
+        To use it everywhere, set it on the provider: <code>:defaults="{ MSwitch: { track: 'thin' } }"</code>.
+      </p>
+    </DocsSection>
+
     <DocsSection title="Icons">
       <p>
         <code>checked-icon</code> and <code>unchecked-icon</code> take any Material Symbols name. Each works without the other.
@@ -25,7 +35,7 @@
 
       <DocsSection title="Text" :level="3">
         <p>
-          <code>checked-text</code> and <code>unchecked-text</code> are for one short word. The switch is as wide as the longer one, so it does not move.
+          <code>checked-text</code> and <code>unchecked-text</code> are for one short word. The switch is as wide as the longer one, so it does not move. A thin track has no room for text and leaves it out.
         </p>
         <DocsDemo name="switch/Text" />
       </DocsSection>
