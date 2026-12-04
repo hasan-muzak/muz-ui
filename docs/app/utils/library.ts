@@ -1,5 +1,5 @@
 import type { Component } from 'vue'
-import { MAccordion, MAccordionItem, MAlert, MBadge, MButton, MCheckbox, MCheckboxGroup, MChip, MChipGroup, MDialog, MDivider, MDrawer, MIcon, MList, MListGroup, MListItem, MMenu, MPopover, MProvider, MRadio, MRadioGroup, MRipple, MSwitch, MTag, MTagGroup, MTooltip } from '@muz/ui'
+import { MAccordion, MAccordionItem, MAlert, MBadge, MButton, MCheckbox, MCheckboxGroup, MChip, MChipGroup, MDialog, MDivider, MDrawer, MIcon, MList, MListGroup, MListItem, MMenu, MPopover, MProvider, MRadio, MRadioGroup, MRipple, MSwitch, MTab, MTabPanel, MTabs, MTag, MTagGroup, MTooltip } from '@muz/ui'
 import { MCodeBlock } from '@muz/ui/code'
 
 /** Every library component by tag name: what edited demos and the playground can render. */
@@ -28,6 +28,9 @@ export const library: Record<string, Component> = {
   MRadioGroup,
   MRipple,
   MSwitch,
+  MTab,
+  MTabPanel,
+  MTabs,
   MTag,
   MTagGroup,
   MTooltip,

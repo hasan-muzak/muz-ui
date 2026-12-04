@@ -104,6 +104,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'toggle_on',
   },
   {
+    title: 'Tabs',
+    to: '/components/tabs',
+    description: 'Parts of a page that take turns, or links between pages.',
+    icon: 'tabs',
+  },
+  {
     title: 'Tag',
     to: '/components/tag',
     description: 'Labels on things, which can be removed.',
