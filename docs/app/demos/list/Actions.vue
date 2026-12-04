@@ -8,7 +8,7 @@ const files = ['report.pdf', 'budget.xlsx', 'logo.svg']
       <template #actions>
         <MMenu :items="[{ title: 'Rename', icon: 'edit' }, { title: 'Delete', icon: 'delete', color: 'error' }]" align="end">
           <template #trigger>
-            <MButton variant="text" size="xs" icon="more_horiz" :aria-label="`Actions for ${file}`" />
+            <MButton variant="text" size="sm" icon="more_horiz" :aria-label="`Actions for ${file}`" />
           </template>
         </MMenu>
       </template>
