@@ -54,6 +54,8 @@ export interface FileUploadSlots {
   name?: string
   /** Size and state of a file. */
   meta?: string
+  /** The numbers: the size, and how much has been sent. */
+  size?: string
 }
 
 export interface FileUploadProps {

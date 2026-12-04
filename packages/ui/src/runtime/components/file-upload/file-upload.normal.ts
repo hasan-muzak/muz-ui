@@ -22,6 +22,7 @@ export const fileUploadNormal = tv({
     thumb: 'flex shrink-0 items-center justify-center overflow-hidden rounded-sm',
     name: 'truncate font-medium [a&]:rounded-xs [a&]:focus-ring [a&]:hover:underline',
     meta: 'flex min-w-0 items-center min-h-[1lh] gap-1.5 text-on-surface-variant tabular-nums [--mz-icon-size:0.875rem]',
+    size: 'shrink-0 font-mono text-[0.6875rem] whitespace-nowrap',
     actions: 'ms-auto flex shrink-0 items-center',
     progress: 'min-w-8 grow',
     /** The button that takes a file away, with a circle around it. */

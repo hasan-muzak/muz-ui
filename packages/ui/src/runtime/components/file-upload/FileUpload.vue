@@ -249,12 +249,12 @@ const rows = computed(() => files.value.map((item) => {
       ? undefined
       : item.url,
     preview: previewOf(item),
-    meta: [
-      size,
-      state.status === 'waiting'
-        ? props.waitingLabel
-        : props.progress === 'circle' && percent,
-    ].filter(Boolean).join(' · '),
+    /** Beside the size. With a bar the percentage is after the bar. */
+    note: state.status === 'waiting'
+      ? props.waitingLabel
+      : props.progress === 'circle'
+        ? percent
+        : undefined,
   }
 }))
 
@@ -470,11 +470,15 @@ defineExpose({
               <div v-if="row.status === 'error'" role="alert" :class="ui.meta({ class: ['text-error', props.ui?.meta] })">
                 <MIcon name="error" />{{ row.error }}
               </div>
-              <div v-else-if="row.meta || row.status === 'uploading'" :class="ui.meta({ class: props.ui?.meta })">
-                <MIcon v-if="row.status === 'done'" name="check_circle" class="text-success" /><bdi v-if="row.meta" class="whitespace-nowrap">{{ row.meta }}</bdi>
+              <div v-else-if="row.size || row.note || row.status === 'uploading'" :class="ui.meta({ class: props.ui?.meta })">
+                <MIcon v-if="row.status === 'done'" name="check_circle" class="text-success" /><bdi v-if="row.size" :class="ui.size({ class: props.ui?.size })">{{ row.size }}</bdi>
+                <template v-if="row.note">
+                  <span v-if="row.size" aria-hidden="true">·</span>
+                  <bdi :class="row.status === 'waiting' ? 'truncate' : ui.size({ class: props.ui?.size })">{{ row.note }}</bdi>
+                </template>
                 <template v-if="row.status === 'uploading' && props.progress === 'bar'">
                   <MProgressBar :value="row.progress === undefined ? undefined : row.progress * 100" :color="props.color" :aria-labelledby="`${id}-${row.key}`" :class="ui.progress()" />
-                  <bdi v-if="row.percent" aria-hidden="true" class="whitespace-nowrap">{{ row.percent }}</bdi>
+                  <bdi v-if="row.percent" aria-hidden="true" :class="ui.size({ class: ['min-w-[4ch] text-end', props.ui?.size] })">{{ row.percent }}</bdi>
                 </template>
               </div>
             </div>
