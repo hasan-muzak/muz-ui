@@ -11,6 +11,8 @@ import DocsLive from './DocsLive.vue'
 const props = withDefaults(defineProps<{
   /** Tag name: `MButton`. */
   component: string
+  /** Tag name of the component it has to be in: `MList` for an `MListItem`. */
+  wrap?: string
   /** Starting prop values, over the component's defaults. */
   initial?: Record<string, unknown>
   /** Starting slot content (template markup), by slot name. */
@@ -98,13 +100,21 @@ function Preview() {
         },
       ]),
   )
-  return h(library[props.component]!, {
+  const preview = h(library[props.component]!, {
     ...bound,
     ...listeners,
   }, slots)
+  return props.wrap
+    ? h(library[props.wrap]!, { class: 'w-72' }, () => preview)
+    : preview
 }
 
-const code = computed(() => generateCode(component.name, component.props, resolved.value, slotContent))
+const code = computed(() => {
+  const own = generateCode(component.name, component.props, resolved.value, slotContent)
+  return props.wrap
+    ? `<${props.wrap}>\n${own.replace(/^/gm, '  ')}\n</${props.wrap}>`
+    : own
+})
 
 function reset(): void {
   for (const prop of fields)

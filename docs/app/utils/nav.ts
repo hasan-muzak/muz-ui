@@ -50,6 +50,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'select_window',
   },
   {
+    title: 'Divider',
+    to: '/components/divider',
+    description: 'A thin line between things.',
+    icon: 'horizontal_rule',
+  },
+  {
     title: 'Drawer',
     to: '/components/drawer',
     description: 'A panel from an edge of the screen.',
@@ -60,6 +66,18 @@ export const COMPONENT_PAGES: NavItem[] = [
     to: '/components/icon',
     description: 'Material Symbols with fill, weight and grade.',
     icon: 'star',
+  },
+  {
+    title: 'List',
+    to: '/components/list',
+    description: 'Rows for settings, results and sidebars.',
+    icon: 'list',
+  },
+  {
+    title: 'Menu',
+    to: '/components/menu',
+    description: 'Actions and choices from a button or a right click.',
+    icon: 'menu_open',
   },
   {
     title: 'Popover',
