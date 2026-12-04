@@ -67,7 +67,35 @@ export const chipNormal = tv({
     removable: {
       true: { action: 'pe-1' },
     },
+    colored: {
+      true: {},
+    },
+    selectable: {
+      true: {},
+      false: {},
+    },
   },
+  // The colour someone asked for. A filter that is off stays grey, or it would look selected;
+  // `tonal` is solid when selected, so a tint is different enough.
+  compoundVariants: [
+    {
+      variant: 'tonal',
+      colored: true,
+      class: { root: 'bg-tone-tint text-on-tone-container hover:bg-tone/15' },
+    },
+    {
+      variant: 'outlined',
+      colored: true,
+      selectable: false,
+      class: { root: 'border-tone/40 text-on-tone-container' },
+    },
+    {
+      variant: 'elevated',
+      colored: true,
+      selectable: false,
+      class: { root: 'text-on-tone-container' },
+    },
+  ],
   defaultVariants: {
     variant: 'outlined',
     size: 'md',

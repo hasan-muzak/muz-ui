@@ -27,7 +27,7 @@ export interface ChipSlots {
 export interface ChipLookProps {
   /** Emphasis. @default 'outlined' */
   variant?: ChipVariant
-  /** Accent family of the icon and of a selected chip. @default 'primary' */
+  /** Accent family. Not set, a chip is grey with a `primary` icon and selection. An unselected filter shows it on the icon, and with `tonal` as a tint. */
   color?: AccentFamily
   /** `sm` 24px, `md` 28px, `lg` 32px tall. @default 'md' */
   size?: ChipSize

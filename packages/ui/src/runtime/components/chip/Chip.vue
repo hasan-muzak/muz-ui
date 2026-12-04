@@ -20,7 +20,6 @@ defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<ChipProps>(), {
   variant: 'outlined',
-  color: 'primary',
   size: 'md',
   checkedIcon: 'check',
   removeLabel: 'Remove',
@@ -168,6 +167,8 @@ const ui = computed(() => recipe.value({
   size: props.size,
   leading: leading.value,
   removable: props.removable,
+  colored: !!props.color,
+  selectable: !!choice,
 }))
 
 const root = useTemplateRef<HTMLElement>('root')

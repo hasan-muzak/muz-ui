@@ -67,7 +67,35 @@ export const chipMaterial = tv({
     removable: {
       true: { action: 'pe-1' },
     },
+    colored: {
+      true: {},
+    },
+    selectable: {
+      true: {},
+      false: {},
+    },
   },
+  // The colour someone asked for. A filter that is off stays grey, or it would look selected;
+  // `tonal` is solid when selected, so a tint is different enough.
+  compoundVariants: [
+    {
+      variant: 'tonal',
+      colored: true,
+      class: { root: 'bg-tone-tint text-tone data-disabled:bg-on-surface/12' },
+    },
+    {
+      variant: 'outlined',
+      colored: true,
+      selectable: false,
+      class: { root: 'border-tone/40 text-tone' },
+    },
+    {
+      variant: 'elevated',
+      colored: true,
+      selectable: false,
+      class: { root: 'text-tone' },
+    },
+  ],
   defaultVariants: {
     variant: 'outlined',
     size: 'md',

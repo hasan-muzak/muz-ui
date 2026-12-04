@@ -96,6 +96,21 @@ describe('mChip', () => {
     expect(marks({ label: 'x', active: true })).toEqual([])
   })
 
+  it('takes the colour it is given as a whole, and is grey without one', () => {
+    for (const theme of ['material', 'normal'] as const) {
+      const classes = (props: object) => mount(MChip, {
+        props: { label: 'x', ...props },
+        ...withMuz({ theme }),
+      }).classes()
+      expect(classes({ variant: 'tonal', color: 'success' })).toEqual(expect.arrayContaining(['tone-success', 'bg-tone-tint']))
+      expect(classes({ variant: 'tonal', color: 'success' }).some(name => name.startsWith('bg-surface'))).toBe(false)
+      expect(classes({ variant: 'tonal' })).not.toContain('bg-tone-tint')
+      expect(classes({ color: 'success' })).toContain('border-tone/40')
+      // A filter that is off must not look selected.
+      expect(classes({ color: 'success', modelValue: false })).not.toContain('border-tone/40')
+    }
+  })
+
   it('can be selected and removed separately', async () => {
     const wrapper = mount(MChip, {
       props: { label: 'x', modelValue: false, removable: true },

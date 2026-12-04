@@ -470,7 +470,8 @@ hydration. How it fits together:
   remove button. With `v-model` or a `value` in an `MChipGroup` a chip is an input,
   decided once in setup; otherwise it is a button. A group without `multiple` is
   radio buttons, and a second press clears it unless it is `required`.
-  `selected:` styles a chip that is on and needs no script.
+  `selected:` styles a chip that is on and needs no script. `color` has no default:
+  grey as in Material when it is not set, the whole chip in colour when it is.
 - `error`, `invalid`, `required` and `disabled` are plain props. `MField` will
   set them from Regle.
 - A group hands its look down through `MProvider` defaults, so one choice can
