@@ -86,7 +86,21 @@ function Preview() {
         }),
       ]),
   )
-  return h(library[props.component]!, bound, slots)
+  // Two-way props (`v-model:open`) write back, so the controls follow the component.
+  const listeners = Object.fromEntries(
+    component!.events
+      .filter(event => event.name.startsWith('update:'))
+      .map(event => [
+        `onUpdate:${event.name.slice(7)}`,
+        (value: unknown) => {
+          values[event.name.slice(7)] = value
+        },
+      ]),
+  )
+  return h(library[props.component]!, {
+    ...bound,
+    ...listeners,
+  }, slots)
 }
 
 const code = computed(() => generateCode(component.name, component.props, resolved.value, slotContent))
@@ -141,7 +155,7 @@ const field = 'h-7 w-full min-w-0 rounded-sm border border-outline-variant bg-su
 
               <select v-if="prop.control.kind === 'select'" v-model="values[prop.name]" :class="field">
                 <option v-if="!prop.default" :value="undefined">
-                  (inherit)
+                  (default)
                 </option>
                 <option v-for="option in prop.control.options" :key="option" :value="option">
                   {{ option }}

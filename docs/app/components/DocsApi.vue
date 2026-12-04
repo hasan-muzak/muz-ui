@@ -110,6 +110,9 @@ const td = 'border-b border-outline-variant px-3 py-2 align-top'
               <th :class="th">
                 Payload
               </th>
+              <th :class="th">
+                Description
+              </th>
             </tr>
           </thead>
           <tbody class="[&>tr:last-child>td]:border-b-0">
@@ -117,8 +120,11 @@ const td = 'border-b border-outline-variant px-3 py-2 align-top'
               <td :class="td" class="font-mono whitespace-nowrap text-primary">
                 @{{ event.name }}
               </td>
-              <td :class="td" class="w-full font-mono text-tertiary">
+              <td :class="td" class="font-mono whitespace-nowrap text-tertiary">
                 {{ event.type }}
+              </td>
+              <td :class="td" class="w-full text-on-surface-variant">
+                <DocsInline :text="event.description || '–'" />
               </td>
             </tr>
           </tbody>

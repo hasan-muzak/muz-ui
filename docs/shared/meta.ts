@@ -25,6 +25,7 @@ export interface SlotMeta {
 export interface EventMeta {
   name: string
   type: string
+  description: string
 }
 
 export interface ComponentMeta {

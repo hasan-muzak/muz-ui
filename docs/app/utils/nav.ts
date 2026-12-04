@@ -8,6 +8,12 @@ export interface NavItem {
 /** Component pages, in the order they appear in navigation. */
 export const COMPONENT_PAGES: NavItem[] = [
   {
+    title: 'Alert',
+    to: '/components/alert',
+    description: 'Messages about status, problems and results, with actions.',
+    icon: 'error',
+  },
+  {
     title: 'Button',
     to: '/components/button',
     description: 'Actions and choices, in five levels of emphasis.',

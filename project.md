@@ -372,6 +372,18 @@ Rules:
 
 `MButton` is the reference implementation of all eight rules.
 
+**Components that contain other components.** `MAlert` sets the pattern. It
+wraps its contents in an `MProvider` that (a) gives nested buttons a fitting
+size, colour and variant through `defaults`, which explicit props still
+override, and (b) on a coloured container remaps the accent tokens to the
+container's content colour, so a nested button of the same colour stays
+visible. Cards, snackbars and dialogs should do the same instead of adding
+"on dark" props to buttons.
+
+**Things that can be dismissed** use `v-model:open` (default `true`, works
+uncontrolled), a `close` event that `preventDefault()` can veto, and a `closed`
+event after the exit animation. Slots that can dismiss receive `close`.
+
 ### 5.10 Forms (Phase 2)
 
 - Regle owns validation state. `useRegle` and its helpers are auto-imported in
@@ -537,9 +549,9 @@ The CSS file is the same three imports as above.
 
 | Phase | Scope | State |
 |---|---|---|
-| **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for the five existing components |
+| **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
-| **1. Material core** | Link primitive (`to` / router support), IconButton, FAB, Checkbox, Radio, Switch, Chip, Divider, Progress (linear, circular), Card, Badge, Avatar, List | Next |
+| **1. Material core** | Alert (**done**), Link primitive (`to` / router support), IconButton, FAB, Checkbox, Radio, Switch, Chip, Divider, Progress (linear, circular), Card, Badge, Avatar, List | Next |
 | **2. Forms** | Field, TextField (filled, outlined), Textarea, Select, Slider, Form with Regle, Combobox, DatePicker, file drop (VueUse `useDropZone`) | |
 | **3. Overlays** | Add Reka UI. Dialog, Menu, Popover, Tooltip, Snackbar, Sheet / Drawer, Tabs, Accordion, command palette; provider attributes on teleported content | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |

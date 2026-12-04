@@ -104,7 +104,7 @@ function collect(): Record<string, ComponentMeta> {
         from: ENTRY_COMPONENTS[file.slice(0, -4)] ?? PACKAGE_NAME,
         props,
         slots: meta.slots.map(slot => ({ name: slot.name, description: slot.description })),
-        events: meta.events.map(event => ({ name: event.name, type: event.type })),
+        events: meta.events.map(event => ({ name: event.name, type: event.type, description: event.description })),
         parts: ui
           ? partsOf(ui.schema as Schema)
           : [],
