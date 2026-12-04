@@ -10,6 +10,7 @@ import type { CodeBlockProps } from './components/code-block/code-block'
 import type { DialogProps } from './components/dialog/dialog'
 import type { DividerProps } from './components/divider/divider'
 import type { DrawerProps } from './components/drawer/drawer'
+import type { HighlightProps } from './components/highlight/highlight'
 import type { IconProps } from './components/icon/icon'
 import type { ListGroupProps, ListItemProps, ListProps } from './components/list/list'
 import type { MenuProps } from './components/menu/menu'
@@ -17,6 +18,7 @@ import type { NumberFieldProps } from './components/number-field/number-field'
 import type { PopoverProps } from './components/popover/popover'
 import type { RadioGroupProps, RadioProps } from './components/radio/radio'
 import type { RippleProps } from './components/ripple/ripple'
+import type { AutocompleteProps, ComboboxProps, SelectProps } from './components/select/select'
 import type { SnackbarQueue } from './components/snackbar/queue'
 import type { SnackbarHostProps, SnackbarProps } from './components/snackbar/snackbar'
 import type { SwitchProps } from './components/switch/switch'
@@ -75,6 +77,10 @@ export interface ComponentDefaults {
   MListGroup?: Partial<ListGroupProps>
   MListItem?: Partial<ListItemProps>
   MMenu?: Partial<MenuProps>
+  MAutocomplete?: Partial<AutocompleteProps>
+  MCombobox?: Partial<ComboboxProps>
+  MHighlight?: Partial<HighlightProps>
+  MSelect?: Partial<SelectProps>
   MNumberField?: Partial<NumberFieldProps>
   MPopover?: Partial<PopoverProps>
   MRadio?: Partial<RadioProps>

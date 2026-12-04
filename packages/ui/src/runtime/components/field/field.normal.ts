@@ -33,6 +33,10 @@ export const fieldNormal = tv({
       // The browser's colours for what it filled in cannot be changed, only be kept from ever arriving.
       'autofill:[-webkit-text-fill-color:var(--mz-color-on-surface)] autofill:[transition:background-color_0s_99999s]',
     ],
+    // What a button shows in place of a value.
+    placeholder: 'text-muted group-data-disabled/field:text-on-surface/38',
+    // Not as tall as tags are, to stay clear of a label on the line.
+    tag: 'z-1 h-[calc(var(--mz-field-line)+var(--mz-field-tag)*2)] max-w-full min-w-0 shrink',
     suffix: 'relative mt-(--mz-field-top,0px) -ms-1.5 shrink-0 text-on-surface-variant opacity-[calc(1-var(--mz-rest,0))] group-has-[[data-mz-input]:focus]/box:transition-opacity group-has-[[data-mz-input]:focus]/box:motion-150 group-has-[[data-mz-input]:focus]/box:delay-[calc(75ms*var(--mz-motion-scale))] group-data-disabled/field:text-on-surface/38',
     trailing: 'relative flex h-(--mz-field-row) shrink-0 items-center gap-1.5 text-on-surface-variant group-data-disabled/field:text-on-surface/38',
     button: 'relative -mx-1 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm hover:bg-on-surface/8 focus-ring select-none [--mz-focus-ring-offset:0px] hover:text-on-surface',
@@ -86,9 +90,9 @@ export const fieldNormal = tv({
       },
     },
     size: {
-      sm: { container: '[--mz-field-h:1.75rem] [--mz-field-line:1rem] [--mz-field-small:0.6875rem] [--mz-field-text:0.75rem] [--mz-field-x:0.625rem] [--mz-icon-size:1rem]', button: 'size-5' },
-      md: { container: '[--mz-field-h:2rem] [--mz-field-line:1rem] [--mz-field-small:0.6875rem] [--mz-field-text:0.75rem] [--mz-field-x:0.75rem] [--mz-icon-size:1.125rem]', button: 'size-6' },
-      lg: { container: '[--mz-field-h:2.5rem] [--mz-field-line:1.25rem] [--mz-field-small:0.75rem] [--mz-field-text:0.875rem] [--mz-field-x:0.875rem] [--mz-icon-size:1.25rem]', button: 'size-7' },
+      sm: { container: '[--mz-field-h:1.75rem] [--mz-field-line:1rem] [--mz-field-small:0.6875rem] [--mz-field-tag:0.0625rem] [--mz-field-text:0.75rem] [--mz-field-x:0.625rem] [--mz-icon-size:1rem]', button: 'size-5' },
+      md: { container: '[--mz-field-h:2rem] [--mz-field-line:1rem] [--mz-field-small:0.6875rem] [--mz-field-tag:0.125rem] [--mz-field-text:0.75rem] [--mz-field-x:0.75rem] [--mz-icon-size:1.125rem]', button: 'size-6' },
+      lg: { container: '[--mz-field-h:2.5rem] [--mz-field-line:1.25rem] [--mz-field-small:0.75rem] [--mz-field-tag:0.25rem] [--mz-field-text:0.875rem] [--mz-field-x:0.875rem] [--mz-icon-size:1.25rem]', button: 'size-7' },
     },
     placement: {
       floating: {
@@ -105,9 +109,10 @@ export const fieldNormal = tv({
     },
     rests: {
       true: {
-        container: 'has-[[data-mz-input]:placeholder-shown:not(:focus,:autofill)]:[--mz-rest:1]',
-        label: 'group-has-[[data-mz-input]:placeholder-shown:not(:focus,:autofill)]/box:text-(length:--mz-field-text) group-has-[[data-mz-input]:placeholder-shown:not(:focus,:autofill)]/box:font-normal',
+        container: 'has-[[data-mz-input]:is(:placeholder-shown,[data-empty]):not(:focus,:autofill)]:[--mz-rest:1]',
+        label: 'group-has-[[data-mz-input]:is(:placeholder-shown,[data-empty]):not(:focus,:autofill)]/box:text-(length:--mz-field-text) group-has-[[data-mz-input]:is(:placeholder-shown,[data-empty]):not(:focus,:autofill)]/box:font-normal',
         // Comes once the label has left, and is gone at once when the label comes back. So do prefix and suffix.
+        placeholder: 'opacity-0 group-has-[[data-mz-input]:focus]/box:opacity-100 group-has-[[data-mz-input]:focus]/box:transition-opacity group-has-[[data-mz-input]:focus]/box:motion-150 group-has-[[data-mz-input]:focus]/box:delay-[calc(75ms*var(--mz-motion-scale))]',
         input: 'not-focus:placeholder:opacity-0 focus:placeholder:transition-opacity focus:placeholder:motion-150 focus:placeholder:delay-[calc(75ms*var(--mz-motion-scale))]',
       },
     },
@@ -118,6 +123,24 @@ export const fieldNormal = tv({
       stacked: { steps: '-me-(--mz-field-x) w-7 flex-col' },
       split: { steps: 'w-(--mz-field-h) not-last:-ms-(--mz-field-x) last:-me-(--mz-field-x)', input: 'text-center' },
       none: {},
+    },
+    kind: {
+      button: {
+        container: 'cursor-pointer',
+        input: 'min-h-(--mz-field-line) cursor-pointer truncate text-start select-none',
+        // Words, and not a currency.
+        prefix: '-me-1',
+      },
+    },
+    // `--mz-field-tag` is how much taller than the text they are, on each side.
+    tags: {
+      true: {
+        content: 'mt-[calc(var(--mz-field-top,0px)-var(--mz-field-tag))] -mb-(--mz-field-tag) flex-wrap items-center gap-1',
+        // No line of its own until someone types there.
+        input: 'mt-0 min-w-12 flex-1 not-focus:min-w-0',
+        prefix: 'mt-0 me-0',
+        suffix: 'mt-0 ms-0',
+      },
     },
     multiline: {
       true: {},
@@ -169,6 +192,22 @@ export const fieldNormal = tv({
       variant: ['filled', 'underlined'],
       size: 'lg',
       class: { container: '[--mz-field-h:3.25rem] [--mz-field-top:1rem] [--mz-field-up:0.625rem]' },
+    },
+    // Lower than text would be, to stay clear of the label. The box is a little taller for it.
+    {
+      placement: 'floating',
+      variant: ['filled', 'underlined'],
+      tags: true,
+      class: {
+        content: 'mt-(--mz-field-top) mb-0',
+        label: 'top-[calc(var(--mz-field-row)/2-var(--mz-field-top))]',
+      },
+    },
+    // There is nothing to type, so it is below the tags and takes no room of its own.
+    {
+      kind: 'button',
+      tags: true,
+      class: { input: 'absolute inset-0 min-h-0', content: 'min-h-[calc(var(--mz-field-line)+var(--mz-field-tag)*2)]' },
     },
     // Nothing to keep a distance from
     {

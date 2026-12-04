@@ -588,6 +588,29 @@ Select and the others will use too. `internal/useTextControl.ts` is the model.
   number that was typed is corrected; one from the model stays as it is.
 - With `name`, a hidden input carries the plain number. Until the page is
   hydrated it has the number from the server, so this field needs a script.
+- `MSelect`, `MAutocomplete` and `MCombobox` are one component inside
+  (`internal/Picker.vue`, with its state in `usePicker.ts`). Three names, because
+  they answer three questions: read a list, search a list, or type with suggestions.
+- The list is data and not elements. Focus stays in the field and
+  `aria-activedescendant` says which option is meant, so an option does not have to
+  be in the page to be the one Enter takes. Reka's Select and Combobox register
+  elements; of Reka it uses the popover: position, Escape, layers.
+- Virtual without a prop: above 100 rows only those in view are in the page (TanStack
+  Virtual, which Reka brings along anyway). Below that all of them are, which costs
+  nothing and lets a short list be wider than its field.
+- The space around virtual rows is the height and padding of the list, not elements
+  above and below: while Vue swaps rows the list would be short for a moment and
+  the browser would scroll back.
+- Search ignores capitals and accents, with Turkish `ı` and `İ` (`utils/search.ts`).
+  Every word must be there, and better matches come first. `MHighlight` marks them
+  and is exported, for rows and search results of an app.
+- An autocomplete highlights the first match, so Enter takes it. A combobox does
+  not: there Enter means the text.
+- A hidden native `<select>` with only the chosen values gives the form its data,
+  `required` and reset.
+- Options are `value` and `label` as in the groups of choices. No `item-title` props:
+  one `map` in the app says the same.
+- A field for tags is `MCombobox multiple` without `options`.
 - `locale` is a setting of the app and provider, `en` when not set. It is never
   read from the browser: the server would not know it and the markup would differ.
 
@@ -783,7 +806,7 @@ The CSS file is the same three imports as above.
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
 | **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider and List (**done**), IconButton, FAB, Progress (linear, circular), Card, Avatar | Next |
-| **2. Forms** | TextField, Textarea and NumberField (**done**), Field, Select, Slider, Form with Regle, Combobox, a field for tags (Reka's TagsInput with `MTag`), DatePicker, file drop (VueUse `useDropZone`) | |
+| **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete and Combobox (**done**), Field, Slider, Form with Regle, DatePicker, file drop (VueUse `useDropZone`) | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Skeleton, Empty state, sortable lists (VueUse `useSortable`) | |

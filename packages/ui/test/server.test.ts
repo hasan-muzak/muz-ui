@@ -7,6 +7,7 @@ import * as runtime from '../src/runtime'
 
 /** The other tests have a DOM even when they render on the "server". Here there is none, as in production. */
 const PROPS: Record<string, object> = {
+  Highlight: { text: 'x' },
   Icon: { name: 'home' },
   AccordionItem: { value: 'a' },
   Tab: { value: 'a' },

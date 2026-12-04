@@ -36,6 +36,8 @@ export function useTextControl(
     /** Corrects what was filled in when the field is left. Only with `lazy`; otherwise the model already has it. */
     correct?: (raw: string) => string
   },
+  /** The text is not the value, so a form reset is not about it. */
+  isSearch = false,
 ): TextControl {
   const input = shallowRef<TextElement>()
   const value = computed(() => {
@@ -111,7 +113,10 @@ export function useTextControl(
   }
 
   onMounted(() => {
-    const el = input.value!
+    const el = input.value
+    // A select shares the code and has a button.
+    if (!el)
+      return
     // Different from what the server sent: the visitor was faster than hydration.
     if (el.value !== el.defaultValue && el.value !== value.value) {
       const masker = mask?.masker()
@@ -128,6 +133,8 @@ export function useTextControl(
     recheck()
   }, { flush: 'post' })
   onFormReset(() => input.value, () => {
+    if (isSearch)
+      return
     model.value = initial
     nativeError.value = undefined
     nextTick(() => sync(true))

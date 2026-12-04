@@ -17,6 +17,7 @@ export { default as MAccordion } from './components/accordion/Accordion.vue'
 export { default as MAccordionItem } from './components/accordion/AccordionItem.vue'
 export type { AlertLayout, AlertLive, AlertProps, AlertSize, AlertSlots, AlertVariant } from './components/alert/alert'
 export { default as MAlert } from './components/alert/Alert.vue'
+export { default as MAutocomplete } from './components/autocomplete/Autocomplete.vue'
 export type { BadgeProps, BadgeSize, BadgeSlots, BadgeVariant } from './components/badge/badge'
 export { default as MBadge } from './components/badge/Badge.vue'
 export type { ButtonProps, ButtonSize, ButtonSlots, ButtonVariant } from './components/button/button'
@@ -38,6 +39,7 @@ export type {
   ChoiceValue,
   ChoiceVariant,
 } from './components/choice/choice'
+export { default as MCombobox } from './components/combobox/Combobox.vue'
 export type {
   DialogCloseEvent,
   DialogCloseReason,
@@ -59,6 +61,8 @@ export type {
 } from './components/drawer/drawer'
 export { default as MDrawer } from './components/drawer/Drawer.vue'
 export type { FieldLabelPlacement, FieldProps, FieldSize, FieldSlots, FieldVariant, TextProps } from './components/field/field'
+export type { HighlightProps, HighlightSlots } from './components/highlight/highlight'
+export { default as MHighlight } from './components/highlight/Highlight.vue'
 export type { IconProps } from './components/icon/icon'
 export { default as MIcon } from './components/icon/Icon.vue'
 export type {
@@ -102,6 +106,8 @@ export { default as MRadio } from './components/radio/Radio.vue'
 export { default as MRadioGroup } from './components/radio/RadioGroup.vue'
 export type { RippleProps } from './components/ripple/ripple'
 export { default as MRipple } from './components/ripple/Ripple.vue'
+export type { AutocompleteProps, ComboboxProps, SelectDivider, SelectEntry, SelectGroup, SelectOption, SelectProps, SelectSlots, SelectValue } from './components/select/select'
+export { default as MSelect } from './components/select/Select.vue'
 export { createSnackbarQueue } from './components/snackbar/queue'
 export type { SnackbarHandle, SnackbarOptions, SnackbarPromiseMessages, SnackbarQueue } from './components/snackbar/queue'
 export type {

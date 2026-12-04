@@ -63,6 +63,7 @@
     "@regle/nuxt": "catalog:",
     "@regle/rules": "catalog:",
     "@tailwindcss/vite": "catalog:",
+    "@tanstack/vue-virtual": "catalog:",
     "@vueuse/core": "catalog:",
     "@vueuse/nuxt": "catalog:",
     "defu": "catalog:",

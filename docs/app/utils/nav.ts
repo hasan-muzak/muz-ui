@@ -20,6 +20,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'error',
   },
   {
+    title: 'Autocomplete',
+    to: '/components/autocomplete',
+    description: 'Find something in a list by typing.',
+    icon: 'manage_search',
+  },
+  {
     title: 'Badge',
     to: '/components/badge',
     description: 'A status, a count or something new.',
@@ -44,6 +50,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'filter_alt',
   },
   {
+    title: 'Combobox',
+    to: '/components/combobox',
+    description: 'A text field with suggestions.',
+    icon: 'edit_note',
+  },
+  {
     title: 'Dialog',
     to: '/components/dialog',
     description: 'A question or short task on top of the page.',
@@ -60,6 +72,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     to: '/components/drawer',
     description: 'A panel from an edge of the screen.',
     icon: 'right_panel_open',
+  },
+  {
+    title: 'Highlight',
+    to: '/components/highlight',
+    description: 'Marks what was searched for.',
+    icon: 'ink_highlighter',
   },
   {
     title: 'Icon',
@@ -102,6 +120,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     to: '/components/ripple',
     description: 'Hover and press feedback: wave or sweep.',
     icon: 'water_drop',
+  },
+  {
+    title: 'Select',
+    to: '/components/select',
+    description: 'One or more out of a list.',
+    icon: 'arrow_drop_down_circle',
   },
   {
     title: 'Snackbar',

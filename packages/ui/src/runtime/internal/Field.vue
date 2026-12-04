@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { FieldProps } from '../components/field/field'
 import type { ComponentDefaults } from '../config'
-import { computed } from 'vue'
+import { computed, useTemplateRef } from 'vue'
 import { fieldMaterial } from '../components/field/field.material'
 import { fieldNormal } from '../components/field/field.normal'
 import MIcon from '../components/icon/Icon.vue'
@@ -20,7 +20,7 @@ import Spinner from './Spinner.vue'
  * The label floats with CSS: the control is `:placeholder-shown` or it is not. So it
  * is right before any script runs, and when the browser fills the field in.
  */
-const { settings, id, describedBy, error, prefix, suffix, multiline, controls, counter, still, motionAttr } = defineProps<{
+const { settings, id, describedBy, error, prefix, suffix, multiline, controls, kind, tags, counter, still, motionAttr } = defineProps<{
   /** The component's props, with the provider's defaults. */
   settings: FieldProps
   id: string
@@ -33,6 +33,10 @@ const { settings, id, describedBy, error, prefix, suffix, multiline, controls, c
   multiline?: boolean
   /** Buttons that change a number. */
   controls?: 'stacked' | 'split' | 'none'
+  /** The control is a button, and a press on the label must not press it. */
+  kind?: 'button'
+  /** There are tags before the control. They can need more than one line. */
+  tags?: boolean
   /** Text of the counter. */
   counter?: string
   /** Animations are off. */
@@ -42,16 +46,18 @@ const { settings, id, describedBy, error, prefix, suffix, multiline, controls, c
 const emit = defineEmits<{
   /** The box was pressed next to the control. */
   press: []
+  /** The box, or something in it, was clicked. */
+  open: [event: MouseEvent]
 }>()
 const slots = defineSlots<{
-  default?: (props: { control: Record<string, unknown>, inputClass: string, floating: boolean }) => unknown
+  default?: (props: { control: Record<string, unknown>, inputClass: string, floating: boolean, tagClass: string, placeholderClass: string }) => unknown
   label?: () => unknown
   leading?: () => unknown
   prefix?: () => unknown
   suffix?: () => unknown
   /** The component's own buttons. */
   buttons?: (props: { button: string }) => unknown
-  trailing?: () => unknown
+  trailing?: (props: { button: string }) => unknown
   /** At the edges of the box. */
   start?: (props: { steps: string, step: string }) => unknown
   end?: (props: { steps: string, step: string }) => unknown
@@ -81,6 +87,8 @@ const ui = computed(() => recipe.value({
   icon: !!settings.icon,
   multiline,
   controls,
+  kind,
+  tags,
   pill: settings.radius === 'full',
 }))
 const stepClasses = computed(() => {
@@ -122,6 +130,15 @@ const nested = computed<ComponentDefaults>(() => ({
   MButton: { size: 'sm', variant: 'text' },
 }))
 
+const box = useTemplateRef<HTMLElement>('box')
+defineExpose({ box })
+
+function onLabelClick(event: MouseEvent): void {
+  if (kind !== 'button')
+    return
+  event.preventDefault()
+  emit('press')
+}
 function onMousedown(event: MouseEvent): void {
   if (settings.disabled || (event.target as Element).closest('a, button, input, textarea, select, label, [tabindex]'))
     return
@@ -141,12 +158,12 @@ function onMousedown(event: MouseEvent): void {
     :data-loading="settings.loading ? '' : undefined"
     :data-mz-motion="motionAttr"
   >
-    <label v-if="hasLabel && !isFloating" :for="id" :class="ui.label({ class: settings.ui?.label })">
+    <label v-if="hasLabel && !isFloating" :for="id" :class="ui.label({ class: settings.ui?.label })" @click="onLabelClick">
       <slot name="label">{{ settings.label }}</slot><span v-if="settings.required" aria-hidden="true" class="text-error"> *</span>
     </label>
 
     <div :class="ui.main()">
-      <div :class="ui.container({ class: [radius, settings.ui?.container] })" @mousedown="onMousedown">
+      <div ref="box" :class="ui.container({ class: [radius, settings.ui?.container] })" @mousedown="onMousedown" @click="emit('open', $event)">
         <!-- A legend makes a gap in the line around a fieldset, on any background. -->
         <component :is="hasNotch ? 'fieldset' : 'div'" aria-hidden="true" :class="ui.outline({ class: settings.ui?.outline })">
           <legend v-if="hasNotch" :class="ui.notch()">
@@ -163,7 +180,7 @@ function onMousedown(event: MouseEvent): void {
         </div>
         <div :class="ui.content()">
           <span v-if="$slots.prefix || prefix" :class="ui.prefix({ class: settings.ui?.prefix })"><bdi><slot name="prefix">{{ prefix }}</slot></bdi></span>
-          <slot :control="control" :input-class="ui.input({ class: settings.ui?.input })" :floating="isFloating" />
+          <slot :control="control" :input-class="ui.input({ class: settings.ui?.input })" :floating="isFloating" :tag-class="ui.tag()" :placeholder-class="ui.placeholder()" />
           <span v-if="$slots.suffix || suffix" :class="ui.suffix({ class: settings.ui?.suffix })"><bdi><slot name="suffix">{{ suffix }}</slot></bdi></span>
           <label v-if="isFloating" :for="id" :class="ui.label({ class: settings.ui?.label })">
             <slot name="label">{{ settings.label }}</slot><span v-if="settings.required" aria-hidden="true"> *</span>
@@ -173,7 +190,7 @@ function onMousedown(event: MouseEvent): void {
           <slot name="buttons" :button="ui.button()" />
           <Spinner v-if="settings.loading" :still="still" />
           <MProvider v-if="$slots.trailing" local :defaults="nested">
-            <slot name="trailing" />
+            <slot name="trailing" :button="ui.button()" />
           </MProvider>
           <MIcon v-else-if="settings.trailingIcon" :name="settings.trailingIcon" />
         </div>
