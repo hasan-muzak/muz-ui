@@ -32,6 +32,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'select_window',
   },
   {
+    title: 'Drawer',
+    to: '/components/drawer',
+    description: 'A panel from an edge of the screen.',
+    icon: 'right_panel_open',
+  },
+  {
     title: 'Icon',
     to: '/components/icon',
     description: 'Material Symbols with fill, weight and grade.',
@@ -42,6 +48,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     to: '/components/ripple',
     description: 'Hover and press feedback: wave or sweep.',
     icon: 'water_drop',
+  },
+  {
+    title: 'Tooltip',
+    to: '/components/tooltip',
+    description: 'A few words on hover and keyboard focus.',
+    icon: 'tooltip',
   },
   {
     title: 'Provider',
