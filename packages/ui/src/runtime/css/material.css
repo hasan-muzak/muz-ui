@@ -9,6 +9,12 @@
 
 @layer theme {
   [data-mz-theme="material"] {
+    /* The quietest text that can still be read (4.5:1), also on a menu. */
+    --mz-muted: light-dark(
+      color-mix(in srgb, var(--mz-color-on-surface-variant) 80%, transparent),
+      color-mix(in srgb, var(--mz-color-on-surface-variant) 65%, transparent)
+    );
+
     /* Shape scale (M3 corner tokens). */
     --mz-shape-xs: 4px;
     --mz-shape-sm: 8px;

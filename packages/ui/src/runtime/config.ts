@@ -8,8 +8,11 @@ import type { CheckboxGroupProps, CheckboxProps } from './components/checkbox/ch
 import type { ChipGroupProps, ChipProps } from './components/chip/chip'
 import type { CodeBlockProps } from './components/code-block/code-block'
 import type { DialogProps } from './components/dialog/dialog'
+import type { DividerProps } from './components/divider/divider'
 import type { DrawerProps } from './components/drawer/drawer'
 import type { IconProps } from './components/icon/icon'
+import type { ListGroupProps, ListItemProps, ListProps } from './components/list/list'
+import type { MenuProps } from './components/menu/menu'
 import type { PopoverProps } from './components/popover/popover'
 import type { RadioGroupProps, RadioProps } from './components/radio/radio'
 import type { RippleProps } from './components/ripple/ripple'
@@ -59,8 +62,13 @@ export interface ComponentDefaults {
   MChipGroup?: Partial<ChipGroupProps>
   MCodeBlock?: Partial<CodeBlockProps>
   MDialog?: Partial<DialogProps>
+  MDivider?: Partial<DividerProps>
   MDrawer?: Partial<DrawerProps>
   MIcon?: Partial<IconProps>
+  MList?: Partial<ListProps>
+  MListGroup?: Partial<ListGroupProps>
+  MListItem?: Partial<ListItemProps>
+  MMenu?: Partial<MenuProps>
   MPopover?: Partial<PopoverProps>
   MRadio?: Partial<RadioProps>
   MRadioGroup?: Partial<RadioGroupProps>
@@ -77,6 +85,7 @@ type KnownToken
     | ShapeToken
     | `elevation-${1 | 2 | 3 | 4 | 5}`
     | `elevation-drop-${1 | 2 | 3 | 4 | 5}`
+    | 'muted'
     | 'tint-opacity'
     | 'overlay'
     | 'overlay-blur'

@@ -16,6 +16,17 @@ interface OverlayContext {
 }
 const OVERLAY: InjectionKey<OverlayContext> = Symbol('muz.overlay')
 
+/** A menu item is gone by the time focus comes back to it. What opened its menu is still there. */
+function outsideMenus(element: HTMLElement): HTMLElement {
+  for (let menu = element.closest('[role="menu"]'); menu; menu = element.closest('[role="menu"]')) {
+    const trigger = document.getElementById(menu.getAttribute('aria-labelledby') ?? '')
+    if (!trigger || menu.contains(trigger))
+      break
+    element = trigger
+  }
+  return element
+}
+
 /**
  * What dialogs, drawers and popovers have in common: leaving the page, asking
  * before closing, where focus goes, and being inside one another to any depth.
@@ -69,6 +80,7 @@ export function useOverlay<Reason extends string>(open: Ref<boolean>, options: {
   const present = ref(open.value)
   /** What had focus when it opened. */
   const opener = shallowRef<HTMLElement>()
+  let fromMenu = false
   watch(open, (isOpen) => {
     count(isOpen)
     if (!isOpen)
@@ -76,8 +88,9 @@ export function useOverlay<Reason extends string>(open: Ref<boolean>, options: {
     present.value = true
     const active = document.activeElement
     opener.value = active instanceof HTMLElement && active !== document.body
-      ? active
+      ? outsideMenus(active)
       : undefined
+    fromMenu = !!opener.value && opener.value !== active
   }, { flush: 'sync' })
 
   // Nothing stays open inside a closed overlay. Otherwise it would disappear
@@ -119,8 +132,13 @@ export function useOverlay<Reason extends string>(open: Ref<boolean>, options: {
      */
     onCloseAutoFocus(event: Event): void {
       markFocusReturn()
-      if (outer && !outer.open.value)
+      if (outer && !outer.open.value) {
         event.preventDefault()
+      }
+      else if (fromMenu) {
+        event.preventDefault()
+        opener.value?.focus({ preventScroll: true })
+      }
     },
   }
 }

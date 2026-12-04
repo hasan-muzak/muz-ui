@@ -131,7 +131,8 @@ describe('component source', () => {
   })
 
   it('gives every component the prop', () => {
-    for (const file of files.filter(file => file.endsWith('.vue')))
+    // Nothing in a divider moves.
+    for (const file of files.filter(file => file.endsWith('.vue') && !file.endsWith('Divider.vue')))
       expect(readFileSync(join(root, file), 'utf8'), file).toContain('useMotionSetting(')
   })
 })

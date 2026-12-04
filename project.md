@@ -197,6 +197,10 @@ border, `on-surface-variant` = muted text.
 `color-scheme` decides which one applies. `:root` is `light dark` (follow the
 OS); `.light`, `.dark` and `[data-mz-scheme]` force one.
 
+**Muted.** `text-muted` (`--mz-muted`) is `on-surface-variant` made as faint as
+4.5:1 allows, per theme and scheme. For the headings of groups and other text
+that should step back behind the rows it belongs to.
+
 **Generation.** `generateScheme({ theme, seed })` in `@muz/ui/color` derives a
 full light and dark scheme from one brand colour, using Google's HCT colour
 space. Material uses the standard tonal-spot scheme (other Material variants
@@ -433,6 +437,29 @@ control: a button, or a checkbox or radio button when it is selected. Badges and
 tags also take `color="neutral"` (`tone-neutral`). `tonal` is `bg-tone-tint`
 everywhere, 10% of the accent.
 
+**Lists and menus.** Vuetify, MUI and the rest build menus out of list items,
+and a row turns up everywhere: settings, sidebars, rails, submenus. So there is
+one row, `MListItem`, and what is around it decides what it is:
+
+| Around it | The row | With items inside |
+|---|---|---|
+| `MList` | `button` or link in a real `ul` | folds out below it; a link gets a separate arrow button |
+| `MList rail` | an icon with its text as tooltip | a menu beside it |
+| `MMenu` | `menuitem`, `menuitemradio`, `menuitemcheckbox` (Reka) | a submenu |
+
+- The list or menu provides `LIST` (`list/context.ts`); the row reads it once
+  and branches on `kind`. Anything new that holds rows provides the same.
+- `items` takes the same thing as data: rows, groups and dividers, to any depth.
+  `ListEntries.ts` renders it for all of them.
+- `v-model` on a list, group or menu selects the row's `value`. A menu starts
+  without the selection around it, except the one a rail opens.
+- What is selected is `data-active` on the row, and a `to` link is marked by the
+  router through `aria-current`. `current:` styles both without script.
+- Menu rows are 32px with 12px text. Material's go from edge to edge, as in the
+  spec, Normal's are inset.
+- A dialog opened from a menu gives focus back to the menu's trigger, because
+  the row is gone by then (`useOverlay`).
+
 ### 5.10 Forms (Phase 2)
 
 **Checkbox, radio and switch (built)** are native inputs, not Reka's. The browser then
@@ -667,9 +694,9 @@ The CSS file is the same three imports as above.
 |---|---|---|
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
-| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), IconButton, FAB, Divider, Progress (linear, circular), Card, Avatar, List | Next |
+| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider and List (**done**), IconButton, FAB, Progress (linear, circular), Card, Avatar | Next |
 | **2. Forms** | Field, TextField (filled, outlined), Textarea, Select, Slider, Form with Regle, Combobox, a field for tags (Reka's TagsInput with `MTag`), DatePicker, file drop (VueUse `useDropZone`) | |
-| **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip and Popover (**done**), Menu, Snackbar, Tabs, command palette | |
+| **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover and Menu (**done**), Snackbar, Tabs, command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Skeleton, Empty state, sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | `@muz/ui/charts`; inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |

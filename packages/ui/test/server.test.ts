@@ -10,6 +10,11 @@ const PROPS: Record<string, object> = {
   Icon: { name: 'home' },
   AccordionItem: { value: 'a' },
 }
+const PARENTS: Record<string, any> = {
+  AccordionItem: runtime.MAccordion,
+  ListGroup: runtime.MList,
+  ListItem: runtime.MList,
+}
 
 describe('without a browser', () => {
   it('has no DOM', () => {
@@ -28,8 +33,8 @@ describe('without a browser', () => {
         default: () => h('span', 'x'),
       })
       const app = createSSRApp({
-        render: () => name === 'AccordionItem'
-          ? h(runtime.MAccordion, null, () => own)
+        render: () => PARENTS[name]
+          ? h(PARENTS[name], null, () => own)
           : own,
       })
       app.use(runtime.createMuz())

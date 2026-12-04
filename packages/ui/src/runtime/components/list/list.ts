@@ -1,0 +1,154 @@
+import type { AccentFamily } from '../../color/roles'
+import type { Radius } from '../../utils/radius'
+import type { SurfaceProps } from '../../utils/surface'
+import type { ClassValue } from '../../utils/tv'
+
+export type ListValue = string | number | boolean
+export type ListSize = 'sm' | 'md' | 'lg'
+export type ListVariant = 'inset' | 'flush'
+
+/** Named parts of a list that accept extra classes through the `ui` prop. */
+export interface ListSlots {
+  root?: string
+}
+
+/** Named parts of a group that accept extra classes through the `ui` prop. */
+export interface ListGroupSlots {
+  root?: string
+  label?: string
+  /** The list of its items. */
+  items?: string
+}
+
+/** Named parts of an item that accept extra classes through the `ui` prop. */
+export interface ListItemSlots {
+  /** The list item around the row and the items inside it. Not there in a menu. */
+  item?: string
+  /** What you see as one row. `class` goes here too. */
+  row?: string
+  /** The button or link: all of the row but its `actions`. */
+  action?: string
+  /** The element around the icon, the picture or the `leading` slot. */
+  leading?: string
+  icon?: string
+  avatar?: string
+  text?: string
+  title?: string
+  description?: string
+  trailing?: string
+  /** The check mark. */
+  check?: string
+  /** The arrow of an item with items inside. */
+  arrow?: string
+  actions?: string
+  /** The list inside it. */
+  items?: string
+}
+
+/** Settings a list or menu hands to every row in it. */
+export interface ListLookProps {
+  /** `inset` rows have corners and space around them, `flush` ones go from edge to edge. */
+  variant?: ListVariant
+  /** Accent family of what is selected. @default 'primary' */
+  color?: AccentFamily
+  /** `sm` rows are 28px tall with 12px text, `md` 32px with 12px, `lg` 44px with 14px. @default 'md' */
+  size?: ListSize
+  /** Corner size of the rows, from the theme's shape scale. `full` makes them pills. Always square in `sharp` mode. */
+  itemRadius?: Radius
+}
+
+export interface ListItemProps {
+  /** Text. Use the default slot for markup. */
+  title?: string
+  /** Smaller text below the title. */
+  description?: string
+  /** Leading Material Symbols icon name. */
+  icon?: string
+  /** Address of a round picture before the text. */
+  avatar?: string
+  /** Keep room for an icon, to line up with rows that have one. */
+  inset?: boolean
+  /** Text at the end, such as a count or a keyboard shortcut. */
+  trailing?: string | number
+  /** Accent family of the whole row, such as `error` for deleting. Not set, a row is grey until it is selected. */
+  color?: AccentFamily
+  /** What it stands for in a list, group or menu with `v-model`, and in `v-model:opened`. */
+  value?: ListValue
+  /** It is the one that is shown now: the current page, the open message. A `to` link finds out by itself. */
+  active?: boolean
+  /** Items inside it. They fold out in a list, and are a submenu in a menu and in a `rail`. Use the `items` slot for markup. */
+  items?: ListEntry[]
+  /** In a menu: whether choosing it closes the menu. By default it does, unless it is a checkbox. */
+  closeOnSelect?: boolean
+  /** Shows a spinner in place of the icon and blocks it. */
+  loading?: boolean
+  disabled?: boolean
+  /** Makes it a link. */
+  href?: string
+  /** Makes it a link of the app's router, through `RouterLink`. It is `active` on its own page. */
+  to?: string | object
+  /** Element or component to render, such as `NuxtLink`, or `label` for a row around a switch. Defaults to a link or `button`. */
+  as?: string | object
+  /** Corner size, from the theme's shape scale. The list decides when not set. */
+  radius?: Radius
+  /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the list. */
+  disableAnimation?: boolean
+  /** Extra classes for the row. Merged over the theme's classes, so a conflicting class wins. */
+  class?: ClassValue
+  /** Extra classes per part. */
+  ui?: ListItemSlots
+}
+
+/** A row as data: the props of `MListItem`. Anything else, such as `onClick`, is passed on to it and to the slots. */
+export interface ListItemData extends ListItemProps {
+  type?: 'item'
+  /** Whether its items are shown at first. */
+  open?: boolean
+  [key: string]: unknown
+}
+/** A group as data: the props of `MListGroup`. */
+export interface ListGroupData extends Omit<ListGroupProps, 'items'> {
+  type: 'group'
+  items: ListEntry[]
+}
+export interface ListDividerData {
+  type: 'divider'
+  label?: string
+}
+export type ListEntry = ListItemData | ListGroupData | ListDividerData
+
+export interface ListGroupProps {
+  /** Heading. Use the `label` slot for markup. */
+  label?: string
+  /** The rows, when they come from data. Otherwise put them in the default slot. */
+  items?: ListEntry[]
+  /** Any number can be selected, and `v-model` is a list. */
+  multiple?: boolean
+  /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the list. */
+  disableAnimation?: boolean
+  /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */
+  class?: ClassValue
+  /** Extra classes per part. */
+  ui?: ListGroupSlots
+}
+
+export interface ListProps extends ListLookProps, SurfaceProps {
+  /** The rows, when they come from data. Otherwise put them in the default slot. */
+  items?: ListEntry[]
+  /** Any number can be selected, and `v-model` is a list. */
+  multiple?: boolean
+  /** Only icons, for a narrow sidebar. Text becomes a tooltip, and items inside an item a menu. */
+  rail?: boolean
+  /** Lines between the rows. */
+  divided?: boolean
+  /** A line down the side of the items inside an item. */
+  guides?: boolean
+  /** Corner size of the list, from the theme's shape scale. Always square in `sharp` mode. */
+  radius?: Radius
+  /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
+  disableAnimation?: boolean
+  /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */
+  class?: ClassValue
+  /** Extra classes per part. Set the parts of every row through the provider's `defaults`. */
+  ui?: ListSlots
+}

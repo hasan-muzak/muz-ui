@@ -47,6 +47,8 @@ export type {
   DialogSlots,
 } from './components/dialog/dialog'
 export { default as MDialog } from './components/dialog/Dialog.vue'
+export type { DividerAlign, DividerOrientation, DividerProps, DividerSlots } from './components/divider/divider'
+export { default as MDivider } from './components/divider/Divider.vue'
 export type {
   DrawerCloseEvent,
   DrawerCloseReason,
@@ -58,6 +60,27 @@ export type {
 export { default as MDrawer } from './components/drawer/Drawer.vue'
 export type { IconProps } from './components/icon/icon'
 export { default as MIcon } from './components/icon/Icon.vue'
+export type {
+  ListDividerData,
+  ListEntry,
+  ListGroupData,
+  ListGroupProps,
+  ListGroupSlots,
+  ListItemData,
+  ListItemProps,
+  ListItemSlots,
+  ListLookProps,
+  ListProps,
+  ListSize,
+  ListSlots,
+  ListValue,
+  ListVariant,
+} from './components/list/list'
+export { default as MList } from './components/list/List.vue'
+export { default as MListGroup } from './components/list/ListGroup.vue'
+export { default as MListItem } from './components/list/ListItem.vue'
+export type { MenuCloseEvent, MenuCloseReason, MenuProps, MenuSlots } from './components/menu/menu'
+export { default as MMenu } from './components/menu/Menu.vue'
 export type {
   PopoverAlign,
   PopoverAnchor,

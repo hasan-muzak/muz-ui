@@ -55,6 +55,12 @@
  */
 @custom-variant selected (&:where([data-active], :has([data-mz-action]:checked)));
 
+/*
+ * `current:` a row of a list that is selected or stands for the current page. A
+ * router link marks itself. Without specificity of its own, as above.
+ */
+@custom-variant current (&:where([data-active], :has(> [aria-current="page"])));
+
 /* ── Tokens → Tailwind theme ──────────────────────────────────────────────── */
 
 /* Fonts are plain Tailwind theme variables so font tooling picks the families up. */
@@ -109,6 +115,8 @@
   --color-inverse-on-surface: var(--mz-color-inverse-on-surface);
   --color-inverse-primary: var(--mz-color-inverse-primary);
   --color-scrim: var(--mz-color-scrim);
+  /* Headings of groups and other text that should step back: `text-muted`. */
+  --color-muted: var(--mz-muted);
   /* What covers the page behind a dialog: `bg-overlay backdrop-blur-overlay`. */
   --color-overlay: var(--mz-overlay);
   --blur-overlay: var(--mz-overlay-blur);
