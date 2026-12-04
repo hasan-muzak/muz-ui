@@ -26,6 +26,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'smart_button',
   },
   {
+    title: 'Dialog',
+    to: '/components/dialog',
+    description: 'A question or short task on top of the page.',
+    icon: 'select_window',
+  },
+  {
     title: 'Icon',
     to: '/components/icon',
     description: 'Material Symbols with fill, weight and grade.',
