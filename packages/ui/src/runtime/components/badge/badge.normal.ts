@@ -11,7 +11,7 @@ export const badgeNormal = tv({
   variants: {
     variant: {
       filled: { root: 'bg-tone text-on-tone', dot: 'bg-current' },
-      tonal: { root: 'bg-tone/15 text-on-tone-container' },
+      tonal: { root: 'bg-tone-tint text-on-tone-container' },
       outlined: { root: 'border border-outline-variant bg-surface text-on-surface' },
     },
     size: {
