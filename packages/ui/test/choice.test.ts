@@ -523,7 +523,7 @@ describe('size of the control', () => {
         const list = wrapper.classes()
         wrapper.unmount()
         return {
-          control: list.find(name => name.startsWith('[--mz-choice-size:0') || name.startsWith('[--mz-choice-size:1') || name.startsWith('[--mz-track-size')),
+          control: list.find(name => name.startsWith('[--mz-box-size')),
           text: list.find(name => name.startsWith('text-') && name.includes('/') && !name.includes('on-')),
         }
       }
@@ -535,12 +535,29 @@ describe('size of the control', () => {
     }
   })
 
+  it('is larger for a switch, and one class can replace it', () => {
+    for (const theme of ['material', 'normal'] as const) {
+      const size = (component: any, props = {}) => {
+        const wrapper = mount(component, {
+          props,
+          ...withMuz({ theme }),
+        })
+        const list = wrapper.classes().filter(name => name.startsWith('[--mz-choice-size'))
+        wrapper.unmount()
+        return list
+      }
+      expect(size(MCheckbox)).toEqual(['[--mz-choice-size:var(--mz-box-size)]'])
+      expect(size(MSwitch)).toEqual(['[--mz-choice-size:var(--mz-track-size)]'])
+      expect(size(MSwitch, { class: '[--mz-choice-size:3rem]' })).toEqual(['[--mz-choice-size:3rem]'])
+    }
+  })
+
   it('comes from the group', () => {
     const wrapper = mount(MRadioGroup, {
       props: { options, controlSize: 'xl' },
       ...withMuz(),
     })
-    expect(wrapper.findAll('.\\[--mz-choice-size\\:1\\.5rem\\]')).toHaveLength(3)
+    expect(wrapper.findAll('.\\[--mz-box-size\\:1\\.5rem\\]')).toHaveLength(3)
   })
 })
 

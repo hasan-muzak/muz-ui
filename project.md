@@ -443,6 +443,8 @@ hydration. How it fits together:
 - Everything in the control is a fraction of `--mz-choice-size`, which
   `controlSize` sets; `size` sets the text and, by default, the control. The
   state layer reaches 7px past the control, and the gap before the text is 14px.
+- The switch differs from Material 3 on purpose: the thumb never changes size
+  and has no state layer. It only slides, by a transform, in 150ms.
 - `loading` is not `disabled`: the input keeps focus and its value in the form,
   and a prevented click leaves it as it was. In a group the spinner is on the
   choice that was changed last.

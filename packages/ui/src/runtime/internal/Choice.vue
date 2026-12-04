@@ -85,7 +85,6 @@ const ui = computed(() => recipe.value({
   size: settings.size,
   controlSize: settings.controlSize ?? settings.size,
   controlPosition: settings.controlPosition,
-  filledThumb: state.loading.value || !!slots.thumb || !!thumb?.uncheckedIcon,
   bare: !hasText.value && settings.variant !== 'card',
 }))
 const isCard = computed(() => settings.variant === 'card')
@@ -142,17 +141,19 @@ const nested = computed<ComponentDefaults>(() => ({
     <span aria-hidden="true" data-mz-control :class="ui.control({ class: [!isCard && type !== 'radio' && radius, settings.ui?.control] })">
       <template v-if="type === 'switch'">
         <span v-if="thumb?.checkedText || thumb?.uncheckedText" :class="ui.track()">
-          <span :class="ui.trackText({ class: ['ps-[0.8em] pe-[2em] text-on-tone opacity-(--mz-checked,0) group-data-disabled/choice:text-inherit', settings.ui?.trackText] })">{{ thumb.checkedText }}</span>
-          <span :class="ui.trackText({ class: ['ps-[2em] pe-[0.8em] text-on-surface opacity-[calc(1-var(--mz-checked,0))] group-data-disabled/choice:text-inherit', settings.ui?.trackText] })">{{ thumb.uncheckedText }}</span>
+          <span :class="ui.trackText({ class: ['ps-[0.8em] pe-[2.2em] text-on-tone opacity-(--mz-checked,0) group-data-disabled/choice:text-inherit', settings.ui?.trackText] })">{{ thumb.checkedText }}</span>
+          <span :class="ui.trackText({ class: ['ps-[2.2em] pe-[0.8em] text-on-surface opacity-[calc(1-var(--mz-checked,0))] group-data-disabled/choice:text-inherit', settings.ui?.trackText] })">{{ thumb.uncheckedText }}</span>
         </span>
-        <span :class="ui.socket()">
-          <MRipple v-if="!isCard" :class="ui.ripple()" />
-          <span :class="ui.thumb({ class: settings.ui?.thumb })">
-            <Spinner v-if="state.loading.value" :still="still" />
-            <slot v-else name="thumb">
-              <MIcon v-if="thumb?.checkedIcon" :name="thumb.checkedIcon" class="col-start-1 row-start-1 opacity-(--mz-checked,0) transition-opacity motion-150" />
-              <MIcon v-if="thumb?.uncheckedIcon" :name="thumb.uncheckedIcon" class="col-start-1 row-start-1 opacity-[calc(1-var(--mz-checked,0))] transition-opacity motion-150" />
-            </slot>
+        <!-- No state layer: a circle around the thumb covers half of the track. -->
+        <span :class="ui.rail()">
+          <span :class="ui.socket()">
+            <span :class="ui.thumb({ class: settings.ui?.thumb })">
+              <Spinner v-if="state.loading.value" :still="still" />
+              <slot v-else name="thumb">
+                <MIcon v-if="thumb?.checkedIcon" :name="thumb.checkedIcon" class="col-start-1 row-start-1 opacity-(--mz-checked,0) transition-opacity motion-150" />
+                <MIcon v-if="thumb?.uncheckedIcon" :name="thumb.uncheckedIcon" class="col-start-1 row-start-1 opacity-[calc(1-var(--mz-checked,0))] transition-opacity motion-150" />
+              </slot>
+            </span>
           </span>
         </span>
       </template>

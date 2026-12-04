@@ -23,15 +23,18 @@ export const choiceMaterial = tv({
     spinner: 'absolute -inset-0.5 size-(--mz-choice-size) text-tone transition-[opacity,scale] motion-200 ease-standard [--mz-icon-size:var(--mz-choice-size)] starting:scale-50 starting:opacity-0',
     // The same distance around every size, and less than the gap before the text.
     ripple: '-inset-[calc(0.4375rem+2px)]! rounded-full!',
-    // Moves from one end of the track to the other. `inset` rather than a translation, because the track can have any width.
-    socket: [
-      'absolute -inset-y-0.5 start-[calc(var(--mz-checked,0)*(100%-var(--mz-choice-size)+4px)-2px)] flex size-(--mz-choice-size) items-center justify-center rounded-[inherit]',
-      'transition-[inset-inline-start] motion-200 ease-standard',
+    // As wide as the way the thumb travels, with the thumb right after it. Moving it by its own width
+    // moves the thumb from end to end in a track of any width, with a transform, so without layout.
+    rail: [
+      'absolute -inset-y-0.5 -start-0.5 end-[calc(var(--mz-choice-size)-2px)] rounded-[inherit]',
+      'translate-x-[calc((var(--mz-checked,0)-1)*100%)] transition-[translate] motion-150 ease-standard rtl:translate-x-[calc((1-var(--mz-checked,0))*100%)]',
     ],
+    socket: 'absolute inset-y-0 start-full flex w-(--mz-choice-size) items-center justify-center rounded-[inherit]',
     thumb: [
-      'relative grid place-items-center rounded-[inherit] transition-[width,height,background-color,color] motion-200 ease-standard forced-colors:bg-[CanvasText]! forced-colors:text-[Canvas]!',
-      '[--mz-icon-size:calc(var(--mz-choice-size)*0.5)] group-data-loading/choice:[--mz-icon-size:calc(var(--mz-choice-size)*0.62)]',
-      'size-[calc(var(--mz-choice-size)*var(--mz-thumb))] bg-outline text-surface-container-highest',
+      'relative grid place-items-center rounded-[inherit] transition-colors motion-75 ease-linear forced-colors:bg-[CanvasText]! forced-colors:text-[Canvas]!',
+      '[--mz-icon-size:calc((var(--mz-choice-size)-0.5rem)*0.75)]',
+      'size-[calc(var(--mz-choice-size)-0.5rem)] bg-outline text-surface-container-highest',
+      'group-has-[>input:hover:not(:checked,[data-disabled])]/choice:bg-on-surface-variant',
       'group-has-[>:checked]/choice:bg-on-tone group-has-[>:checked]/choice:text-tone group-data-invalid/choice:bg-tone group-data-invalid/choice:group-has-[>:checked]/choice:bg-on-tone',
       'group-data-disabled/choice:bg-on-surface/38 group-data-disabled/choice:group-has-[>:checked]/choice:bg-surface group-data-disabled/choice:group-has-[>:checked]/choice:text-on-surface/38',
     ],
@@ -50,8 +53,10 @@ export const choiceMaterial = tv({
     actions: 'relative z-2 mt-1.5 flex w-fit flex-wrap items-center gap-x-3 gap-y-1 text-xs/4 font-medium [&_a]:text-tone [&_a]:underline-offset-2 [&_a]:hover:underline',
   },
   variants: {
+    // `--mz-choice-size` is set here and nowhere else in the recipe: two of them would be merged into one.
     type: {
       checkbox: {
+        root: '[--mz-choice-size:var(--mz-box-size)]',
         // The box makes room for the spinner.
         control: [
           'peer-data-loading:border-transparent! peer-data-loading:bg-transparent! peer-data-loading:shadow-none!',
@@ -63,6 +68,7 @@ export const choiceMaterial = tv({
         mark: 'transition-[opacity,scale] motion-150 group-data-loading/choice:scale-50 group-data-loading/choice:opacity-0 text-on-tone group-data-disabled/choice:text-surface',
       },
       radio: {
+        root: '[--mz-choice-size:var(--mz-box-size)]',
         // The spinner takes the place of the ring; the dot stays.
         control: 'peer-data-loading:border-transparent! peer-data-loading:bg-transparent! peer-data-loading:shadow-none! size-(--mz-choice-size) rounded-full',
         mark: 'scale-(--mz-checked,0) transition-[scale,color] motion-200 ease-emphasized-decelerate group-data-loading/choice:scale-[calc(var(--mz-checked,0)*0.8)] group-data-loading/choice:text-tone',
@@ -71,14 +77,11 @@ export const choiceMaterial = tv({
         root: '[--mz-choice-size:var(--mz-track-size)]',
         control: [
           'h-(--mz-choice-size) min-w-[calc(var(--mz-choice-size)*1.625)] rounded-pill border-outline bg-surface-container-highest',
-          '[--mz-thumb:0.5] peer-checked:bg-tone peer-checked:[--mz-thumb:0.75] peer-[:active:not([data-disabled])]:[--mz-thumb:0.875]',
+          // The thumb and the track swap light and dark, so quickly that they are never the same.
+          'motion-75 ease-linear peer-checked:bg-tone peer-[:hover:checked:not([data-disabled])]:bg-tone/90 peer-checked:border-transparent',
           'peer-disabled:border-on-surface/12 peer-disabled:bg-surface-container-highest/12 peer-disabled:peer-checked:border-transparent peer-disabled:peer-checked:bg-on-surface/12',
         ],
       },
-    },
-    // An unselected thumb is as large as a selected one when there is something in it.
-    filledThumb: {
-      true: { control: '[--mz-thumb:0.75]' },
     },
     variant: {
       plain: {
@@ -101,11 +104,11 @@ export const choiceMaterial = tv({
     },
     // A switch is taller than a box of the same size.
     controlSize: {
-      xs: { root: '[--mz-choice-size:0.875rem] [--mz-track-size:1rem]' },
-      sm: { root: '[--mz-choice-size:1rem] [--mz-track-size:1.25rem]' },
-      md: { root: '[--mz-choice-size:1.125rem] [--mz-track-size:1.5rem]' },
-      lg: { root: '[--mz-choice-size:1.25rem] [--mz-track-size:1.75rem]' },
-      xl: { root: '[--mz-choice-size:1.5rem] [--mz-track-size:2rem]' },
+      xs: { root: '[--mz-box-size:0.875rem] [--mz-track-size:1.125rem]' },
+      sm: { root: '[--mz-box-size:1rem] [--mz-track-size:1.25rem]' },
+      md: { root: '[--mz-box-size:1.125rem] [--mz-track-size:1.5rem]' },
+      lg: { root: '[--mz-box-size:1.25rem] [--mz-track-size:1.75rem]' },
+      xl: { root: '[--mz-box-size:1.5rem] [--mz-track-size:2rem]' },
     },
     controlPosition: {
       start: { root: 'inline-flex w-fit max-w-full align-middle' },
