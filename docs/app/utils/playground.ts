@@ -23,7 +23,7 @@ function attribute(prop: PropMeta, value: unknown): string | undefined {
   if (value === parseDefault(prop.default))
     return undefined
   // An unchecked boolean without a default is the same as leaving it out.
-  if (value === false && prop.default === undefined)
+  if (value === false && prop.default === undefined && prop.control.kind === 'boolean')
     return undefined
   const name = kebab(prop.name)
   if (typeof value === 'boolean') {

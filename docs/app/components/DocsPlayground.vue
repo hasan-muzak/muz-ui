@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Control } from '~~/shared/meta'
+import type { Control, Option } from '~~/shared/meta'
 import meta from 'virtual:muz-docs-meta'
 import { h } from 'vue'
 import DocsLive from './DocsLive.vue'
@@ -57,7 +57,7 @@ const resolved = computed(() => Object.fromEntries(
   fields.flatMap((prop) => {
     const value = values[prop.name]
     // An unchecked boolean without a default means "not set", so it can inherit.
-    if (value === undefined || value === '' || (value === false && prop.default === undefined))
+    if (value === undefined || value === '' || (value === false && prop.default === undefined && prop.control.kind === 'boolean'))
       return []
     const numeric = prop.control.kind === 'text' && prop.control.numeric && /^-?\d+(?:\.\d+)?$/.test(String(value))
     return [
@@ -148,17 +148,17 @@ const field = 'h-7 w-full min-w-0 rounded-sm border border-outline-variant bg-su
 
             <div v-else-if="prop.control.kind === 'select' && prop.control.options.length <= 3 && prop.default" class="flex items-center justify-between gap-2">
               <span class="font-mono text-on-surface-variant">{{ prop.name }}</span>
-              <DocsSegmented v-model="values[prop.name] as string" :options="prop.control.options" :label="prop.name" />
+              <DocsSegmented v-model="values[prop.name] as Option" :options="prop.control.options" :label="prop.name" />
             </div>
 
-            <label v-else class="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-2">
+            <label v-else class="grid grid-cols-[7.5rem_minmax(0,1fr)] items-center gap-2">
               <span class="truncate font-mono text-on-surface-variant">{{ prop.name }}</span>
 
               <select v-if="prop.control.kind === 'select'" v-model="values[prop.name]" :class="field">
                 <option v-if="!prop.default" :value="undefined">
                   (default)
                 </option>
-                <option v-for="option in prop.control.options" :key="option" :value="option">
+                <option v-for="option in prop.control.options" :key="String(option)" :value="option">
                   {{ option }}
                 </option>
               </select>
@@ -182,7 +182,7 @@ const field = 'h-7 w-full min-w-0 rounded-sm border border-outline-variant bg-su
 
           <template v-if="component.slots.length">
             <span class="mt-1 text-label-lg">Slots</span>
-            <label v-for="slot in component.slots" :key="slot.name" class="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-2">
+            <label v-for="slot in component.slots" :key="slot.name" class="grid grid-cols-[7.5rem_minmax(0,1fr)] items-center gap-2">
               <span class="truncate font-mono text-on-surface-variant">#{{ slot.name }}</span>
               <input
                 v-model="slotContent[slot.name]"

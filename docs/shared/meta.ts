@@ -1,6 +1,9 @@
+export type Option = string | number | boolean
+
 /** How the playground edits a prop. Derived from its TypeScript type. */
 export type Control
-  = | { kind: 'select', options: string[] }
+  = | { kind: 'select', options: Option[] }
+    /** On or off. A boolean that can also be left to the theme or provider is a `select`. */
     | { kind: 'boolean' }
     /** `numeric`: the prop also takes a number, so digits are passed as one. */
     | { kind: 'text', numeric?: boolean }

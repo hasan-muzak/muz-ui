@@ -1,4 +1,4 @@
-import type { ComponentMeta, Control, PropMeta } from '../shared/meta'
+import type { ComponentMeta, Control, Option, PropMeta } from '../shared/meta'
 import { readdirSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -29,8 +29,8 @@ function members(schema: Schema): Schema[] {
   return [schema]
 }
 
-const isLiteral = (member: Schema): member is string => typeof member === 'string' && /^".*"$/.test(member)
-const unquote = (literal: string): string => literal.slice(1, -1)
+const isLiteral = (member: Schema): member is string => typeof member === 'string' && /^(?:".*"|-?\d+(?:\.\d+)?)$/.test(member)
+const valueOf = (literal: string): Option => JSON.parse(literal) as Option
 
 /** TypeScript does not keep the order a union was written in; put size scales back in order. */
 const SIZE_SCALE = [
@@ -43,22 +43,45 @@ const SIZE_SCALE = [
   '2xl',
   'full',
 ]
-function ordered(literals: string[]): string[] {
-  const values = literals.map(unquote)
-  return values.every(value => SIZE_SCALE.includes(value))
-    ? values.sort((a, b) => SIZE_SCALE.indexOf(a) - SIZE_SCALE.indexOf(b))
+function ordered(literals: string[]): Option[] {
+  const values = literals.map(valueOf)
+  if (values.every(value => typeof value === 'number'))
+    return values.sort((a, b) => a - b)
+  return values.every(value => SIZE_SCALE.includes(String(value)))
+    ? values.sort((a, b) => SIZE_SCALE.indexOf(String(a)) - SIZE_SCALE.indexOf(String(b)))
     : values
 }
 
-function controlFor(schema: Schema): Control {
+/** `unset`: the component tells "not given" from `false`, with `undefined` as the default in `withDefaults`. */
+function controlFor(schema: Schema, unset: boolean): Control {
   const all = members(schema)
   const names = all.filter((member): member is string => typeof member === 'string')
-  if (names.includes('true') && names.includes('false'))
-    return { kind: 'boolean' }
+  const literals = names.filter(isLiteral)
+  if (names.includes('true') && names.includes('false')) {
+    if (unset) {
+      return {
+        kind: 'select',
+        options: [
+          true,
+          false,
+          ...ordered(literals),
+        ],
+      }
+    }
+    return literals.length > 0
+      ? {
+          kind: 'select',
+          options: [
+            true,
+            ...ordered(literals),
+          ],
+        }
+      : { kind: 'boolean' }
+  }
   if (all.length > 0 && all.every(isLiteral)) {
     return {
       kind: 'select',
-      options: ordered(all as string[]),
+      options: ordered(literals),
     }
   }
   if (names.includes('string')) {
@@ -74,8 +97,11 @@ function controlFor(schema: Schema): Control {
 /** `ButtonVariant | undefined` → `'filled' | 'tonal' | …`; other types are kept as written. */
 function displayType(type: string, schema: Schema): string {
   const all = members(schema)
-  if (all.length > 0 && all.every(isLiteral))
-    return ordered(all as string[]).map(value => `'${value}'`).join(' | ')
+  if (all.length > 0 && all.every(isLiteral)) {
+    return ordered(all as string[]).map(value => typeof value === 'string'
+      ? `'${value}'`
+      : value).join(' | ')
+  }
   return type.replace(/ \| undefined$/, '').replace(/"/g, '\'')
 }
 
@@ -98,14 +124,27 @@ function collect(): Record<string, ComponentMeta> {
       const path = join(componentsRoot, dir.name, file)
       const meta = checker.getComponentMeta(path)
       const own = meta.props.filter(prop => !prop.global)
-      const props: PropMeta[] = own.map(prop => ({
-        name: prop.name,
-        type: displayType(prop.type, prop.schema as Schema),
-        required: prop.required,
-        default: (prop.default ?? prop.tags.find(tag => tag.name === 'default')?.text)?.replace(/"/g, '\''),
-        description: prop.description,
-        control: controlFor(prop.schema as Schema),
-      }))
+      const props: PropMeta[] = own.map((prop) => {
+        const unset = prop.default === 'undefined'
+        const value = unset
+          ? undefined
+          : prop.default
+        return {
+          name: prop.name,
+          type: displayType(prop.type, prop.schema as Schema),
+          required: prop.required,
+          default: (value ?? prop.tags.find(tag => tag.name === 'default')?.text)?.replace(/"/g, '\''),
+          description: prop.description,
+          control: controlFor(prop.schema as Schema, unset),
+        }
+      })
+      // Inherited props come last; these belong with the corners.
+      const inherited = ['elevation', 'bordered'].flatMap(name => props.filter(prop => prop.name === name))
+      if (inherited.length > 0) {
+        for (const prop of inherited)
+          props.splice(props.indexOf(prop), 1)
+        props.splice(props.findIndex(prop => prop.name === 'radius') + 1, 0, ...inherited)
+      }
       const ui = own.find(prop => prop.name === 'ui')
       result[`M${file.slice(0, -4)}`] = {
         name: `M${file.slice(0, -4)}`,
