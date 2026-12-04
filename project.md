@@ -485,10 +485,10 @@ storage adapter.
   it deletes Tailwind directives it does not understand.
 - `@muz/ui/color` is bundled together with Google's colour library, because
   that library's published ESM cannot be imported by Node.
-- Vite's Lightning CSS rewrites `light-dark()` into a variable-based fallback
-  for older browsers. This is transparent, but it means a scheme must be
-  switched with the classes / attributes above, not with an inline
-  `color-scheme` style.
+- The Vite plugin and the Nuxt module stop Vite's CSS minifier from rewriting
+  `light-dark()` (`src/build/light-dark.ts`). Its fallback is resolved on
+  `<html>`, which broke nested schemes in production builds only. The browsers
+  this needs are Chrome 123, Safari 17.5 and Firefox 120 or newer.
 
 ---
 

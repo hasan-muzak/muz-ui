@@ -3,6 +3,7 @@ import type { MuzConfig } from './runtime/config'
 import { addComponentsDir, addImports, addPlugin, addTemplate, addVitePlugin, createResolver, defineNuxtModule, installModule } from '@nuxt/kit'
 import tailwindcss from '@tailwindcss/vite'
 import { defu } from 'defu'
+import { keepLightDark } from './build/light-dark'
 import { COMPOSABLES } from './build/manifest'
 import { generateAppCss, runtimeConfig, symbolFontFamilies } from './build/options'
 
@@ -54,6 +55,8 @@ export default defineNuxtModule<ModuleOptions>({
 
     if (options.tailwind)
       addVitePlugin(tailwindcss())
+
+    addVitePlugin(keepLightDark())
 
     addComponentsDir({
       path: resolve('./runtime/components'),

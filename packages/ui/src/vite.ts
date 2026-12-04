@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { fontless } from 'fontless'
 import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
+import { keepLightDark } from './build/light-dark'
 import { COMPONENTS, COMPOSABLES, ENTRY_COMPONENTS, PACKAGE_NAME, REGLE_IMPORTS } from './build/manifest'
 import { generateAppCss, rootAttributes, symbolFontFamilies } from './build/options'
 import { colorSchemeScript } from './runtime/utils/scheme-script'
@@ -59,7 +60,9 @@ export function MuzResolver(options: { prefix?: string } = {}) {
  * `muz.config.ts` file).
  */
 export default function muz(options: MuzViteOptions = {}): Plugin[] {
-  const plugins: Plugin[] = []
+  const plugins: Plugin[] = [
+    keepLightDark(),
+  ]
 
   if (options.tailwind !== false) {
     plugins.push(...[
