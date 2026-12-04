@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { argbFromHex, Hct } from '@material/material-color-utilities'
 import { describe, expect, it } from 'vitest'
 import { COLOR_ROLES, generateScheme, generateSchemeCss, schemeToTokens } from '../src/color'
 import { defaultColorCss } from '../src/color/default-css'
@@ -19,6 +20,16 @@ describe('generateScheme', () => {
     const a = generateScheme({ seed: '#6750a4' })
     const b = generateScheme({ seed: '#00b96b' })
     expect(a.light.primary).not.toBe(b.light.primary)
+  })
+
+  it('keeps light status containers equally soft', () => {
+    for (const theme of ['material', 'normal'] as const) {
+      const { light } = generateScheme({ theme })
+      for (const family of ['error', 'success', 'warning', 'info'] as const) {
+        const { chroma } = Hct.fromInt(argbFromHex(light[`${family}-container`]))
+        expect(chroma, `${theme} ${family}`).toBeLessThan(26)
+      }
+    }
   })
 
   it('applies per-role overrides last', () => {

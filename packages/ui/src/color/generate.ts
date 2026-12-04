@@ -76,6 +76,13 @@ const MATERIAL_SCHEMES = {
 
 const hex = (argb: number): string => hexFromArgb(argb)
 
+/**
+ * Most hues run out of sRGB at tone 90 and land near chroma 15, but green can
+ * reach 60 and turns neon. Capping light containers keeps the families equally
+ * strong. Only chroma changes, so contrast (which depends on tone) does not.
+ */
+const LIGHT_CONTAINER_MAX_CHROMA = 24
+
 /** The four roles of an accent family, taken from one tonal palette. */
 function accentFromPalette<F extends AccentFamily>(
   family: F,
@@ -85,7 +92,10 @@ function accentFromPalette<F extends AccentFamily>(
   const tones = isDark
     ? [80, 20, 30, 90]
     : [40, 100, 90, 10]
-  const [color, on, container, onContainer] = tones.map(tone => hex(palette.tone(tone))) as [string, string, string, string]
+  const [color, on, rawContainer, onContainer] = tones.map(tone => hex(palette.tone(tone))) as [string, string, string, string]
+  const container = isDark
+    ? rawContainer
+    : hex(TonalPalette.fromHueAndChroma(palette.hue, Math.min(palette.chroma, LIGHT_CONTAINER_MAX_CHROMA)).tone(90))
   return {
     [family]: color,
     [`on-${family}`]: on,
