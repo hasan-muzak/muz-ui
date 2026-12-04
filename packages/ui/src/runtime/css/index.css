@@ -110,6 +110,8 @@
   --color-on-tone: var(--mz-on-tone);
   --color-tone-container: var(--mz-tone-container);
   --color-on-tone-container: var(--mz-on-tone-container);
+  /* The `tonal` look: a faint wash of the accent over whatever is behind it. */
+  --color-tone-tint: color-mix(in srgb, var(--mz-tone) var(--mz-tint-opacity), transparent);
 
   /*
    * Shape. Tailwind's radius scale is re-pointed at the shape tokens on purpose:
@@ -200,6 +202,8 @@
     --mz-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
     --mz-ease-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
     --mz-ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+
+    --mz-tint-opacity: 10%;
 
     --mz-icon-fill: 0;
     --mz-icon-weight: 400;

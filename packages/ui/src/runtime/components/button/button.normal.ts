@@ -18,7 +18,7 @@ export const buttonNormal = tv({
   variants: {
     variant: {
       filled: { root: 'bg-tone text-on-tone shadow-elevation-1 hover:bg-tone/90 active:bg-tone/80' },
-      tonal: { root: 'bg-tone-container text-on-tone-container hover:bg-tone/15 active:bg-tone/20' },
+      tonal: { root: 'bg-tone-tint text-on-tone-container hover:bg-tone/15 active:bg-tone/20' },
       elevated: { root: 'border-outline-variant bg-surface text-on-surface shadow-elevation-2 hover:bg-surface-container-low active:bg-surface-container' },
       outlined: { root: 'border-outline-variant bg-surface text-on-surface hover:bg-surface-container-low active:bg-surface-container' },
       text: { root: 'text-tone hover:bg-tone/8 active:bg-tone/12' },

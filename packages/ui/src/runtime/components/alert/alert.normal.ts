@@ -20,7 +20,7 @@ export const alertNormal = tv({
   },
   variants: {
     variant: {
-      tonal: { root: 'border-tone/25 bg-tone/8 text-on-surface', icon: 'text-tone' },
+      tonal: { root: 'border-tone/25 bg-tone-tint text-on-surface', icon: 'text-tone' },
       filled: { root: 'bg-tone text-on-tone [--mz-focus-ring-color:var(--mz-on-tone)]' },
       outlined: {
         root: 'border-outline-variant bg-surface text-on-surface',

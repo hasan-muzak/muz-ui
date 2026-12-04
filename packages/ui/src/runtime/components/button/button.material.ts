@@ -17,7 +17,7 @@ export const buttonMaterial = tv({
   variants: {
     variant: {
       filled: { root: 'bg-tone text-on-tone hover:shadow-elevation-1 data-disabled:bg-on-surface/12' },
-      tonal: { root: 'bg-tone-container text-on-tone-container hover:shadow-elevation-1 data-disabled:bg-on-surface/12' },
+      tonal: { root: 'bg-tone-tint text-tone data-disabled:bg-on-surface/12' },
       elevated: { root: 'bg-surface-container-low text-tone shadow-elevation-1 hover:shadow-elevation-2 data-disabled:bg-on-surface/12' },
       outlined: { root: 'border border-outline-variant text-tone data-disabled:border-on-surface/12' },
       text: { root: 'text-tone' },

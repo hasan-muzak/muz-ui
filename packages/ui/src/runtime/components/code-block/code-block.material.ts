@@ -12,6 +12,6 @@ export const codeBlockMaterial = tv({
     header: 'flex h-9 items-center border-b border-outline-variant px-4',
     filename: 'font-mono text-xs text-on-surface-variant',
     body,
-    copy: 'absolute top-1.5 right-1.5 opacity-0 transition-opacity duration-150 group-focus-within/code:opacity-100 group-hover/code:opacity-100 pointer-coarse:opacity-100',
+    copy: 'bg-surface-container-highest text-on-surface absolute top-1.5 right-1.5 opacity-0 transition-opacity duration-150 group-focus-within/code:opacity-100 group-hover/code:opacity-100 pointer-coarse:opacity-100',
   },
 })

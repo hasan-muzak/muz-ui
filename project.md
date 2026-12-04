@@ -215,6 +215,14 @@ close to its original tone.
 variables at one accent family. Recipes then write `bg-tone text-on-tone` once
 instead of a compound variant per colour.
 
+**Tonal** means a 10% wash of the accent over the surface behind it
+(`bg-tone-tint`), with accent-coloured icons and labels, in both themes. This
+deliberately departs from Material, whose solid `*-container` colours are too
+strong at the size of an alert, above all in dark mode. The strength is one
+token, `--mz-tint-opacity`. The container roles stay in the contract for small
+areas. A tint is see-through: anything floating over content needs an opaque
+surface instead.
+
 ### 5.4 Shape, elevation, state, motion, type
 
 | Token group | Tokens | Tailwind |

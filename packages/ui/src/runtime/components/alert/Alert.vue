@@ -92,7 +92,7 @@ const tokens = computed<TokenOverrides | undefined>(() => {
     }
   }
   if (props.variant === 'tonal')
-    return { 'color-outline-variant': 'color-mix(in srgb, var(--mz-on-tone-container) 35%, transparent)' }
+    return { 'color-outline-variant': 'color-mix(in srgb, var(--mz-tone) 40%, transparent)' }
   return undefined
 })
 

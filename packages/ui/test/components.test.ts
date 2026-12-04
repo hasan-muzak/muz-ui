@@ -135,12 +135,12 @@ describe('provider defaults', () => {
       },
     })
     const plain = mount(MButton, options)
-    expect(plain.classes()).toEqual(expect.arrayContaining(['bg-tone-container', 'h-7']))
+    expect(plain.classes()).toEqual(expect.arrayContaining(['bg-tone-tint', 'h-7']))
     const explicit = mount(MButton, {
       props: { variant: 'text' },
       ...options,
     })
-    expect(explicit.classes()).not.toContain('bg-tone-container')
+    expect(explicit.classes()).not.toContain('bg-tone-tint')
     expect(explicit.classes()).toContain('h-7')
   })
 
@@ -288,7 +288,7 @@ describe('server rendering', () => {
     app.use(createMuz({ theme: 'material' }))
     const html = await renderToString(app)
     expect(html).toContain('data-mz-shape="sharp"')
-    expect(html).toContain('bg-tone-container')
+    expect(html).toContain('bg-tone-tint')
     expect(html).toContain('data-mz-ripple="wave"')
     expect(html).toContain('>add</span>')
   })

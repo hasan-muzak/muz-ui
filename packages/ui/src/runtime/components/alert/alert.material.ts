@@ -24,7 +24,7 @@ export const alertMaterial = tv({
   },
   variants: {
     variant: {
-      tonal: { root: 'bg-tone-container text-on-tone-container [--mz-focus-ring-color:var(--mz-on-tone-container)]' },
+      tonal: { root: 'bg-tone-tint text-on-surface', icon: 'text-tone' },
       filled: { root: 'bg-tone text-on-tone [--mz-focus-ring-color:var(--mz-on-tone)]' },
       outlined: {
         root: 'border-tone/50 text-on-surface',

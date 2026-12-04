@@ -27,7 +27,7 @@ describe('mAlert', () => {
     expect(wrapper.find('[data-mz-icon]').text()).toBe('check_circle')
     expect(wrapper.text()).toContain('Saved')
     expect(wrapper.text()).toContain('All good.')
-    expect(wrapper.find(ROOT).classes()).toEqual(expect.arrayContaining(['tone-success', 'bg-tone-container']))
+    expect(wrapper.find(ROOT).classes()).toEqual(expect.arrayContaining(['tone-success', 'bg-tone-tint']))
     expect(wrapper.find('button').exists()).toBe(false)
   })
 
@@ -167,7 +167,7 @@ describe('mAlert', () => {
     const root = wrapper.find('#x')
     expect(root.classes()).toContain('rounded-none')
     expect(root.classes()).not.toContain('rounded-md')
-    expect(root.classes()).toContain('bg-tone/8')
+    expect(root.classes()).toContain('border-tone/25')
     expect(wrapper.find('.text-lg').text()).toBe('T')
     expect(wrapper.find('button').attributes('aria-label')).toBe('Kapat')
   })

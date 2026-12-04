@@ -49,6 +49,7 @@ type KnownToken
   = | (ColorTokenName extends `--mz-${infer T}` ? T : never)
     | ShapeToken
     | `elevation-${1 | 2 | 3 | 4 | 5}`
+    | 'tint-opacity'
     | `state-${'hover' | 'focus' | 'pressed' | 'dragged'}`
     | `focus-ring-${'width' | 'offset' | 'color'}`
 
