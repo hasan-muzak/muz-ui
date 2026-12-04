@@ -6,6 +6,7 @@ import { highlight } from '../../code/highlighter'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
+import { RADIUS_CLASS } from '../../utils/radius'
 import MButton from '../button/Button.vue'
 import { codeBlockMaterial } from './code-block.material'
 import { codeBlockNormal } from './code-block.normal'
@@ -28,7 +29,7 @@ const { copy, copied } = useClipboard({ copiedDuring: 1500 })
 </script>
 
 <template>
-  <div :class="ui.root({ class: [props.ui?.root, props.class] })" :data-lang="props.lang" :data-mz-motion="motionAttr">
+  <div :class="ui.root({ class: [props.radius && RADIUS_CLASS[props.radius], props.ui?.root, props.class] })" :data-lang="props.lang" :data-mz-motion="motionAttr">
     <div v-if="props.filename" :class="ui.header({ class: props.ui?.header })">
       <span :class="ui.filename({ class: props.ui?.filename })">{{ props.filename }}</span>
     </div>

@@ -234,11 +234,16 @@ surface instead.
 | Easing | `--mz-ease-standard`, `--mz-ease-emphasized` (+ accelerate / decelerate) | `ease-standard` … |
 | Type roles | — | `text-display-lg … text-label-sm` next to Tailwind's `text-xs …` |
 
-Two things to know:
+Things to know:
 
 - **Tailwind's radius scale is re-pointed at the shape tokens.** `rounded-md`
   in app code means "the theme's medium corner" and becomes square in `sharp`
   mode. This is deliberate, so app code follows the shape setting too.
+- **`radius` prop**: components with a visible container take
+  `radius="none | xs | sm | md | lg | xl | full"`, mapped through
+  `RADIUS_CLASS` to the shape tokens. Unset means the recipe decides. `shape`
+  stays the app-wide switch: in `sharp` mode every radius is 0. To change one
+  kind of component everywhere, use `defaults: { MButton: { radius: 'md' } }`.
 - `rounded-pill` is the fully-rounded *token* and goes square in `sharp` mode.
   `rounded-full` stays a true circle; use it for avatars and radio buttons.
 
@@ -384,7 +389,8 @@ Rules:
    class would fall through and merely sit next to the recipe's classes.
 4. State is exposed as `data-*` attributes (`data-disabled`, `data-loading`,
    `data-selected`) and styled with Tailwind's `data-*:` variants.
-5. Colour comes from a `color` prop mapped through `TONE_CLASS`.
+5. Colour comes from a `color` prop mapped through `TONE_CLASS`, corners from
+   a `radius` prop mapped through `RADIUS_CLASS`.
 6. New utilities added to `css/index.css` must also be registered in
    `utils/tv.ts`, or the class merger will mis-resolve them. `test/tv.test.ts`
    covers this.

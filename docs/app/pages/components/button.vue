@@ -33,6 +33,13 @@
       <DocsDemo name="button/Sizes" />
     </DocsSection>
 
+    <DocsSection title="Radius">
+      <p>
+        <code>radius</code> picks a corner from the theme's shape scale, so <code>md</code> is 12px in Material and 6px in Normal. Without it the theme decides: a pill in Material, <code>md</code> in Normal. The app-wide <code>sharp</code> shape still squares everything.
+      </p>
+      <DocsDemo name="button/Radius" />
+    </DocsSection>
+
     <DocsSection title="Icons">
       <p>
         <code>icon</code> and <code>trailing-icon</code> take a Material Symbols name. The icon inherits the label colour and the app's icon settings.

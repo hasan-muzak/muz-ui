@@ -1,4 +1,5 @@
 import type { AccentFamily } from '../../color/roles'
+import type { Radius } from '../../utils/radius'
 import type { ClassValue } from '../../utils/tv'
 
 export type ButtonVariant = 'filled' | 'tonal' | 'elevated' | 'outlined' | 'text'
@@ -33,6 +34,8 @@ export interface ButtonProps {
   type?: 'button' | 'submit' | 'reset'
   /** Element or component to render. Defaults to `button`, or `a` when `href` is set. */
   as?: string | object
+  /** Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode. */
+  radius?: Radius
   /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
   disableAnimation?: boolean
   /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */

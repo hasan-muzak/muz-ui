@@ -4,6 +4,7 @@ import { computed } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
+import { RADIUS_CLASS } from '../../utils/radius'
 import { TONE_CLASS } from '../../utils/tone'
 import MIcon from '../icon/Icon.vue'
 import MRipple from '../ripple/Ripple.vue'
@@ -46,7 +47,7 @@ const ui = computed(() => recipe.value({
 <template>
   <component
     :is="tag"
-    :class="ui.root({ class: [TONE_CLASS[props.color ?? 'primary'], props.ui?.root, props.class] })"
+    :class="ui.root({ class: [TONE_CLASS[props.color ?? 'primary'], props.radius && RADIUS_CLASS[props.radius], props.ui?.root, props.class] })"
     :type="isNativeButton ? props.type : undefined"
     :href="!inactive ? props.href : undefined"
     :disabled="isNativeButton && inactive ? true : undefined"

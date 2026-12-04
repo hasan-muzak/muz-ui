@@ -74,6 +74,29 @@ describe('mButton', () => {
     expect(wrapper.classes()).not.toContain('rounded-pill')
   })
 
+  it('takes a radius that replaces the theme\'s, below `class`', () => {
+    for (const theme of ['material', 'normal'] as const) {
+      const classes = (props: object) => mount(MButton, {
+        props,
+        ...withMuz({ theme }),
+      }).classes().filter(name => name.startsWith('rounded'))
+      expect(classes({ radius: 'lg' })).toEqual(['rounded-lg'])
+      expect(classes({ radius: 'full' })).toEqual(['rounded-pill'])
+      expect(classes({ radius: 'lg', class: 'rounded-none' })).toEqual(['rounded-none'])
+      expect(classes({})).toEqual([
+        theme === 'material'
+          ? 'rounded-pill'
+          : 'rounded-md',
+      ])
+    }
+    const viaDefaults = mount(MButton, withMuz({
+      defaults: {
+        MButton: { radius: 'sm' },
+      },
+    }))
+    expect(viaDefaults.classes()).toContain('rounded-sm')
+  })
+
   it('lets `ui.root` override recipe classes', () => {
     const wrapper = mount(MButton, {
       props: {

@@ -33,7 +33,16 @@ const isLiteral = (member: Schema): member is string => typeof member === 'strin
 const unquote = (literal: string): string => literal.slice(1, -1)
 
 /** TypeScript does not keep the order a union was written in; put size scales back in order. */
-const SIZE_SCALE = ['xs', 'sm', 'md', 'lg', 'xl', '2xl']
+const SIZE_SCALE = [
+  'none',
+  'xs',
+  'sm',
+  'md',
+  'lg',
+  'xl',
+  '2xl',
+  'full',
+]
 function ordered(literals: string[]): string[] {
   const values = literals.map(unquote)
   return values.every(value => SIZE_SCALE.includes(value))

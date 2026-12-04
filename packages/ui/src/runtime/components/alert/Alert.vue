@@ -5,6 +5,7 @@ import { computed } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
+import { RADIUS_CLASS } from '../../utils/radius'
 import { TONE_CLASS } from '../../utils/tone'
 import MIcon from '../icon/Icon.vue'
 import MProvider from '../provider/Provider.vue'
@@ -121,7 +122,7 @@ function close(): void {
       v-if="open"
       v-bind="$attrs"
       :role="role"
-      :class="ui.root({ class: [TONE_CLASS[color], props.ui?.root, props.class] })"
+      :class="ui.root({ class: [TONE_CLASS[color], props.radius && RADIUS_CLASS[props.radius], props.ui?.root, props.class] })"
       :data-variant="props.variant"
       :data-color="color"
       :data-mz-motion="motionAttr"

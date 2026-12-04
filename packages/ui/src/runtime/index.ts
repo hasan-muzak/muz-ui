@@ -36,6 +36,8 @@ export { createMuz } from './plugin'
 export type { Muz, MuzPluginOptions } from './plugin'
 
 // Authoring helpers (for building your own components on the same system)
+export { RADIUS_CLASS } from './utils/radius'
+export type { Radius } from './utils/radius'
 export { colorSchemeScript } from './utils/scheme-script'
 export { TONE_CLASS } from './utils/tone'
 export { tv } from './utils/tv'

@@ -88,6 +88,13 @@
       <DocsDemo name="alert/Sizes" />
     </DocsSection>
 
+    <DocsSection title="Radius">
+      <p>
+        <code>radius</code> picks a corner from the theme's shape scale. Use <code>full</code> only for one-line alerts.
+      </p>
+      <DocsDemo name="alert/Radius" />
+    </DocsSection>
+
     <DocsSection title="Banner">
       <p>
         <code>banner</code> squares the corners and keeps only the bottom border, for a strip across the top of a page or panel.

@@ -172,6 +172,17 @@ describe('mAlert', () => {
     expect(wrapper.find('button').attributes('aria-label')).toBe('Kapat')
   })
 
+  it('takes a radius, also as a banner', () => {
+    const classes = (props: AlertProps) => mount(MAlert, {
+      props,
+      ...withMuz(),
+    }).find(ROOT).classes()
+    expect(classes({ radius: 'xl' })).toContain('rounded-xl')
+    expect(classes({ radius: 'xl' })).not.toContain('rounded-md')
+    expect(classes({ banner: true })).toContain('rounded-none')
+    expect(classes({ banner: true, radius: 'sm' })).toContain('rounded-sm')
+  })
+
   it('renders on the server and hydrates without warnings', async () => {
     const App = {
       render: () => [
