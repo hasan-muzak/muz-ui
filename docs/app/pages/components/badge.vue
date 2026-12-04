@@ -1,0 +1,49 @@
+<template>
+  <DocsPage
+    title="Badge"
+    description="A short label for a status, a count or something new."
+    component="MBadge"
+  >
+    <DocsPlayground component="MBadge" :initial="{ label: 'Active' }" />
+
+    <p>
+      A badge is text that cannot be pressed. Use a button for anything that can.
+    </p>
+
+    <DocsSection title="Variants">
+      <DocsDemo name="badge/Variants" />
+    </DocsSection>
+
+    <DocsSection title="Colour">
+      <p>
+        Say the status in words too, because not everyone can tell the colours apart.
+      </p>
+      <DocsDemo name="badge/Colors" />
+    </DocsSection>
+
+    <DocsSection title="Status">
+      <p>
+        <code>dot</code> adds a dot in the accent colour. <code>icon</code> takes any Material Symbols name.
+      </p>
+      <DocsDemo name="badge/Status" />
+    </DocsSection>
+
+    <DocsSection title="In text and buttons">
+      <DocsDemo name="badge/InText" />
+    </DocsSection>
+
+    <DocsSection title="Sizes">
+      <DocsDemo name="badge/Sizes" />
+    </DocsSection>
+
+    <DocsSection title="Radius">
+      <DocsDemo name="badge/Radius" />
+    </DocsSection>
+
+    <DocsSection title="Customisation">
+      <DocsDemo name="badge/Customization" />
+    </DocsSection>
+
+    <DocsApi component="MBadge" />
+  </DocsPage>
+</template>

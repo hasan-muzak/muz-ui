@@ -122,10 +122,10 @@ const field = 'h-7 w-full min-w-0 rounded-sm border border-outline-variant bg-su
     <h2 class="sr-only">
       Playground
     </h2>
-    <figure class="overflow-hidden rounded-lg border border-outline-variant">
+    <figure class="overflow-clip rounded-lg border border-outline-variant">
       <div class="grid lg:grid-cols-[minmax(0,1fr)_17rem]">
         <div class="flex min-w-0 flex-col">
-          <DocsPreview :compare="compare" :flip="flip" class="grow">
+          <DocsPreview pinned :compare="compare" :flip="flip" class="grow">
             <Preview />
           </DocsPreview>
           <p v-if="error" role="alert" class="border-t border-outline-variant bg-error-container px-4 py-2 font-mono text-xs text-on-error-container">
@@ -141,10 +141,14 @@ const field = 'h-7 w-full min-w-0 rounded-sm border border-outline-variant bg-su
           </div>
 
           <template v-for="prop in fields" :key="prop.name">
-            <label v-if="prop.control.kind === 'boolean'" class="flex items-center justify-between gap-2">
-              <span class="font-mono text-on-surface-variant">{{ prop.name }}</span>
-              <input v-model="values[prop.name]" type="checkbox" class="size-4 accent-primary">
-            </label>
+            <MCheckbox
+              v-if="prop.control.kind === 'boolean'"
+              v-model="values[prop.name] as boolean | undefined"
+              size="sm"
+              control-position="end"
+              :label="prop.name"
+              :ui="{ label: 'font-mono text-on-surface-variant' }"
+            />
 
             <div v-else-if="prop.control.kind === 'select' && prop.control.options.length <= 3 && prop.default" class="flex items-center justify-between gap-2">
               <span class="font-mono text-on-surface-variant">{{ prop.name }}</span>

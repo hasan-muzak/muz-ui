@@ -20,10 +20,22 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'error',
   },
   {
+    title: 'Badge',
+    to: '/components/badge',
+    description: 'A status, a count or something new.',
+    icon: 'new_label',
+  },
+  {
     title: 'Button',
     to: '/components/button',
     description: 'Actions and choices, in five levels of emphasis.',
     icon: 'smart_button',
+  },
+  {
+    title: 'Checkbox',
+    to: '/components/checkbox',
+    description: 'Options that are on or off, alone or in a group.',
+    icon: 'check_box',
   },
   {
     title: 'Dialog',
@@ -48,6 +60,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     to: '/components/popover',
     description: 'A small panel next to its button.',
     icon: 'chat_bubble',
+  },
+  {
+    title: 'Radio',
+    to: '/components/radio',
+    description: 'One choice out of a few.',
+    icon: 'radio_button_checked',
   },
   {
     title: 'Ripple',

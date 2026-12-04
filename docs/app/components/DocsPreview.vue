@@ -1,9 +1,10 @@
 <script setup lang="ts">
 /**
  * The stage a demo renders on. `compare` shows Material and Normal side by
- * side; `flip` shows the opposite colour scheme to the page's.
+ * side; `flip` shows the opposite colour scheme to the page's. `pinned` keeps
+ * the content on the screen while a taller column next to it scrolls.
  */
-const props = defineProps<{ compare?: boolean, flip?: boolean }>()
+const props = defineProps<{ compare?: boolean, flip?: boolean, pinned?: boolean }>()
 
 const { isDark } = useColorScheme()
 const scheme = computed(() => props.flip
@@ -19,7 +20,9 @@ const panes = computed(() => props.compare
     <MProvider v-for="theme in panes" :key="theme ?? 'page'" :theme="theme" :scheme="scheme">
       <div class="relative flex min-h-36 min-w-0 flex-wrap items-center justify-center gap-3 border-outline-variant bg-surface p-8 text-on-surface sm:not-first:border-l">
         <span v-if="theme" class="absolute top-2 left-3 font-mono text-label-sm text-on-surface-variant">{{ theme }}</span>
-        <slot />
+        <div :class="props.pinned ? 'flex w-full flex-wrap items-center justify-center gap-3 lg:sticky lg:top-24 lg:min-h-96 lg:self-start' : 'contents'">
+          <slot />
+        </div>
       </div>
     </MProvider>
   </div>
