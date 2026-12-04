@@ -1,0 +1,38 @@
+# Working on @muz/ui
+
+Read `project.md` first. It holds the goals, every architectural decision and
+the roadmap. This file only lists the rules that are easy to break.
+
+## Commands
+
+pnpm is not installed globally on this machine; prefix with `npx -y pnpm@12.26.0`.
+
+- `pnpm check` — lint, build, typecheck, test. Must pass before every commit.
+- `pnpm dev` / `pnpm dev:nuxt` — Vite (SPA) / Nuxt (SSR) playground.
+- `pnpm gen:tokens` — regenerate `css/tokens/*.colors.css` after touching
+  `src/color/` or a default seed.
+- The Nuxt playground and `vite.config.ts` use the built package: run
+  `pnpm build` after changing `src/module.ts`, `src/vite.ts` or `src/build/`.
+
+## Rules
+
+- Commit after every completed step, with a message that says why.
+- Tailwind utilities only. No SCSS, no `<style>` blocks in components, no
+  literal colours, radii or shadows, no `dark:` variant in library code.
+- Use VueUse before writing a composable. Use Reka UI for focus management,
+  dismissable layers and ARIA patterns (from Phase 3).
+- Components follow the eight-point contract in `project.md` §5.9.
+  `components/button/` is the reference.
+- Read props as `props.x` in templates too. A bare `x` skips provider defaults.
+- A utility added to `css/index.css` must be registered in `utils/tv.ts`.
+- A new component or composable must be added to `build/manifest.ts`.
+- Class names must appear as complete strings in `.vue`, `*.material.ts`,
+  `*.normal.ts` or `utils/`. Tailwind only scans those.
+- Nothing may read `window`, `document` or storage during setup or render.
+  Server and first client render must match.
+- Every dependency version goes in the catalog in `pnpm-workspace.yaml`.
+- The Normal theme is provisional until its references arrive. Keep its slots
+  and variants identical to Material's.
+- Material behaviour and tokens follow
+  https://github.com/material-components/material-web/tree/main/docs.
+  References for the Normal theme are guidance, not something to copy.

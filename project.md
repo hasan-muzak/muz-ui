@@ -1,0 +1,545 @@
+# @muz/ui — project definition
+
+A personal UI framework for building SaaS products quickly on Vue 3 and Nuxt 4.
+It is opinionated on purpose: one owner, one set of needs, no configuration
+surface that is not used.
+
+Status: **Phase 0 (foundation) is built and verified.** See [Roadmap](#roadmap).
+
+---
+
+## 1. Goals
+
+1. Start a new SaaS without choosing or tuning a UI library again.
+2. Two visual themes behind one component API:
+   - **Material**: Material Design 3, following the
+     [Material Web docs](https://github.com/material-components/material-web/tree/main/docs).
+   - **Normal**: a flat, neutral dashboard look based on references from the
+     Cloudflare dashboard (references are used as guidance, never copied).
+3. Two colour schemes, **light** and **dark**, for both themes.
+4. Ready-to-use components, a provider, a layout system, charts, code blocks
+   and form validation in one package.
+5. Works the same in Nuxt (SSR) and in a plain Vite + Vue app (no SSR).
+6. Small and fast: ship only what an app uses.
+
+### Non-goals
+
+- Supporting other frameworks, Vue 2, or Tailwind v3.
+- Being a general-purpose public library. Backwards compatibility is not a
+  constraint until the first SaaS is built on it.
+- A third theme. The architecture allows one, but nothing is built for it.
+
+---
+
+## 2. Decisions
+
+Each row is something that was requested or assumed, what was actually done,
+and why. Rows marked **changed** are where the original idea was adjusted.
+
+| Topic | Decision | Why |
+|---|---|---|
+| Styling | Tailwind CSS v4 only. Plain CSS files hold tokens and a handful of `@utility` / `@custom-variant` rules. No SCSS anywhere. | Tailwind v4's CSS-first config (`@theme`, `@utility`) covers everything SCSS was needed for. |
+| Themes | One component per feature with **one recipe file per theme** (`button.material.ts`, `button.normal.ts`). Shared design tokens underneath. | Material and a Cloudflare-style UI differ in more than colours (state layers vs colour-change hover, pills vs small radii). Separate recipes keep each theme readable; shared tokens keep colours, shape and dark mode in one place. |
+| Build order | Material first, then Normal. Normal already has tokens and a Button recipe as a working placeholder. | Proves the two-theme architecture now, so Normal can be filled in whenever the references arrive. |
+| Dark / light | Every colour token is a CSS `light-dark()` pair. The scheme is the `color-scheme` property, set by a class on `<html>`. | No JavaScript runs to switch colours, no flash on server-rendered pages, and any subtree can be forced dark or light. |
+| VueUse | A direct dependency, used for everything it covers (`useColorMode`, `useEventListener`, `useParentElement`, `usePreferredReducedMotion` so far). The Nuxt module installs `@vueuse/nuxt`; the Vite plugin auto-imports `@vueuse/core`. | As requested. Rule: before writing a composable, check VueUse. |
+| Accessible behaviour (**added**) | [Reka UI](https://reka-ui.com) for complex primitives: dialog, menu, popover, tooltip, select, combobox, tabs, slider, date picker. | VueUse does not provide focus traps, roving focus, typeahead or ARIA wiring. Writing those by hand is the largest source of bugs in UI libraries. Reka is unstyled, SSR-safe, built on VueUse, and is what Nuxt UI and shadcn-vue use. Simple components (button, card, badge) do not use it. |
+| Icons | Material Symbols **variable font** with ligatures, via `<MIcon>`. Fill, weight and grade are supported and animatable. | SVG icon sets only ship fixed weights and no grade, so they cannot meet the requirement. |
+| Icon font size (**problem fixed**) | Full symbol fonts are 3.5–5.4 MB each (measured). `icons.names` subsets the font to the listed icons at build time. | Without subsetting the icon font would be the heaviest asset in every app. Automatic detection of used names is on the roadmap. |
+| Fonts | Google Sans Flex and JetBrains Mono, self-hosted automatically: `@nuxt/fonts` in Nuxt, `fontless` in Vite (same engine). | No requests to Google at runtime, fallback metrics to avoid layout shift. |
+| Base size | Root is 16px. Buttons and inputs default to `text-xs` (12px) at 32px height. | As requested. This is denser than Material's 14px / 40px default; `size="lg"` gives the Material size. |
+| Shape | `shape: 'rounded' \| 'sharp'`. `sharp` sets every shape token to 0. | One attribute, no component changes. Works for both themes. |
+| Ripple | `ripple: 'wave' \| 'sweep' \| 'none'`. `wave` is the Material ripple; `sweep` is the low-opacity bar from the leading edge. | `sweep` and all hover feedback are pure CSS. Only the `wave` press needs script, because it starts at the pointer. |
+| Provider (**your Ant Design question**) | Both. App-wide settings go in `nuxt.config` / `createMuz()`. `<MProvider>` overrides a subtree, including raw tokens like Ant's `theme.token`. | App-wide settings are known at build time, so they compile to CSS with no runtime cost and no SSR flash. A provider is still needed for local overrides (a dark sidebar, a branded section). See [5.5](#55-configuration-and-provider). |
+| Charts (**changed**) | [TanStack Charts](https://github.com/TanStack/charts) instead of nuxt-charts. | Measured during evaluation: ~51 KB gzip for line + area + bar + donut + sparkline, real SVG from server render, colours through CSS variables. nuxt-charts measured ~169 KB, renders no SVG on the server, and targets Nuxt only. Trade-off: TanStack Charts is young (1.0 in October 2026), so the version is pinned. Fallback: Unovis (~67 KB, client-only). |
+| Code blocks | Shiki, exposed as `@muz/ui/code`. | As requested. A separate entry so apps without code blocks do not bundle it. |
+| Forms | [Regle](https://reglejs.dev) (`@regle/core`, `@regle/rules`, `@regle/nuxt`) installed and auto-imported by default. | As requested. Form components will read Regle field state directly. |
+| Package name (**changed**) | `@muz/ui`. | `muz-ui` is already taken on npm by someone else. The name appears in imports, so say so early if you want a different scope. |
+| Component prefix | `M` (`<MButton>`), configurable with `prefix`. | Short, and reads naturally for both "Muz" and "Material". |
+| TypeScript | 5.9, not 7. | `@nuxt/module-builder` requires `^5.9.3`. Revisit when it supports 7. |
+
+Decisions marked **added** or **changed** were made without asking because
+they follow from the stated goals. Any of them can be reversed cheaply now and
+expensively later, so they are also listed under [Open questions](#open-questions).
+
+---
+
+## 3. Stack
+
+| Area | Choice | Version |
+|---|---|---|
+| Framework | Vue / Nuxt | 3.5 / 4.7 |
+| Build | Vite (Rolldown) | 8 |
+| Styling | Tailwind CSS | 4.3 |
+| Recipes | tailwind-variants (built-in class merger) | 4.1 |
+| Utilities | VueUse | 15 |
+| Behaviour primitives | Reka UI *(from Phase 3)* | 2 |
+| Forms | Regle | 1.30 |
+| Charts | TanStack Charts *(Phase 6)* | 1.5, pinned |
+| Code | Shiki *(Phase 6)* | 4 |
+| Colour science | @material/material-color-utilities (bundled, build time) | 0.4 |
+| Fonts | @nuxt/fonts / fontless | 1.2 / 1.4 |
+| Tests | Vitest + @vue/test-utils + happy-dom | 5 |
+| Lint | ESLint flat config (@antfu/eslint-config) | 10 |
+| Package manager | pnpm workspaces with a catalog | 12 |
+
+---
+
+## 4. Repository layout
+
+```
+muz-ui/
+├─ project.md                  this file
+├─ CLAUDE.md                   working rules for AI sessions
+├─ pnpm-workspace.yaml         workspace + version catalog
+├─ packages/
+│  └─ ui/                      the package: @muz/ui
+│     ├─ build.config.ts
+│     ├─ scripts/gen-tokens.ts writes css/tokens/*.colors.css
+│     ├─ src/
+│     │  ├─ module.ts          Nuxt module            → @muz/ui/nuxt
+│     │  ├─ vite.ts            Vite plugin            → @muz/ui/vite
+│     │  ├─ build/             options shared by the module and the plugin
+│     │  ├─ color/             scheme generator       → @muz/ui/color
+│     │  └─ runtime/           everything that ships to the browser → @muz/ui
+│     │     ├─ index.ts
+│     │     ├─ config.ts       types, defaults, injection keys
+│     │     ├─ plugin.ts       createMuz()
+│     │     ├─ color/roles.ts  the colour contract
+│     │     ├─ composables/
+│     │     ├─ components/<name>/
+│     │     ├─ utils/
+│     │     ├─ nuxt/plugin.ts  Nuxt runtime plugin
+│     │     └─ css/            index.css, material.css, normal.css, icons-*.css
+│     └─ test/
+└─ playgrounds/
+   ├─ shared/                  one showcase page used by both playgrounds
+   ├─ vite/                    SPA, aliases library source for hot reload
+   └─ nuxt/                    SSR, consumes the built package like a real app
+```
+
+Entry points of the package:
+
+| Import | Contents |
+|---|---|
+| `@muz/ui` | Components, composables, `createMuz`. In CSS, `@import "@muz/ui"` resolves to the Tailwind bridge. |
+| `@muz/ui/nuxt` | Nuxt module |
+| `@muz/ui/vite` | Vite plugin and `MuzResolver` |
+| `@muz/ui/material`, `@muz/ui/normal` | Theme CSS |
+| `@muz/ui/color` | Scheme generation (build time, or opt-in at runtime) |
+| `@muz/ui/charts`, `@muz/ui/code` | Reserved for Phase 6 |
+
+---
+
+## 5. Architecture
+
+### 5.1 Four layers
+
+```
+1. Tokens        --mz-color-primary, --mz-shape-md, --mz-elevation-2 …   (CSS custom properties)
+2. Bridge        bg-primary, rounded-md, shadow-elevation-2, tone-error  (Tailwind utilities)
+3. Recipes       button.material.ts / button.normal.ts                   (variants → classes)
+4. Components    Button.vue                                              (structure, behaviour, a11y)
+```
+
+- A **theme** assigns values to tokens (layer 1) and provides one recipe per
+  component (layer 3). Layers 2 and 4 are shared.
+- Components never contain colours, radii or shadows as literals, and never
+  use Tailwind's `dark:` variant. They use bridge utilities only.
+
+### 5.2 Themes
+
+- The active theme is the `data-mz-theme` attribute. Token values are declared
+  under `[data-mz-theme="material"]` / `[data-mz-theme="normal"]`.
+- Each theme's CSS file scans only its own recipes
+  (`@source "../components/**/*.material.*"`), so an app that imports only
+  `@muz/ui/material` ships no Normal classes.
+- A component picks its recipe with `useThemeRecipe({ material, normal })`.
+  Both recipes must expose the same slots and variants, because the component's
+  props are shared.
+- Where the two themes need different markup (for example a floating label
+  inside a Material text field versus a label above the field), the component
+  branches in its template. This should stay rare.
+
+Adding a theme later means: one CSS file with token values, one recipe per
+component, one entry in `ThemeName`, and a role mapping in `src/color/generate.ts`.
+
+### 5.3 Colour
+
+**Contract.** `runtime/color/roles.ts` lists every colour role. It is the
+Material 3 role set plus three status families that SaaS UIs need:
+
+- Accent families, four roles each (`x`, `on-x`, `x-container`, `on-x-container`):
+  `primary`, `secondary`, `tertiary`, `error`, `success`, `warning`, `info`.
+- Surfaces: `surface`, `surface-dim`, `surface-bright`,
+  `surface-container-lowest … highest`, `on-surface`, `on-surface-variant`,
+  `outline`, `outline-variant`, `inverse-*`, `scrim`, `shadow`.
+
+Both themes implement the same contract. For Normal the mapping is: `surface` =
+page, `surface-container-*` = cards and wells, `outline-variant` = default
+border, `on-surface-variant` = muted text.
+
+**Schemes.** Each token holds both values:
+
+```css
+--mz-color-primary: light-dark(#65558f, #cfbdfe);
+```
+
+`color-scheme` decides which one applies. `:root` is `light dark` (follow the
+OS); `.light`, `.dark` and `[data-mz-scheme]` force one.
+
+**Generation.** `generateScheme({ theme, seed })` in `@muz/ui/color` derives a
+full light and dark scheme from one brand colour, using Google's HCT colour
+space. Material uses the standard tonal-spot scheme (other Material variants
+are selectable); Normal uses near-neutral greys and keeps the brand colour
+close to its original tone.
+
+- Default palettes are generated by `pnpm gen:tokens` into
+  `css/tokens/*.colors.css` and committed. A test fails if they drift.
+- An app's brand colour is set with `color: '#0b57d0'` in the module or plugin
+  options. The scheme is generated **at build time** and shipped as plain CSS.
+- Per-tenant branding at runtime: import `@muz/ui/color` in the app and pass
+  the result to `<MProvider :tokens>`. This is opt-in because it bundles the
+  colour library (~260 KB unminified).
+
+**Tone.** A component's `color` prop maps to a `tone-*` utility that points four
+variables at one accent family. Recipes then write `bg-tone text-on-tone` once
+instead of a compound variant per colour.
+
+### 5.4 Shape, elevation, state, motion, type
+
+| Token group | Tokens | Tailwind |
+|---|---|---|
+| Shape | `--mz-shape-xs … 4xl`, `--mz-shape-full` | `rounded-xs … rounded-4xl`, `rounded-pill` |
+| Elevation | `--mz-elevation-1 … 5` | `shadow-elevation-1 … 5` |
+| State layers | `--mz-state-hover / focus / pressed / dragged` | `opacity-hover` … |
+| Focus ring | `--mz-focus-ring-width / offset / color` | `focus-ring` |
+| Easing | `--mz-ease-standard`, `--mz-ease-emphasized` (+ accelerate / decelerate) | `ease-standard` … |
+| Type roles | — | `text-display-lg … text-label-sm` next to Tailwind's `text-xs …` |
+
+Two things to know:
+
+- **Tailwind's radius scale is re-pointed at the shape tokens.** `rounded-md`
+  in app code means "the theme's medium corner" and becomes square in `sharp`
+  mode. This is deliberate, so app code follows the shape setting too.
+- `rounded-pill` is the fully-rounded *token* and goes square in `sharp` mode.
+  `rounded-full` stays a true circle; use it for avatars and radio buttons.
+
+### 5.5 Configuration and provider
+
+There are three levels. Use the highest one that works.
+
+**1. Build options** (`muz` in `nuxt.config`, or `muz({...})` in `vite.config`).
+Things that produce CSS or affect the bundle:
+
+```ts
+muz: {
+  theme: 'material',          // default theme
+  themes: ['normal'],         // extra themes switchable at runtime
+  color: '#0b57d0',           // brand seed → generated scheme CSS
+  scheme: 'auto',             // default until the visitor chooses
+  shape: 'rounded',
+  ripple: 'wave',             // default: wave for Material, none for Normal
+  icons: { style: 'outlined', weight: 400, grade: 0, fill: false, names: [...] },
+  defaults: { MButton: { variant: 'tonal' } },
+  prefix: 'M',
+}
+```
+
+**2. Runtime settings** (`createMuz()` in a Vue app; `app.config.ts` in Nuxt).
+The same keys minus the build-only ones. They are reactive:
+`useMuzConfig().theme = 'normal'` re-themes the app.
+
+**3. `<MProvider>`** for a subtree:
+
+```vue
+<MProvider scheme="dark">…a dark sidebar in a light app…</MProvider>
+
+<MProvider
+  :tokens="{ 'color-primary': '#00b96b', 'shape-md': '2px' }"
+  :defaults="{ MButton: { size: 'lg' } }"
+>
+  …a branded section…
+</MProvider>
+```
+
+`MProvider` writes only the attributes and custom properties it was given, on
+an element with `display: contents`, so the CSS cascade does the rest. It also
+provides a derived context for the settings components read in script (theme,
+ripple mode, icon family, default props).
+
+Compared with Ant Design's `a-config-provider`: Ant computes styles in
+JavaScript from the token object at runtime. Here tokens are CSS custom
+properties, so the app-wide case costs nothing at runtime and the provider is
+only needed for exceptions.
+
+**Default props.** `defaults` sets default props per component, from the app or
+from any provider. Precedence: prop passed by the parent → nearest provider's
+`defaults` → the component's built-in default.
+
+### 5.6 Colour scheme and server rendering
+
+- The visitor's choice (`light`, `dark`, `auto`) is stored in `localStorage`
+  by VueUse `useColorMode`, which also puts `light` / `dark` on `<html>`.
+- A small blocking script in `<head>` applies the stored choice before first
+  paint. The Nuxt plugin and the Vite plugin inject it automatically.
+- The server cannot know the stored choice. Until the app has hydrated,
+  `useColorScheme()` reports the configured default, so markup that depends on
+  it (a toggle's icon) matches the server output. Colours are already correct
+  at that point because they come from CSS.
+
+```ts
+const { preference, resolved, isDark, toggle } = useColorScheme()
+```
+
+### 5.7 Icons
+
+```vue
+<MIcon name="home" />
+<MIcon name="favorite" fill :weight="600" :grade="-25" :size="32" label="Favourite" />
+```
+
+- Rendered as a ligature in a fixed 1em box (no layout shift, decorative by
+  default, `label` makes it an image for assistive tech).
+- Fill, weight and grade are inherited custom properties (`--mz-icon-fill`,
+  `--mz-icon-weight`, `--mz-icon-grade`). A parent can restyle every icon
+  inside it with one class, e.g. `data-selected:[--mz-icon-fill:1]`, and the
+  change animates. Optical size follows font size automatically.
+- Three families: `outlined` (default), `rounded`, `sharp`. Only the families
+  listed in `icons.style` / `icons.styles` are loaded.
+- The symbol font uses `font-display: block` and no fallback fonts, so icon
+  names never flash as text. Only the default family is preloaded.
+- **Set `icons.names` before shipping an app.** The full font is 3.5–5.4 MB
+  per family; a subset of 15 icons measured about 19 KB.
+
+### 5.8 Ripple
+
+`<MRipple />` is a child of any `position: relative` control and reacts to its
+parent.
+
+| Mode | Hover | Press |
+|---|---|---|
+| `wave` | state layer fades in (CSS) | circle grows from the pointer (Web Animations API), timings from Material Web |
+| `sweep` | bar slides in from the leading edge (CSS) | bar opacity increases (CSS) |
+| `none` | nothing rendered | the recipe's own hover styles |
+
+Feedback uses `currentColor`, so it matches the control's content colour as
+Material specifies. It is hidden in forced-colors mode and respects
+reduced-motion.
+
+### 5.9 Component authoring contract
+
+Every component is a folder:
+
+```
+components/button/
+  Button.vue            structure, behaviour, accessibility
+  button.ts             prop and slot types
+  button.material.ts    Material recipe
+  button.normal.ts      Normal recipe
+```
+
+Rules:
+
+1. Props go through `useDefaults(_props, 'MButton')`, and are read as
+   `props.x` **everywhere including the template**. A bare `x` in the template
+   bypasses provider defaults.
+2. Classes come from the recipe via `useThemeRecipe`. Classes shared by both
+   themes may sit in the template.
+3. Every component accepts `ui` (extra classes per named part) and merges it
+   with conflict resolution, so `ui.root = 'rounded-none'` wins over the recipe.
+4. State is exposed as `data-*` attributes (`data-disabled`, `data-loading`,
+   `data-selected`) and styled with Tailwind's `data-*:` variants.
+5. Colour comes from a `color` prop mapped through `TONE_CLASS`.
+6. New utilities added to `css/index.css` must also be registered in
+   `utils/tv.ts`, or the class merger will mis-resolve them. `test/tv.test.ts`
+   covers this.
+7. Add the component to `build/manifest.ts` and `runtime/index.ts`. A test
+   fails if they disagree.
+8. Tests: behaviour, both themes, provider defaults, server render, hydration.
+
+`MButton` is the reference implementation of all eight rules.
+
+### 5.10 Forms (Phase 2)
+
+- Regle owns validation state. `useRegle` and its helpers are auto-imported in
+  both Nuxt and Vite; individual rules are imported from `@regle/rules`.
+- `<MField>` will take a Regle field (`r$.email`) and derive label state, error
+  text, `aria-invalid` and `aria-describedby` from it. Inputs inside a field
+  need no validation props of their own.
+- `<MForm>` will wrap submit handling: validate, focus the first invalid field,
+  expose pending state to the submit button.
+
+### 5.11 Charts and code (Phase 6)
+
+- `@muz/ui/charts`: `MLineChart`, `MAreaChart`, `MBarChart`, `MDonutChart`,
+  `MSparkline` as thin wrappers over TanStack Charts marks. Series colours come
+  from tokens through CSS variables, so charts follow theme and scheme with no
+  re-render. A chart palette (`--mz-chart-1 … 8`) will be added per theme.
+- `@muz/ui/code`: `MCode` (inline) and `MCodeBlock` (highlighted, copy button,
+  filename, line highlights). Shiki runs on the server in Nuxt and is loaded
+  lazily in SPAs. Light and dark themes are emitted together and switched by
+  CSS, the same way as the rest of the system.
+
+### 5.12 Layout system (Phase 4)
+
+Two levels:
+
+- **Primitives**: `MApp` (root), `MAppBar`, `MNavigationDrawer`,
+  `MNavigationRail`, `MMain`, `MPage`, `MPageHeader`, `MContainer`.
+  CSS grid with named areas; dimensions are tokens
+  (`--mz-layout-drawer-width` …).
+- **Ready-made layouts** composed from them: `MDashboardLayout` (drawer + top
+  bar + content), `MAuthLayout` (centred or split), `MSettingsLayout` (section
+  nav + content), `MDocsLayout`. Additional layouts supplied later slot in here.
+
+Responsive behaviour uses VueUse `useBreakpoints` and container queries. The
+drawer's collapsed state must survive a server render without a flash, so it is
+stored in a cookie in Nuxt and in `localStorage` in SPAs, behind one small
+storage adapter.
+
+### 5.13 Rules for SSR and SPA
+
+1. Nothing may touch `window` or `document` during setup. Use VueUse, which
+   guards this, or `onMounted`.
+2. Anything rendered must be the same on server and client first render.
+   Settings from config are safe. Anything from storage or media queries is
+   not, and must be held back until hydration (see 5.6).
+3. IDs come from Vue's `useId()`.
+4. Teleported overlays render outside any `<MProvider>` element, so they must
+   re-apply the provider's attributes on their own root. A helper for this is
+   part of Phase 3.
+
+### 5.14 Packaging
+
+- Built with `@nuxt/module-builder`. `src/runtime` ships as individual files
+  (Vue SFCs stay SFCs), so the consuming app's compiler produces optimal client
+  and server output and tree-shaking is per file.
+- CSS ships exactly as written. The builder's CSS minifier is disabled because
+  it deletes Tailwind directives it does not understand.
+- `@muz/ui/color` is bundled together with Google's colour library, because
+  that library's published ESM cannot be imported by Node.
+- Vite's Lightning CSS rewrites `light-dark()` into a variable-based fallback
+  for older browsers. This is transparent, but it means a scheme must be
+  switched with the classes / attributes above, not with an inline
+  `color-scheme` style.
+
+---
+
+## 6. Usage
+
+### Nuxt
+
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({
+  modules: ['@muz/ui/nuxt'],
+  css: ['~/assets/css/main.css'],
+  muz: { theme: 'material', color: '#0b57d0' },
+})
+```
+
+```css
+/* app/assets/css/main.css */
+@import "tailwindcss";
+@import "@muz/ui";
+@import "@muz/ui/material";
+```
+
+Components, `useColorScheme`, VueUse and Regle are auto-imported.
+
+### Vite + Vue
+
+```ts
+// muz.config.ts — shared by build and runtime
+import { defineMuzConfig } from '@muz/ui'
+export default defineMuzConfig({ theme: 'material' })
+```
+
+```ts
+// vite.config.ts
+import muz from '@muz/ui/vite'
+import config from './muz.config'
+export default defineConfig({ plugins: [vue(), muz({ ...config, color: '#0b57d0' })] })
+```
+
+```ts
+// main.ts
+import { createMuz } from '@muz/ui'
+import config from './muz.config'
+import './main.css'
+createApp(App).use(createMuz(config)).mount('#app')
+```
+
+The CSS file is the same three imports as above.
+
+---
+
+## 7. Roadmap
+
+| Phase | Scope | State |
+|---|---|---|
+| **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
+| **1. Material core** | Link primitive (`to` / router support), IconButton, FAB, Checkbox, Radio, Switch, Chip, Divider, Progress (linear, circular), Card, Badge, Avatar, List | Next |
+| **2. Forms** | Field, TextField (filled, outlined), Textarea, Select, Slider, Form with Regle, Combobox, DatePicker, file drop (VueUse `useDropZone`) | |
+| **3. Overlays** | Add Reka UI. Dialog, Menu, Popover, Tooltip, Snackbar, Sheet / Drawer, Tabs, Accordion, command palette; provider attributes on teleported content | |
+| **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
+| **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Skeleton, Empty state, sortable lists (VueUse `useSortable`) | |
+| **6. Charts and code** | `@muz/ui/charts`, `@muz/ui/code` (5.11) | |
+| **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |
+| **8. Hardening** | Automatic icon-name detection for subsetting, docs site built with the library, visual regression tests, CI, first SaaS migration | |
+
+The component list in phases 1–3 covers everything in the Material Web docs
+(button, checkbox, chip, dialog, divider, elevation, FAB, focus ring, icon
+button, icon, list, menu, progress, radio, ripple, select, slider, switch,
+tabs, text field) plus what SaaS screens need on top.
+
+---
+
+## 8. Quality gates
+
+`pnpm check` runs all of these and must pass before a commit:
+
+- `pnpm lint` — ESLint, including the rule that every version lives in the
+  pnpm catalog.
+- `pnpm build` — the package builds.
+- `pnpm typecheck` — the package and both playgrounds.
+- `pnpm test` — unit tests, server render, hydration, class-merge rules, token
+  drift, auto-import manifest.
+
+Verified by hand for Phase 0, in headless Chrome against both playgrounds:
+both themes, light and dark, rounded and sharp, both ripple modes mid-press,
+font loading, stored scheme applied before paint after reload, no console
+errors, no hydration mismatches.
+
+---
+
+## 9. Known constraints
+
+- **Reka UI depends on VueUse 14**, this package on VueUse 15. Until Reka
+  updates, apps would install two copies. Check again at the start of Phase 3;
+  a pnpm override is the fallback.
+- **TanStack Charts is young.** Keep the version pinned and wrap it fully, so
+  swapping to Unovis would only touch `@muz/ui/charts`.
+- **Normal theme values are placeholders.** Token names, slots and variants
+  are final; colours, radii, shadows and the Button recipe will change.
+- **`icons.names` is manual** until automatic detection is built. An icon that
+  is not listed renders as a single clipped letter instead of the symbol. The
+  subset applies in development too, so this is seen before shipping.
+- **pnpm is not installed globally on the development machine.** Commands work
+  through `npx pnpm@12.26.0 <command>`; installing pnpm removes the prefix.
+
+## Open questions
+
+1. **Package name and scope.** `@muz/ui` was chosen because `muz-ui` is taken
+   on npm. Is `@muz` the scope you want, and will the package be published or
+   only linked?
+2. **Reka UI** for dialogs, menus and other complex primitives. Agree, or do
+   you want those written on VueUse alone?
+3. **TanStack Charts** instead of nuxt-charts. Agree, given it is new?
+4. **Default icon family**: `outlined` (Material's default) or `rounded` (which
+   matches Google Sans Flex better)?
+5. **Sweep ripple**: when the pointer leaves, the bar currently retracts to the
+   edge it came from. Should it exit on the far side instead, as some sites do?
+6. **Normal theme references**: screenshots and live components from the
+   Cloudflare dashboard, plus any layouts you already have in mind.
