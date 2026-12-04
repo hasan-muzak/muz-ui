@@ -37,7 +37,7 @@ export type { Muz, MuzPluginOptions } from './plugin'
 export { colorSchemeScript } from './utils/scheme-script'
 export { TONE_CLASS } from './utils/tone'
 export { tv } from './utils/tv'
-export type { VariantProps } from './utils/tv'
+export type { ClassValue, VariantProps } from './utils/tv'
 
 /** Identity helper for a shared config file used by both the app and the build. */
 export function defineMuzConfig<T extends import('./config').MuzConfig>(config: T): T {

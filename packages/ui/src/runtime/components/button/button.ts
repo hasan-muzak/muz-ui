@@ -1,4 +1,5 @@
 import type { AccentFamily } from '../../color/roles'
+import type { ClassValue } from '../../utils/tv'
 
 export type ButtonVariant = 'filled' | 'tonal' | 'elevated' | 'outlined' | 'text'
 export type ButtonSize = 'sm' | 'md' | 'lg'
@@ -32,6 +33,8 @@ export interface ButtonProps {
   type?: 'button' | 'submit' | 'reset'
   /** Element or component to render. Defaults to `button`, or `a` when `href` is set. */
   as?: string | object
+  /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */
+  class?: ClassValue
   /** Extra classes per part. */
   ui?: ButtonSlots
 }

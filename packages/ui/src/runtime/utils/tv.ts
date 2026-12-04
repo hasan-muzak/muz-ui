@@ -1,6 +1,17 @@
 import type { TWMergeConfig } from 'tailwind-variants/config'
 import { createTV } from 'tailwind-variants/config'
 
+type ClassItem = string | false | null | undefined
+
+/**
+ * What a component's `class` prop accepts: a string or a flat list of strings
+ * (falsy entries are skipped, so `[active && 'font-bold']` works). The object
+ * form of Vue's class binding is not accepted, because the merger works on
+ * strings. Deliberately not recursive: provider defaults hold props in reactive
+ * state, and a recursive type there exceeds TypeScript's depth limit.
+ */
+export type ClassValue = ClassItem | ClassItem[]
+
 /**
  * The class merger has to know about every utility this library adds to
  * Tailwind (see css/index.css). Without this, `text-label-md` would be

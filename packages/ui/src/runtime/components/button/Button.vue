@@ -43,7 +43,7 @@ const ui = computed(() => recipe.value({
 <template>
   <component
     :is="tag"
-    :class="ui.root({ class: [TONE_CLASS[props.color ?? 'primary'], props.ui?.root] })"
+    :class="ui.root({ class: [TONE_CLASS[props.color ?? 'primary'], props.ui?.root, props.class] })"
     :type="isNativeButton ? props.type : undefined"
     :href="!inactive ? props.href : undefined"
     :disabled="isNativeButton && inactive ? true : undefined"

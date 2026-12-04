@@ -64,6 +64,16 @@ describe('mButton', () => {
     expect(wrapper.classes()).not.toContain('bg-tone')
   })
 
+  it('merges `class` over recipe classes instead of appending it', () => {
+    const wrapper = mount(MButton, {
+      props: { class: 'absolute rounded-none' },
+      ...withMuz(),
+    })
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(['absolute', 'rounded-none']))
+    expect(wrapper.classes()).not.toContain('relative')
+    expect(wrapper.classes()).not.toContain('rounded-pill')
+  })
+
   it('lets `ui.root` override recipe classes', () => {
     const wrapper = mount(MButton, {
       props: {
@@ -355,6 +365,21 @@ describe('mCodeBlock', () => {
     expect(html).toContain('MButton')
   })
 
+  it('highlights template fragments and every built-in language', () => {
+    for (const lang of [
+      'vue',
+      'vue-html',
+      'html',
+      'css',
+      'js',
+      'ts',
+      'json',
+      'bash',
+    ])
+      expect(highlight('<a href="x">y</a> { "a": 1 }', lang), lang).toContain('class="line"')
+    expect(highlight(code, 'vue-html')).toContain('var(--mz-code-token-')
+  })
+
   it('falls back to escaped plain text for an unknown language', () => {
     expect(highlight('<b>x</b>', 'klingon')).toContain('&lt;b&gt;x&lt;/b&gt;')
   })
@@ -367,6 +392,8 @@ describe('mCodeBlock', () => {
     expect(wrapper.text()).toContain('App.vue')
     expect(wrapper.find('pre').text()).toBe(code)
     expect(wrapper.find('button').attributes('aria-label')).toBe('Copy code')
+    expect(wrapper.find('button').classes()).toContain('absolute')
+    expect(wrapper.find('button').classes()).not.toContain('relative')
     expect(mount(MCodeBlock, {
       props: { code, copyable: false },
       ...withMuz(),

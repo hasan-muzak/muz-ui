@@ -25,7 +25,7 @@ const { copy, copied } = useClipboard({ copiedDuring: 1500 })
 </script>
 
 <template>
-  <div :class="ui.root({ class: props.ui?.root })" :data-lang="props.lang">
+  <div :class="ui.root({ class: [props.ui?.root, props.class] })" :data-lang="props.lang">
     <div v-if="props.filename" :class="ui.header({ class: props.ui?.header })">
       <span :class="ui.filename({ class: props.ui?.filename })">{{ props.filename }}</span>
     </div>

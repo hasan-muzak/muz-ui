@@ -7,6 +7,7 @@ import javascript from 'shiki/langs/javascript.mjs'
 import json from 'shiki/langs/json.mjs'
 import shellscript from 'shiki/langs/shellscript.mjs'
 import typescript from 'shiki/langs/typescript.mjs'
+import vueHtml from 'shiki/langs/vue-html.mjs'
 import vue from 'shiki/langs/vue.mjs'
 
 /**
@@ -33,6 +34,7 @@ function highlighter(): HighlighterCore {
     themes: [theme],
     langs: [
       vue,
+      vueHtml,
       html,
       css,
       javascript,
@@ -45,7 +47,7 @@ function highlighter(): HighlighterCore {
   return instance
 }
 
-/** Add grammars beyond the built-in set (vue, html, css, js, ts, json, shell). */
+/** Add grammars beyond the built-in set (vue, vue-html, html, css, js, ts, json, shell). */
 export function registerLanguages(...langs: (LanguageRegistration | LanguageRegistration[])[]): void {
   highlighter().loadLanguageSync(...langs)
 }
