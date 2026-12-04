@@ -79,6 +79,7 @@ describe('build options', () => {
       'close',
       'content_copy',
       'error',
+      'expand_more',
       'home',
       'hourglass_top',
       'info',

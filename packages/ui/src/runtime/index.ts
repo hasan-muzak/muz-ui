@@ -3,6 +3,18 @@ export { ACCENT_FAMILIES, COLOR_ROLES, SURFACE_ROLES } from './color/roles'
 export type { AccentFamily, AccentRole, ColorRole, ColorTokenName, SurfaceRole } from './color/roles'
 
 // Components
+export type {
+  AccordionHeadingLevel,
+  AccordionItemData,
+  AccordionItemProps,
+  AccordionItemSlots,
+  AccordionProps,
+  AccordionSize,
+  AccordionSlots,
+  AccordionVariant,
+} from './components/accordion/accordion'
+export { default as MAccordion } from './components/accordion/Accordion.vue'
+export { default as MAccordionItem } from './components/accordion/AccordionItem.vue'
 export type { AlertLayout, AlertLive, AlertProps, AlertSize, AlertSlots, AlertVariant } from './components/alert/alert'
 export { default as MAlert } from './components/alert/Alert.vue'
 export type { ButtonProps, ButtonSize, ButtonSlots, ButtonVariant } from './components/button/button'

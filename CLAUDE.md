@@ -22,7 +22,7 @@ pnpm is not installed globally on this machine; prefix with `npx -y pnpm@12.26.0
 - Tailwind utilities only. No SCSS, no `<style>` blocks in components, no
   literal colours, radii or shadows, no `dark:` variant in library code.
 - Use VueUse before writing a composable. Use Reka UI for focus management,
-  dismissable layers and ARIA patterns (from Phase 3).
+  dismissable layers and ARIA patterns.
 - Components follow the nine-point contract in `project.md` §5.9.
   `components/button/` is the reference.
 - Read props as `props.x` in templates too. A bare `x` skips provider defaults.

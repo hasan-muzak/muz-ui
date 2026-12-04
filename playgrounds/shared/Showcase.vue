@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { AccentFamily, ButtonSize, ButtonVariant, IconStyle, RippleMode, ShapeName, ThemeName } from '@muz/ui'
-import { MButton, MIcon, MProvider, useColorScheme, useMuzConfig } from '@muz/ui'
+import { MAccordion, MAccordionItem, MButton, MIcon, MProvider, useColorScheme, useMuzConfig } from '@muz/ui'
 import { computed, ref } from 'vue'
 
 /**
@@ -234,6 +234,16 @@ function simulate(): void {
           </div>
         </MProvider>
       </div>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="text-title-md">
+        Accordion
+      </h2>
+      <MAccordion model-value="reka">
+        <MAccordionItem value="reka" icon="settings" title="Reka UI" content="Behaviour comes from a dependency of the built package." />
+        <MAccordionItem value="ssr" icon="search" title="Server render" content="Closed panels are in the HTML." />
+      </MAccordion>
     </section>
 
     <section class="flex flex-col gap-2">

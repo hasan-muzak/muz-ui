@@ -75,7 +75,7 @@ expensively later, so they are also listed under [Open questions](#open-question
 | Styling | Tailwind CSS | 4.3 |
 | Recipes | tailwind-variants (built-in class merger) | 4.1 |
 | Utilities | VueUse | 15 |
-| Behaviour primitives | Reka UI *(from Phase 3)* | 2 |
+| Behaviour primitives | Reka UI | 2.12 |
 | Forms | Regle | 1.30 |
 | Charts | TanStack Charts *(Phase 6)* | 1.5, pinned |
 | Code | Shiki *(Phase 6)* | 4 |
@@ -582,9 +582,9 @@ The CSS file is the same three imports as above.
 |---|---|---|
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
-| **1. Material core** | Alert (**done**), Link primitive (`to` / router support), IconButton, FAB, Checkbox, Radio, Switch, Chip, Divider, Progress (linear, circular), Card, Badge, Avatar, List | Next |
+| **1. Material core** | Alert (**done**), Accordion (**done**, the first component on Reka UI), Link primitive (`to` / router support), IconButton, FAB, Checkbox, Radio, Switch, Chip, Divider, Progress (linear, circular), Card, Badge, Avatar, List | Next |
 | **2. Forms** | Field, TextField (filled, outlined), Textarea, Select, Slider, Form with Regle, Combobox, DatePicker, file drop (VueUse `useDropZone`) | |
-| **3. Overlays** | Add Reka UI. Dialog, Menu, Popover, Tooltip, Snackbar, Sheet / Drawer, Tabs, Accordion, command palette; provider attributes on teleported content | |
+| **3. Overlays** | Dialog, Menu, Popover, Tooltip, Snackbar, Sheet / Drawer, Tabs, command palette; provider attributes on teleported content | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Skeleton, Empty state, sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | `@muz/ui/charts`; inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
@@ -618,9 +618,14 @@ errors, no hydration mismatches.
 
 ## 9. Known constraints
 
-- **Reka UI depends on VueUse 14**, this package on VueUse 15. Until Reka
-  updates, apps would install two copies. Check again at the start of Phase 3;
-  a pnpm override is the fallback.
+- **Reka UI 2.12 depends on VueUse 14**, this package on VueUse 15, so apps
+  install both. Both are tree-shaken, so only the few functions Reka uses are
+  doubled. There is no pnpm override: it would only apply in this repository,
+  and tests would then run against something apps do not get. Check again when
+  Reka updates.
+- **`MProvider` renders an element** (`display: contents`). It has no box, but
+  `inherit` and child selectors still see it. A component that wraps its parts
+  in a provider and passes corners down needs `rounded-[inherit]` on it.
 - **Shiki's weight.** The grammars and engine are one lazy chunk of about
   134 KB gzip (762 KB raw), measured in the docs build. It only loads on pages
   that render a code block, but it does reach the browser because highlighting

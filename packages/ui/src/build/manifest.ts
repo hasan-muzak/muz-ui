@@ -5,6 +5,8 @@
 
 /** Component base names; the public name is `M` + base (MButton). */
 export const COMPONENTS = [
+  'Accordion',
+  'AccordionItem',
   'Alert',
   'Button',
   'Icon',

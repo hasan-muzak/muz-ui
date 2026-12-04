@@ -67,6 +67,7 @@
     "@vueuse/nuxt": "catalog:",
     "defu": "catalog:",
     "fontless": "catalog:",
+    "reka-ui": "catalog:",
     "shiki": "catalog:",
     "tailwind-variants": "catalog:",
     "unplugin-auto-import": "catalog:",

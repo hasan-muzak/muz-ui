@@ -338,6 +338,41 @@
   transition-duration: calc(--value(integer) * 1ms * var(--mz-motion-scale));
 }
 
+/*
+ * Height animation of Reka UI's collapsible panels, which measure themselves.
+ * Keyframes, not transitions: Reka waits for `animationend` before hiding.
+ * Clipping is part of the animation, so an open panel never cuts off a focus
+ * ring or a shadow inside it.
+ */
+@keyframes mz-expand {
+  from {
+    height: 0;
+    opacity: 0;
+    overflow: clip;
+  }
+  to {
+    height: var(--reka-collapsible-content-height);
+    overflow: clip;
+  }
+}
+@keyframes mz-collapse {
+  from {
+    height: var(--reka-collapsible-content-height);
+    overflow: clip;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+    overflow: clip;
+  }
+}
+@utility animate-expand {
+  animation: mz-expand calc(250ms * var(--mz-motion-scale)) var(--mz-ease-standard);
+}
+@utility animate-collapse {
+  animation: mz-collapse calc(200ms * var(--mz-motion-scale)) var(--mz-ease-standard) forwards;
+}
+
 /* Keyboard focus indicator. Width, offset and colour come from the theme. */
 @utility focus-ring {
   outline: var(--mz-focus-ring-width) solid transparent;

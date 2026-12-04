@@ -1,5 +1,6 @@
 import type { ComputedRef, InjectionKey, Ref } from 'vue'
 import type { ColorTokenName } from './color/roles'
+import type { AccordionItemProps, AccordionProps } from './components/accordion/accordion'
 import type { AlertProps } from './components/alert/alert'
 import type { ButtonProps } from './components/button/button'
 import type { CodeBlockProps } from './components/code-block/code-block'
@@ -37,6 +38,8 @@ export interface IconConfig {
 
 /** Per-component default props, e.g. `{ MButton: { variant: 'tonal' } }`. */
 export interface ComponentDefaults {
+  MAccordion?: Partial<AccordionProps>
+  MAccordionItem?: Partial<AccordionItemProps>
   MAlert?: Partial<AlertProps>
   MButton?: Partial<ButtonProps>
   MCodeBlock?: Partial<CodeBlockProps>
