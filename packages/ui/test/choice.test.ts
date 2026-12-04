@@ -333,7 +333,7 @@ describe('mCheckboxGroup', () => {
       }),
     })
     // Invalid, so in the error colour, and the size set by the app survives.
-    expect(wrapper.find('div:has(> #one)').classes()).toEqual(expect.arrayContaining(['tone-error', 'text-base/6']))
+    expect(wrapper.find('div:has(> #one)').classes()).toEqual(expect.arrayContaining(['tone-error', 'text-sm/6']))
     expect(wrapper.find('div:has(> #two)').classes()).toContain('rounded-md')
   })
 

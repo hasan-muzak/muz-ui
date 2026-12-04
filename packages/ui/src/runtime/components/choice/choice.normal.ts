@@ -143,12 +143,26 @@ export const choiceNormal = tv({
       start: { root: 'inline-flex w-fit max-w-full align-middle' },
       end: { root: 'flex w-full', control: 'order-last' },
     },
+    // Without a description the label is ordinary text, and not a title.
+    lone: {
+      true: {},
+    },
     // Only the control: a larger target than the box.
     bare: {
       true: { input: '-top-2 -left-2 size-[calc(100%+1rem)]' },
     },
   },
   compoundVariants: [
+    {
+      lone: true,
+      size: 'md',
+      class: { root: 'text-xs/5' },
+    },
+    {
+      lone: true,
+      size: 'lg',
+      class: { root: 'text-sm/6' },
+    },
     {
       variant: 'card',
       size: 'sm',

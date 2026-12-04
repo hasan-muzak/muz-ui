@@ -85,6 +85,8 @@ const ui = computed(() => recipe.value({
   type,
   track: thumb?.track,
   variant: settings.variant,
+  // A card's label is its title, also on its own.
+  lone: settings.variant !== 'card' && !hasDescription.value,
   size: settings.size,
   controlSize: settings.controlSize ?? settings.size,
   controlPosition: settings.controlPosition,
