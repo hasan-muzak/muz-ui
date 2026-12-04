@@ -14,6 +14,7 @@ allowBuilds:
 # Every dependency version lives here; package.json files reference it with "catalog:".
 catalog:
   '@antfu/eslint-config': ^10.0.0
+  '@internationalized/date': ^3.12.4
   '@material/material-color-utilities': ^0.4.0
   '@nuxt/fonts': ^1.2.2
   '@nuxt/kit': ^4.7.1

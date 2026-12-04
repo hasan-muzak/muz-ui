@@ -75,6 +75,7 @@
     "unplugin-vue-components": "catalog:"
   },
   "devDependencies": {
+    "@internationalized/date": "catalog:",
     "@material/material-color-utilities": "catalog:",
     "@nuxt/module-builder": "catalog:",
     "@nuxt/schema": "catalog:",

@@ -572,6 +572,16 @@ hydration. How it fits together:
   ranges on one line cannot be pressed reliably. Our own pointer code also gives the
   thumb its grip (it does not jump), takes apart two thumbs in one place, and goes back
   when a finger scrolls the page instead. A model with two numbers is a range.
+- **Dates** are text: `2026-12-05`, `2026-12`, `14:30`, `2026-12-05T14:30`, as an API
+  and a native input have them. Not `Date`, which is a moment and another day in
+  another time zone. A range is `[start, end]` or `null`, never half of one. We
+  calculate with `@internationalized/date`, which Reka needs anyway, and whose table of
+  first weekdays is the same on the server and in each browser. It is not in the API.
+- `MCalendar` is our own and not Reka's: one grid for days, months and years, in which
+  the same code chooses and moves. The server does not know which day it is for the
+  visitor, so nothing that depends on today is rendered before mount (`useToday`).
+- A checkbox, radio or switch without a description has an ordinary label, one size
+  smaller than with one, where it is the title of two lines.
 - **Chips** that can be selected use the same `useChoice` and `useChoiceGroup`,
   with markup of their own: the input lies in the chip's `<label>`, below the
   remove button. With `v-model` or a `value` in an `MChipGroup` a chip is an input,

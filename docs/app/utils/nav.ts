@@ -50,6 +50,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'smart_button',
   },
   {
+    title: 'Calendar',
+    to: '/components/calendar',
+    description: 'Days, months or years to choose from.',
+    icon: 'calendar_month',
+  },
+  {
     title: 'Checkbox',
     to: '/components/checkbox',
     description: 'Options that are on or off, alone or in a group.',

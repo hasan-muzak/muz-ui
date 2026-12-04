@@ -14,6 +14,7 @@ export const COMPONENTS = [
   'Badge',
   'Breadcrumb',
   'Button',
+  'Calendar',
   'Checkbox',
   'CheckboxGroup',
   'Chip',

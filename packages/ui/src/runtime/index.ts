@@ -27,6 +27,8 @@ export type { BreadcrumbItem, BreadcrumbProps, BreadcrumbSeparator, BreadcrumbSi
 export { default as MBreadcrumb } from './components/breadcrumb/Breadcrumb.vue'
 export type { ButtonProps, ButtonSize, ButtonSlots, ButtonVariant } from './components/button/button'
 export { default as MButton } from './components/button/Button.vue'
+export type { CalendarDay, CalendarOptions, CalendarProps, CalendarSelection, CalendarShortcut, CalendarSize, CalendarSlots, CalendarValue } from './components/calendar/calendar'
+export { default as MCalendar } from './components/calendar/Calendar.vue'
 export type { CheckboxGroupProps, CheckboxProps } from './components/checkbox/checkbox'
 export { default as MCheckbox } from './components/checkbox/Checkbox.vue'
 export { default as MCheckboxGroup } from './components/checkbox/CheckboxGroup.vue'
@@ -200,6 +202,8 @@ export type {
 export { createMuz } from './plugin'
 export type { Muz, MuzPluginOptions } from './plugin'
 
+export { addToDate, endOfDate, formatDate, formatDateRange, startOfDate, todayDate } from './utils/date'
+export type { DateRange, DateUnit } from './utils/date'
 export type { TextMask } from './utils/mask'
 // Authoring helpers (for building your own components on the same system)
 export { RADIUS_CLASS } from './utils/radius'

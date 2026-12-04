@@ -1,0 +1,107 @@
+import type { AccentFamily } from '../../color/roles'
+import type { DateRange, DateUnit } from '../../utils/date'
+import type { Radius } from '../../utils/radius'
+import type { SurfaceProps } from '../../utils/surface'
+import type { ClassValue } from '../../utils/tv'
+
+/** A date, some, or a first and last one. */
+export type CalendarValue = string | string[] | DateRange | null
+export type CalendarSelection = 'single' | 'multiple' | 'range'
+export type CalendarSize = 'sm' | 'md' | 'lg'
+
+export interface CalendarShortcut<T extends CalendarValue = CalendarValue> {
+  label: string
+  /** What it selects. A function is called when it is pressed, so `today` is right then. */
+  value: T | (() => T)
+}
+
+/** What the `day` slot receives. */
+export interface CalendarDay {
+  /** `2026-12-05` */
+  date: string
+  /** The number, in the digits of the language. */
+  label: string
+  selected: boolean
+  today: boolean
+  disabled: boolean
+}
+
+/** Named parts that accept extra classes through the `ui` prop. */
+export interface CalendarSlots {
+  root?: string
+  shortcuts?: string
+  shortcut?: string
+  months?: string
+  month?: string
+  header?: string
+  /** Month and year, which open the lists of them. */
+  title?: string
+  /** Buttons for the month before and after. */
+  nav?: string
+  weekday?: string
+  weekNumber?: string
+  /** Around a day. It has the line of a range. */
+  cell?: string
+  day?: string
+  footer?: string
+}
+
+/** What a calendar and the fields with one have in common. */
+export interface CalendarOptions {
+  /** What is chosen: a day `2026-12-05`, a month `2026-12` or a year `2026`. @default 'day' */
+  unit?: DateUnit
+  /** The first date that can be chosen. */
+  min?: string
+  /** The last date that can be chosen. */
+  max?: string
+  /** Dates that cannot be chosen: a list, or a function that says so. */
+  disabledDates?: string[] | ((date: string) => boolean)
+  /** Months beside each other. @default 1 */
+  months?: number
+  /** First day of the week: 0 is Sunday, 1 Monday. The language decides when not set. */
+  firstDay?: 0 | 1 | 2 | 3 | 4 | 5 | 6
+  /** Names of the days: `short` is Mon, `narrow` M. @default 'short' */
+  weekdays?: 'short' | 'narrow'
+  /** Shows the number of each week, as ISO 8601 counts. */
+  weekNumbers?: boolean
+  /** Shows days of the months before and after in the empty places. */
+  outsideDays?: boolean
+  /** For a range: fewest days. */
+  minDays?: number
+  /** For a range: most days. */
+  maxDays?: number
+  /** For a range: it can go over dates that cannot be chosen. */
+  gaps?: boolean
+  /** Buttons that choose something with one press, such as the last 7 days. */
+  shortcuts?: CalendarShortcut<any>[]
+  /** Today, which is marked. The visitor's when not set, and only once the page runs. */
+  today?: string
+  /** Language tag. Inherits from the provider. */
+  locale?: string
+  /** Accessible name of the button that goes back. @default 'Previous' */
+  previousLabel?: string
+  /** Accessible name of the button that goes on. @default 'Next' */
+  nextLabel?: string
+}
+
+export interface CalendarProps extends CalendarOptions, SurfaceProps {
+  /** One date, a list of them, or a first and last one. @default 'single' */
+  selection?: CalendarSelection
+  /** @default 'primary' */
+  color?: AccentFamily
+  /** @default 'md' */
+  size?: CalendarSize
+  /** It looks the same and nothing can be chosen. */
+  readonly?: boolean
+  disabled?: boolean
+  /** Name in a submitted form. More than one date has more than one value. */
+  name?: string
+  /** Corner size of the days, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode. */
+  radius?: Radius
+  /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
+  disableAnimation?: boolean
+  /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */
+  class?: ClassValue
+  /** Extra classes per part. */
+  ui?: CalendarSlots
+}
