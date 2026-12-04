@@ -8,6 +8,8 @@ export default defineConfig({
   test: {
     environment: 'happy-dom',
     include: ['test/**/*.test.ts'],
+    // It keeps a compiled component when only the file with its prop types has changed.
+    fsModuleCache: false,
     // Its published ESM has extensionless imports that Node cannot resolve.
     server: {
       deps: {
