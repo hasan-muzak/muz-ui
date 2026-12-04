@@ -36,6 +36,9 @@ export const fieldNormal = tv({
     suffix: 'relative mt-(--mz-field-top,0px) -ms-1.5 shrink-0 text-on-surface-variant opacity-[calc(1-var(--mz-rest,0))] group-has-[[data-mz-input]:focus]/box:transition-opacity group-has-[[data-mz-input]:focus]/box:motion-150 group-has-[[data-mz-input]:focus]/box:delay-[calc(75ms*var(--mz-motion-scale))] group-data-disabled/field:text-on-surface/38',
     trailing: 'relative flex h-(--mz-field-row) shrink-0 items-center gap-1.5 text-on-surface-variant group-data-disabled/field:text-on-surface/38',
     button: 'relative -mx-1 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm hover:bg-on-surface/8 focus-ring select-none [--mz-focus-ring-offset:0px] hover:text-on-surface',
+    // As tall as the box with one line, and at its edge.
+    steps: 'relative my-[calc((var(--mz-field-row)-var(--mz-field-h))/2)] flex h-(--mz-field-h) shrink-0 gap-px p-1 text-on-surface-variant [--mz-icon-size:1rem]',
+    step: 'relative flex min-h-0 grow cursor-pointer touch-manipulation items-center justify-center overflow-hidden rounded-sm select-none [-webkit-touch-callout:none] hover:bg-on-surface/8 hover:text-on-surface active:bg-on-surface/12 disabled:pointer-events-none disabled:text-on-surface/38',
     support: 'flex items-start gap-3 pt-1 text-xs/4',
     description: ['min-w-0 grow text-on-surface-variant group-data-disabled/field:text-on-surface/38', ...RICH_TEXT, '[&_a]:text-tone'],
     error: 'flex min-w-0 grow animate-fade-in items-start gap-1 text-tone [--mz-icon-size:1rem]',
@@ -110,6 +113,11 @@ export const fieldNormal = tv({
     },
     icon: {
       true: { container: '[--mz-field-lead:calc(var(--mz-icon-size)+0.5rem)]' },
+    },
+    controls: {
+      stacked: { steps: '-me-(--mz-field-x) w-7 flex-col' },
+      split: { steps: 'w-(--mz-field-h) not-last:-ms-(--mz-field-x) last:-me-(--mz-field-x)', input: 'text-center' },
+      none: {},
     },
     multiline: {
       true: {},

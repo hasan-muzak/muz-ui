@@ -9,6 +9,8 @@ export interface ProviderProps {
   ripple?: RippleMode
   /** Turn animations off for everything inside, or back on with `false`. */
   disableAnimation?: boolean
+  /** Language tag for numbers inside, such as `tr` or `en-GB`. */
+  locale?: string
   icons?: Partial<IconConfig>
   /** Default props for components inside, merged over the parent's. */
   defaults?: ComponentDefaults

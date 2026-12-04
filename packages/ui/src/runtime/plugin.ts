@@ -96,6 +96,7 @@ export function createMuz(options: MuzPluginOptions = {}): Muz {
       shape: computed(() => config.shape ?? 'rounded'),
       ripple: computed(() => config.ripple ?? DEFAULT_RIPPLE[theme.value]),
       disableAnimation: computed(() => config.disableAnimation ?? false),
+      locale: computed(() => config.locale ?? 'en'),
       icons: computed<IconConfig>(() => ({
         ...DEFAULT_ICONS,
         ...config.icons,

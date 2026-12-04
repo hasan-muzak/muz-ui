@@ -47,6 +47,7 @@ const context: MuzContext = {
   // A subtree that switches theme gets that theme's ripple unless told otherwise.
   ripple: computed(() => props.ripple ?? (props.theme ? DEFAULT_RIPPLE[props.theme] : parent.ripple.value)),
   disableAnimation: animationDisabled,
+  locale: computed(() => props.locale ?? parent.locale.value),
   icons: computed(() => ({
     ...parent.icons.value,
     ...props.icons,

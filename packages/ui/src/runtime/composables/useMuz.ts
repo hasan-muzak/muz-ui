@@ -9,6 +9,7 @@ function fallbackContext(): MuzContext {
     shape: ref('rounded'),
     ripple: ref(DEFAULT_RIPPLE.material),
     disableAnimation: ref(false),
+    locale: ref('en'),
     icons: ref({ ...DEFAULT_ICONS }),
     defaults: ref({}),
     portal: ref({ layers: [], defaults: {} }),

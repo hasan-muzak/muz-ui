@@ -32,6 +32,13 @@
       </p>
     </DocsSection>
 
+    <DocsSection title="Language">
+      <p>
+        <code>locale</code> decides how the <NuxtLink to="/components/number-field">number field</NuxtLink> writes numbers. It is <code>en</code> when not set, and never taken from the browser, because the server does not know that.
+      </p>
+      <DocsDemo name="number-field/Locales" />
+    </DocsSection>
+
     <DocsSection title="Tokens">
       <p>
         <code>tokens</code> sets design tokens directly, by their name without the <code>--mz-</code> prefix.

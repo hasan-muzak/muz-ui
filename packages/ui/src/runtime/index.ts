@@ -82,6 +82,8 @@ export { default as MListGroup } from './components/list/ListGroup.vue'
 export { default as MListItem } from './components/list/ListItem.vue'
 export type { MenuCloseEvent, MenuCloseReason, MenuProps, MenuSlots } from './components/menu/menu'
 export { default as MMenu } from './components/menu/Menu.vue'
+export type { NumberFieldControls, NumberFieldProps, NumberFieldSlots } from './components/number-field/number-field'
+export { default as MNumberField } from './components/number-field/NumberField.vue'
 export type {
   PopoverAlign,
   PopoverAnchor,

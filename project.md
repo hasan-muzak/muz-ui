@@ -570,8 +570,26 @@ Select and the others will use too. `internal/useTextControl.ts` is the model.
   keeps no copy of what is typed, and compares with the text before the change,
   so digits of the pattern (`+90`) are not mistaken for the visitor's. The model
   is the text as shown, or only what was filled in with `unmasked`.
-- Numbers, dates and codes will be components of their own. Their models are
-  not strings.
+- Dates and codes will be components of their own, as numbers are. Their models
+  are not strings.
+- `MNumberField` has `number | null` as its model. It is a text input with
+  `role="spinbutton"`, not `type="number"`, which has no separators, loses what it
+  cannot read and changes with the mouse wheel.
+- It is not built on Reka's NumberField: that one knows the number only when the
+  field is left, and does not have what `useTextControl` does (text typed before
+  hydration, form reset, browser validation). The number's text is a masker
+  (`utils/number.ts`), so both fields share one control.
+- A point and a comma both start the decimals while typing, because a phone has
+  only one of them. Typing `1,234` in full in English still gives 1234, unless three
+  decimals are allowed. Pasted text may have either notation.
+- Currency, unit and percent sign are beside the number and not in its text. The
+  cursor cannot get between them, and they follow the plural (`1 day`, `2 days`).
+- `min` and `max` apply when the field is left, since 5 is on the way to 50. Only a
+  number that was typed is corrected; one from the model stays as it is.
+- With `name`, a hidden input carries the plain number. Until the page is
+  hydrated it has the number from the server, so this field needs a script.
+- `locale` is a setting of the app and provider, `en` when not set. It is never
+  read from the browser: the server would not know it and the markup would differ.
 
 - Regle owns validation state. `useRegle` and its helpers are auto-imported in
   both Nuxt and Vite; individual rules are imported from `@regle/rules`.
@@ -765,7 +783,7 @@ The CSS file is the same three imports as above.
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
 | **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider and List (**done**), IconButton, FAB, Progress (linear, circular), Card, Avatar | Next |
-| **2. Forms** | TextField and Textarea (**done**), Field, NumberField, Select, Slider, Form with Regle, Combobox, a field for tags (Reka's TagsInput with `MTag`), DatePicker, file drop (VueUse `useDropZone`) | |
+| **2. Forms** | TextField, Textarea and NumberField (**done**), Field, Select, Slider, Form with Regle, Combobox, a field for tags (Reka's TagsInput with `MTag`), DatePicker, file drop (VueUse `useDropZone`) | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Skeleton, Empty state, sortable lists (VueUse `useSortable`) | |

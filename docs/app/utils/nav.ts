@@ -80,6 +80,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'menu_open',
   },
   {
+    title: 'Number field',
+    to: '/components/number-field',
+    description: 'Amounts, prices and percentages, in the notation of the language.',
+    icon: '123',
+  },
+  {
     title: 'Popover',
     to: '/components/popover',
     description: 'A small panel next to its button.',

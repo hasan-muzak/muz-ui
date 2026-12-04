@@ -14,6 +14,8 @@ export interface TextControl {
   /** The browser's own complaint, in the visitor's language. */
   nativeError: Ref<string | undefined>
   clear: () => void
+  /** Show the model as it is, also while someone is typing. */
+  refresh: () => void
 }
 
 /**
@@ -27,7 +29,13 @@ export interface TextControl {
 export function useTextControl(
   model: Ref<string | null | undefined>,
   modifiers: { trim?: true, lazy?: true },
-  mask?: { masker: () => Masker | undefined, /** The model has only what was filled in. */ raw: () => boolean },
+  mask?: {
+    masker: () => Masker | undefined
+    /** The model has only what was filled in. */
+    raw: () => boolean
+    /** Corrects what was filled in when the field is left. Only with `lazy`; otherwise the model already has it. */
+    correct?: (raw: string) => string
+  },
 ): TextControl {
   const input = shallowRef<TextElement>()
   const value = computed(() => {
@@ -46,14 +54,18 @@ export function useTextControl(
   /** What is in the element, as far as we know. A mask compares with it. */
   let shown = ''
 
-  function sync(): void {
+  function sync(force = false): void {
     const el = input.value
     if (!el || composing)
+      return
+    const hasFocus = document.activeElement === el
+    const masker = mask?.masker()
+    // `1.50` on the way to `1.505` is the same as the model's 1.5.
+    if (!force && hasFocus && masker && mask!.raw() && masker.read(el.value).raw === masker.readRaw(String(model.value ?? '')).raw)
       return
     shown = value.value
     if (el.value === value.value)
       return
-    const hasFocus = document.activeElement === el
     // The space someone just typed may be the one before the next word.
     if (modifiers.trim && hasFocus && el.value.trim() === value.value)
       return
@@ -82,15 +94,20 @@ export function useTextControl(
       el.setSelectionRange(caret, caret)
   }
   /** Take the text from the element into the model. */
-  function take(): void {
+  function take(isLeaving = false): void {
     const masker = mask?.masker()
     const text = input.value!.value
-    model.value = masker && mask!.raw()
+    const raw = masker && mask!.raw()
       ? masker.read(text).raw
+      : undefined
+    model.value = raw !== undefined
+      ? isLeaving && mask!.correct
+        ? mask!.correct(raw)
+        : raw
       : modifiers.trim
         ? text.trim()
         : text
-    nextTick(sync)
+    nextTick(() => sync())
   }
 
   onMounted(() => {
@@ -113,7 +130,7 @@ export function useTextControl(
   onFormReset(() => input.value, () => {
     model.value = initial
     nativeError.value = undefined
-    nextTick(sync)
+    nextTick(() => sync(true))
   })
 
   function onInput(event?: Event): void {
@@ -137,6 +154,7 @@ export function useTextControl(
       recheck()
       input.value!.focus()
     },
+    refresh: () => nextTick(() => sync(true)),
     bind: {
       // Only in the server's markup. Vue writes `value` while hydrating, which would undo what was typed before.
       ...(typeof window === 'undefined'
@@ -145,9 +163,14 @@ export function useTextControl(
       onInput,
       onChange() {
         if (modifiers.lazy)
-          take()
+          take(true)
         if (modifiers.trim)
           input.value!.value = input.value!.value.trim()
+      },
+      // Browsers do not always send `change` for a text that a script has touched, as a mask does.
+      onBlur() {
+        if (modifiers.lazy && mask?.masker())
+          take(true)
       },
       onCompositionstart() {
         composing = true

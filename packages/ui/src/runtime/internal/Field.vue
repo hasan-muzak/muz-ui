@@ -20,7 +20,7 @@ import Spinner from './Spinner.vue'
  * The label floats with CSS: the control is `:placeholder-shown` or it is not. So it
  * is right before any script runs, and when the browser fills the field in.
  */
-const { settings, id, describedBy, error, prefix, suffix, multiline, counter, still, motionAttr } = defineProps<{
+const { settings, id, describedBy, error, prefix, suffix, multiline, controls, counter, still, motionAttr } = defineProps<{
   /** The component's props, with the provider's defaults. */
   settings: FieldProps
   id: string
@@ -31,6 +31,8 @@ const { settings, id, describedBy, error, prefix, suffix, multiline, counter, st
   suffix?: string
   /** The text can have more than one line. */
   multiline?: boolean
+  /** Buttons that change a number. */
+  controls?: 'stacked' | 'split' | 'none'
   /** Text of the counter. */
   counter?: string
   /** Animations are off. */
@@ -50,6 +52,9 @@ const slots = defineSlots<{
   /** The component's own buttons. */
   buttons?: (props: { button: string }) => unknown
   trailing?: () => unknown
+  /** At the edges of the box. */
+  start?: (props: { steps: string, step: string }) => unknown
+  end?: (props: { steps: string, step: string }) => unknown
   description?: () => unknown
 }>()
 
@@ -72,11 +77,19 @@ const ui = computed(() => recipe.value({
   size: settings.size,
   placement: hasLabel.value ? placement.value : undefined,
   // What is in front can be of any width, and the label would have to come from the edge of the box.
-  rests: isFloating.value && !(hasNotch.value && slots.leading),
+  rests: isFloating.value && !(hasNotch.value && slots.leading) && controls !== 'split',
   icon: !!settings.icon,
   multiline,
+  controls,
   pill: settings.radius === 'full',
 }))
+const stepClasses = computed(() => {
+  const own = settings.ui as { steps?: string, step?: string } | undefined
+  return {
+    steps: ui.value.steps({ class: own?.steps }),
+    step: ui.value.step({ class: own?.step }),
+  }
+})
 const radius = computed(() => {
   if (!settings.radius || variant.value === 'underlined')
     return undefined
@@ -141,6 +154,7 @@ function onMousedown(event: MouseEvent): void {
           </legend>
         </component>
 
+        <slot name="start" v-bind="stepClasses" />
         <div v-if="$slots.leading || settings.icon" :class="ui.leading({ class: settings.ui?.leading })">
           <MProvider v-if="$slots.leading" local :defaults="nested">
             <slot name="leading" />
@@ -163,6 +177,7 @@ function onMousedown(event: MouseEvent): void {
           </MProvider>
           <MIcon v-else-if="settings.trailingIcon" :name="settings.trailingIcon" />
         </div>
+        <slot name="end" v-bind="stepClasses" />
       </div>
 
       <div v-if="error || hasDescription || counter" :class="ui.support({ class: settings.ui?.support })">

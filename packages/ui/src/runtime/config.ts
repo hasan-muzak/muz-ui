@@ -13,6 +13,7 @@ import type { DrawerProps } from './components/drawer/drawer'
 import type { IconProps } from './components/icon/icon'
 import type { ListGroupProps, ListItemProps, ListProps } from './components/list/list'
 import type { MenuProps } from './components/menu/menu'
+import type { NumberFieldProps } from './components/number-field/number-field'
 import type { PopoverProps } from './components/popover/popover'
 import type { RadioGroupProps, RadioProps } from './components/radio/radio'
 import type { RippleProps } from './components/ripple/ripple'
@@ -74,6 +75,7 @@ export interface ComponentDefaults {
   MListGroup?: Partial<ListGroupProps>
   MListItem?: Partial<ListItemProps>
   MMenu?: Partial<MenuProps>
+  MNumberField?: Partial<NumberFieldProps>
   MPopover?: Partial<PopoverProps>
   MRadio?: Partial<RadioProps>
   MRadioGroup?: Partial<RadioGroupProps>
@@ -126,6 +128,11 @@ export interface MuzConfig {
    * @default false
    */
   disableAnimation?: boolean
+  /**
+   * Language tag for numbers, such as `tr` or `en-GB`. Not taken from the visitor's
+   * browser, which the server does not know. @default 'en'
+   */
+  locale?: string
   icons?: Partial<IconConfig>
   defaults?: ComponentDefaults
   tokens?: TokenOverrides
@@ -168,6 +175,7 @@ export interface MuzContext {
   shape: Readonly<Ref<ShapeName>>
   ripple: Readonly<Ref<RippleMode>>
   disableAnimation: Readonly<Ref<boolean>>
+  locale: Readonly<Ref<string>>
   icons: Readonly<Ref<IconConfig>>
   defaults: Readonly<Ref<ComponentDefaults>>
   /** For overlays, which render at the end of `<body>`. Leaves out `local` providers. */

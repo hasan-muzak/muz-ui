@@ -22,6 +22,7 @@ export const COMPONENTS = [
   'ListGroup',
   'ListItem',
   'Menu',
+  'NumberField',
   'Popover',
   'Provider',
   'Radio',
