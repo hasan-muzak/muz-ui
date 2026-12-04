@@ -19,6 +19,7 @@ import type { IconProps } from './components/icon/icon'
 import type { ListGroupProps, ListItemProps, ListProps } from './components/list/list'
 import type { MenuProps } from './components/menu/menu'
 import type { NumberFieldProps } from './components/number-field/number-field'
+import type { OtpFieldProps } from './components/otp-field/otp-field'
 import type { PopoverProps } from './components/popover/popover'
 import type { ProgressBarProps } from './components/progress-bar/progress-bar'
 import type { ProgressCircleProps } from './components/progress-circle/progress-circle'
@@ -95,6 +96,7 @@ export interface ComponentDefaults {
   MHighlight?: Partial<HighlightProps>
   MSelect?: Partial<SelectProps>
   MNumberField?: Partial<NumberFieldProps>
+  MOtpField?: Partial<OtpFieldProps>
   MPopover?: Partial<PopoverProps>
   MProgressBar?: Partial<ProgressBarProps>
   MProgressCircle?: Partial<ProgressCircleProps>

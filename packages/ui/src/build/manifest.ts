@@ -31,6 +31,7 @@ export const COMPONENTS = [
   'ListItem',
   'Menu',
   'NumberField',
+  'OtpField',
   'Popover',
   'Provider',
   'ProgressBar',

@@ -20,6 +20,16 @@ const SYSTEMS = [
   '０１２３４５６７８９',
 ]
 
+/** `٣` → `3`, for the usual systems. Other characters stay as they are. */
+export function toLatinDigits(text: string): string {
+  return [...text].map((char) => {
+    const system = SYSTEMS.find(digits => digits.includes(char))
+    return system
+      ? String(system.indexOf(char))
+      : char
+  }).join('')
+}
+
 /** Digits after the point of a number as JavaScript writes it. */
 export function decimalsOf(value: number): number {
   const [digits = '', exponent = '0'] = String(value).split('e')
@@ -104,12 +114,9 @@ export function createNumberText(options: NumberTextOptions): Masker {
   function latin(text: string): string {
     return [...text].map((char) => {
       const own = numerals.indexOf(char)
-      if (own >= 0)
-        return String(own)
-      const system = SYSTEMS.find(digits => digits.includes(char))
-      return system
-        ? String(system.indexOf(char))
-        : char
+      return own >= 0
+        ? String(own)
+        : toLatinDigits(char)
     }).join('')
   }
   const local = (digits: string): string => digits.replace(/\d/g, digit => numerals[Number(digit)]!)

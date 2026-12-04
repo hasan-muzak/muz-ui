@@ -122,6 +122,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: '123',
   },
   {
+    title: 'OTP field',
+    to: '/components/otp-field',
+    description: 'The code from a message or an app.',
+    icon: 'pin',
+  },
+  {
     title: 'Popover',
     to: '/components/popover',
     description: 'A small panel next to its button.',

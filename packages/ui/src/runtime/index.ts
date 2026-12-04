@@ -97,6 +97,8 @@ export type { MenuCloseEvent, MenuCloseReason, MenuProps, MenuSlots } from './co
 export { default as MMenu } from './components/menu/Menu.vue'
 export type { NumberFieldControls, NumberFieldProps, NumberFieldSlots } from './components/number-field/number-field'
 export { default as MNumberField } from './components/number-field/NumberField.vue'
+export type { OtpCharacters, OtpFieldProps, OtpFieldSize, OtpFieldSlots, OtpFieldVariant } from './components/otp-field/otp-field'
+export { default as MOtpField } from './components/otp-field/OtpField.vue'
 export type {
   PopoverAlign,
   PopoverAnchor,

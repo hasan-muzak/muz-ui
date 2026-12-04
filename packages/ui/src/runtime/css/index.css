@@ -540,6 +540,20 @@
 @utility animate-progress-short {
   animation: mz-progress-short 2.1s cubic-bezier(0.165, 0.84, 0.44, 1) 1.15s infinite backwards;
 }
+@keyframes mz-caret {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Stands still without animations, as it would look right either way. */
+@utility animate-caret {
+  animation: mz-caret calc(1.1s * var(--mz-motion-scale)) linear infinite;
+}
 @utility animate-skeleton-pulse {
   animation: mz-skeleton-pulse 2s ease-in-out infinite;
 }

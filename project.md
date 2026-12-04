@@ -48,7 +48,7 @@ and why. Rows marked **changed** are where the original idea was adjusted.
 | Icons | Material Symbols **variable font** with ligatures, via `<MIcon>`. Fill, weight and grade are supported and animatable. | SVG icon sets only ship fixed weights and no grade, so they cannot meet the requirement. |
 | Icon font size (**problem fixed**) | Full symbol fonts are 3.5–5.4 MB each (measured). `icons.names` subsets the font to the listed icons at build time. | Without subsetting the icon font would be the heaviest asset in every app. Automatic detection of used names is on the roadmap. |
 | Fonts | Google Sans Flex and JetBrains Mono, self-hosted automatically: `@nuxt/fonts` in Nuxt, `fontless` in Vite (same engine). | No requests to Google at runtime, fallback metrics to avoid layout shift. |
-| Base size | Root is 16px. Buttons and inputs default to `text-xs` (12px) at 32px height. | As requested. This is denser than Material's 14px / 40px default; `size="lg"` gives the Material size. |
+| Base size | Root is 16px. Lengths are in `rem`, so an app or a reader can make everything larger at once. Buttons and inputs default to `text-xs` (12px) at 32px height. | As requested. This is denser than Material's 14px / 40px default; `size="lg"` gives the Material size. |
 | Shape | `shape: 'rounded' \| 'sharp'`. `sharp` sets every shape token to 0. | One attribute, no component changes. Works for both themes. |
 | Ripple | `ripple: 'wave' \| 'sweep' \| 'none'`. `wave` is the Material ripple; `sweep` is the low-opacity bar from the leading edge. | `sweep` and all hover feedback are pure CSS. Only the `wave` press needs script, because it starts at the pointer. |
 | Provider (**your Ant Design question**) | Both. App-wide settings go in `nuxt.config` / `createMuz()`. `<MProvider>` overrides a subtree, including raw tokens like Ant's `theme.token`. | App-wide settings are known at build time, so they compile to CSS with no runtime cost and no SSR flash. A provider is still needed for local overrides (a dark sidebar, a branded section). See [5.5](#55-configuration-and-provider). |
@@ -563,6 +563,10 @@ hydration. How it fits together:
   choice that was changed last.
 - `internal/Spinner.vue` is the busy mark of every control, buttons included. A
   glyph from the icon font wobbles when it turns.
+- `MOtpField` is one native input over the boxes, not one per character. So paste,
+  Backspace and the code a phone offers from a message are the browser's. Its
+  selection is what says which box is meant: a character in it is always selected, so
+  typing replaces it. A `useTextControl` masker leaves out what is not in the code.
 - **Chips** that can be selected use the same `useChoice` and `useChoiceGroup`,
   with markup of their own: the input lies in the chip's `<label>`, below the
   remove button. With `v-model` or a `value` in an `MChipGroup` a chip is an input,
