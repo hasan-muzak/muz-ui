@@ -8,7 +8,7 @@ export type SliderVariant = 'line' | 'bar'
 export type SliderSize = 'xs' | 'sm' | 'md' | 'lg'
 export type SliderOrientation = 'horizontal' | 'vertical'
 export type SliderValueLabel = 'auto' | 'always' | 'never'
-export type SliderValuePlacement = 'top' | 'bottom' | 'left' | 'right'
+export type SliderValuePlacement = 'top' | 'bottom'
 
 export interface SliderMark {
   value: number
@@ -55,7 +55,7 @@ export interface SliderProps {
   orientation?: SliderOrientation
   /** The value above the thumb: while it is used, always or never. @default 'auto' */
   valueLabel?: SliderValueLabel
-  /** Side of the thumb the value is on: `top` or `bottom`, and `left` or `right` of a vertical one. `top` and `left` when not set. */
+  /** Whether the value is above or below the thumb. At a vertical one it is always beside it. @default 'top' */
   valuePlacement?: SliderValuePlacement
   /** Options of `Intl.NumberFormat`, or a function, for the value wherever it is shown or read. */
   format?: Intl.NumberFormatOptions | ((value: number) => string)

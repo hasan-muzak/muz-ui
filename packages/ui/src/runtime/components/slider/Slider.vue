@@ -26,6 +26,7 @@ const _props = withDefaults(defineProps<SliderProps>(), {
   variant: 'line',
   orientation: 'horizontal',
   valueLabel: 'auto',
+  valuePlacement: 'top',
   color: 'primary',
   size: 'md',
   startLabel: 'From',
@@ -309,14 +310,6 @@ onFormReset(() => inputs.value?.[0], () => {
 
 /* ── What it looks like ── */
 
-/** Beside the line it would cover it. */
-const placement = computed(() => isVertical.value
-  ? props.valuePlacement === 'right'
-    ? 'right'
-    : 'left'
-  : props.valuePlacement === 'bottom'
-    ? 'bottom'
-    : 'top')
 const measures = computed(() => ({
   '--mz-track': toLength(props.trackSize),
   '--mz-thumb-size': toLength(props.thumbSize),
@@ -327,7 +320,9 @@ const ui = computed(() => recipe.value({
   variant: props.variant,
   orientation: props.orientation,
   size: props.size,
-  placement: placement.value,
+  placement: isVertical.value
+    ? 'side'
+    : props.valuePlacement,
   dragging: dragged.value !== undefined,
 }))
 const radius = computed(() => props.radius && RADIUS_CLASS[props.radius])

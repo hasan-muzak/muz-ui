@@ -74,8 +74,7 @@ export const sliderNormal = tv({
     placement: {
       top: { bubble: 'bottom-full mb-1.5 origin-bottom' },
       bottom: { bubble: 'top-full mt-1.5 origin-top' },
-      left: { bubble: 'right-full mr-1.5 origin-right' },
-      right: { bubble: 'left-full ml-1.5 origin-left' },
+      side: { bubble: 'end-full me-1.5 origin-right rtl:origin-left' },
     },
     /** `--mz-thumb` is the room of the thumb along the line, `--mz-thumb-size` across it. */
     size: {

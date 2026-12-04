@@ -49,7 +49,7 @@
 
     <DocsSection title="Value at the thumb">
       <p>
-        It is there while someone uses the slider, or with <code>valueLabel</code> always or never. <code>valuePlacement</code> is the side.
+        It is there while someone uses the slider, or with <code>valueLabel</code> always or never. <code>valuePlacement</code> puts it above or below.
       </p>
       <DocsDemo name="slider/ValueLabel" />
     </DocsSection>
