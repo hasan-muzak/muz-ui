@@ -237,7 +237,7 @@ describe('mIcon', () => {
       ...withMuz(),
     })
     const style = wrapper.attributes('style')!
-    expect(style).toContain('font-size: 32px')
+    expect(style).toContain('font-size: 2rem')
     expect(style).toContain('--mz-icon-fill: 1')
     expect(style).toContain('--mz-icon-weight: 600')
     expect(style).toContain('--mz-icon-grade: -25')

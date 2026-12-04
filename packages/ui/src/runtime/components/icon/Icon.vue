@@ -5,6 +5,7 @@ import { computed } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useMuzContext } from '../../composables/useMuz'
+import { toLength } from '../../utils/length'
 
 // `fill: undefined` stops Vue from casting an absent boolean prop to `false`,
 // so "not set" can inherit from the provider.
@@ -18,9 +19,7 @@ const { motionAttr } = useMotionSetting(props)
 const style = computed(() => {
   const vars: CssVars & { fontSize?: string } = {}
   if (props.size !== undefined) {
-    vars.fontSize = typeof props.size === 'number'
-      ? `${props.size}px`
-      : props.size
+    vars.fontSize = toLength(props.size)
   }
   if (props.fill !== undefined)
     vars['--mz-icon-fill'] = String(Number(props.fill))

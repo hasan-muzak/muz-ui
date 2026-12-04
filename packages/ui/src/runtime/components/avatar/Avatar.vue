@@ -6,6 +6,7 @@ import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useMuzContext } from '../../composables/useMuz'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { useLink } from '../../internal/useLink'
+import { toLength } from '../../utils/length'
 import { colorOf, initialsOf } from '../../utils/person'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { TONE_CLASS } from '../../utils/tone'
@@ -75,16 +76,11 @@ const tone = computed(() => {
     : TONE_CLASS[color || 'neutral']
 })
 
-function px(value: number | string | undefined): string | undefined {
-  return typeof value === 'number'
-    ? `${value}px`
-    : value
-}
 const style = computed(() => ({
   '--mz-avatar': typeof props.size === 'number'
-    ? px(props.size)
+    ? toLength(props.size)
     : undefined,
-  '--mz-avatar-font': px(props.fontSize),
+  '--mz-avatar-font': toLength(props.fontSize),
 }))
 
 const ui = computed(() => recipe.value({

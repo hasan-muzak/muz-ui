@@ -7,7 +7,7 @@ export const progressBarMaterial = tv({
     header: 'flex min-w-0 items-baseline justify-between gap-3',
     label: 'min-w-0 truncate font-medium text-on-surface',
     value: 'ms-auto shrink-0 text-on-surface-variant tabular-nums',
-    track: 'relative w-full shrink-0 overflow-hidden rounded-pill [--mz-progress-gap:4px] forced-colors:outline',
+    track: 'relative w-full shrink-0 overflow-hidden rounded-pill [--mz-progress-gap:0.25rem] forced-colors:outline',
     /** Moves both parts at once, with a transform only. */
     mover: 'absolute inset-0 rounded-[inherit] translate-x-[calc((var(--mz-progress)-1)*100%)] transition-[translate] motion-300 ease-standard rtl:translate-x-[calc((1-var(--mz-progress))*100%)]',
     bar: 'absolute inset-0 rounded-[inherit] bg-tone forced-colors:bg-[Highlight]',

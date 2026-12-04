@@ -25,9 +25,9 @@ export interface AvatarLookProps {
   variant?: AvatarVariant
   /** Accent family, or `neutral` for grey. `auto` gives every name a colour of its own, `inherit` takes that of the text around it. @default 'neutral' */
   color?: AvatarColor
-  /** `xs` 20px, `sm` 24px, `md` 32px, `lg` 40px, `xl` 56px, or a number of pixels. @default 'md' */
+  /** `xs` 20px, `sm` 24px, `md` 32px, `lg` 40px, `xl` 56px, or a number (`72` is `4.5rem`). @default 'md' */
   size?: AvatarSize | number
-  /** Size of the letters and the icon: a number of pixels, or a CSS length such as `0.75rem`. Follows `size` when not set. */
+  /** Size of the letters and the icon: a number (`12` is `0.75rem`) or any CSS length. Follows `size` when not set. */
   fontSize?: number | string
   /** Corner size, from the theme's shape scale. A circle when not set, also in `sharp` mode. */
   radius?: Radius

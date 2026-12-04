@@ -3,7 +3,7 @@ import type { ClassValue } from '../../utils/tv'
 
 export type ProgressCircleSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
-/** Width in pixels. Also needed to draw it, so it is not a class. */
+/** Width, where 16 is `1rem`. Also needed to draw it, so it is not a class. */
 export const CIRCLE_SIZE: Record<ProgressCircleSize, number> = {
   xs: 16,
   sm: 24,
@@ -33,9 +33,9 @@ export interface ProgressCircleProps {
   valueText?: string
   /** @default 'primary' */
   color?: LabelColor
-  /** `xs` 16px, `sm` 24px, `md` 40px, `lg` 56px, `xl` 80px, or a number of pixels. @default 'md' */
+  /** `xs` 16px, `sm` 24px, `md` 40px, `lg` 56px, `xl` 80px, or a number (`64` is `4rem`). @default 'md' */
   size?: ProgressCircleSize | number
-  /** Thickness of the line in pixels. A twelfth of the size when not set, and at least 2. */
+  /** Thickness of the line, in the unit of `size`. A twelfth of the size when not set, and at least 2. */
   thickness?: number
   /** Leave out the pale circle behind it. */
   hideTrack?: boolean

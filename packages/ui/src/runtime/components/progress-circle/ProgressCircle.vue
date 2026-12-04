@@ -5,6 +5,7 @@ import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { useProgress } from '../../internal/useProgress'
+import { toLength } from '../../utils/length'
 import { TONE_CLASS } from '../../utils/tone'
 import MIcon from '../icon/Icon.vue'
 import { CIRCLE_SIZE } from './progress-circle'
@@ -48,7 +49,7 @@ const SPINNER = 59.69
     v-bind="{ ...aria, ...attrs }"
     :class="ui.root({ class: [TONE_CLASS[props.color ?? 'primary'], props.ui?.root, props.class] })"
     :style="[
-      { '--mz-circle': `${size}px`, '--mz-w': thickness, '--mz-c': 2 * Math.PI * radius, '--mz-progress': isStill ? 0 : fraction },
+      { '--mz-circle': toLength(size), '--mz-w': thickness, '--mz-c': 2 * Math.PI * radius, '--mz-progress': isStill ? 0 : fraction },
       attrs.style as string,
     ]"
     :data-mz-motion="motionAttr"
@@ -68,6 +69,6 @@ const SPINNER = 59.69
     <span v-if="$slots.default || (props.showValue && text)" :class="ui.content({ class: props.ui?.content })">
       <slot :text="text" :fraction="fraction">{{ text }}</slot>
     </span>
-    <MIcon v-else-if="isStill" name="hourglass_top" :size="`${size / 2}px`" class="relative text-tone" />
+    <MIcon v-else-if="isStill" name="hourglass_top" :size="size / 2" class="relative text-tone" />
   </span>
 </template>

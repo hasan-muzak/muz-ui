@@ -36,6 +36,9 @@ pnpm is not installed globally on this machine; prefix with `npx -y pnpm@12.26.0
   `disableAnimation` prop with `useMotionSetting`.
 - Overlays render through `internal/Portal.vue`, never a bare `<Teleport>`. A
   component that wraps its own parts in `MProvider` marks it `local`.
+- Lengths are in `rem`, also in arbitrary values (`text-[0.6875rem]`), so everything
+  grows with the root size. `px` is for lines, focus rings, shadows and positions that
+  a script has measured. A `size` prop that takes a number goes through `toLength`.
 - Components declare `class` as a prop and merge it through the recipe.
 - Class names must appear as complete strings in `.vue`, `*.material.ts`,
   `*.normal.ts` or `utils/`. Tailwind only scans those.
