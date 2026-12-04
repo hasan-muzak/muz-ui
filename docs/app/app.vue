@@ -1,32 +1,32 @@
+<script setup lang="ts">
+const isMenuOpen = ref(false)
+const route = useRoute()
+watch(() => route.path, () => {
+  isMenuOpen.value = false
+})
+</script>
+
 <template>
   <div class="min-h-dvh bg-surface text-on-surface">
-    <header class="sticky top-0 z-10 border-b border-outline-variant bg-surface/90 backdrop-blur">
-      <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-6 py-2">
-        <NuxtLink to="/" class="rounded-xs font-mono text-sm font-semibold outline-primary focus-visible:outline-2">
-          @muz/ui
-        </NuxtLink>
-        <nav aria-label="Components" class="flex flex-wrap items-center gap-1 text-xs">
-          <NuxtLink
-            v-for="page in COMPONENT_PAGES"
-            :key="page.to"
-            :to="page.to"
-            class="rounded-pill px-2.5 py-1 text-on-surface-variant outline-primary hover:bg-on-surface/8 hover:text-on-surface focus-visible:outline-2"
-            active-class="bg-secondary-container text-on-secondary-container hover:bg-secondary-container"
-          >
-            {{ page.title }}
-          </NuxtLink>
-          <NuxtLink
-            to="/showcase"
-            class="rounded-pill px-2.5 py-1 text-on-surface-variant outline-primary hover:bg-on-surface/8 hover:text-on-surface focus-visible:outline-2"
-            active-class="bg-secondary-container text-on-secondary-container hover:bg-secondary-container"
-          >
-            Foundations
-          </NuxtLink>
-        </nav>
-        <DocsSettings class="ml-auto" />
-      </div>
+    <header class="sticky top-0 z-10 flex h-14 items-center gap-2 border-b border-outline-variant bg-surface/90 px-4 backdrop-blur">
+      <MDrawer v-model:open="isMenuOpen" side="left" size="sm" title="@muz/ui">
+        <template #trigger>
+          <MButton class="xl:hidden" variant="text" color="secondary" icon="menu" aria-label="Menu" />
+        </template>
+        <DocsSettings class="mb-4 lg:hidden" />
+        <DocsNav class="xl:hidden" />
+      </MDrawer>
+      <NuxtLink to="/" class="mr-auto rounded-xs px-2 font-mono text-sm font-semibold outline-primary focus-visible:outline-2">
+        @muz/ui
+      </NuxtLink>
+      <DocsSettings class="hidden lg:flex" />
     </header>
-    <NuxtPage />
+    <div class="xl:grid xl:grid-cols-[13rem_minmax(0,1fr)]">
+      <aside class="hidden border-r border-outline-variant xl:block">
+        <DocsNav class="sticky top-14 max-h-[calc(100dvh-3.5rem)] overflow-y-auto p-3" />
+      </aside>
+      <NuxtPage />
+    </div>
     <MSnackbarHost />
   </div>
 </template>
