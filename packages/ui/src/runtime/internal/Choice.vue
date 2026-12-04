@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ChoiceProps, ChoiceValue } from '../components/choice/choice'
+import type { SwitchTrack } from '../components/switch/switch'
 import type { ComponentDefaults } from '../config'
 import type { ChoiceState } from './useChoice'
 import { computed, useAttrs, useId } from 'vue'
@@ -36,6 +37,7 @@ const { type, settings, state, value, indeterminate, still, motionAttr, thumb } 
   motionAttr?: 'none' | 'full'
   /** Only a switch: what is in it. */
   thumb?: {
+    track?: SwitchTrack
     checkedIcon?: string
     uncheckedIcon?: string
     checkedText?: string
@@ -81,6 +83,7 @@ const inputAttrs = computed(() => ({
 const recipe = useThemeRecipe({ material: choiceMaterial, normal: choiceNormal })
 const ui = computed(() => recipe.value({
   type,
+  track: thumb?.track,
   variant: settings.variant,
   size: settings.size,
   controlSize: settings.controlSize ?? settings.size,
@@ -140,7 +143,7 @@ const nested = computed<ComponentDefaults>(() => ({
 
     <span aria-hidden="true" data-mz-control :class="ui.control({ class: [!isCard && type !== 'radio' && radius, settings.ui?.control] })">
       <template v-if="type === 'switch'">
-        <span v-if="thumb?.checkedText || thumb?.uncheckedText" :class="ui.track()">
+        <span v-if="thumb?.track !== 'thin' && (thumb?.checkedText || thumb?.uncheckedText)" :class="ui.track()">
           <span :class="ui.trackText({ class: ['ps-[0.8em] pe-[2.2em] text-on-tone opacity-(--mz-checked,0) group-data-disabled/choice:text-inherit', settings.ui?.trackText] })">{{ thumb.checkedText }}</span>
           <span :class="ui.trackText({ class: ['ps-[2.2em] pe-[0.8em] text-on-surface opacity-[calc(1-var(--mz-checked,0))] group-data-disabled/choice:text-inherit', settings.ui?.trackText] })">{{ thumb.uncheckedText }}</span>
         </span>

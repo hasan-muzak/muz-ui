@@ -9,6 +9,7 @@ defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<SwitchProps>(), {
   variant: 'plain',
+  track: 'inset',
   color: 'primary',
   size: 'md',
   controlPosition: 'start',

@@ -445,6 +445,9 @@ hydration. How it fits together:
   state layer reaches 7px past the control, and the gap before the text is 14px.
 - The switch differs from Material 3 on purpose: the thumb never changes size
   and has no state layer. It only slides, by a transform, in 150ms.
+- `track` is the style of a switch: `inset` (the default) or `thin`, a line
+  behind a larger thumb. `thin` has no room for `checkedText`. It is not called
+  `variant`, because that is `plain` or `card` for every choice.
 - `loading` is not `disabled`: the input keeps focus and its value in the form,
   and a prevented click leaves it as it was. In a group the spinner is on the
   choice that was changed last.

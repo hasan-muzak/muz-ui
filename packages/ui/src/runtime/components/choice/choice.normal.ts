@@ -31,11 +31,9 @@ export const choiceNormal = tv({
     ],
     socket: 'absolute inset-y-0 start-full flex w-(--mz-choice-size) items-center justify-center rounded-[inherit]',
     thumb: [
-      'relative grid place-items-center rounded-[inherit] transition-colors motion-75 ease-linear forced-colors:bg-[CanvasText]! forced-colors:text-[Canvas]!',
-      '[--mz-icon-size:calc(var(--mz-choice-size)*0.6)] group-data-loading/choice:[--mz-icon-size:calc(var(--mz-choice-size)*0.62)]',
-      'size-[calc(var(--mz-choice-size)-4px)] bg-surface text-on-surface-variant shadow-elevation-2',
-      'group-has-[>:checked]/choice:bg-on-tone group-has-[>:checked]/choice:text-tone',
-      'group-data-disabled/choice:bg-surface group-data-disabled/choice:text-on-surface-variant group-data-disabled/choice:shadow-none',
+      'relative grid place-items-center rounded-[inherit] transition-colors motion-75 ease-linear',
+      // Forced colours put a box behind text, which would cover the icon.
+      'forced-colors:bg-[CanvasText]! forced-colors:text-[Canvas]! forced-colors:forced-color-adjust-none',
     ],
     // Both texts share one cell, so the track does not change its width.
     track: 'grid grow items-center text-[length:calc(var(--mz-choice-size)*0.5)] leading-none font-medium whitespace-nowrap *:col-start-1 *:row-start-1 *:transition-opacity *:motion-200',
@@ -74,10 +72,40 @@ export const choiceNormal = tv({
       },
       switch: {
         root: '[--mz-choice-size:var(--mz-track-size)]',
+        control: 'h-(--mz-choice-size) min-w-[calc(var(--mz-choice-size)*1.8)] rounded-pill border-transparent shadow-none peer-checked:border-transparent',
+      },
+    },
+    // Only a switch has one.
+    track: {
+      inset: {
         control: [
-          'h-(--mz-choice-size) min-w-[calc(var(--mz-choice-size)*1.8)] rounded-pill border-transparent bg-outline shadow-none peer-checked:border-transparent',
+          'bg-outline',
           'peer-[:hover:not([data-disabled])]:bg-on-surface-variant/80 peer-[:hover:checked:not([data-disabled])]:bg-tone/90',
           'peer-disabled:border-transparent peer-disabled:bg-surface-container-highest peer-disabled:peer-checked:bg-on-surface/20',
+        ],
+        thumb: [
+          '[--mz-icon-size:calc(var(--mz-choice-size)*0.6)] group-data-loading/choice:[--mz-icon-size:calc(var(--mz-choice-size)*0.62)]',
+          'size-[calc(var(--mz-choice-size)-4px)] bg-surface text-on-surface-variant shadow-elevation-2',
+          'group-has-[>:checked]/choice:bg-on-tone group-has-[>:checked]/choice:text-tone',
+          'group-data-disabled/choice:bg-surface group-data-disabled/choice:text-on-surface-variant group-data-disabled/choice:shadow-none',
+        ],
+      },
+      // The track is drawn on the control, which stays as large as the thumb's way. In forced colours
+      // the transparent border shows, so it looks like `inset` there.
+      thin: {
+        control: [
+          'border-transparent bg-transparent shadow-none peer-checked:border-transparent peer-checked:bg-transparent group-data-invalid/choice:border-transparent',
+          'before:absolute before:inset-x-px before:inset-y-[calc(round(var(--mz-choice-size)*0.22,1px)-1px)] before:rounded-[inherit] before:bg-outline/40 before:transition-colors before:motion-150',
+          'peer-checked:before:bg-tone/50 group-data-invalid/choice:before:bg-tone/50',
+          'peer-[:hover:not([data-disabled])]:before:bg-outline/60 peer-[:hover:checked:not([data-disabled])]:before:bg-tone/65',
+          // Faded as a whole, or the track would show through the thumb.
+          'peer-disabled:border-transparent peer-disabled:bg-transparent peer-disabled:opacity-25 peer-disabled:before:bg-on-surface/40 peer-disabled:peer-checked:before:bg-on-surface/40',
+        ],
+        thumb: [
+          'size-[calc(var(--mz-choice-size)-2px)] bg-outline text-surface shadow-elevation-1 forced-colors:size-[calc(var(--mz-choice-size)-0.5rem)]',
+          '[--mz-icon-size:calc((var(--mz-choice-size)-2px)*0.7)]',
+          'group-has-[>:checked]/choice:bg-tone group-has-[>:checked]/choice:text-on-tone group-data-invalid/choice:bg-tone group-data-invalid/choice:text-on-tone',
+          'group-data-disabled/choice:bg-on-surface group-data-disabled/choice:text-surface group-data-disabled/choice:shadow-none',
         ],
       },
     },

@@ -73,7 +73,7 @@ export { default as MRadio } from './components/radio/Radio.vue'
 export { default as MRadioGroup } from './components/radio/RadioGroup.vue'
 export type { RippleProps } from './components/ripple/ripple'
 export { default as MRipple } from './components/ripple/Ripple.vue'
-export type { SwitchProps } from './components/switch/switch'
+export type { SwitchProps, SwitchTrack } from './components/switch/switch'
 export { default as MSwitch } from './components/switch/Switch.vue'
 export type {
   TooltipAlign,
