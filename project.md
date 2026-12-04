@@ -449,6 +449,12 @@ everywhere, 10% of the accent.
   (`partAvatarProps`), in the colour of the text around it (`color="inherit"`).
 - A circle also in `sharp` mode, unless `radius` is set.
 
+**Breadcrumb and skeleton.** `MBreadcrumb` takes `items`, the current page last and
+without a link. `max` puts the middle into an `MMenu`. `MSkeleton` is a tint of the
+text colour, as tall as a line of it (`1lh`), so it fits on every background and
+nothing moves when the text arrives. Deliberately without ready-made cards and
+tables: they would never have the size of the real ones.
+
 **Lists and menus.** Vuetify, MUI and the rest build menus out of list items,
 and a row turns up everywhere: settings, sidebars, rails, submenus. So there is
 one row, `MListItem`, and what is around it decides what it is:
@@ -817,11 +823,11 @@ The CSS file is the same three imports as above.
 |---|---|---|
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
-| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List and Avatar (**done**), IconButton, FAB, Progress (linear, circular), Card | Next |
+| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb and Skeleton (**done**), IconButton, FAB, Progress (linear, circular), Card | Next |
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete and Combobox (**done**), Field, Slider, Form with Regle, DatePicker, file drop (VueUse `useDropZone`) | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
-| **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Skeleton, Empty state, sortable lists (VueUse `useSortable`) | |
+| **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Empty state, sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | `@muz/ui/charts`; inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |
 | **8. Hardening** | Automatic icon-name detection for subsetting, docs sidebar and search, visual regression tests, CI, first SaaS migration | |

@@ -410,6 +410,20 @@
  * keyframe animation too, and `forwards` holds its last frame until then.
  * Every exit takes equally long, so a modal never cuts off one inside it.
  */
+@keyframes mz-skeleton-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes mz-skeleton-wave {
+  from {
+    translate: -100%;
+  }
+  60%,
+  to {
+    translate: 100%;
+  }
+}
 @keyframes mz-fade-in {
   from {
     opacity: 0;
@@ -500,6 +514,12 @@
 }
 @utility animate-spinner-dash {
   animation: mz-spinner-dash 1.5s ease-in-out infinite;
+}
+@utility animate-skeleton-pulse {
+  animation: mz-skeleton-pulse 2s ease-in-out infinite;
+}
+@utility animate-skeleton-wave {
+  animation: mz-skeleton-wave 1.8s linear infinite;
 }
 @utility animate-fade-in {
   animation: mz-fade-in calc(200ms * var(--mz-motion-scale)) linear;

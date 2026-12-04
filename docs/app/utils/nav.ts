@@ -38,6 +38,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'new_label',
   },
   {
+    title: 'Breadcrumb',
+    to: '/components/breadcrumb',
+    description: 'The way from the top to the current page.',
+    icon: 'arrow_forward_ios',
+  },
+  {
     title: 'Button',
     to: '/components/button',
     description: 'Actions and choices, in five levels of emphasis.',
@@ -132,6 +138,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     to: '/components/select',
     description: 'One or more out of a list.',
     icon: 'arrow_drop_down_circle',
+  },
+  {
+    title: 'Skeleton',
+    to: '/components/skeleton',
+    description: 'The shape of what is still loading.',
+    icon: 'shimmer',
   },
   {
     title: 'Snackbar',

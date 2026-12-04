@@ -4,6 +4,7 @@ import type { AccordionItemProps, AccordionProps } from './components/accordion/
 import type { AlertProps } from './components/alert/alert'
 import type { AvatarGroupProps, AvatarProps } from './components/avatar/avatar'
 import type { BadgeProps } from './components/badge/badge'
+import type { BreadcrumbProps } from './components/breadcrumb/breadcrumb'
 import type { ButtonProps } from './components/button/button'
 import type { CheckboxGroupProps, CheckboxProps } from './components/checkbox/checkbox'
 import type { ChipGroupProps, ChipProps } from './components/chip/chip'
@@ -20,6 +21,7 @@ import type { PopoverProps } from './components/popover/popover'
 import type { RadioGroupProps, RadioProps } from './components/radio/radio'
 import type { RippleProps } from './components/ripple/ripple'
 import type { AutocompleteProps, ComboboxProps, SelectProps } from './components/select/select'
+import type { SkeletonProps } from './components/skeleton/skeleton'
 import type { SnackbarQueue } from './components/snackbar/queue'
 import type { SnackbarHostProps, SnackbarProps } from './components/snackbar/snackbar'
 import type { SwitchProps } from './components/switch/switch'
@@ -66,6 +68,7 @@ export interface ComponentDefaults {
   MAvatar?: Partial<AvatarProps>
   MAvatarGroup?: Partial<AvatarGroupProps>
   MBadge?: Partial<BadgeProps>
+  MBreadcrumb?: Partial<BreadcrumbProps>
   MButton?: Partial<ButtonProps>
   MCheckbox?: Partial<CheckboxProps>
   MCheckboxGroup?: Partial<CheckboxGroupProps>
@@ -89,6 +92,7 @@ export interface ComponentDefaults {
   MRadio?: Partial<RadioProps>
   MRadioGroup?: Partial<RadioGroupProps>
   MRipple?: Partial<RippleProps>
+  MSkeleton?: Partial<SkeletonProps>
   MSnackbar?: Partial<SnackbarProps>
   MSnackbarHost?: Partial<SnackbarHostProps>
   MSwitch?: Partial<SwitchProps>

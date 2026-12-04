@@ -49,6 +49,8 @@ export const twMergeConfig = {
         'snackbar-out',
         'spinner-turn',
         'spinner-dash',
+        'skeleton-pulse',
+        'skeleton-wave',
       ],
       shadow: [
         'elevation-1',
