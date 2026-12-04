@@ -1,0 +1,79 @@
+import { tv } from '../../utils/tv'
+
+/** Material has no tag. Square corners set it apart from a badge, and it is smaller and quieter than a chip. */
+export const tagMaterial = tv({
+  slots: {
+    // The border is always there: every variant has the same size, and forced colours show it.
+    root: [
+      'relative inline-flex max-w-full shrink-0 items-stretch rounded-xs border border-transparent align-middle font-medium whitespace-nowrap',
+      'focus-ring transition-[background-color,border-color,color] motion-150 ease-standard has-[[data-mz-action]:focus-visible]:outline-(--mz-focus-ring-color)',
+      'data-disabled:border-transparent data-disabled:bg-on-surface/12 data-disabled:text-on-surface/38',
+    ],
+    action: 'flex min-w-0 grow items-center rounded-[inherit] outline-none',
+    dot: 'size-[0.6em] shrink-0 rounded-full bg-tone forced-color-adjust-none',
+    icon: 'shrink-0',
+    avatar: '-ms-0.5 size-(--mz-avatar-size) shrink-0 rounded-full object-cover',
+    name: 'flex items-center self-stretch border-e border-current/20 font-normal',
+    label: 'truncate',
+    // Larger to press than it looks.
+    remove: [
+      'relative inline-flex shrink-0 cursor-pointer items-center justify-center self-center rounded-full opacity-80 transition-opacity motion-150 hover:opacity-100 focus-visible:opacity-100',
+      'focus-ring [--mz-focus-ring-offset:-2px] after:absolute after:-inset-1 disabled:pointer-events-none data-disabled:cursor-default',
+    ],
+  },
+  variants: {
+    variant: {
+      tonal: { root: 'bg-tone-tint text-on-tone-container' },
+      outlined: { root: 'border-tone/40 text-on-tone-container data-disabled:border-on-surface/12 data-disabled:bg-transparent' },
+      filled: { root: 'bg-tone text-on-tone', dot: 'bg-current' },
+    },
+    size: {
+      sm: {
+        root: 'h-5 text-[0.6875rem]/4 [--mz-avatar-size:0.75rem] [--mz-icon-size:0.75rem]',
+        action: 'gap-1 px-1.5',
+        name: 'pe-1',
+        remove: 'me-0.5 size-3.5',
+      },
+      md: {
+        root: 'h-6 text-xs/4 [--mz-avatar-size:1rem] [--mz-icon-size:0.875rem]',
+        action: 'gap-1.5 px-2',
+        name: 'pe-1.5',
+        remove: 'me-1 size-4',
+      },
+      lg: {
+        root: 'h-7 text-xs/4 [--mz-avatar-size:1.25rem] [--mz-icon-size:1rem]',
+        action: 'gap-1.5 px-2.5',
+        name: 'pe-2',
+        remove: 'me-1 size-5',
+      },
+    },
+    pressable: {
+      true: { action: 'cursor-pointer data-disabled:cursor-default' },
+    },
+    removable: {
+      true: { action: 'pe-1' },
+    },
+  },
+  defaultVariants: {
+    variant: 'tonal',
+    size: 'md',
+  },
+})
+
+export const tagGroupMaterial = tv({
+  slots: {
+    root: 'relative m-0 flex min-w-0 list-none flex-wrap items-center p-0',
+    more: '',
+    popover: '',
+  },
+  variants: {
+    size: {
+      sm: { root: 'gap-1' },
+      md: { root: 'gap-1.5' },
+      lg: { root: 'gap-2' },
+    },
+  },
+  defaultVariants: {
+    size: 'md',
+  },
+})

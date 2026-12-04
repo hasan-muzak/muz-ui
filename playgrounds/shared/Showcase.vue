@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { AccentFamily, ButtonSize, ButtonVariant, IconStyle, RippleMode, ShapeName, ThemeName } from '@muz/ui'
-import { MAccordion, MAccordionItem, MButton, MCheckbox, MCheckboxGroup, MDialog, MDrawer, MIcon, MPopover, MProvider, MRadio, MRadioGroup, MSwitch, MTooltip, useColorScheme, useMuzConfig } from '@muz/ui'
+import { MAccordion, MAccordionItem, MButton, MCheckbox, MCheckboxGroup, MChip, MChipGroup, MDialog, MDrawer, MIcon, MPopover, MProvider, MRadio, MRadioGroup, MSwitch, MTag, MTagGroup, MTooltip, useColorScheme, useMuzConfig } from '@muz/ui'
 import { computed, ref } from 'vue'
 
 /**
@@ -70,6 +70,9 @@ function applyIcons(): void {
 
 const channels = ref(['email'])
 const plan = ref('free')
+const filters = ref<string[]>([])
+const period = ref<string>()
+const tags = ref(['design', 'research', 'mobile', 'q3'])
 
 const loading = ref(false)
 function simulate(): void {
@@ -258,6 +261,18 @@ function simulate(): void {
       </MRadioGroup>
       <MSwitch label="Daily backups" checked-icon="check" unchecked-icon="close" />
       <output class="font-mono text-xs">{{ plan }} {{ channels }}</output>
+    </section>
+
+    <section class="flex flex-col items-start gap-4">
+      <h2 class="text-title-md">
+        Chips and tags
+      </h2>
+      <MChipGroup v-model="filters" multiple label="Filters" :options="[{ value: 'unread', label: 'Unread' }, { value: 'starred', label: 'Starred', icon: 'star' }]" />
+      <MChipGroup v-model="period" label="Period" variant="tonal" :options="[{ value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }]" />
+      <MChip icon="share" label="Share" />
+      <MTagGroup v-model:tags="tags" removable :max="3" aria-label="Tags" />
+      <MTag name="env" label="production" />
+      <output class="font-mono text-xs">{{ filters }} {{ period }} {{ tags }}</output>
     </section>
 
     <section class="flex flex-col items-start gap-4">

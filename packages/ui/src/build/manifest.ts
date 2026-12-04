@@ -12,6 +12,8 @@ export const COMPONENTS = [
   'Button',
   'Checkbox',
   'CheckboxGroup',
+  'Chip',
+  'ChipGroup',
   'Dialog',
   'Drawer',
   'Icon',
@@ -21,6 +23,8 @@ export const COMPONENTS = [
   'RadioGroup',
   'Ripple',
   'Switch',
+  'Tag',
+  'TagGroup',
   'Tooltip',
 ] as const
 

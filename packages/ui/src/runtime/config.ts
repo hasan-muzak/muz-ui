@@ -5,6 +5,7 @@ import type { AlertProps } from './components/alert/alert'
 import type { BadgeProps } from './components/badge/badge'
 import type { ButtonProps } from './components/button/button'
 import type { CheckboxGroupProps, CheckboxProps } from './components/checkbox/checkbox'
+import type { ChipGroupProps, ChipProps } from './components/chip/chip'
 import type { CodeBlockProps } from './components/code-block/code-block'
 import type { DialogProps } from './components/dialog/dialog'
 import type { DrawerProps } from './components/drawer/drawer'
@@ -13,6 +14,7 @@ import type { PopoverProps } from './components/popover/popover'
 import type { RadioGroupProps, RadioProps } from './components/radio/radio'
 import type { RippleProps } from './components/ripple/ripple'
 import type { SwitchProps } from './components/switch/switch'
+import type { TagGroupProps, TagProps } from './components/tag/tag'
 import type { TooltipProps } from './components/tooltip/tooltip'
 
 /** The visual language. Each theme supplies tokens and one recipe per component. */
@@ -53,6 +55,8 @@ export interface ComponentDefaults {
   MButton?: Partial<ButtonProps>
   MCheckbox?: Partial<CheckboxProps>
   MCheckboxGroup?: Partial<CheckboxGroupProps>
+  MChip?: Partial<ChipProps>
+  MChipGroup?: Partial<ChipGroupProps>
   MCodeBlock?: Partial<CodeBlockProps>
   MDialog?: Partial<DialogProps>
   MDrawer?: Partial<DrawerProps>
@@ -62,6 +66,8 @@ export interface ComponentDefaults {
   MRadioGroup?: Partial<RadioGroupProps>
   MRipple?: Partial<RippleProps>
   MSwitch?: Partial<SwitchProps>
+  MTag?: Partial<TagProps>
+  MTagGroup?: Partial<TagGroupProps>
   MTooltip?: Partial<TooltipProps>
 }
 

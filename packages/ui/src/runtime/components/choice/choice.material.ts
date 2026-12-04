@@ -189,6 +189,9 @@ export const choiceGroupMaterial = tv({
     layout: {
       vertical: { items: 'flex flex-col' },
       horizontal: { items: 'flex flex-wrap' },
+      wrap: { items: 'flex flex-wrap' },
+      // One row that scrolls. The padding leaves room for focus rings, which would be cut off.
+      scroll: { root: 'w-full', items: 'relative -m-1.5 flex overflow-x-auto overscroll-x-contain scroll-px-8 p-1.5 [scrollbar-width:none]' },
       1: { items: 'grid grid-cols-1' },
       2: { root: '@container w-full', items: 'grid grid-cols-1 @sm:grid-cols-2' },
       3: { root: '@container w-full', items: 'grid grid-cols-1 @sm:grid-cols-2 @lg:grid-cols-3' },
@@ -197,6 +200,7 @@ export const choiceGroupMaterial = tv({
     variant: {
       plain: { items: 'gap-x-6' },
       card: { items: 'gap-3' },
+      chip: { items: 'gap-2' },
     },
     size: {
       sm: { root: 'gap-2 text-xs/5', description: 'text-xs/4' },

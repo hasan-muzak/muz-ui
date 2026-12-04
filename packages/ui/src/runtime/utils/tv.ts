@@ -80,6 +80,7 @@ export const twMergeConfig = {
             'success',
             'warning',
             'info',
+            'neutral',
           ],
         },
       ],

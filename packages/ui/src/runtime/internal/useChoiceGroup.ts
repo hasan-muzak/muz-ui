@@ -1,5 +1,5 @@
 import type { ComputedRef, InjectionKey, Ref, ShallowRef } from 'vue'
-import type { ChoiceGroupProps, ChoiceLookProps, ChoiceValue } from '../components/choice/choice'
+import type { ChoiceGroupProps, ChoiceValue } from '../components/choice/choice'
 import type { ComponentDefaults } from '../config'
 import { computed, nextTick, provide, shallowRef, useId, watch } from 'vue'
 import { onFormReset } from './formReset'
@@ -23,6 +23,9 @@ export interface ChoiceGroupContext {
 
 export const CHECKBOX_GROUP: InjectionKey<ChoiceGroupContext> = Symbol('muz.checkbox-group')
 export const RADIO_GROUP: InjectionKey<ChoiceGroupContext> = Symbol('muz.radio-group')
+export const CHIP_GROUP: InjectionKey<ChoiceGroupContext> = Symbol('muz.chip-group')
+/** A group of chips holds one value or several. */
+export const CHIP_GROUP_KIND: InjectionKey<{ multiple: () => boolean, clearable: () => boolean }> = Symbol('muz.chip-group-kind')
 
 const LOOK_PROPS = [
   'variant',
@@ -33,12 +36,16 @@ const LOOK_PROPS = [
   'radius',
   'elevation',
   'bordered',
-] as const satisfies (keyof ChoiceLookProps)[]
+] as const
 
 /** The group's own settings as defaults of the choices in it, so each can still differ. */
-export function lookDefaults(name: 'MCheckbox' | 'MRadio', props: ChoiceLookProps): ComponentDefaults {
+export function lookDefaults<K extends string = typeof LOOK_PROPS[number]>(
+  name: keyof ComponentDefaults,
+  props: { [P in K]?: unknown },
+  keys: readonly K[] = LOOK_PROPS as unknown as K[],
+): ComponentDefaults {
   return {
-    [name]: Object.fromEntries(LOOK_PROPS.flatMap(key => props[key] === undefined
+    [name]: Object.fromEntries(keys.flatMap(key => props[key] === undefined
       ? []
       : [
           [key, props[key]],
@@ -48,7 +55,7 @@ export function lookDefaults(name: 'MCheckbox' | 'MRadio', props: ChoiceLookProp
 
 export interface ChoiceGroupOptions<T> {
   key: InjectionKey<ChoiceGroupContext>
-  props: ChoiceGroupProps
+  props: Pick<ChoiceGroupProps, 'loading' | 'disabled' | 'required' | 'invalid' | 'error' | 'name'>
   model: Ref<T>
   root: () => HTMLElement | null | undefined
   /** Radio buttons need a shared name to act as a group. */

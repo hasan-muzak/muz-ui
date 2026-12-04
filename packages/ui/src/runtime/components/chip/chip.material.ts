@@ -1,0 +1,75 @@
+import { tv } from '../../utils/tv'
+
+/**
+ * Material 3 chip: assist, filter, input and suggestion in one. `lg` is as tall as in
+ * the spec; the default is tighter, like the buttons.
+ *
+ * A chip that can be selected holds a native input, so `selected:` and
+ * `--mz-checked` work before hydration.
+ */
+export const chipMaterial = tv({
+  slots: {
+    root: [
+      'relative inline-flex max-w-full shrink-0 items-stretch rounded-sm border border-transparent align-middle font-medium whitespace-nowrap select-none',
+      'focus-ring transition-[background-color,border-color,color,box-shadow] motion-150 ease-standard has-[[data-mz-action]:focus-visible]:outline-(--mz-focus-ring-color)',
+      'has-[[data-mz-action]:checked]:[--mz-checked:1]',
+      'data-invalid:border-tone',
+      'forced-colors:selected:bg-[Highlight]! forced-colors:selected:text-[HighlightText]! forced-colors:selected:forced-color-adjust-none forced-colors:selected:data-disabled:bg-[GrayText]! forced-colors:selected:data-disabled:text-[Canvas]!',
+      'data-disabled:border-on-surface/12 data-disabled:text-on-surface/38 data-disabled:shadow-none data-disabled:[--mz-chip-icon:currentColor] selected:data-disabled:border-transparent selected:data-disabled:bg-on-surface/12',
+    ],
+    // Not positioned: its state layer covers the whole chip.
+    action: 'flex min-w-0 grow cursor-pointer items-center rounded-[inherit] outline-none data-disabled:cursor-default',
+    input: 'absolute inset-0 m-0 size-full cursor-pointer appearance-none opacity-0 aria-disabled:cursor-progress disabled:cursor-not-allowed',
+    leading: 'grid shrink-0 place-items-center *:col-start-1 *:row-start-1',
+    icon: 'text-(--mz-chip-icon,var(--mz-tone))',
+    avatar: 'size-(--mz-avatar-size) rounded-full object-cover',
+    label: 'truncate',
+    trailingIcon: '-me-1 shrink-0',
+    remove: [
+      'relative inline-flex shrink-0 cursor-pointer items-center justify-center self-center rounded-full',
+      'focus-ring [--mz-focus-ring-offset:-2px] after:absolute after:-inset-1 disabled:pointer-events-none data-disabled:cursor-default',
+    ],
+  },
+  variants: {
+    variant: {
+      outlined: { root: 'border-outline-variant text-on-surface selected:border-tone/40 selected:bg-tone-tint selected:text-tone' },
+      tonal: { root: 'bg-surface-container-highest text-on-surface selected:bg-tone selected:text-on-tone selected:[--mz-chip-icon:var(--mz-on-tone)]' },
+      elevated: { root: 'bg-surface-container-low text-on-surface shadow-elevation-1 selected:bg-tone-container selected:text-on-tone-container selected:[--mz-chip-icon:var(--mz-on-tone-container)]' },
+    },
+    size: {
+      sm: {
+        root: 'h-6 text-xs/4 [--mz-avatar-size:1rem] [--mz-chip-gap:0.25rem] [--mz-icon-size:0.875rem]',
+        action: 'gap-(--mz-chip-gap) px-2',
+        remove: 'me-1 size-4',
+      },
+      md: {
+        root: 'h-7 text-xs/4 [--mz-avatar-size:1.25rem] [--mz-chip-gap:0.375rem] [--mz-icon-size:1rem]',
+        action: 'gap-(--mz-chip-gap) px-2.5',
+        remove: 'me-1 size-5',
+      },
+      lg: {
+        root: 'h-8 text-sm/5 [--mz-avatar-size:1.5rem] [--mz-chip-gap:0.5rem] [--mz-icon-size:1.125rem]',
+        action: 'gap-(--mz-chip-gap) px-3',
+        remove: 'me-1 size-6',
+      },
+    },
+    leading: {
+      icon: { leading: '-ms-0.5 size-(--mz-icon-size)' },
+      avatar: { leading: '-ms-1 size-(--mz-avatar-size)' },
+      // Only a check mark, which has no room until the chip is selected.
+      check: {
+        leading: [
+          'w-[calc(var(--mz-checked,0)*var(--mz-icon-size))] overflow-hidden transition-[width,margin] motion-150 ease-standard',
+          '-ms-[calc(var(--mz-checked,0)*0.125rem)] -me-[calc((1-var(--mz-checked,0))*var(--mz-chip-gap))]',
+        ],
+      },
+    },
+    removable: {
+      true: { action: 'pe-1' },
+    },
+  },
+  defaultVariants: {
+    variant: 'outlined',
+    size: 'md',
+  },
+})

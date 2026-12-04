@@ -24,6 +24,9 @@ export { default as MButton } from './components/button/Button.vue'
 export type { CheckboxGroupProps, CheckboxProps } from './components/checkbox/checkbox'
 export { default as MCheckbox } from './components/checkbox/Checkbox.vue'
 export { default as MCheckboxGroup } from './components/checkbox/CheckboxGroup.vue'
+export type { ChipGroupLayout, ChipGroupProps, ChipLookProps, ChipOption, ChipProps, ChipSize, ChipSlots, ChipVariant } from './components/chip/chip'
+export { default as MChip } from './components/chip/Chip.vue'
+export { default as MChipGroup } from './components/chip/ChipGroup.vue'
 export type {
   ChoiceControlPosition,
   ChoiceControlSize,
@@ -75,6 +78,9 @@ export type { RippleProps } from './components/ripple/ripple'
 export { default as MRipple } from './components/ripple/Ripple.vue'
 export type { SwitchProps, SwitchTrack } from './components/switch/switch'
 export { default as MSwitch } from './components/switch/Switch.vue'
+export type { TagData, TagGroupProps, TagGroupSlots, TagLookProps, TagProps, TagSize, TagSlots, TagVariant } from './components/tag/tag'
+export { default as MTag } from './components/tag/Tag.vue'
+export { default as MTagGroup } from './components/tag/TagGroup.vue'
 export type {
   TooltipAlign,
   TooltipProps,
@@ -111,6 +117,7 @@ export type { Radius } from './utils/radius'
 export { colorSchemeScript } from './utils/scheme-script'
 export type { Elevation, SurfaceProps } from './utils/surface'
 export { TONE_CLASS } from './utils/tone'
+export type { LabelColor } from './utils/tone'
 export { tv } from './utils/tv'
 export type { ClassValue, VariantProps } from './utils/tv'
 

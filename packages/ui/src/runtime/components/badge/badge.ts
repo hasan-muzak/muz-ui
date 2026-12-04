@@ -1,5 +1,5 @@
-import type { AccentFamily } from '../../color/roles'
 import type { Radius } from '../../utils/radius'
+import type { LabelColor } from '../../utils/tone'
 import type { ClassValue } from '../../utils/tv'
 
 export type BadgeVariant = 'filled' | 'tonal' | 'outlined'
@@ -16,8 +16,8 @@ export interface BadgeSlots {
 export interface BadgeProps {
   /** Emphasis. @default 'tonal' */
   variant?: BadgeVariant
-  /** Accent family. @default 'primary' */
-  color?: AccentFamily
+  /** Accent family, or `neutral` for grey. @default 'primary' */
+  color?: LabelColor
   /** `sm` 16px, `md` 20px, `lg` 24px tall. @default 'md' */
   size?: BadgeSize
   /** Text. Use the default slot for markup. */

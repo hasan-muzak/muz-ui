@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ChoiceGroupProps } from '../components/choice/choice'
+import type { ChoiceGroupProps, ChoiceVariant } from '../components/choice/choice'
 import type { ComponentDefaults } from '../config'
 import { computed, useAttrs, useId } from 'vue'
 import { choiceGroupMaterial } from '../components/choice/choice.material'
@@ -11,9 +11,11 @@ import { useThemeRecipe } from '../composables/useThemeRecipe'
 /** The element, label and messages around a list of choices. Not exported. */
 defineOptions({ inheritAttrs: false })
 
-const { role, settings, defaults, motionAttr } = defineProps<{
+const { role, settings, chips, defaults, motionAttr } = defineProps<{
   role: 'group' | 'radiogroup'
-  settings: ChoiceGroupProps
+  settings: Omit<ChoiceGroupProps, 'variant' | 'options'> & { variant?: string }
+  /** Only a group of chips: how they are laid out. */
+  chips?: 'wrap' | 'scroll'
   /** Defaults for the choices. */
   defaults: ComponentDefaults
   motionAttr?: 'none' | 'full'
@@ -28,8 +30,10 @@ const attrs = useAttrs()
 const id = useId()
 const recipe = useThemeRecipe({ material: choiceGroupMaterial, normal: choiceGroupNormal })
 const ui = computed(() => recipe.value({
-  layout: settings.columns ?? settings.orientation,
-  variant: settings.variant,
+  layout: chips ?? settings.columns ?? settings.orientation,
+  variant: chips
+    ? 'chip'
+    : settings.variant as ChoiceVariant | undefined,
   size: settings.size,
 }))
 const invalid = computed(() => !!settings.invalid || !!settings.error)

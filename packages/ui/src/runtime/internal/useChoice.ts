@@ -32,7 +32,7 @@ export function useGroupOf(key: Parameters<typeof inject<ChoiceGroupContext>>[0]
 }
 
 export function useChoice(options: {
-  props: ChoiceProps
+  props: Pick<ChoiceProps, 'loading' | 'disabled' | 'required' | 'invalid' | 'error' | 'name'>
   group?: ChoiceGroupContext
   checked: () => boolean
   /** Only checkboxes: neither checked nor unchecked. */

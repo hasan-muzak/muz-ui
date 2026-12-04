@@ -49,6 +49,12 @@
   }
 }
 
+/*
+ * `selected:` a chip that is on: its input is checked, or it is `active`. Without
+ * specificity of its own, so `hover:` and `data-disabled:` win over it.
+ */
+@custom-variant selected (&:where([data-active], :has([data-mz-action]:checked)));
+
 /* ── Tokens → Tailwind theme ──────────────────────────────────────────────── */
 
 /* Fonts are plain Tailwind theme variables so font tooling picks the families up. */
@@ -332,6 +338,14 @@
   --mz-on-tone: var(--mz-color-on-info);
   --mz-tone-container: var(--mz-color-info-container);
   --mz-on-tone-container: var(--mz-color-on-info-container);
+}
+
+/* No accent: for labels whose colour should not mean anything. */
+@utility tone-neutral {
+  --mz-tone: var(--mz-color-on-surface-variant);
+  --mz-on-tone: var(--mz-color-surface);
+  --mz-tone-container: var(--mz-color-surface-container-highest);
+  --mz-on-tone-container: var(--mz-color-on-surface);
 }
 
 /*

@@ -422,6 +422,17 @@ visible. Cards, snackbars and dialogs should do the same instead of adding
 uncontrolled), a `close` event that `preventDefault()` can veto, and a `closed`
 event after the exit animation. Slots that can dismiss receive `close`.
 
+**Things that can be removed from a list** (tags, chips) only emit `remove`. The
+list belongs to the app, so they never hide themselves; `MTagGroup` does it for
+`v-model:tags`. `internal/useRemoval.ts` adds Delete and Backspace and moves
+focus to the next one, `internal/RemoveButton.vue` is the button.
+
+**Badge, tag or chip.** A badge is a status or a count and cannot be pressed. A
+tag is a label on a thing; it can be a link and can be removed. A chip is a
+control: a button, or a checkbox or radio button when it is selected. Badges and
+tags also take `color="neutral"` (`tone-neutral`). `tonal` is `bg-tone-tint`
+everywhere, 10% of the accent.
+
 ### 5.10 Forms (Phase 2)
 
 **Checkbox, radio and switch (built)** are native inputs, not Reka's. The browser then
@@ -454,6 +465,12 @@ hydration. How it fits together:
   choice that was changed last.
 - `internal/Spinner.vue` is the busy mark of every control, buttons included. A
   glyph from the icon font wobbles when it turns.
+- **Chips** that can be selected use the same `useChoice` and `useChoiceGroup`,
+  with markup of their own: the input lies in the chip's `<label>`, below the
+  remove button. With `v-model` or a `value` in an `MChipGroup` a chip is an input,
+  decided once in setup; otherwise it is a button. A group without `multiple` is
+  radio buttons, and a second press clears it unless it is `required`.
+  `selected:` styles a chip that is on and needs no script.
 - `error`, `invalid`, `required` and `disabled` are plain props. `MField` will
   set them from Regle.
 - A group hands its look down through `MProvider` defaults, so one choice can
@@ -649,8 +666,8 @@ The CSS file is the same three imports as above.
 |---|---|---|
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
-| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch and Badge (**done**), IconButton, FAB, Chip, Divider, Progress (linear, circular), Card, Avatar, List | Next |
-| **2. Forms** | Field, TextField (filled, outlined), Textarea, Select, Slider, Form with Regle, Combobox, DatePicker, file drop (VueUse `useDropZone`) | |
+| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), IconButton, FAB, Divider, Progress (linear, circular), Card, Avatar, List | Next |
+| **2. Forms** | Field, TextField (filled, outlined), Textarea, Select, Slider, Form with Regle, Combobox, a field for tags (Reka's TagsInput with `MTag`), DatePicker, file drop (VueUse `useDropZone`) | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip and Popover (**done**), Menu, Snackbar, Tabs, command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Skeleton, Empty state, sortable lists (VueUse `useSortable`) | |
