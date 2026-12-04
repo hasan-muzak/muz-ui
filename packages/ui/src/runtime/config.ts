@@ -12,6 +12,8 @@ import type { CodeBlockProps } from './components/code-block/code-block'
 import type { DialogProps } from './components/dialog/dialog'
 import type { DividerProps } from './components/divider/divider'
 import type { DrawerProps } from './components/drawer/drawer'
+import type { FileIconProps } from './components/file-icon/file-icon'
+import type { FileUploadProps } from './components/file-upload/file-upload'
 import type { HighlightProps } from './components/highlight/highlight'
 import type { IconProps } from './components/icon/icon'
 import type { ListGroupProps, ListItemProps, ListProps } from './components/list/list'
@@ -78,6 +80,8 @@ export interface ComponentDefaults {
   MCodeBlock?: Partial<CodeBlockProps>
   MDialog?: Partial<DialogProps>
   MDivider?: Partial<DividerProps>
+  MFileIcon?: Partial<FileIconProps>
+  MFileUpload?: Partial<FileUploadProps>
   MDrawer?: Partial<DrawerProps>
   MIcon?: Partial<IconProps>
   MList?: Partial<ListProps>

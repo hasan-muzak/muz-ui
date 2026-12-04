@@ -86,6 +86,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'right_panel_open',
   },
   {
+    title: 'File upload',
+    to: '/components/file-upload',
+    description: 'Choose files or drop them, and send them.',
+    icon: 'upload_file',
+  },
+  {
     title: 'Highlight',
     to: '/components/highlight',
     description: 'Marks what was searched for.',

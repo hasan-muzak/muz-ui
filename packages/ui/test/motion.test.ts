@@ -132,7 +132,7 @@ describe('component source', () => {
 
   it('gives every component the prop', () => {
     // Nothing in a divider or in marked text moves. A picker's is in what they share.
-    for (const file of files.filter(file => file.endsWith('.vue') && !/(?:Divider|Highlight)\.vue$/.test(file)))
+    for (const file of files.filter(file => file.endsWith('.vue') && !/(?:Divider|FileIcon|Highlight)\.vue$/.test(file)))
       expect(readFileSync(join(root, file), 'utf8'), file).toMatch(/useMotionSetting\(|<Picker\n/)
   })
 })

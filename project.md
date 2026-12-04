@@ -640,6 +640,23 @@ Select and the others will use too. `internal/useTextControl.ts` is the model.
 - `locale` is a setting of the app and provider, `en` when not set. It is never
   read from the browser: the server would not know it and the markup would differ.
 
+**File upload (built)** is a native `<input type="file">` that covers the box, so
+the keyboard, `required` and the form are the browser's. `internal/useUploads.ts`
+sends the files.
+
+- `v-model` has `File`s, and plain objects for what is on the server. `upload` is a
+  function of the app, not a URL: every backend wants something else. Its answer
+  takes the place of the file, so a form ends up with what the server knows.
+- Dropped and pasted files are written back into the input through
+  `DataTransfer`, so a form without any script of its own sends them.
+- `accept` is checked by us as well, because the browser only applies it to its own
+  window. A file without a type is judged by its name (`utils/file.ts`).
+- A file that does not fit is left out with a message. It does not make the field
+  invalid: what is in it is fine.
+- The box catches every drop, also when it is disabled. Otherwise the browser
+  leaves the page to show the file.
+- `MFileIcon` is exported, for lists of files in an app.
+
 - Regle owns validation state. `useRegle` and its helpers are auto-imported in
   both Nuxt and Vite; individual rules are imported from `@regle/rules`.
 - `<MField>` will take a Regle field (`r$.email`) and derive label state, error
@@ -831,7 +848,7 @@ The CSS file is the same three imports as above.
 |---|---|---|
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
-| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton and Stepper (**done**), IconButton, FAB, Progress (linear, circular), Card | Next |
+| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper and File upload (**done**), IconButton, FAB, Progress (linear, circular), Card | Next |
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete and Combobox (**done**), Field, Slider, Form with Regle, DatePicker, file drop (VueUse `useDropZone`) | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
