@@ -1,6 +1,7 @@
 <template>
   <div class="flex flex-wrap items-start justify-center gap-6">
     <MCalendar v-for="size in ['sm', 'md', 'lg']" :key="size" :size="size" bordered model-value="2026-12-17" />
+    <MCalendar :font-size="15" bordered model-value="2026-12-17" />
     <MCalendar radius="sm" color="tertiary" bordered model-value="2026-12-17" />
     <MCalendar readonly bordered model-value="2026-12-17" />
     <MCalendar disabled bordered model-value="2026-12-17" />

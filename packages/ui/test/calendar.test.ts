@@ -275,6 +275,10 @@ describe('mCalendar', () => {
     expect(title()).toBe('January2025')
   })
 
+  it('takes the size of its text', () => {
+    expect(calendar({ modelValue: null, fontSize: 14 }).wrapper.attributes('style')).toContain('--mz-day-font: 0.875rem')
+  })
+
   it('is part of a form', () => {
     const { wrapper } = calendar({
       modelValue: ['2026-12-01', '2026-12-02'],

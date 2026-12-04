@@ -9,6 +9,7 @@ import { useMuzContext } from '../../composables/useMuz'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { useToday } from '../../internal/useToday'
 import { firstDayFor, formatDay, isBefore, readDate, startOfWeek, weekNumberOf, writeDate } from '../../utils/date'
+import { toLength } from '../../utils/length'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { surfaceClass } from '../../utils/surface'
 import { TONE_CLASS } from '../../utils/tone'
@@ -560,6 +561,7 @@ defineExpose({
     ref="root"
     role="group"
     :class="ui.root({ class: [TONE_CLASS[props.color ?? 'primary'], surfaceClass(props), props.ui?.root, props.class] })"
+    :style="{ '--mz-day-font': toLength(props.fontSize) }"
     :data-mz-motion="motionAttr"
     :aria-disabled="props.disabled ? 'true' : undefined"
     @pointerleave="pointed = undefined"

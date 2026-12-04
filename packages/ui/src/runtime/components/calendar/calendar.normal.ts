@@ -15,7 +15,7 @@ export const calendarNormal = tv({
     month: 'not-first:max-sm:hidden w-[calc(var(--mz-cell)*var(--mz-columns,7))]',
     header: 'flex h-8 items-center justify-between',
     titles: 'flex min-w-0 grow items-center justify-center',
-    title: 'inline-flex h-7 cursor-pointer items-center rounded-md px-1 font-medium whitespace-nowrap focus-ring not-disabled:hover:bg-on-surface/8 disabled:cursor-default',
+    title: 'inline-flex h-7 cursor-pointer items-center rounded-md px-2.5 font-medium whitespace-nowrap not-first:-ms-1 focus-ring not-disabled:hover:bg-on-surface/8 disabled:cursor-default',
     nav: 'shrink-0',
     /** As tall in each view and month, so that nothing below it jumps. */
     body: 'h-[calc(var(--mz-cell)*7)]',
@@ -33,7 +33,7 @@ export const calendarNormal = tv({
       'first-of-type:before:rounded-s-md last-of-type:before:rounded-e-md',
     ],
     day: [
-      'relative inline-flex cursor-pointer items-center justify-center rounded-md tabular-nums focus-ring [--mz-focus-ring-offset:1px] hover:bg-on-surface/8 active:bg-on-surface/12',
+      'relative inline-flex cursor-pointer items-center justify-center rounded-md text-(length:--mz-day-font,inherit) tabular-nums focus-ring [--mz-focus-ring-offset:1px] hover:bg-on-surface/8 active:bg-on-surface/12',
       'data-outside:text-on-surface-variant/60',
       'data-today:font-medium data-today:not-data-selected:text-tone data-today:not-data-selected:ring-1 data-today:not-data-selected:ring-tone data-today:not-data-selected:ring-inset',
       'data-selected:bg-tone data-selected:text-on-tone data-selected:hover:bg-[color-mix(in_srgb,var(--mz-on-tone)_8%,var(--mz-tone))] forced-colors:data-selected:bg-[Highlight] forced-colors:data-selected:text-[HighlightText] forced-colors:data-selected:forced-color-adjust-none forced-colors:data-today:underline',

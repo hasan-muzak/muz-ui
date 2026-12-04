@@ -91,6 +91,8 @@ export interface CalendarProps extends CalendarOptions, SurfaceProps {
   color?: AccentFamily
   /** @default 'md' */
   size?: CalendarSize
+  /** Text of the days, months and years: a number (`14` is `0.875rem`) or any CSS length. `size` decides when not set. */
+  fontSize?: number | string
   /** It looks the same and nothing can be chosen. */
   readonly?: boolean
   disabled?: boolean
