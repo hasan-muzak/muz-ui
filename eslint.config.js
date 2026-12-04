@@ -21,4 +21,11 @@ export default antfu(
       'node/prefer-global/process': 'off',
     },
   },
+  {
+    // Demo sources are shown to readers as written: keep one component per line.
+    files: ['docs/app/demos/**/*.vue'],
+    rules: {
+      'vue/singleline-html-element-content-newline': 'off',
+    },
+  },
 )

@@ -1,0 +1,37 @@
+<script setup lang="ts">
+import type { RippleMode, ShapeName, ThemeName } from '@muz/ui'
+
+/** App-wide settings. Every demo on the page follows them unless it overrides one. */
+const config = useMuzConfig()!
+const { preference } = useColorScheme()
+
+const theme = computed<ThemeName>({
+  get: () => config.theme ?? 'material',
+  set: (value) => {
+    config.theme = value
+  },
+})
+const shape = computed<ShapeName>({
+  get: () => config.shape ?? 'rounded',
+  set: (value) => {
+    config.shape = value
+  },
+})
+const ripple = computed<RippleMode>({
+  get: () => config.ripple ?? (theme.value === 'material'
+    ? 'wave'
+    : 'none'),
+  set: (value) => {
+    config.ripple = value
+  },
+})
+</script>
+
+<template>
+  <div class="flex flex-wrap items-center gap-2">
+    <DocsSegmented v-model="theme" label="Theme" :options="['material', 'normal']" />
+    <DocsSegmented v-model="preference" label="Colour scheme" :options="['light', 'dark', 'auto']" />
+    <DocsSegmented v-model="shape" label="Shape" :options="['rounded', 'sharp']" />
+    <DocsSegmented v-model="ripple" label="Ripple" :options="['wave', 'sweep', 'none']" />
+  </div>
+</template>

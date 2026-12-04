@@ -299,6 +299,9 @@ importers:
 
   docs:
     dependencies:
+      '@muz/playground-shared':
+        specifier: workspace:*
+        version: link:../playgrounds/shared
       '@muz/ui':
         specifier: workspace:*
         version: link:../packages/ui

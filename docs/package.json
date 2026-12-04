@@ -10,6 +10,7 @@
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
+    "@muz/playground-shared": "workspace:*",
     "@muz/ui": "workspace:*",
     "@vueuse/core": "catalog:",
     "nuxt": "catalog:",

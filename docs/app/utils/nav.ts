@@ -1,0 +1,40 @@
+export interface NavItem {
+  title: string
+  to: string
+  description: string
+  icon: string
+}
+
+/** Component pages, in the order they appear in navigation. */
+export const COMPONENT_PAGES: NavItem[] = [
+  {
+    title: 'Button',
+    to: '/components/button',
+    description: 'Actions and choices, in five levels of emphasis.',
+    icon: 'smart_button',
+  },
+  {
+    title: 'Icon',
+    to: '/components/icon',
+    description: 'Material Symbols with fill, weight and grade.',
+    icon: 'star',
+  },
+  {
+    title: 'Ripple',
+    to: '/components/ripple',
+    description: 'Hover and press feedback: wave or sweep.',
+    icon: 'water_drop',
+  },
+  {
+    title: 'Provider',
+    to: '/components/provider',
+    description: 'Theme, scheme, tokens and default props for a subtree.',
+    icon: 'tune',
+  },
+  {
+    title: 'Code block',
+    to: '/components/code-block',
+    description: 'Highlighted code that follows the theme.',
+    icon: 'code',
+  },
+]
