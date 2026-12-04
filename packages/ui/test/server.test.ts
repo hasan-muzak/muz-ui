@@ -46,4 +46,17 @@ describe('without a browser', () => {
       expect(await renderToString(app)).toBeTruthy()
     })
   }
+
+  it('sends the text of a field', async () => {
+    const app = createSSRApp({
+      render: () => [
+        h(runtime.MTextField, { modelValue: 'one' }),
+        h(runtime.MTextarea, { modelValue: 'two' }),
+      ],
+    })
+    app.use(runtime.createMuz())
+    const html = await renderToString(app)
+    expect(html).toContain('value="one"')
+    expect(html).toContain('two</textarea>')
+  })
 })

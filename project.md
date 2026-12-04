@@ -538,6 +538,31 @@ hydration. How it fits together:
 - A group hands its look down through `MProvider` defaults, so one choice can
   still differ. A checkbox with its own `v-model` inside a group is not part of it.
 
+**Text field and textarea (built)** are native elements in `internal/Field.vue`, which
+Select and the others will use too. `internal/useTextControl.ts` is the model.
+
+- `labelPlacement` is `floating`, `top` or `start`. Material floats, Normal is above.
+  A provider default changes it for an app.
+- The label floats with CSS only. `--mz-rest` is 1 while the control is
+  `:placeholder-shown` without focus or autofill, so there is always a
+  placeholder, if only a space. Nothing waits for a script.
+- The gap in an outlined field is a `<legend>`, so it works on any background.
+- Placeholder, prefix and suffix appear after the label has left and are gone at
+  once when it comes back. Fading them out would put two texts on top of each other.
+- Lines are quieter than Material's until the pointer or focus is there (the
+  user's wish). They are below 3:1; label, text and focus carry the field.
+- A field is as tall as a button of its size. `filled` and `underlined` with a
+  floating label need two lines and are taller.
+- Text is 16px on iOS in every size, because Safari zooms in on less.
+- `value` is in the server's markup only. Vue writes it while hydrating, which
+  would undo what was typed before. On mount the model adopts that text.
+- Browser validation shows its message where `error` goes. Forms with Regle set
+  `novalidate`.
+- `MTextarea` grows through a hidden copy of the text in the same grid cell, not
+  `field-sizing`, which not every browser has, and not a script.
+- Numbers, dates and codes will be components of their own. Their models are
+  not strings.
+
 - Regle owns validation state. `useRegle` and its helpers are auto-imported in
   both Nuxt and Vite; individual rules are imported from `@regle/rules`.
 - `<MField>` will take a Regle field (`r$.email`) and derive label state, error
@@ -730,7 +755,7 @@ The CSS file is the same three imports as above.
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
 | **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider and List (**done**), IconButton, FAB, Progress (linear, circular), Card, Avatar | Next |
-| **2. Forms** | Field, TextField (filled, outlined), Textarea, Select, Slider, Form with Regle, Combobox, a field for tags (Reka's TagsInput with `MTag`), DatePicker, file drop (VueUse `useDropZone`) | |
+| **2. Forms** | TextField and Textarea (**done**), Field, NumberField, Select, Slider, Form with Regle, Combobox, a field for tags (Reka's TagsInput with `MTag`), DatePicker, file drop (VueUse `useDropZone`) | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Skeleton, Empty state, sortable lists (VueUse `useSortable`) | |

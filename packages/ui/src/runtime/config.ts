@@ -21,6 +21,8 @@ import type { SnackbarHostProps, SnackbarProps } from './components/snackbar/sna
 import type { SwitchProps } from './components/switch/switch'
 import type { TabPanelProps, TabProps, TabsProps } from './components/tabs/tabs'
 import type { TagGroupProps, TagProps } from './components/tag/tag'
+import type { TextFieldProps } from './components/text-field/text-field'
+import type { TextareaProps } from './components/textarea/textarea'
 import type { TooltipProps } from './components/tooltip/tooltip'
 
 /** The visual language. Each theme supplies tokens and one recipe per component. */
@@ -84,6 +86,8 @@ export interface ComponentDefaults {
   MTabs?: Partial<TabsProps>
   MTag?: Partial<TagProps>
   MTagGroup?: Partial<TagGroupProps>
+  MTextField?: Partial<TextFieldProps>
+  MTextarea?: Partial<TextareaProps>
   MTooltip?: Partial<TooltipProps>
 }
 

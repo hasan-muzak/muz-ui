@@ -1,0 +1,183 @@
+<script setup lang="ts">
+import type { FieldProps } from '../components/field/field'
+import type { ComponentDefaults } from '../config'
+import { computed } from 'vue'
+import { fieldMaterial } from '../components/field/field.material'
+import { fieldNormal } from '../components/field/field.normal'
+import MIcon from '../components/icon/Icon.vue'
+import MProvider from '../components/provider/Provider.vue'
+import { useMuzContext } from '../composables/useMuz'
+import { useThemeRecipe } from '../composables/useThemeRecipe'
+import { RADIUS_CLASS, RADIUS_TOP_CLASS } from '../utils/radius'
+import { TONE_CLASS } from '../utils/tone'
+import Spinner from './Spinner.vue'
+
+/**
+ * What every field has in common: the label, the box around a control, and the
+ * text below. Not exported. The control is in the default slot, gets what it needs
+ * from there, and marks itself `data-mz-input`.
+ *
+ * The label floats with CSS: the control is `:placeholder-shown` or it is not. So it
+ * is right before any script runs, and when the browser fills the field in.
+ */
+const { settings, id, describedBy, error, prefix, suffix, multiline, counter, still, motionAttr } = defineProps<{
+  /** The component's props, with the provider's defaults. */
+  settings: FieldProps
+  id: string
+  /** Ids from outside. */
+  describedBy?: string
+  error?: string
+  prefix?: string
+  suffix?: string
+  /** The text can have more than one line. */
+  multiline?: boolean
+  /** Text of the counter. */
+  counter?: string
+  /** Animations are off. */
+  still?: boolean
+  motionAttr?: 'none' | 'full'
+}>()
+const emit = defineEmits<{
+  /** The box was pressed next to the control. */
+  press: []
+}>()
+const slots = defineSlots<{
+  default?: (props: { control: Record<string, unknown>, inputClass: string, floating: boolean }) => unknown
+  label?: () => unknown
+  leading?: () => unknown
+  prefix?: () => unknown
+  suffix?: () => unknown
+  /** The component's own buttons. */
+  buttons?: (props: { button: string }) => unknown
+  trailing?: () => unknown
+  description?: () => unknown
+}>()
+
+const context = useMuzContext()
+const hasLabel = computed(() => !!(slots.label || settings.label))
+const placement = computed(() => settings.labelPlacement ?? (context.theme.value === 'material'
+  ? 'floating'
+  : 'top'))
+const isFloating = computed(() => hasLabel.value && placement.value === 'floating')
+const variant = computed(() => settings.variant ?? 'outlined')
+/** The label goes onto the line, instead of above the text. */
+const hasNotch = computed(() => isFloating.value && (variant.value === 'outlined' || variant.value === 'text'))
+const isInvalid = computed(() => !!settings.invalid || !!error)
+const hasDescription = computed(() => !error && !!(slots.description || settings.description))
+
+const recipe = useThemeRecipe({ material: fieldMaterial, normal: fieldNormal })
+const ui = computed(() => recipe.value({
+  variant: variant.value,
+  size: settings.size,
+  placement: hasLabel.value ? placement.value : undefined,
+  // What is in front can be of any width, and the label would have to come from the edge of the box.
+  rests: isFloating.value && !(hasNotch.value && slots.leading),
+  icon: !!settings.icon,
+  multiline,
+  pill: settings.radius === 'full',
+}))
+const radius = computed(() => {
+  if (!settings.radius || variant.value === 'underlined')
+    return undefined
+  // Half of a tall box would be a very round one.
+  const size = multiline && settings.radius === 'full'
+    ? 'xl'
+    : settings.radius
+  return (variant.value === 'filled' && context.theme.value === 'material'
+    ? RADIUS_TOP_CLASS
+    : RADIUS_CLASS)[size]
+})
+
+const control = computed(() => ({
+  id,
+  'name': settings.name,
+  'required': settings.required,
+  'disabled': settings.disabled,
+  'readonly': settings.readonly,
+  'aria-invalid': isInvalid.value ? 'true' : undefined,
+  'aria-busy': settings.loading ? 'true' : undefined,
+  'aria-describedby': [
+    describedBy,
+    hasDescription.value && `${id}-description`,
+    error && `${id}-error`,
+  ].filter(Boolean).join(' ') || undefined,
+  'data-mz-input': '',
+}))
+
+const nested = computed<ComponentDefaults>(() => ({
+  MButton: { size: 'sm', variant: 'text' },
+}))
+
+function onMousedown(event: MouseEvent): void {
+  if (settings.disabled || (event.target as Element).closest('a, button, input, textarea, select, label, [tabindex]'))
+    return
+  // Focus stays, or goes where it was meant to.
+  event.preventDefault()
+  emit('press')
+}
+</script>
+
+<template>
+  <div
+    :class="ui.root({ class: [TONE_CLASS[isInvalid ? 'error' : settings.color ?? 'primary'], settings.ui?.root, settings.class] })"
+    :data-variant="variant"
+    :data-invalid="isInvalid ? '' : undefined"
+    :data-disabled="settings.disabled ? '' : undefined"
+    :data-readonly="settings.readonly ? '' : undefined"
+    :data-loading="settings.loading ? '' : undefined"
+    :data-mz-motion="motionAttr"
+  >
+    <label v-if="hasLabel && !isFloating" :for="id" :class="ui.label({ class: settings.ui?.label })">
+      <slot name="label">{{ settings.label }}</slot><span v-if="settings.required" aria-hidden="true" class="text-error"> *</span>
+    </label>
+
+    <div :class="ui.main()">
+      <div :class="ui.container({ class: [radius, settings.ui?.container] })" @mousedown="onMousedown">
+        <!-- A legend makes a gap in the line around a fieldset, on any background. -->
+        <component :is="hasNotch ? 'fieldset' : 'div'" aria-hidden="true" :class="ui.outline({ class: settings.ui?.outline })">
+          <legend v-if="hasNotch" :class="ui.notch()">
+            <span class="px-1"><slot name="label">{{ settings.label }}</slot>{{ settings.required ? ' *' : '' }}</span>
+          </legend>
+        </component>
+
+        <div v-if="$slots.leading || settings.icon" :class="ui.leading({ class: settings.ui?.leading })">
+          <MProvider v-if="$slots.leading" local :defaults="nested">
+            <slot name="leading" />
+          </MProvider>
+          <MIcon v-else :name="settings.icon as string" />
+        </div>
+        <div :class="ui.content()">
+          <span v-if="$slots.prefix || prefix" :class="ui.prefix({ class: settings.ui?.prefix })"><bdi><slot name="prefix">{{ prefix }}</slot></bdi></span>
+          <slot :control="control" :input-class="ui.input({ class: settings.ui?.input })" :floating="isFloating" />
+          <span v-if="$slots.suffix || suffix" :class="ui.suffix({ class: settings.ui?.suffix })"><bdi><slot name="suffix">{{ suffix }}</slot></bdi></span>
+          <label v-if="isFloating" :for="id" :class="ui.label({ class: settings.ui?.label })">
+            <slot name="label">{{ settings.label }}</slot><span v-if="settings.required" aria-hidden="true"> *</span>
+          </label>
+        </div>
+        <div v-if="$slots.buttons || $slots.trailing || settings.loading || settings.trailingIcon" :class="ui.trailing({ class: settings.ui?.trailing })">
+          <slot name="buttons" :button="ui.button()" />
+          <Spinner v-if="settings.loading" :still="still" />
+          <MProvider v-if="$slots.trailing" local :defaults="nested">
+            <slot name="trailing" />
+          </MProvider>
+          <MIcon v-else-if="settings.trailingIcon" :name="settings.trailingIcon" />
+        </div>
+      </div>
+
+      <div v-if="error || hasDescription || counter" :class="ui.support({ class: settings.ui?.support })">
+        <div v-if="error" :id="`${id}-error`" :class="ui.error({ class: settings.ui?.error })">
+          <MIcon name="error" />
+          <span>{{ error }}</span>
+        </div>
+        <div v-else-if="hasDescription" :id="`${id}-description`" :class="ui.description({ class: settings.ui?.description })">
+          <slot name="description">
+            {{ settings.description }}
+          </slot>
+        </div>
+        <div v-if="counter" :class="ui.counter({ class: settings.ui?.counter })">
+          {{ counter }}
+        </div>
+      </div>
+    </div>
+  </div>
+</template>

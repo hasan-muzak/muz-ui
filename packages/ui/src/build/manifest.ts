@@ -35,6 +35,8 @@ export const COMPONENTS = [
   'Tabs',
   'Tag',
   'TagGroup',
+  'TextField',
+  'Textarea',
   'Tooltip',
 ] as const
 

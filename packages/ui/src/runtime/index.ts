@@ -58,6 +58,7 @@ export type {
   DrawerSlots,
 } from './components/drawer/drawer'
 export { default as MDrawer } from './components/drawer/Drawer.vue'
+export type { FieldLabelPlacement, FieldProps, FieldSize, FieldSlots, FieldVariant, TextProps } from './components/field/field'
 export type { IconProps } from './components/icon/icon'
 export { default as MIcon } from './components/icon/Icon.vue'
 export type {
@@ -136,6 +137,10 @@ export { default as MTabs } from './components/tabs/Tabs.vue'
 export type { TagData, TagGroupProps, TagGroupSlots, TagLookProps, TagProps, TagSize, TagSlots, TagVariant } from './components/tag/tag'
 export { default as MTag } from './components/tag/Tag.vue'
 export { default as MTagGroup } from './components/tag/TagGroup.vue'
+export type { TextFieldProps, TextFieldType } from './components/text-field/text-field'
+export { default as MTextField } from './components/text-field/TextField.vue'
+export type { TextareaProps, TextareaResize } from './components/textarea/textarea'
+export { default as MTextarea } from './components/textarea/Textarea.vue'
 export type {
   TooltipAlign,
   TooltipProps,
