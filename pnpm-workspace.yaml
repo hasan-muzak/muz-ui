@@ -5,6 +5,7 @@ shellEmulator: true
 packages:
   - packages/*
   - playgrounds/*
+  - docs
 
 allowBuilds:
   '@parcel/watcher': true
@@ -33,6 +34,7 @@ catalog:
   happy-dom: ^21.0.4
   jiti: ^2.7.0
   nuxt: ^4.7.1
+  shiki: ^4.6.0
   tailwind-variants: ^4.1.0
   tailwindcss: ^4.3.5
   typescript: ~5.9.3
@@ -42,4 +44,5 @@ catalog:
   vite: ^8.4.1
   vitest: ^5.1.2
   vue: ^3.5.47
+  vue-component-meta: ^3.3.14
   vue-tsc: ^3.3.14

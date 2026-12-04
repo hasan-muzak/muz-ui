@@ -1,0 +1,25 @@
+{
+  "name": "@muz/docs",
+  "type": "module",
+  "private": true,
+  "description": "Documentation and live showcase for @muz/ui. Runs against the library source.",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "@muz/ui": "workspace:*",
+    "@vueuse/core": "catalog:",
+    "nuxt": "catalog:",
+    "tailwindcss": "catalog:",
+    "vue": "catalog:"
+  },
+  "devDependencies": {
+    "@nuxt/kit": "catalog:",
+    "typescript": "catalog:",
+    "vue-component-meta": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}

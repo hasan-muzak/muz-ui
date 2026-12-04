@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { fontless } from 'fontless'
 import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
-import { COMPONENTS, COMPOSABLES, PACKAGE_NAME, REGLE_IMPORTS } from './build/manifest'
+import { COMPONENTS, COMPOSABLES, ENTRY_COMPONENTS, PACKAGE_NAME, REGLE_IMPORTS } from './build/manifest'
 import { generateAppCss, rootAttributes, symbolFontFamilies } from './build/options'
 import { colorSchemeScript } from './runtime/utils/scheme-script'
 
@@ -43,6 +43,8 @@ export function MuzResolver(options: { prefix?: string } = {}) {
       const base = name.slice(prefix.length)
       if (known.has(base))
         return { name: `M${base}`, from: PACKAGE_NAME }
+      if (base in ENTRY_COMPONENTS)
+        return { name: `M${base}`, from: ENTRY_COMPONENTS[base]! }
     },
   }
 }

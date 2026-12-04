@@ -44,7 +44,7 @@ const ICON_FAMILY: Record<IconStyle, string> = {
 }
 
 /** Icons the library's own components render; always kept when subsetting. */
-export const INTERNAL_ICONS = ['progress_activity']
+export const INTERNAL_ICONS = ['progress_activity', 'content_copy', 'check']
 
 export function resolveThemes(options: MuzBuildOptions): ThemeName[] {
   return [

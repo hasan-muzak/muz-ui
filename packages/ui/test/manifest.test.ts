@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { COMPONENTS, COMPOSABLES } from '../src/build/manifest'
+import { COMPONENTS, COMPOSABLES, ENTRY_COMPONENTS } from '../src/build/manifest'
 import { generateAppCss, runtimeConfig, symbolFontFamilies } from '../src/build/options'
 import * as runtime from '../src/runtime'
+import * as code from '../src/runtime/code'
 import { MuzResolver } from '../src/vite'
 
 describe('auto-import manifest', () => {
@@ -13,6 +14,12 @@ describe('auto-import manifest', () => {
   it('lists every exported composable', () => {
     const exported = Object.keys(runtime).filter(name => /^use[A-Z]/.test(name)).sort()
     expect([...COMPOSABLES].sort()).toEqual(exported)
+  })
+
+  it('lists the components of the separate entries', () => {
+    const exported = Object.keys(code).filter(name => /^M[A-Z]/.test(name)).map(name => name.slice(1))
+    expect(Object.keys(ENTRY_COMPONENTS)).toEqual(exported)
+    expect(MuzResolver().resolve('MCodeBlock')).toEqual({ name: 'MCodeBlock', from: '@muz/ui/code' })
   })
 
   it('resolves prefixed names and leaves others alone', () => {
@@ -65,7 +72,13 @@ describe('build options', () => {
         names: ['home', 'add'],
       },
     })
-    expect(family?.providerOptions?.googleicons.experimental.glyphs).toEqual(['add', 'home', 'progress_activity'])
+    expect(family?.providerOptions?.googleicons.experimental.glyphs).toEqual([
+      'add',
+      'check',
+      'content_copy',
+      'home',
+      'progress_activity',
+    ])
   })
 
   it('passes only runtime settings to the app', () => {

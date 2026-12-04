@@ -29,7 +29,11 @@
     "./material": "./dist/runtime/css/material.css",
     "./normal": "./dist/runtime/css/normal.css",
     "./css/*": "./dist/runtime/css/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./code": {
+      "types": "./dist/runtime/code/index.d.ts",
+      "import": "./dist/runtime/code/index.js"
+    }
   },
   "files": [
     "dist"
@@ -63,6 +67,7 @@
     "@vueuse/nuxt": "catalog:",
     "defu": "catalog:",
     "fontless": "catalog:",
+    "shiki": "catalog:",
     "tailwind-variants": "catalog:",
     "unplugin-auto-import": "catalog:",
     "unplugin-vue-components": "catalog:"

@@ -6,6 +6,11 @@
 /** Component base names; the public name is `M` + base (MButton). */
 export const COMPONENTS = ['Button', 'Icon', 'Provider', 'Ripple'] as const
 
+/** Components that live in a separate entry so their dependencies stay out of the main bundle. */
+export const ENTRY_COMPONENTS: Record<string, string> = {
+  CodeBlock: '@muz/ui/code',
+}
+
 export const COMPOSABLES = [
   'useColorScheme',
   'useDefaults',

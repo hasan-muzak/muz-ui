@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { createSSRApp, h, nextTick } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { createMuz, MButton, MIcon, MProvider, MRipple, useColorScheme } from '../src/runtime'
+import { highlight, MCodeBlock } from '../src/runtime/code'
 
 function withMuz(options = {}) {
   return {
@@ -341,5 +342,57 @@ describe('colour scheme during hydration', () => {
     container.remove()
     localStorage.clear()
     document.documentElement.className = ''
+  })
+})
+
+describe('mCodeBlock', () => {
+  const code = '<MButton variant="tonal">Save</MButton>'
+
+  it('highlights with token custom properties and escapes the source', () => {
+    const html = highlight(code, 'vue')
+    expect(html).toContain('var(--mz-code-token-')
+    expect(html).not.toContain('<MButton')
+    expect(html).toContain('MButton')
+  })
+
+  it('falls back to escaped plain text for an unknown language', () => {
+    expect(highlight('<b>x</b>', 'klingon')).toContain('&lt;b&gt;x&lt;/b&gt;')
+  })
+
+  it('renders filename, code and a copy button', () => {
+    const wrapper = mount(MCodeBlock, {
+      props: { code, filename: 'App.vue' },
+      ...withMuz(),
+    })
+    expect(wrapper.text()).toContain('App.vue')
+    expect(wrapper.find('pre').text()).toBe(code)
+    expect(wrapper.find('button').attributes('aria-label')).toBe('Copy code')
+    expect(mount(MCodeBlock, {
+      props: { code, copyable: false },
+      ...withMuz(),
+    }).find('button').exists()).toBe(false)
+  })
+
+  it('renders identical markup on the server and hydrates cleanly', async () => {
+    const App = {
+      render: () => h(MCodeBlock, { code, lang: 'vue' }),
+    }
+    const server = createSSRApp(App)
+    server.use(createMuz())
+    const container = document.createElement('div')
+    container.innerHTML = await renderToString(server)
+    expect(container.innerHTML).toContain('var(--mz-code-token-')
+    document.body.appendChild(container)
+    const warnings: unknown[][] = []
+    const client = createSSRApp(App)
+    client.config.warnHandler = (...args) => {
+      warnings.push(args)
+    }
+    client.use(createMuz())
+    client.mount(container)
+    await nextTick()
+    expect(warnings).toEqual([])
+    client.unmount()
+    container.remove()
   })
 })
