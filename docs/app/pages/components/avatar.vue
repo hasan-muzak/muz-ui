@@ -37,6 +37,10 @@
         <code>size</code> also takes a number of pixels. Below 22px there is room for one letter only.
       </p>
       <DocsDemo name="avatar/Sizes" />
+      <p>
+        Letters and icons grow with the avatar. <code>fontSize</code> sets their size yourself, also for a whole group.
+      </p>
+      <DocsDemo name="avatar/FontSize" />
     </DocsSection>
 
     <DocsSection title="Radius">

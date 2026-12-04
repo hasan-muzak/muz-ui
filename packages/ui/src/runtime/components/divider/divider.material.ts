@@ -12,8 +12,8 @@ export const dividerMaterial = tv({
       vertical: { root: 'self-stretch' },
     },
     labelled: {
-      true: { root: 'flex items-center gap-3 before:border-outline-variant after:border-outline-variant' },
-      false: {},
+      true: { root: 'flex items-center gap-3 before:border-outline-variant before:opacity-[var(--mz-divider-opacity,1)] after:border-outline-variant after:opacity-[var(--mz-divider-opacity,1)]' },
+      false: { root: 'opacity-[var(--mz-divider-opacity,1)]' },
     },
     align: {
       start: {},

@@ -108,6 +108,8 @@ describe('mAvatar', () => {
 
   it('has a size in pixels', () => {
     expect(avatar({ size: 72 }).attributes('style')).toContain('--mz-avatar: 72px')
+    expect(avatar({ fontSize: 10 }).attributes('style')).toContain('--mz-avatar-font: 10px')
+    expect(avatar({ fontSize: '1rem' }).attributes('style')).toContain('--mz-avatar-font: 1rem')
     expect(avatar({ size: 'lg' }).classes()).toContain('[--mz-avatar:2.5rem]')
     expect(avatar({ class: 'size-16' }).classes()).not.toContain('size-(--mz-avatar)')
   })

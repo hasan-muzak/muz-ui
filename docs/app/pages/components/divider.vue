@@ -14,6 +14,13 @@
       <DocsDemo name="divider/Label" />
     </DocsSection>
 
+    <DocsSection title="Opacity">
+      <p>
+        <code>opacity</code> makes the line quieter, and not the text in it. For all dividers set <code>defaults: { MDivider: { opacity: 0.5 } }</code>.
+      </p>
+      <DocsDemo name="divider/Opacity" />
+    </DocsSection>
+
     <DocsSection title="Vertical">
       <p>
         It is as tall as the row it is in.

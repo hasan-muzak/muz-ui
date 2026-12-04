@@ -16,6 +16,8 @@ export interface DividerProps {
   label?: string
   /** Where the text is. @default 'center' */
   align?: DividerAlign
+  /** How strong the line is, from 0 to 1. The text in it stays as it is. @default 1 */
+  opacity?: number
   /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */
   class?: ClassValue
   /** Extra classes per part. */

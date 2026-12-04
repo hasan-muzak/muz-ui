@@ -38,6 +38,7 @@ const defaults = computed(() => lookDefaults('MAvatar', props, [
   'variant',
   'color',
   'size',
+  'fontSize',
   'radius',
 ]))
 

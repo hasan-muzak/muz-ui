@@ -75,6 +75,18 @@ const tone = computed(() => {
     : TONE_CLASS[color || 'neutral']
 })
 
+function px(value: number | string | undefined): string | undefined {
+  return typeof value === 'number'
+    ? `${value}px`
+    : value
+}
+const style = computed(() => ({
+  '--mz-avatar': typeof props.size === 'number'
+    ? px(props.size)
+    : undefined,
+  '--mz-avatar-font': px(props.fontSize),
+}))
+
 const ui = computed(() => recipe.value({
   variant: props.variant,
   size: typeof props.size === 'number'
@@ -95,7 +107,7 @@ const ui = computed(() => recipe.value({
     v-bind="link?.attrs"
     :type="tag === 'button' ? 'button' : undefined"
     :class="ui.root({ class: [tone, props.radius && RADIUS_CLASS[props.radius], props.ui?.root, props.class] })"
-    :style="typeof props.size === 'number' ? { '--mz-avatar': `${props.size}px` } : undefined"
+    :style="style"
     :data-variant="props.variant"
     :data-content="content"
     :data-mz-motion="motionAttr"

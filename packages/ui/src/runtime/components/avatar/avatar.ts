@@ -27,6 +27,8 @@ export interface AvatarLookProps {
   color?: AvatarColor
   /** `xs` 20px, `sm` 24px, `md` 32px, `lg` 40px, `xl` 56px, or a number of pixels. @default 'md' */
   size?: AvatarSize | number
+  /** Size of the letters and the icon: a number of pixels, or a CSS length such as `0.75rem`. Follows `size` when not set. */
+  fontSize?: number | string
   /** Corner size, from the theme's shape scale. A circle when not set, also in `sharp` mode. */
   radius?: Radius
   /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
@@ -130,7 +132,7 @@ export function avatarProps(data: AvatarData): AvatarProps {
 /**
  * For the `avatar` prop of tags, chips and rows: the address of a picture or an entry.
  * Their text is beside it, so it gives the initials and nothing is read twice.
- * The size is set, so that an app's default does not decide it; their classes do.
+ * The size is set, so that an app's defaults do not decide it; their classes do.
  */
 export function partAvatarProps(avatar: string | AvatarData, name: string | undefined): AvatarProps {
   return {
@@ -145,5 +147,6 @@ export function partAvatarProps(avatar: string | AvatarData, name: string | unde
     to: undefined,
     href: undefined,
     size: 'md',
+    fontSize: 'initial',
   }
 }

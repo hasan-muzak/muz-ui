@@ -6,7 +6,7 @@ export const avatarNormal = tv({
     // Everything inside is a share of the size, so a class such as `size-16` is enough to change it.
     root: [
       'relative inline-flex size-(--mz-avatar) shrink-0 rounded-full align-middle font-medium select-none',
-      'text-[length:calc(var(--mz-avatar)*0.38)] leading-none',
+      'text-[length:var(--mz-avatar-font,calc(var(--mz-avatar)*0.38))] leading-none',
     ],
     // The line is above the picture. Forced colours show it when it is transparent too.
     box: [
@@ -18,10 +18,10 @@ export const avatarNormal = tv({
     // In the middle of what a group leaves to see.
     // A line of text has its middle above that of capitals, so the line is cut to them. Firefox cannot yet.
     initials: [
-      'me-[calc(var(--mz-avatar-hidden,0)*100cqw)] text-[length:42cqw] whitespace-nowrap',
+      'me-[calc(var(--mz-avatar-hidden,0)*100cqw)] text-[length:var(--mz-avatar-font,42cqw)] whitespace-nowrap',
       '[text-box:trim-both_cap_alphabetic] not-supports-[text-box:trim-both_cap_alphabetic]:pt-[0.1em]',
     ],
-    icon: 'me-[calc(var(--mz-avatar-hidden,0)*100cqw)] [--mz-icon-size:62cqw]',
+    icon: 'me-[calc(var(--mz-avatar-hidden,0)*100cqw)] [--mz-icon-size:var(--mz-avatar-font,62cqw)]',
     badge: '',
   },
   variants: {
@@ -70,7 +70,7 @@ export const avatarNormal = tv({
         ],
         badge: [
           'absolute start-[calc(var(--mz-avatar-side,var(--mz-avatar-at))-23%)] top-[calc(var(--mz-avatar-at)-23%)] flex size-[46%] items-center justify-center',
-          'text-on-surface [--mz-icon-size:calc(var(--mz-avatar)*0.46)] *:size-full *:[--mz-avatar-cut:initial] *:[--mz-avatar-hidden:0]',
+          'text-on-surface [--mz-icon-size:calc(var(--mz-avatar)*0.46)] *:size-full *:[--mz-avatar-cut:initial] *:[--mz-avatar-font:initial] *:[--mz-avatar-hidden:0]',
         ],
       },
     },

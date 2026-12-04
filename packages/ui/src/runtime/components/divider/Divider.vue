@@ -36,6 +36,7 @@ const ui = computed(() => recipe.value({
     role="separator"
     :aria-orientation="props.orientation === 'vertical' ? 'vertical' : undefined"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :style="props.opacity === undefined ? undefined : { '--mz-divider-opacity': props.opacity }"
   >
     <span v-if="labelled" :class="ui.label({ class: props.ui?.label })"><slot>{{ props.label }}</slot></span>
   </component>
