@@ -8,6 +8,8 @@ the roadmap. This file only lists the rules that are easy to break.
 pnpm is not installed globally on this machine; prefix with `npx -y pnpm@12.26.0`.
 
 - `pnpm check` — lint, build, typecheck, test. Must pass before every commit.
+- `pnpm docs` — documentation site on http://localhost:4000, runs the library
+  from source with hot reload. The main place to look at components.
 - `pnpm dev` / `pnpm dev:nuxt` — Vite (SPA) / Nuxt (SSR) playground.
 - `pnpm gen:tokens` — regenerate `css/tokens/*.colors.css` after touching
   `src/color/` or a default seed.
@@ -26,6 +28,11 @@ pnpm is not installed globally on this machine; prefix with `npx -y pnpm@12.26.0
 - Read props as `props.x` in templates too. A bare `x` skips provider defaults.
 - A utility added to `css/index.css` must be registered in `utils/tv.ts`.
 - A new component or composable must be added to `build/manifest.ts`.
+- A new component gets a docs page in the same step: demos in
+  `docs/app/demos/<name>/`, a page in `docs/app/pages/components/`, an entry in
+  `docs/app/utils/nav.ts`. Props are documented by their JSDoc; the API table
+  and playground are generated from it.
+- Components declare `class` as a prop and merge it through the recipe.
 - Class names must appear as complete strings in `.vue`, `*.material.ts`,
   `*.normal.ts` or `utils/`. Tailwind only scans those.
 - Nothing may read `window`, `document` or storage during setup or render.

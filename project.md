@@ -4,7 +4,7 @@ A personal UI framework for building SaaS products quickly on Vue 3 and Nuxt 4.
 It is opinionated on purpose: one owner, one set of needs, no configuration
 surface that is not used.
 
-Status: **Phase 0 (foundation) is built and verified.** See [Roadmap](#roadmap).
+Status: **Phase 0 (foundation) and the documentation site are built and verified.** See [Roadmap](#roadmap).
 
 ---
 
@@ -44,6 +44,7 @@ and why. Rows marked **changed** are where the original idea was adjusted.
 | Dark / light | Every colour token is a CSS `light-dark()` pair. The scheme is the `color-scheme` property, set by a class on `<html>`. | No JavaScript runs to switch colours, no flash on server-rendered pages, and any subtree can be forced dark or light. |
 | VueUse | A direct dependency, used for everything it covers (`useColorMode`, `useEventListener`, `useParentElement`, `usePreferredReducedMotion` so far). The Nuxt module installs `@vueuse/nuxt`; the Vite plugin auto-imports `@vueuse/core`. | As requested. Rule: before writing a composable, check VueUse. |
 | Accessible behaviour (**added**) | [Reka UI](https://reka-ui.com) for complex primitives: dialog, menu, popover, tooltip, select, combobox, tabs, slider, date picker. | VueUse does not provide focus traps, roving focus, typeahead or ARIA wiring. Writing those by hand is the largest source of bugs in UI libraries. Reka is unstyled, SSR-safe, built on VueUse, and is what Nuxt UI and shadcn-vue use. Simple components (button, card, badge) do not use it. |
+| Floating elements (**your Popper suggestion**) | Floating UI, through Reka UI. Not Popper. | Popper's last release was in May 2023; Floating UI is its successor by the same authors, and Reka UI already depends on it (`@floating-ui/vue`). Tooltips, popovers, menus and selects get positioning, flipping and collision handling from it with no extra dependency. Dialogs and drawers are not positioned against an anchor, so they need no positioning library; what they need is focus trapping, scroll locking and dismissal, which Reka's Dialog provides. |
 | Icons | Material Symbols **variable font** with ligatures, via `<MIcon>`. Fill, weight and grade are supported and animatable. | SVG icon sets only ship fixed weights and no grade, so they cannot meet the requirement. |
 | Icon font size (**problem fixed**) | Full symbol fonts are 3.5–5.4 MB each (measured). `icons.names` subsets the font to the listed icons at build time. | Without subsetting the icon font would be the heaviest asset in every app. Automatic detection of used names is on the roadmap. |
 | Fonts | Google Sans Flex and JetBrains Mono, self-hosted automatically: `@nuxt/fonts` in Nuxt, `fontless` in Vite (same engine). | No requests to Google at runtime, fallback metrics to avoid layout shift. |
@@ -53,6 +54,7 @@ and why. Rows marked **changed** are where the original idea was adjusted.
 | Provider (**your Ant Design question**) | Both. App-wide settings go in `nuxt.config` / `createMuz()`. `<MProvider>` overrides a subtree, including raw tokens like Ant's `theme.token`. | App-wide settings are known at build time, so they compile to CSS with no runtime cost and no SSR flash. A provider is still needed for local overrides (a dark sidebar, a branded section). See [5.5](#55-configuration-and-provider). |
 | Charts (**changed**) | [TanStack Charts](https://github.com/TanStack/charts) instead of nuxt-charts. | Measured during evaluation: ~51 KB gzip for line + area + bar + donut + sparkline, real SVG from server render, colours through CSS variables. nuxt-charts measured ~169 KB, renders no SVG on the server, and targets Nuxt only. Trade-off: TanStack Charts is young (1.0 in October 2026), so the version is pinned. Fallback: Unovis (~67 KB, client-only). |
 | Code blocks | Shiki, exposed as `@muz/ui/code`. | As requested. A separate entry so apps without code blocks do not bundle it. |
+| Documentation (**added on request**) | A Nuxt app in `docs/` with playgrounds, editable examples and API tables generated from source. See [5.15](#515-documentation-site). | Modelled on the structure of the Material UI component pages: lead, examples by topic, API. |
 | Forms | [Regle](https://reglejs.dev) (`@regle/core`, `@regle/rules`, `@regle/nuxt`) installed and auto-imported by default. | As requested. Form components will read Regle field state directly. |
 | Package name (**changed**) | `@muz/ui`. | `muz-ui` is already taken on npm by someone else. The name appears in imports, so say so early if you want a different scope. |
 | Component prefix | `M` (`<MButton>`), configurable with `prefix`. | Short, and reads naturally for both "Muz" and "Material". |
@@ -112,6 +114,12 @@ muz-ui/
 │     │     ├─ nuxt/plugin.ts  Nuxt runtime plugin
 │     │     └─ css/            index.css, material.css, normal.css, icons-*.css
 │     └─ test/
+├─ docs/                       documentation site; runs the library from source
+│  ├─ modules/component-meta.ts   props / slots / events read from the TypeScript source
+│  └─ app/
+│     ├─ components/Docs*.vue     page shell, demo, playground, API table, editor
+│     ├─ demos/<component>/       one SFC per example
+│     └─ pages/components/        one page per component
 └─ playgrounds/
    ├─ shared/                  one showcase page used by both playgrounds
    ├─ vite/                    SPA, aliases library source for hot reload
@@ -127,7 +135,8 @@ Entry points of the package:
 | `@muz/ui/vite` | Vite plugin and `MuzResolver` |
 | `@muz/ui/material`, `@muz/ui/normal` | Theme CSS |
 | `@muz/ui/color` | Scheme generation (build time, or opt-in at runtime) |
-| `@muz/ui/charts`, `@muz/ui/code` | Reserved for Phase 6 |
+| `@muz/ui/code` | `MCodeBlock`, `highlight()`, `registerLanguages()` |
+| `@muz/ui/charts` | Reserved for Phase 6 |
 
 ---
 
@@ -346,8 +355,11 @@ Rules:
    bypasses provider defaults.
 2. Classes come from the recipe via `useThemeRecipe`. Classes shared by both
    themes may sit in the template.
-3. Every component accepts `ui` (extra classes per named part) and merges it
-   with conflict resolution, so `ui.root = 'rounded-none'` wins over the recipe.
+3. Every component accepts `ui` (extra classes per named part) and `class`
+   (extra classes for the root), and merges both through the recipe with
+   conflict resolution, so `class="rounded-none"` replaces the recipe's
+   `rounded-pill`. `class` must be declared as a prop for this; an undeclared
+   class would fall through and merely sit next to the recipe's classes.
 4. State is exposed as `data-*` attributes (`data-disabled`, `data-loading`,
    `data-selected`) and styled with Tailwind's `data-*:` variants.
 5. Colour comes from a `color` prop mapped through `TONE_CLASS`.
@@ -376,10 +388,13 @@ Rules:
   `MSparkline` as thin wrappers over TanStack Charts marks. Series colours come
   from tokens through CSS variables, so charts follow theme and scheme with no
   re-render. A chart palette (`--mz-chart-1 … 8`) will be added per theme.
-- `@muz/ui/code`: `MCode` (inline) and `MCodeBlock` (highlighted, copy button,
-  filename, line highlights). Shiki runs on the server in Nuxt and is loaded
-  lazily in SPAs. Light and dark themes are emitted together and switched by
-  CSS, the same way as the rest of the system.
+- `@muz/ui/code` (**built**): `MCodeBlock` with filename and copy button.
+  Highlighting is synchronous, so server and client render the same markup
+  with no flash of plain text. Token colours are custom properties
+  (`--mz-code-*`) derived from the colour roles, so one highlighting pass
+  serves both themes and both schemes. Built-in grammars: `vue`, `vue-html`
+  (template fragments), `html`, `css`, `js`, `ts`, `json`, `bash`; more through
+  `registerLanguages()`. Still to add: inline `MCode`, line highlighting.
 
 ### 5.12 Layout system (Phase 4)
 
@@ -423,6 +438,49 @@ storage adapter.
   for older browsers. This is transparent, but it means a scheme must be
   switched with the classes / attributes above, not with an inline
   `color-scheme` style.
+
+---
+
+### 5.15 Documentation site
+
+`docs/` is a Nuxt app that loads the module, the components and the CSS from
+`packages/ui/src`, so editing the library hot-reloads the docs. Start it with
+`pnpm docs` (http://localhost:4000).
+
+A component page is a Vue file made of five building blocks:
+
+| Block | What it does |
+|---|---|
+| `DocsPage` | Title, lead, import line, source path, "On this page" list. |
+| `DocsPlayground` | One control per prop and slot, a live preview, and the code for the current state. |
+| `DocsSection` | A heading with an anchor, plus prose. |
+| `DocsDemo` | A live example from `app/demos/`, with its source underneath. |
+| `DocsApi` | Tables of props, slots, events and `ui` parts. |
+
+How the parts work:
+
+- **Generated from source.** `modules/component-meta.ts` reads every
+  component with `vue-component-meta` (the TypeScript compiler) and exposes the
+  result as a virtual module. Types, defaults and descriptions in the API table
+  are the JSDoc and types in `<name>.ts`; playground controls are inferred from
+  the prop type (string union → select, boolean → checkbox, number → number or
+  range). Documenting a prop means writing its JSDoc comment.
+- **Editable examples.** A demo that is only a `<template>` can be edited in
+  the page. Until it is edited the real compiled SFC is rendered (also on the
+  server); after an edit the template is compiled in the browser with every
+  library component available. A template that fails to compile keeps the last
+  good render and shows the error. Demos with a `<script>` show their full
+  source read-only.
+- **Themes.** The header switches theme, colour scheme, shape and ripple for
+  the whole site. Each example can also show Material and Normal side by side,
+  or flip to the opposite colour scheme, without touching the rest of the page.
+- **Adding a page**: create `app/demos/<component>/*.vue`, a page in
+  `app/pages/components/`, and an entry in `app/utils/nav.ts`.
+
+Deliberately left for later: the sidebar and search (they will be built from
+the layout components in Phase 4), and Markdown content. Pages are Vue files
+for now because every page is mostly live components; if long-form prose grows,
+move to `@nuxt/content`.
 
 ---
 
@@ -479,15 +537,16 @@ The CSS file is the same three imports as above.
 
 | Phase | Scope | State |
 |---|---|---|
+| **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for the five existing components |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
 | **1. Material core** | Link primitive (`to` / router support), IconButton, FAB, Checkbox, Radio, Switch, Chip, Divider, Progress (linear, circular), Card, Badge, Avatar, List | Next |
 | **2. Forms** | Field, TextField (filled, outlined), Textarea, Select, Slider, Form with Regle, Combobox, DatePicker, file drop (VueUse `useDropZone`) | |
 | **3. Overlays** | Add Reka UI. Dialog, Menu, Popover, Tooltip, Snackbar, Sheet / Drawer, Tabs, Accordion, command palette; provider attributes on teleported content | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Skeleton, Empty state, sortable lists (VueUse `useSortable`) | |
-| **6. Charts and code** | `@muz/ui/charts`, `@muz/ui/code` (5.11) | |
+| **6. Charts and code** | `@muz/ui/charts`; inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |
-| **8. Hardening** | Automatic icon-name detection for subsetting, docs site built with the library, visual regression tests, CI, first SaaS migration | |
+| **8. Hardening** | Automatic icon-name detection for subsetting, docs sidebar and search, visual regression tests, CI, first SaaS migration | |
 
 The component list in phases 1–3 covers everything in the Material Web docs
 (button, checkbox, chip, dialog, divider, elevation, FAB, focus ring, icon
@@ -519,6 +578,13 @@ errors, no hydration mismatches.
 - **Reka UI depends on VueUse 14**, this package on VueUse 15. Until Reka
   updates, apps would install two copies. Check again at the start of Phase 3;
   a pnpm override is the fallback.
+- **Shiki's weight.** The grammars and engine are one lazy chunk of about
+  134 KB gzip (762 KB raw), measured in the docs build. It only loads on pages
+  that render a code block, but it does reach the browser because highlighting
+  is part of render. If that matters for an app, the next step is a
+  server-only variant that sends finished HTML.
+- **Editable examples need Vue's template compiler in the browser.** That is a
+  setting of the docs app only (`vue.runtimeCompiler`), not of the library.
 - **TanStack Charts is young.** Keep the version pinned and wrap it fully, so
   swapping to Unovis would only touch `@muz/ui/charts`.
 - **Normal theme values are placeholders.** Token names, slots and variants
@@ -534,7 +600,7 @@ errors, no hydration mismatches.
 1. **Package name and scope.** `@muz/ui` was chosen because `muz-ui` is taken
    on npm. Is `@muz` the scope you want, and will the package be published or
    only linked?
-2. **Reka UI** for dialogs, menus and other complex primitives. Agree, or do
+2. **Reka UI** (which brings Floating UI) for dialogs, menus and other complex primitives. Agree, or do
    you want those written on VueUse alone?
 3. **TanStack Charts** instead of nuxt-charts. Agree, given it is new?
 4. **Default icon family**: `outlined` (Material's default) or `rounded` (which

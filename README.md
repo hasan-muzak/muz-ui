@@ -10,6 +10,7 @@ dark schemes, Tailwind CSS v4, VueUse, Material Symbols, Regle.
 
 ```sh
 pnpm install
+pnpm docs       # documentation site   (http://localhost:4000)
 pnpm dev        # Vite SPA playground  (http://localhost:5173)
 pnpm dev:nuxt   # Nuxt SSR playground  (http://localhost:3000)
 pnpm check      # lint + build + typecheck + test
