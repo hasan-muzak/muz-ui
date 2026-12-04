@@ -1,4 +1,5 @@
 <template>
+  <MBadge color="neutral" label="neutral" />
   <MBadge color="primary" label="primary" />
   <MBadge color="secondary" label="secondary" />
   <MBadge color="tertiary" label="tertiary" />

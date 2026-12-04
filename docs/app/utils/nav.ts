@@ -38,6 +38,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'check_box',
   },
   {
+    title: 'Chip',
+    to: '/components/chip',
+    description: 'Small controls for filters, suggestions and actions.',
+    icon: 'filter_alt',
+  },
+  {
     title: 'Dialog',
     to: '/components/dialog',
     description: 'A question or short task on top of the page.',
@@ -78,6 +84,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     to: '/components/switch',
     description: 'One thing on or off, at once.',
     icon: 'toggle_on',
+  },
+  {
+    title: 'Tag',
+    to: '/components/tag',
+    description: 'Labels on things, which can be removed.',
+    icon: 'sell',
   },
   {
     title: 'Tooltip',

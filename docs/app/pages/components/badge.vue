@@ -7,7 +7,7 @@
     <DocsPlayground component="MBadge" :initial="{ label: 'Active' }" />
 
     <p>
-      A badge is text that cannot be pressed. Use a button for anything that can.
+      A badge is text that cannot be pressed. For a label that can be removed use a <NuxtLink to="/components/tag">tag</NuxtLink>, and for something to press a <NuxtLink to="/components/chip">chip</NuxtLink> or a button.
     </p>
 
     <DocsSection title="Variants">
