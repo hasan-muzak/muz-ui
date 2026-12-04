@@ -59,8 +59,25 @@
       <DocsDemo name="radio/Form" />
     </DocsSection>
 
+    <DocsSection title="Loading">
+      <p>
+        <code>loading</code> shows a spinner and blocks changes. Unlike <code>disabled</code> it keeps keyboard focus and stays part of a submitted form, so it suits a choice that is saved at once. On a group, the spinner is on the choice that was just changed.
+      </p>
+      <DocsDemo name="radio/Loading" />
+    </DocsSection>
+
     <DocsSection title="Sizes">
+      <p>
+        <code>size</code> changes the text, the spacing and the control.
+      </p>
       <DocsDemo name="radio/Sizes" />
+
+      <DocsSection title="Control size" :level="3">
+        <p>
+          <code>control-size</code> changes the circle and leaves the text alone. It has two more steps, <code>xs</code> and <code>xl</code>.
+        </p>
+        <DocsDemo name="radio/ControlSize" />
+      </DocsSection>
     </DocsSection>
 
     <DocsSection title="Colour">

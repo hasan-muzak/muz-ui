@@ -74,6 +74,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'water_drop',
   },
   {
+    title: 'Switch',
+    to: '/components/switch',
+    description: 'One thing on or off, at once.',
+    icon: 'toggle_on',
+  },
+  {
     title: 'Tooltip',
     to: '/components/tooltip',
     description: 'A few words on hover and keyboard focus.',
