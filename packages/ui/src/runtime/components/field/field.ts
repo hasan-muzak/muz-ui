@@ -33,6 +33,8 @@ export interface FieldSlots {
 export interface FieldProps {
   /** `outlined` has a line around it, `filled` a background, `underlined` a line below. `text` has nothing until the pointer or focus is there, for editing in place. @default 'outlined' */
   variant?: FieldVariant
+  /** A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. */
+  surface?: boolean
   /** Accent family, while it has focus. @default 'primary' */
   color?: AccentFamily
   /** `sm` 28px, `md` 32px, `lg` 40px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px, 44px and 52px. @default 'md' */

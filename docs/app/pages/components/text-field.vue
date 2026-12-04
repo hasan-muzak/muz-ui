@@ -24,6 +24,20 @@
       <DocsDemo name="text-field/Variants" />
     </DocsSection>
 
+    <DocsSection title="Surface">
+      <p>
+        <code>surface</code> gives any variant a light, see-through background. It fits on a dialog or a card, whatever their colour. It is a little stronger under the pointer and lighter with focus.
+      </p>
+      <DocsDemo name="text-field/Surface" />
+
+      <DocsSection title="A whole form" :level="3">
+        <p>
+          Set it once in a provider's <code>defaults</code>. With <code>variant="text"</code> there is no line until a field has focus.
+        </p>
+        <DocsDemo name="text-field/SurfaceForm" />
+      </DocsSection>
+    </DocsSection>
+
     <DocsSection title="Types">
       <p>
         The type decides the keyboard on a phone and what the browser checks. Set <code>autocomplete</code> too, so that the browser and password managers can fill it in.

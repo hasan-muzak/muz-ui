@@ -60,7 +60,7 @@ export const fieldMaterial = tv({
         ],
       },
       filled: {
-        container: 'rounded-t-xs bg-surface-container-highest hover:bg-[color-mix(in_srgb,var(--mz-color-on-surface)_8%,var(--mz-color-surface-container-highest))] group-data-disabled/field:bg-on-surface/4',
+        container: 'rounded-t-xs bg-surface-container-highest group-not-data-disabled/field:hover:bg-[color-mix(in_srgb,var(--mz-color-on-surface)_8%,var(--mz-color-surface-container-highest))] group-data-disabled/field:bg-on-surface/4',
         outline: [
           'border-b border-outline/50 group-hover/box:border-outline group-data-invalid/field:border-tone',
           'after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:scale-x-0 after:bg-tone after:opacity-0 after:transition-[scale,opacity] after:motion-200 after:ease-standard',
@@ -77,11 +77,18 @@ export const fieldMaterial = tv({
         ],
       },
       text: {
-        container: 'rounded-xs hover:bg-on-surface/5',
+        container: 'rounded-xs group-not-data-disabled/field:hover:bg-on-surface/5',
         outline: [
           'border border-transparent group-data-invalid/field:border-tone',
           'group-has-[[data-mz-input]:focus]/box:border-2 group-has-[[data-mz-input]:focus]/box:border-tone forced-colors:group-has-[[data-mz-input]:focus]/box:border-[Highlight]',
         ],
+      },
+    },
+    // Lighter with focus, so that what is typed stands out.
+    surface: {
+      true: {
+        container: 'bg-on-surface/5 group-not-data-disabled/field:hover:bg-on-surface/7 has-[[data-mz-input]:focus]:bg-on-surface/3 group-data-disabled/field:bg-on-surface/3',
+        input: 'placeholder:text-on-surface-variant',
       },
     },
     size: {
@@ -167,6 +174,7 @@ export const fieldMaterial = tv({
     // Nothing to keep a distance from
     {
       variant: 'underlined',
+      surface: false,
       class: { container: '[--mz-field-x:0px]' },
     },
     // Beside the first line

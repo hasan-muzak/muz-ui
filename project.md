@@ -470,6 +470,8 @@ one row, `MListItem`, and what is around it decides what it is:
   the selected tab (`current:`). It is there before hydration and nothing has to
   be measured. Only a change is animated, from the old tab to the new one
   (`useIndicator`).
+- `plain` takes away the hover and press layer of tabs on a line (the user's wish).
+  Text colour and indicator stay.
 - `primary` and `secondary` are from the spec. `tonal` and `segmented` are ours,
   for toolbars and cards. Their mark is a box that slides, so they have no
   state layer: it would show as a second box under it. Hover changes the text.
@@ -551,6 +553,10 @@ Select and the others will use too. `internal/useTextControl.ts` is the model.
   once when it comes back. Fading them out would put two texts on top of each other.
 - Lines are quieter than Material's until the pointer or focus is there (the
   user's wish). They are below 3:1; label, text and focus carry the field.
+- `surface` is a see-through background (5% of `on-surface`, 7% under the pointer, 3%
+  with focus) for any variant, so that a field fits on a dialog or card of any
+  colour. With `variant="text"` it is the look of Squarespace's forms, which the
+  user likes: label above, no line until focus.
 - A field is as tall as a button of its size. `filled` and `underlined` with a
   floating label need two lines and are taller.
 - Text is 16px on iOS in every size, because Safari zooms in on less.

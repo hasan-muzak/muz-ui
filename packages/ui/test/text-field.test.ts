@@ -144,6 +144,20 @@ for (const [name, component] of [
       expect(box({ variant: 'underlined', radius: 'lg' })).toEqual([])
     })
 
+    it('replaces the background of every variant with a surface', () => {
+      for (const theme of ['material', 'normal'] as const) {
+        for (const variant of [
+          'outlined',
+          'filled',
+          'underlined',
+          'text',
+        ]) {
+          const classes = bound({ variant, surface: true }, { component, theme }).wrapper.find('[class*="group/box"]').classes()
+          expect(classes.filter(name => /(?:^|:hover:)bg-/.test(name)).sort()).toEqual(['bg-on-surface/5', 'group-not-data-disabled/field:hover:bg-on-surface/7'])
+        }
+      }
+    })
+
     it('clears', async () => {
       const onClear = vi.fn()
       const { model, wrapper, input } = bound({ clearable: true, onClear }, { component, initial: 'a' })

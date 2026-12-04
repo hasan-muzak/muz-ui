@@ -68,6 +68,7 @@ const hasDescription = computed(() => !error && !!(slots.description || settings
 const recipe = useThemeRecipe({ material: fieldMaterial, normal: fieldNormal })
 const ui = computed(() => recipe.value({
   variant: variant.value,
+  surface: !!settings.surface,
   size: settings.size,
   placement: hasLabel.value ? placement.value : undefined,
   // What is in front can be of any width, and the label would have to come from the edge of the box.

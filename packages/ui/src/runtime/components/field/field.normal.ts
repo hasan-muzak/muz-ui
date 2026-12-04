@@ -52,7 +52,7 @@ export const fieldNormal = tv({
         ],
       },
       filled: {
-        container: 'bg-surface-container-high hover:bg-surface-container-highest',
+        container: 'bg-surface-container-high group-not-data-disabled/field:hover:bg-surface-container-highest',
         outline: [
           'border border-transparent group-data-invalid/field:border-tone',
           'group-has-[[data-mz-input]:focus]/box:border-tone group-has-[[data-mz-input]:focus]/box:ring-3 group-has-[[data-mz-input]:focus]/box:ring-tone/20 forced-colors:group-has-[[data-mz-input]:focus]/box:border-2 forced-colors:group-has-[[data-mz-input]:focus]/box:border-[Highlight]',
@@ -68,11 +68,18 @@ export const fieldNormal = tv({
         ],
       },
       text: {
-        container: 'hover:bg-on-surface/5',
+        container: 'group-not-data-disabled/field:hover:bg-on-surface/5',
         outline: [
           'border border-transparent group-data-invalid/field:border-tone',
           'group-has-[[data-mz-input]:focus]/box:border-tone group-has-[[data-mz-input]:focus]/box:ring-3 group-has-[[data-mz-input]:focus]/box:ring-tone/20 forced-colors:group-has-[[data-mz-input]:focus]/box:border-2 forced-colors:group-has-[[data-mz-input]:focus]/box:border-[Highlight]',
         ],
+      },
+    },
+    // Lighter with focus, so that what is typed stands out.
+    surface: {
+      true: {
+        container: 'bg-on-surface/5 group-not-data-disabled/field:hover:bg-on-surface/7 has-[[data-mz-input]:focus]:bg-on-surface/3 group-data-disabled/field:bg-on-surface/3',
+        input: 'placeholder:text-on-surface-variant',
       },
     },
     size: {
@@ -158,6 +165,7 @@ export const fieldNormal = tv({
     // Nothing to keep a distance from
     {
       variant: 'underlined',
+      surface: false,
       class: { container: '[--mz-field-x:0px]' },
     },
     // Beside the first line
