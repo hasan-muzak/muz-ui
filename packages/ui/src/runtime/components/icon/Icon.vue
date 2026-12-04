@@ -1,0 +1,45 @@
+<script setup lang="ts">
+import type { CssVars } from '../../utils/tokens'
+import type { IconProps } from './icon'
+import { computed } from 'vue'
+import { useDefaults } from '../../composables/useDefaults'
+import { useMuzContext } from '../../composables/useMuz'
+
+// `fill: undefined` stops Vue from casting an absent boolean prop to `false`,
+// so "not set" can inherit from the provider.
+const _props = withDefaults(defineProps<IconProps>(), { fill: undefined })
+const props = useDefaults(_props, 'MIcon')
+const { icons } = useMuzContext()
+
+// Only explicit props become inline values; everything else is inherited from
+// the provider or a parent's classes through the --mz-icon-* custom properties.
+const style = computed(() => {
+  const vars: CssVars & { fontSize?: string } = {}
+  if (props.size !== undefined) {
+    vars.fontSize = typeof props.size === 'number'
+      ? `${props.size}px`
+      : props.size
+  }
+  if (props.fill !== undefined)
+    vars['--mz-icon-fill'] = String(Number(props.fill))
+  if (props.weight !== undefined)
+    vars['--mz-icon-weight'] = String(props.weight)
+  if (props.grade !== undefined)
+    vars['--mz-icon-grade'] = String(props.grade)
+  return Object.keys(vars).length
+    ? vars
+    : undefined
+})
+</script>
+
+<template>
+  <span
+    class="icon-symbols inline-block size-[1em] shrink-0 overflow-hidden text-[length:var(--mz-icon-size,1.25em)] transition-[font-variation-settings] duration-200 ease-standard select-none"
+    :data-mz-icon="props.variant ?? icons.style"
+    :style="style"
+    :role="props.label ? 'img' : undefined"
+    :aria-label="props.label"
+    :aria-hidden="props.label ? undefined : 'true'"
+    translate="no"
+  >{{ props.name }}</span>
+</template>

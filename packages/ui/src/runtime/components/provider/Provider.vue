@@ -1,0 +1,61 @@
+<script setup lang="ts">
+import type { ComponentDefaults, MuzContext } from '../../config'
+import type { ProviderProps } from './provider'
+import { computed, provide } from 'vue'
+import { useMuzContext } from '../../composables/useMuz'
+import { DEFAULT_RIPPLE, MUZ_CONTEXT } from '../../config'
+import { iconVars, tokensToVars } from '../../utils/tokens'
+
+const props = withDefaults(defineProps<ProviderProps>(), { as: 'div' })
+
+const parent = useMuzContext()
+
+function mergeDefaults(base: ComponentDefaults, own: ComponentDefaults | undefined): ComponentDefaults {
+  if (!own)
+    return base
+  const merged: Record<string, object> = { ...base }
+  for (const [name, value] of Object.entries(own)) {
+    merged[name] = {
+      ...merged[name],
+      ...value,
+    }
+  }
+  return merged as ComponentDefaults
+}
+
+const context: MuzContext = {
+  theme: computed(() => props.theme ?? parent.theme.value),
+  shape: computed(() => props.shape ?? parent.shape.value),
+  // A subtree that switches theme gets that theme's ripple unless told otherwise.
+  ripple: computed(() => props.ripple ?? (props.theme ? DEFAULT_RIPPLE[props.theme] : parent.ripple.value)),
+  icons: computed(() => ({
+    ...parent.icons.value,
+    ...props.icons,
+  })),
+  defaults: computed(() => mergeDefaults(parent.defaults.value, props.defaults)),
+}
+provide(MUZ_CONTEXT, context)
+
+const vars = computed(() => {
+  const all = {
+    ...iconVars(props.icons, true),
+    ...tokensToVars(props.tokens),
+  }
+  return Object.keys(all).length
+    ? all
+    : undefined
+})
+</script>
+
+<template>
+  <component
+    :is="props.as"
+    class="contents"
+    :data-mz-theme="props.theme"
+    :data-mz-scheme="props.scheme"
+    :data-mz-shape="props.shape"
+    :style="vars"
+  >
+    <slot />
+  </component>
+</template>

@@ -1,0 +1,37 @@
+import type { AccentFamily } from '../../color/roles'
+
+export type ButtonVariant = 'filled' | 'tonal' | 'elevated' | 'outlined' | 'text'
+export type ButtonSize = 'sm' | 'md' | 'lg'
+
+/** Named parts of the button that accept extra classes through the `ui` prop. */
+export interface ButtonSlots {
+  root?: string
+  label?: string
+  icon?: string
+}
+
+export interface ButtonProps {
+  /** Emphasis. @default 'filled' */
+  variant?: ButtonVariant
+  /** Accent family. @default 'primary' */
+  color?: AccentFamily
+  /** `sm` 28px, `md` 32px, `lg` 40px tall. @default 'md' */
+  size?: ButtonSize
+  /** Leading Material Symbols icon name. */
+  icon?: string
+  /** Trailing Material Symbols icon name. */
+  trailingIcon?: string
+  /** Shows a spinner and blocks interaction. */
+  loading?: boolean
+  disabled?: boolean
+  /** Stretch to the container's width. */
+  block?: boolean
+  /** Renders an anchor instead of a button. */
+  href?: string
+  /** Native button type. @default 'button' */
+  type?: 'button' | 'submit' | 'reset'
+  /** Element or component to render. Defaults to `button`, or `a` when `href` is set. */
+  as?: string | object
+  /** Extra classes per part. */
+  ui?: ButtonSlots
+}

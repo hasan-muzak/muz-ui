@@ -1,0 +1,45 @@
+// Colour contract
+export { ACCENT_FAMILIES, COLOR_ROLES, SURFACE_ROLES } from './color/roles'
+export type { AccentFamily, AccentRole, ColorRole, ColorTokenName, SurfaceRole } from './color/roles'
+
+// Components
+export type { ButtonProps, ButtonSize, ButtonSlots, ButtonVariant } from './components/button/button'
+export { default as MButton } from './components/button/Button.vue'
+export type { IconProps } from './components/icon/icon'
+export { default as MIcon } from './components/icon/Icon.vue'
+export type { ProviderProps } from './components/provider/provider'
+export { default as MProvider } from './components/provider/Provider.vue'
+export type { RippleProps } from './components/ripple/ripple'
+export { default as MRipple } from './components/ripple/Ripple.vue'
+
+// Composables
+export { useColorScheme, useDefaults, useMuzConfig, useMuzContext, useThemeRecipe } from './composables'
+
+// Configuration
+export type {
+  ColorSchemeController,
+  ComponentDefaults,
+  IconConfig,
+  IconStyle,
+  MuzConfig,
+  MuzContext,
+  ResolvedScheme,
+  RippleMode,
+  SchemePreference,
+  ShapeName,
+  ThemeName,
+  TokenOverrides,
+} from './config'
+export { createMuz } from './plugin'
+export type { Muz, MuzPluginOptions } from './plugin'
+
+// Authoring helpers (for building your own components on the same system)
+export { colorSchemeScript } from './utils/scheme-script'
+export { TONE_CLASS } from './utils/tone'
+export { tv } from './utils/tv'
+export type { VariantProps } from './utils/tv'
+
+/** Identity helper for a shared config file used by both the app and the build. */
+export function defineMuzConfig<T extends import('./config').MuzConfig>(config: T): T {
+  return config
+}
