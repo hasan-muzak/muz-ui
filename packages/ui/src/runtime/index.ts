@@ -171,6 +171,7 @@ export type {
 export { createMuz } from './plugin'
 export type { Muz, MuzPluginOptions } from './plugin'
 
+export type { TextMask } from './utils/mask'
 // Authoring helpers (for building your own components on the same system)
 export { RADIUS_CLASS } from './utils/radius'
 export type { Radius } from './utils/radius'
@@ -179,9 +180,9 @@ export type { Elevation, SurfaceProps } from './utils/surface'
 export { TONE_CLASS } from './utils/tone'
 export type { LabelColor } from './utils/tone'
 export { tv } from './utils/tv'
-export type { ClassValue, VariantProps } from './utils/tv'
 
 /** Identity helper for a shared config file used by both the app and the build. */
 export function defineMuzConfig<T extends import('./config').MuzConfig>(config: T): T {
   return config
 }
+export type { ClassValue, VariantProps } from './utils/tv'

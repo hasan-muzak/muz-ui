@@ -6,6 +6,7 @@ import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import Field from '../../internal/Field.vue'
 import { useTextControl } from '../../internal/useTextControl'
+import { createMasker } from '../../utils/mask'
 import MIcon from '../icon/Icon.vue'
 import MRipple from '../ripple/Ripple.vue'
 
@@ -51,9 +52,17 @@ const { animationDisabled, motionAttr } = useMotionSetting(props)
 const generatedId = useId()
 const id = computed(() => (attrs.id as string | undefined) ?? generatedId)
 
-const { input, value, bind, nativeError, clear } = useTextControl(model, modifiers)
+const masker = computed(() => props.mask && props.mask.length !== 0
+  ? createMasker(props.mask)
+  : undefined)
+const { input, value, bind, nativeError, clear } = useTextControl(model, modifiers, {
+  masker: () => masker.value,
+  raw: () => !!props.unmasked,
+})
 /** What is for the native input: everything but the style. A password stays away from spell checkers, also while it shows. */
 const rest = computed(() => ({
+  // The keyboard of a phone. `tel` has its own.
+  ...(masker.value?.isNumeric && props.type === 'text' && { inputmode: 'numeric' as const }),
   ...(props.type === 'password' && { spellcheck: 'false', autocapitalize: 'off', autocorrect: 'off' }),
   ...attrs,
   style: undefined,

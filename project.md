@@ -566,6 +566,10 @@ Select and the others will use too. `internal/useTextControl.ts` is the model.
   `novalidate`.
 - `MTextarea` grows through a hidden copy of the text in the same grid cell, not
   `field-sizing`, which not every browser has, and not a script.
+- `mask` is our own (`utils/mask.ts`), not maska: it knows letters of every alphabet,
+  keeps no copy of what is typed, and compares with the text before the change,
+  so digits of the pattern (`+90`) are not mistaken for the visitor's. The model
+  is the text as shown, or only what was filled in with `unmasked`.
 - Numbers, dates and codes will be components of their own. Their models are
   not strings.
 

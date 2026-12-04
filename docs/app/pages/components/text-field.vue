@@ -8,6 +8,7 @@
       component="MTextField"
       :initial="{ label: 'Project name', placeholder: 'My project', description: 'You can change it later.' }"
       :hide="['name']"
+      :controls="{ mask: { kind: 'text' } }"
     />
 
     <DocsSection title="Basic">
@@ -91,6 +92,37 @@
           Escape is not used for this, because it closes the dialog a field may be in.
         </p>
         <DocsDemo name="text-field/Clearable" />
+      </DocsSection>
+    </DocsSection>
+
+    <DocsSection title="Mask">
+      <p>
+        A pattern for what is filled in: <code>#</code> is a digit, <code>@</code> a letter and <code>*</code> either. Everything else is put in by itself, also when a text is pasted or comes from the model. Put <code>!</code> before one of these signs to use it as it is.
+      </p>
+      <p>
+        What does not fit is dropped, so leave room for other ways to write the same thing. The phone number below may start with a 0, as many people paste it. A fixed country code goes in <code>prefix</code>.
+      </p>
+      <DocsDemo name="text-field/Mask" />
+
+      <DocsSection title="Card number" :level="3">
+        <p>
+          A function chooses the pattern by what was filled in. With <code>unmasked</code>, the model gets the digits without the spaces. A submitted form always has the text as you see it.
+        </p>
+        <DocsDemo name="text-field/MaskCard" />
+      </DocsSection>
+
+      <DocsSection title="More than one length" :level="3">
+        <p>
+          Of a list, the shortest pattern that fits is used.
+        </p>
+        <DocsDemo name="text-field/MaskList" />
+      </DocsSection>
+
+      <DocsSection title="Complete or not" :level="3">
+        <p>
+          A mask says what can be typed, not whether it is finished or true. Check that with <code>pattern</code> or with Regle. <code>minlength</code> does not work here, because browsers ignore it for text that a script has changed.
+        </p>
+        <DocsDemo name="text-field/MaskValid" />
       </DocsSection>
     </DocsSection>
 

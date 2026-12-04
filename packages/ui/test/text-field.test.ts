@@ -260,3 +260,46 @@ describe('a textarea', () => {
     expect(fixed.input.attributes('rows')).toBe('2')
   })
 })
+
+describe('a mask', () => {
+  const mask = '#### ####'
+
+  it('shows and gives the text with the pattern', async () => {
+    const { model, input } = bound({ mask }, { initial: '12345' })
+    expect(input.element.value).toBe('1234 5')
+    expect(input.attributes('inputmode')).toBe('numeric')
+    await type(input, '1234 56x')
+    expect(input.element.value).toBe('1234 56')
+    expect(model.value).toBe('1234 56')
+  })
+
+  it('can give only what was filled in', async () => {
+    const { model, input } = bound({ mask, unmasked: true }, { initial: '12345' })
+    expect(input.element.value).toBe('1234 5')
+    await type(input, '1234 56')
+    expect(model.value).toBe('123456')
+    expect(input.element.value).toBe('1234 56')
+    model.value = '99999'
+    await settle()
+    expect(input.element.value).toBe('9999 9')
+  })
+
+  it('clears, and waits when lazy', async () => {
+    const { model, wrapper, input } = bound({
+      mask,
+      unmasked: true,
+      clearable: true,
+      modelModifiers: { lazy: true },
+    })
+    await type(input, '12345')
+    expect(input.element.value).toBe('1234 5')
+    expect(model.value).toBe('')
+    await input.trigger('change')
+    expect(model.value).toBe('12345')
+    await settle()
+    await wrapper.find('button').trigger('click')
+    expect(model.value).toBe('')
+    await type(input, '9')
+    expect(input.element.value).toBe('9')
+  })
+})

@@ -1,4 +1,5 @@
 import type { ComputedRef, Ref, ShallowRef } from 'vue'
+import type { Masker } from '../utils/mask'
 import { computed, nextTick, onMounted, shallowRef, watch } from 'vue'
 import { onFormReset } from './formReset'
 
@@ -6,7 +7,7 @@ type TextElement = HTMLInputElement | HTMLTextAreaElement
 
 export interface TextControl {
   input: ShallowRef<TextElement | undefined>
-  /** The text, also when the model is empty in another way. */
+  /** The text as it is shown. */
   value: ComputedRef<string>
   /** For the native element: what makes it and the model equal. */
   bind: Record<string, unknown>
@@ -20,18 +21,37 @@ export interface TextControl {
  * its `trim` and `lazy`. And three things it does not do: text typed before hydration
  * stays, a parent that changes or refuses the text is followed at once, and a form
  * reset arrives in the model.
+ *
+ * With a mask, what is shown and the model can be different texts.
  */
-export function useTextControl(model: Ref<string | null | undefined>, modifiers: { trim?: true, lazy?: true }): TextControl {
+export function useTextControl(
+  model: Ref<string | null | undefined>,
+  modifiers: { trim?: true, lazy?: true },
+  mask?: { masker: () => Masker | undefined, /** The model has only what was filled in. */ raw: () => boolean },
+): TextControl {
   const input = shallowRef<TextElement>()
-  const value = computed(() => String(model.value ?? ''))
+  const value = computed(() => {
+    const text = String(model.value ?? '')
+    const masker = mask?.masker()
+    if (!masker)
+      return text
+    return (mask!.raw()
+      ? masker.readRaw(text)
+      : masker.read(text)).text
+  })
   const nativeError = shallowRef<string>()
   const initial = model.value
   /** An input method is putting a character together. The text is not finished. */
   let composing = false
+  /** What is in the element, as far as we know. A mask compares with it. */
+  let shown = ''
 
   function sync(): void {
     const el = input.value
-    if (!el || composing || el.value === value.value)
+    if (!el || composing)
+      return
+    shown = value.value
+    if (el.value === value.value)
       return
     const hasFocus = document.activeElement === el
     // The space someone just typed may be the one before the next word.
@@ -48,20 +68,43 @@ export function useTextControl(model: Ref<string | null | undefined>, modifiers:
     if (nativeError.value !== undefined)
       nativeError.value = input.value?.validity.valid ? undefined : input.value?.validationMessage
   }
-  function set(text: string): void {
-    model.value = modifiers.trim
-      ? text.trim()
-      : text
+  /** Put what is in the element into the pattern. */
+  function remask(masker: Masker, deleting = false): void {
+    const el = input.value!
+    const { text, caret } = masker.edit(shown, el.value, el.selectionStart, deleting)
+    shown = text
+    // Every write costs the browser its undo history.
+    if (el.value === text)
+      return
+    const canPlace = el.selectionStart !== null && document.activeElement === el
+    el.value = text
+    if (canPlace)
+      el.setSelectionRange(caret, caret)
+  }
+  /** Take the text from the element into the model. */
+  function take(): void {
+    const masker = mask?.masker()
+    const text = input.value!.value
+    model.value = masker && mask!.raw()
+      ? masker.read(text).raw
+      : modifiers.trim
+        ? text.trim()
+        : text
     nextTick(sync)
   }
 
   onMounted(() => {
     const el = input.value!
     // Different from what the server sent: the visitor was faster than hydration.
-    if (el.value !== el.defaultValue && el.value !== value.value)
-      set(el.value)
-    else
+    if (el.value !== el.defaultValue && el.value !== value.value) {
+      const masker = mask?.masker()
+      if (masker)
+        remask(masker)
+      take()
+    }
+    else {
       sync()
+    }
   })
   watch(value, () => {
     sync()
@@ -73,11 +116,14 @@ export function useTextControl(model: Ref<string | null | undefined>, modifiers:
     nextTick(sync)
   })
 
-  function onInput(): void {
+  function onInput(event?: Event): void {
     if (composing)
       return
+    const masker = mask?.masker()
+    if (masker)
+      remask(masker, !!(event as InputEvent | undefined)?.inputType?.startsWith('delete'))
     if (!modifiers.lazy)
-      set(input.value!.value)
+      take()
     recheck()
   }
 
@@ -86,8 +132,8 @@ export function useTextControl(model: Ref<string | null | undefined>, modifiers:
     value,
     nativeError,
     clear() {
-      input.value!.value = ''
-      set('')
+      input.value!.value = shown = ''
+      take()
       recheck()
       input.value!.focus()
     },
@@ -99,7 +145,7 @@ export function useTextControl(model: Ref<string | null | undefined>, modifiers:
       onInput,
       onChange() {
         if (modifiers.lazy)
-          set(input.value!.value)
+          take()
         if (modifiers.trim)
           input.value!.value = input.value!.value.trim()
       },
