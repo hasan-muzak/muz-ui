@@ -56,10 +56,10 @@
 @custom-variant selected (&:where([data-active], :has([data-mz-action]:checked)));
 
 /*
- * `current:` a row of a list that is selected or stands for the current page. A
- * router link marks itself. Without specificity of its own, as above.
+ * `current:` a row of a list or a tab that is selected or stands for the current
+ * page. A router link marks itself. Without specificity of its own, as above.
  */
-@custom-variant current (&:where([data-active], :has(> [aria-current="page"])));
+@custom-variant current (&:where([data-active], [aria-selected="true"], [aria-current="page"], :has(> [aria-current="page"])));
 
 /* ── Tokens → Tailwind theme ──────────────────────────────────────────────── */
 

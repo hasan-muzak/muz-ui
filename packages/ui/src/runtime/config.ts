@@ -17,6 +17,7 @@ import type { PopoverProps } from './components/popover/popover'
 import type { RadioGroupProps, RadioProps } from './components/radio/radio'
 import type { RippleProps } from './components/ripple/ripple'
 import type { SwitchProps } from './components/switch/switch'
+import type { TabPanelProps, TabProps, TabsProps } from './components/tabs/tabs'
 import type { TagGroupProps, TagProps } from './components/tag/tag'
 import type { TooltipProps } from './components/tooltip/tooltip'
 
@@ -74,6 +75,9 @@ export interface ComponentDefaults {
   MRadioGroup?: Partial<RadioGroupProps>
   MRipple?: Partial<RippleProps>
   MSwitch?: Partial<SwitchProps>
+  MTab?: Partial<TabProps>
+  MTabPanel?: Partial<TabPanelProps>
+  MTabs?: Partial<TabsProps>
   MTag?: Partial<TagProps>
   MTagGroup?: Partial<TagGroupProps>
   MTooltip?: Partial<TooltipProps>

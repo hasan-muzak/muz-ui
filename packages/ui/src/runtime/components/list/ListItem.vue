@@ -2,12 +2,13 @@
 import type { Component, FunctionalComponent } from 'vue'
 import type { ListItemProps } from './list'
 import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger, DropdownMenuItem, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from 'reka-ui'
-import { computed, getCurrentInstance, h, inject, mergeProps, onMounted, provide, ref, resolveDynamicComponent, useAttrs, useId, useTemplateRef, watch } from 'vue'
+import { computed, getCurrentInstance, h, inject, mergeProps, onMounted, provide, ref, useAttrs, useId, useTemplateRef, watch } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import Portal from '../../internal/Portal.vue'
 import Spinner from '../../internal/Spinner.vue'
+import { useLink } from '../../internal/useLink'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { TONE_CLASS } from '../../utils/tone'
 import MIcon from '../icon/Icon.vue'
@@ -69,28 +70,7 @@ const folds = computed(() => !menu && !inRail.value && hasItems.value)
 const inactive = computed(() => !!(props.disabled || props.loading))
 
 // ── What it is ──────────────────────────────────────────────────────────────
-const RouterLink = resolveDynamicComponent('RouterLink')
-const link = computed<{ is: string | object, attrs: Record<string, unknown> } | undefined>(() => {
-  if (props.to !== undefined) {
-    return typeof RouterLink === 'string'
-      ? {
-          is: 'a',
-          attrs: {
-            href: String(props.to),
-          },
-        }
-      : {
-          is: RouterLink as object,
-          attrs: { to: props.to },
-        }
-  }
-  return props.href === undefined
-    ? undefined
-    : {
-        is: 'a',
-        attrs: { href: props.href },
-      }
-})
+const link = useLink(props)
 /** It leads somewhere and has items too, so folding them out takes a button of its own. */
 const splits = computed(() => folds.value && !!(link.value || props.as))
 

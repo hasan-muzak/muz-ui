@@ -9,11 +9,15 @@ import * as runtime from '../src/runtime'
 const PROPS: Record<string, object> = {
   Icon: { name: 'home' },
   AccordionItem: { value: 'a' },
+  Tab: { value: 'a' },
+  TabPanel: { value: 'a' },
 }
 const PARENTS: Record<string, any> = {
   AccordionItem: runtime.MAccordion,
   ListGroup: runtime.MList,
   ListItem: runtime.MList,
+  Tab: runtime.MTabs,
+  TabPanel: runtime.MTabs,
 }
 
 describe('without a browser', () => {

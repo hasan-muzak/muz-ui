@@ -460,6 +460,22 @@ one row, `MListItem`, and what is around it decides what it is:
 - A dialog opened from a menu gives focus back to the menu's trigger, because
   the row is gone by then (`useOverlay`).
 
+**Tabs.** `MTabs` holds `MTab`s and `MTabPanel`s, or takes `items`.
+
+- Reka does roles, keys and the ids between tab and panel. With `nav` the same
+  tabs are links in a `nav`, without any of it: links are not `role="tab"`.
+- The first tab is selected without a model. It is read from the slot, so that
+  the server selects it too.
+- As in Material Web, every tab has its own indicator and CSS shows the one of
+  the selected tab (`current:`). It is there before hydration and nothing has to
+  be measured. Only a change is animated, from the old tab to the new one
+  (`useIndicator`).
+- `primary` and `secondary` are from the spec. `tonal` and `segmented` are ours,
+  for toolbars and cards.
+- `useDirection` gives Reka the page's direction, which it otherwise takes to be
+  left to right. Anything on Reka with arrow keys to the side needs it.
+- `useLink` turns `to` and `href` into an element, for tabs and list rows.
+
 ### 5.10 Forms (Phase 2)
 
 **Checkbox, radio and switch (built)** are native inputs, not Reka's. The browser then
@@ -696,7 +712,7 @@ The CSS file is the same three imports as above.
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
 | **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider and List (**done**), IconButton, FAB, Progress (linear, circular), Card, Avatar | Next |
 | **2. Forms** | Field, TextField (filled, outlined), Textarea, Select, Slider, Form with Regle, Combobox, a field for tags (Reka's TagsInput with `MTag`), DatePicker, file drop (VueUse `useDropZone`) | |
-| **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover and Menu (**done**), Snackbar, Tabs, command palette | |
+| **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu and Tabs (**done**), Snackbar, command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Skeleton, Empty state, sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | `@muz/ui/charts`; inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |

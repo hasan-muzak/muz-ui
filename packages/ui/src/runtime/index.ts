@@ -101,6 +101,23 @@ export type { RippleProps } from './components/ripple/ripple'
 export { default as MRipple } from './components/ripple/Ripple.vue'
 export type { SwitchProps, SwitchTrack } from './components/switch/switch'
 export { default as MSwitch } from './components/switch/Switch.vue'
+export { default as MTab } from './components/tabs/Tab.vue'
+export { default as MTabPanel } from './components/tabs/TabPanel.vue'
+export type {
+  TabData,
+  TabPanelProps,
+  TabProps,
+  TabsAlign,
+  TabSlots,
+  TabsMount,
+  TabsOrientation,
+  TabsProps,
+  TabsSize,
+  TabsSlots,
+  TabsVariant,
+  TabValue,
+} from './components/tabs/tabs'
+export { default as MTabs } from './components/tabs/Tabs.vue'
 export type { TagData, TagGroupProps, TagGroupSlots, TagLookProps, TagProps, TagSize, TagSlots, TagVariant } from './components/tag/tag'
 export { default as MTag } from './components/tag/Tag.vue'
 export { default as MTagGroup } from './components/tag/TagGroup.vue'
