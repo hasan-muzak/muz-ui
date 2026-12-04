@@ -75,9 +75,14 @@ describe('build options', () => {
     expect(family?.providerOptions?.googleicons.experimental.glyphs).toEqual([
       'add',
       'check',
+      'check_circle',
+      'close',
       'content_copy',
+      'error',
       'home',
+      'info',
       'progress_activity',
+      'warning',
     ])
   })
 

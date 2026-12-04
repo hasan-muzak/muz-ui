@@ -3,6 +3,8 @@ export { ACCENT_FAMILIES, COLOR_ROLES, SURFACE_ROLES } from './color/roles'
 export type { AccentFamily, AccentRole, ColorRole, ColorTokenName, SurfaceRole } from './color/roles'
 
 // Components
+export type { AlertLayout, AlertLive, AlertProps, AlertSize, AlertSlots, AlertVariant } from './components/alert/alert'
+export { default as MAlert } from './components/alert/Alert.vue'
 export type { ButtonProps, ButtonSize, ButtonSlots, ButtonVariant } from './components/button/button'
 export { default as MButton } from './components/button/Button.vue'
 export type { IconProps } from './components/icon/icon'

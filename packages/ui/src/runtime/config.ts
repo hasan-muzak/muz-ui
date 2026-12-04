@@ -1,5 +1,6 @@
 import type { ComputedRef, InjectionKey, Ref } from 'vue'
 import type { ColorTokenName } from './color/roles'
+import type { AlertProps } from './components/alert/alert'
 import type { ButtonProps } from './components/button/button'
 import type { CodeBlockProps } from './components/code-block/code-block'
 import type { IconProps } from './components/icon/icon'
@@ -36,6 +37,7 @@ export interface IconConfig {
 
 /** Per-component default props, e.g. `{ MButton: { variant: 'tonal' } }`. */
 export interface ComponentDefaults {
+  MAlert?: Partial<AlertProps>
   MButton?: Partial<ButtonProps>
   MCodeBlock?: Partial<CodeBlockProps>
   MIcon?: Partial<IconProps>

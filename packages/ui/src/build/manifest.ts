@@ -4,7 +4,13 @@
  */
 
 /** Component base names; the public name is `M` + base (MButton). */
-export const COMPONENTS = ['Button', 'Icon', 'Provider', 'Ripple'] as const
+export const COMPONENTS = [
+  'Alert',
+  'Button',
+  'Icon',
+  'Provider',
+  'Ripple',
+] as const
 
 /** Components that live in a separate entry so their dependencies stay out of the main bundle. */
 export const ENTRY_COMPONENTS: Record<string, string> = {
