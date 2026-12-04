@@ -106,6 +106,11 @@ describe('mChip', () => {
       expect(classes({ variant: 'tonal', color: 'success' }).some(name => name.startsWith('bg-surface'))).toBe(false)
       expect(classes({ variant: 'tonal' })).not.toContain('bg-tone-tint')
       expect(classes({ color: 'success' })).toContain('border-tone/40')
+      const text = classes({ variant: 'text', color: 'success' })
+      expect(text.some(name => name.startsWith('bg-') || name.startsWith('shadow-'))).toBe(false)
+      expect(text).toContain(theme === 'material'
+        ? 'text-tone'
+        : 'text-on-tone-container')
       // A filter that is off must not look selected.
       expect(classes({ color: 'success', modelValue: false })).not.toContain('border-tone/40')
     }

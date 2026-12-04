@@ -8,7 +8,12 @@ const colors = [
   'warning',
   'info',
 ] as const
-const variants = ['outlined', 'tonal', 'elevated'] as const
+const variants = [
+  'outlined',
+  'tonal',
+  'elevated',
+  'text',
+] as const
 </script>
 
 <template>

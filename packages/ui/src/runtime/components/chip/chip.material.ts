@@ -35,6 +35,7 @@ export const chipMaterial = tv({
       outlined: { root: 'border-outline-variant text-on-surface selected:border-tone/40 selected:bg-tone-tint selected:text-tone' },
       tonal: { root: 'bg-surface-container-highest text-on-surface selected:bg-tone selected:text-on-tone selected:[--mz-chip-icon:var(--mz-on-tone)]' },
       elevated: { root: 'bg-surface-container-low text-on-surface shadow-elevation-1 selected:bg-tone-container selected:text-on-tone-container selected:[--mz-chip-icon:var(--mz-on-tone-container)]' },
+      text: { root: 'text-on-surface selected:bg-tone-tint selected:text-tone data-disabled:border-transparent' },
     },
     size: {
       xs: {
@@ -96,6 +97,12 @@ export const chipMaterial = tv({
     },
     {
       variant: 'elevated',
+      colored: true,
+      selectable: false,
+      class: { root: 'text-tone' },
+    },
+    {
+      variant: 'text',
       colored: true,
       selectable: false,
       class: { root: 'text-tone' },

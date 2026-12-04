@@ -3,7 +3,7 @@ import type { Radius } from '../../utils/radius'
 import type { ClassValue } from '../../utils/tv'
 import type { ChoiceGroupSlots, ChoiceValue } from '../choice/choice'
 
-export type ChipVariant = 'outlined' | 'tonal' | 'elevated'
+export type ChipVariant = 'outlined' | 'tonal' | 'elevated' | 'text'
 export type ChipSize = 'xs' | 'sm' | 'md' | 'lg'
 export type ChipGroupLayout = 'wrap' | 'scroll'
 
@@ -25,7 +25,7 @@ export interface ChipSlots {
 
 /** Settings a group hands to everything in it. */
 export interface ChipLookProps {
-  /** Emphasis. @default 'outlined' */
+  /** Emphasis. `text` has no container until it is selected. @default 'outlined' */
   variant?: ChipVariant
   /** Accent family. Not set, a chip is grey with a `primary` icon and selection. An unselected filter shows it on the icon, and with `tonal` as a tint. */
   color?: AccentFamily

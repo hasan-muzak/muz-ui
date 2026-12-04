@@ -35,6 +35,7 @@ export const chipNormal = tv({
       outlined: { root: 'border-outline-variant bg-surface text-on-surface shadow-elevation-1 hover:bg-surface-container-low selected:border-tone selected:bg-tone-tint selected:text-on-tone-container selected:hover:bg-tone/15' },
       tonal: { root: 'bg-surface-container-high text-on-surface hover:bg-surface-container-highest selected:bg-tone selected:text-on-tone selected:[--mz-chip-icon:var(--mz-on-tone)] selected:hover:bg-tone/90' },
       elevated: { root: 'border-outline-variant bg-surface text-on-surface shadow-elevation-2 hover:bg-surface-container-low selected:border-tone selected:text-on-tone-container' },
+      text: { root: 'text-on-surface hover:bg-on-surface/8 selected:bg-tone-tint selected:text-on-tone-container selected:hover:bg-tone/15' },
     },
     size: {
       xs: {
@@ -99,6 +100,12 @@ export const chipNormal = tv({
       colored: true,
       selectable: false,
       class: { root: 'text-on-tone-container' },
+    },
+    {
+      variant: 'text',
+      colored: true,
+      selectable: false,
+      class: { root: 'text-on-tone-container hover:bg-tone/8' },
     },
   ],
   defaultVariants: {
