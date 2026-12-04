@@ -127,7 +127,7 @@
 
     <DocsSection title="Radius">
       <p>
-        Tabs on a line are only round away from it. In the Material theme, hover one to see it.
+        Tabs on a line are square without it, and only round away from the line. In the Material theme, hover one to see it.
       </p>
       <DocsDemo name="tabs/Radius" />
     </DocsSection>

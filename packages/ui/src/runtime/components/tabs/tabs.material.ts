@@ -94,12 +94,12 @@ export const tabsMaterial = tv({
     {
       boxed: false,
       orientation: 'horizontal',
-      class: { header: 'before:inset-x-0 before:bottom-0 before:border-b', tab: 'rounded-t-sm' },
+      class: { header: 'before:inset-x-0 before:bottom-0 before:border-b' },
     },
     {
       boxed: false,
       orientation: 'vertical',
-      class: { header: 'before:inset-y-0 before:end-0 before:border-e', tab: 'rounded-s-sm' },
+      class: { header: 'before:inset-y-0 before:end-0 before:border-e' },
     },
     // The mark on it: as wide as the text, or as the tab
     {

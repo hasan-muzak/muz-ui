@@ -184,6 +184,12 @@ describe('mTabs', () => {
     const tab = wrapper.get('[role="tab"]')
     expect(tab.classes().filter(name => name.startsWith('rounded'))).toEqual([corner])
     expect(wrapper.findComponent(MRipple).exists()).toBe(layer)
+    if (layer) {
+      expect(mount(MTabs, {
+        props: { items, variant, orientation },
+        ...withMuz(),
+      }).get('[role="tab"]').attributes('class')).not.toContain('rounded')
+    }
   })
 
   it('is navigation when the tabs are links', () => {
