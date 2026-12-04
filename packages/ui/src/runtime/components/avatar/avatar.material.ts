@@ -16,7 +16,11 @@ export const avatarMaterial = tv({
     // The alternative text of a picture that has not arrived would not fit.
     image: 'size-full object-cover text-transparent',
     // In the middle of what a group leaves to see.
-    initials: 'me-[calc(var(--mz-avatar-hidden,0)*100cqw)] text-[length:42cqw] whitespace-nowrap',
+    // A line of text has its middle above that of capitals, so the line is cut to them. Firefox cannot yet.
+    initials: [
+      'me-[calc(var(--mz-avatar-hidden,0)*100cqw)] text-[length:42cqw] whitespace-nowrap',
+      '[text-box:trim-both_cap_alphabetic] not-supports-[text-box:trim-both_cap_alphabetic]:pt-[0.1em]',
+    ],
     icon: 'me-[calc(var(--mz-avatar-hidden,0)*100cqw)] [--mz-icon-size:62cqw]',
     badge: '',
   },
@@ -87,6 +91,7 @@ export const avatarGroupMaterial = tv({
   slots: {
     root: 'isolate inline-flex max-w-full items-center align-middle *:focus-visible:z-1',
     more: 'w-auto min-w-(--mz-avatar)',
+    count: '[text-box:trim-both_cap_alphabetic] not-supports-[text-box:trim-both_cap_alphabetic]:pt-[0.1em]',
     popover: '',
   },
   variants: {

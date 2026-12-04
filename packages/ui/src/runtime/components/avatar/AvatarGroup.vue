@@ -86,7 +86,7 @@ const short = computed(() => new Intl.NumberFormat(context.locale.value, { notat
         <MPopover v-if="hidden.length" :ui="{ root: ui.popover({ class: props.ui?.popover }) }">
           <template #trigger>
             <MAvatar as="button" color="neutral" :class="ui.more({ class: props.ui?.more })" :ui="{ box: 'px-[0.35em]' }">
-              <span aria-hidden="true" dir="ltr">+{{ short.format(count) }}</span><span class="sr-only">{{ exact.format(count) }} {{ props.moreLabel }}</span>
+              <span aria-hidden="true" dir="ltr" :class="ui.count()">+{{ short.format(count) }}</span><span class="sr-only">{{ exact.format(count) }} {{ props.moreLabel }}</span>
             </MAvatar>
           </template>
           <MProvider local :defaults="defaults">
@@ -102,7 +102,7 @@ const short = computed(() => new Intl.NumberFormat(context.locale.value, { notat
           </MProvider>
         </MPopover>
         <MAvatar v-else color="neutral" :class="ui.more({ class: props.ui?.more })" :ui="{ box: 'px-[0.35em]' }">
-          <span aria-hidden="true" dir="ltr">+{{ short.format(count) }}</span><span class="sr-only">{{ exact.format(count) }} {{ props.moreLabel }}</span>
+          <span aria-hidden="true" dir="ltr" :class="ui.count()">+{{ short.format(count) }}</span><span class="sr-only">{{ exact.format(count) }} {{ props.moreLabel }}</span>
         </MAvatar>
       </slot>
     </div>
