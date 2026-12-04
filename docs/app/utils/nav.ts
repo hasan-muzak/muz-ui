@@ -152,6 +152,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'toast',
   },
   {
+    title: 'Stepper',
+    to: '/components/stepper',
+    description: 'A task in steps, and how far it is.',
+    icon: 'linear_scale',
+  },
+  {
     title: 'Switch',
     to: '/components/switch',
     description: 'One thing on or off, at once.',

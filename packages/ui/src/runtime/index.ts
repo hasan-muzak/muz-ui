@@ -130,6 +130,8 @@ export type {
 } from './components/snackbar/snackbar'
 export { default as MSnackbar } from './components/snackbar/Snackbar.vue'
 export { default as MSnackbarHost } from './components/snackbar/SnackbarHost.vue'
+export type { StepData, StepPanelScope, StepperMount, StepperOrientation, StepperProps, StepperSize, StepperSlots, StepperVariant, StepState, StepValue } from './components/stepper/stepper'
+export { default as MStepper } from './components/stepper/Stepper.vue'
 export type { SwitchProps, SwitchTrack } from './components/switch/switch'
 export { default as MSwitch } from './components/switch/Switch.vue'
 export { default as MTab } from './components/tabs/Tab.vue'

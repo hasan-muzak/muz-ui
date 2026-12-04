@@ -455,6 +455,14 @@ text colour, as tall as a line of it (`1lh`), so it fits on every background and
 nothing moves when the text arrives. Deliberately without ready-made cards and
 tables: they would never have the size of the real ones.
 
+**Stepper.** One component for both directions, driven by `steps`. A step counts as
+done once someone has been past it, and going back does not undo that; `complete`
+on the step decides otherwise. It is a list of buttons with `aria-current="step"`,
+not tabs, because the steps have an order and a state. A vertical line folds its
+panels out between the steps, the other variants have them beside. `next` in the
+last step sends `finish`. When the button that was pressed disappears with its
+panel, focus goes to the new panel.
+
 **Lists and menus.** Vuetify, MUI and the rest build menus out of list items,
 and a row turns up everywhere: settings, sidebars, rails, submenus. So there is
 one row, `MListItem`, and what is around it decides what it is:
@@ -823,7 +831,7 @@ The CSS file is the same three imports as above.
 |---|---|---|
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
-| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb and Skeleton (**done**), IconButton, FAB, Progress (linear, circular), Card | Next |
+| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton and Stepper (**done**), IconButton, FAB, Progress (linear, circular), Card | Next |
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete and Combobox (**done**), Field, Slider, Form with Regle, DatePicker, file drop (VueUse `useDropZone`) | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |

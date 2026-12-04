@@ -38,6 +38,7 @@ export const COMPONENTS = [
   'Skeleton',
   'Snackbar',
   'SnackbarHost',
+  'Stepper',
   'Switch',
   'Tab',
   'TabPanel',

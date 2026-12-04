@@ -24,6 +24,7 @@ import type { AutocompleteProps, ComboboxProps, SelectProps } from './components
 import type { SkeletonProps } from './components/skeleton/skeleton'
 import type { SnackbarQueue } from './components/snackbar/queue'
 import type { SnackbarHostProps, SnackbarProps } from './components/snackbar/snackbar'
+import type { StepperProps } from './components/stepper/stepper'
 import type { SwitchProps } from './components/switch/switch'
 import type { TabPanelProps, TabProps, TabsProps } from './components/tabs/tabs'
 import type { TagGroupProps, TagProps } from './components/tag/tag'
@@ -95,6 +96,7 @@ export interface ComponentDefaults {
   MSkeleton?: Partial<SkeletonProps>
   MSnackbar?: Partial<SnackbarProps>
   MSnackbarHost?: Partial<SnackbarHostProps>
+  MStepper?: Partial<StepperProps>
   MSwitch?: Partial<SwitchProps>
   MTab?: Partial<TabProps>
   MTabPanel?: Partial<TabPanelProps>
