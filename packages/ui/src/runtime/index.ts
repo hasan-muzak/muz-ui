@@ -46,6 +46,8 @@ export type {
   ChoiceValue,
   ChoiceVariant,
 } from './components/choice/choice'
+export type { ClockOptions, ClockProps, ClockSize, ClockSlots, ClockVariant } from './components/clock/clock'
+export { default as MClock } from './components/clock/Clock.vue'
 export { default as MCombobox } from './components/combobox/Combobox.vue'
 export type {
   DialogCloseEvent,

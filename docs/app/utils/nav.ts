@@ -68,6 +68,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'filter_alt',
   },
   {
+    title: 'Clock',
+    to: '/components/clock',
+    description: 'A time, from columns or on a dial.',
+    icon: 'schedule',
+  },
+  {
     title: 'Combobox',
     to: '/components/combobox',
     description: 'A text field with suggestions.',

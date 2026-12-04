@@ -19,6 +19,7 @@ export const COMPONENTS = [
   'CheckboxGroup',
   'Chip',
   'ChipGroup',
+  'Clock',
   'Combobox',
   'Dialog',
   'Divider',

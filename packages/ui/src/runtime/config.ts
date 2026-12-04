@@ -9,6 +9,7 @@ import type { ButtonProps } from './components/button/button'
 import type { CalendarProps } from './components/calendar/calendar'
 import type { CheckboxGroupProps, CheckboxProps } from './components/checkbox/checkbox'
 import type { ChipGroupProps, ChipProps } from './components/chip/chip'
+import type { ClockProps } from './components/clock/clock'
 import type { CodeBlockProps } from './components/code-block/code-block'
 import type { DialogProps } from './components/dialog/dialog'
 import type { DividerProps } from './components/divider/divider'
@@ -95,6 +96,7 @@ export interface ComponentDefaults {
   MListItem?: Partial<ListItemProps>
   MMenu?: Partial<MenuProps>
   MAutocomplete?: Partial<AutocompleteProps>
+  MClock?: Partial<ClockProps>
   MCombobox?: Partial<ComboboxProps>
   MHighlight?: Partial<HighlightProps>
   MSelect?: Partial<SelectProps>
