@@ -192,6 +192,15 @@ describe('mTabs', () => {
     }
   })
 
+  it('has no background when plain', () => {
+    const wrapper = mount(MTabs, {
+      props: { items, plain: true },
+      ...withMuz(),
+    })
+    expect(wrapper.findComponent(MRipple).exists()).toBe(false)
+    expect(wrapper.find('[data-mz-indicator]').exists()).toBe(true)
+  })
+
   it('is navigation when the tabs are links', () => {
     const wrapper = mount(MTabs, {
       props: {

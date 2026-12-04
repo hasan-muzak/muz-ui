@@ -89,7 +89,7 @@ const hasBadge = computed(() => !!slots.badge || props.badge !== undefined)
     :data-mz-motion="motionAttr"
     data-mz-tab
   >
-    <MRipple v-if="!props.disabled && !isBox" :disable-animation="still" />
+    <MRipple v-if="!props.disabled && !isBox && !root.plain" :disable-animation="still" />
     <span :class="ui.content({ class: part('content') })">
       <span v-if="hasIcon" :class="ui.icon({ class: part('icon') })">
         <Spinner v-if="props.loading" :still="still" />

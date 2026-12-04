@@ -43,6 +43,13 @@
         </p>
         <DocsDemo name="tabs/Secondary" />
       </DocsSection>
+
+      <DocsSection title="Plain" :level="3">
+        <p>
+          <code>plain</code> takes away the background under the pointer and the ripple. The text still changes colour, and the line still moves. Set it in the provider's <code>defaults</code> to have it everywhere.
+        </p>
+        <DocsDemo name="tabs/Plain" />
+      </DocsSection>
     </DocsSection>
 
     <DocsSection title="Icons">

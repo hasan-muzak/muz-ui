@@ -93,6 +93,8 @@ export interface TabsProps {
   orientation?: TabsOrientation
   /** Where the tabs are when there is room to spare. @default 'start' */
   align?: TabsAlign
+  /** No background under the pointer or when pressed. The text still changes colour and the line still moves. `tonal` and `segmented` never have one. */
+  plain?: boolean
   /** Share the whole width equally. */
   stretch?: boolean
   /** Put icons above the text. */
