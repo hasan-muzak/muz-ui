@@ -103,6 +103,8 @@ export const choiceMaterial = tv({
           // Faded as a whole, or the track would show through the thumb.
           'peer-disabled:border-transparent peer-disabled:bg-transparent peer-disabled:opacity-38 peer-disabled:before:bg-on-surface/40 peer-disabled:peer-checked:before:bg-on-surface/40',
         ],
+        // The socket has no border to step over.
+        ripple: '-inset-[0.4375rem]!',
         thumb: [
           'size-[calc(var(--mz-choice-size)-4px)] bg-outline text-surface shadow-elevation-1 forced-colors:size-[calc(var(--mz-choice-size)-0.5rem)]',
           '[--mz-icon-size:calc((var(--mz-choice-size)-4px)*0.7)]',

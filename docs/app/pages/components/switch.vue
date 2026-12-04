@@ -19,7 +19,7 @@
 
     <DocsSection title="Track">
       <p>
-        <code>track="thin"</code> puts a larger thumb on a thin track. The default is <code>inset</code>, with the thumb in the track.
+        <code>track="thin"</code> puts a larger thumb on a thin track. The default is <code>inset</code>, with the thumb in the track. With the ripple on, as in the Material theme, a thin switch also has a circle around the thumb on hover.
       </p>
       <DocsDemo name="switch/Track" />
       <p>

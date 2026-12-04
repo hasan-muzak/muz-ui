@@ -475,11 +475,12 @@ describe('mSwitch', () => {
     for (const theme of ['material', 'normal'] as const) {
       const wrapper = mount(MSwitch, {
         props: { track: 'thin', checkedText: 'ON', checkedIcon: 'check' },
-        ...withMuz({ theme }),
+        ...withMuz({ theme, ripple: 'wave' }),
       })
       const control = wrapper.find('[data-mz-control]')
       expect(control.text()).toBe('check')
       expect(control.classes()).toContain('before:inset-x-px')
+      expect(control.find('[data-mz-ripple]').exists()).toBe(true)
       expect(control.classes().filter(name => name.startsWith('bg-'))).toEqual(['bg-transparent'])
       wrapper.unmount()
     }

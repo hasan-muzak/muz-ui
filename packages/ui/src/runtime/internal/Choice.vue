@@ -147,9 +147,10 @@ const nested = computed<ComponentDefaults>(() => ({
           <span :class="ui.trackText({ class: ['ps-[0.8em] pe-[2.2em] text-on-tone opacity-(--mz-checked,0) group-data-disabled/choice:text-inherit', settings.ui?.trackText] })">{{ thumb.checkedText }}</span>
           <span :class="ui.trackText({ class: ['ps-[2.2em] pe-[0.8em] text-on-surface opacity-[calc(1-var(--mz-checked,0))] group-data-disabled/choice:text-inherit', settings.ui?.trackText] })">{{ thumb.uncheckedText }}</span>
         </span>
-        <!-- No state layer: a circle around the thumb covers half of the track. -->
         <span :class="ui.rail()">
           <span :class="ui.socket()">
+            <!-- Not on an inset track, which it would cover by half. -->
+            <MRipple v-if="thumb?.track === 'thin' && !isCard" :class="ui.ripple()" />
             <span :class="ui.thumb({ class: settings.ui?.thumb })">
               <Spinner v-if="state.loading.value" :still="still" />
               <slot v-else name="thumb">

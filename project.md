@@ -444,7 +444,8 @@ hydration. How it fits together:
   `controlSize` sets; `size` sets the text and, by default, the control. The
   state layer reaches 7px past the control, and the gap before the text is 14px.
 - The switch differs from Material 3 on purpose: the thumb never changes size
-  and has no state layer. It only slides, by a transform, in 150ms.
+  and only slides, by a transform, in 150ms. The state layer around the thumb is
+  there with a `thin` track only; it would cover half of an `inset` one.
 - `track` is the style of a switch: `inset` (the default) or `thin`, a line
   behind a larger thumb. `thin` has no room for `checkedText`. It is not called
   `variant`, because that is `plain` or `card` for every choice.
