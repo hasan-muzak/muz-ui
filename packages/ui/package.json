@@ -1,0 +1,88 @@
+{
+  "name": "@muz/ui",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Personal Vue 3 / Nuxt 4 UI framework: Material and Normal themes, Tailwind CSS v4, VueUse, Material Symbols.",
+  "license": "UNLICENSED",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/runtime/index.d.ts",
+      "style": "./dist/runtime/css/index.css",
+      "import": "./dist/runtime/index.js"
+    },
+    "./nuxt": {
+      "types": "./dist/module.d.mts",
+      "import": "./dist/module.mjs"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.mts",
+      "import": "./dist/vite.mjs"
+    },
+    "./color": {
+      "types": "./dist/color.d.mts",
+      "import": "./dist/color.mjs"
+    },
+    "./material": "./dist/runtime/css/material.css",
+    "./normal": "./dist/runtime/css/normal.css",
+    "./css/*": "./dist/runtime/css/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "nuxt-module-build build",
+    "gen:tokens": "jiti scripts/gen-tokens.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "peerDependencies": {
+    "nuxt": "^4.0.0",
+    "tailwindcss": "^4.3.0",
+    "vite": "^7.0.0 || ^8.0.0",
+    "vue": "^3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "nuxt": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@nuxt/fonts": "catalog:",
+    "@nuxt/kit": "catalog:",
+    "@regle/core": "catalog:",
+    "@regle/nuxt": "catalog:",
+    "@regle/rules": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@vueuse/core": "catalog:",
+    "@vueuse/nuxt": "catalog:",
+    "defu": "catalog:",
+    "fontless": "catalog:",
+    "tailwind-variants": "catalog:",
+    "unplugin-auto-import": "catalog:",
+    "unplugin-vue-components": "catalog:"
+  },
+  "devDependencies": {
+    "@material/material-color-utilities": "catalog:",
+    "@nuxt/module-builder": "catalog:",
+    "@nuxt/schema": "catalog:",
+    "@types/node": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "@vue/test-utils": "catalog:",
+    "happy-dom": "catalog:",
+    "jiti": "catalog:",
+    "nuxt": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "unbuild": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "vue": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}
