@@ -103,7 +103,7 @@ export interface TabsProps {
   manual?: boolean
   /** Which panels are in the page: those that have been opened, only the open one, or all, so that the server sends them too. @default 'visited' */
   mount?: TabsMount
-  /** Corner size of `tonal` and `segmented` tabs, from the theme's shape scale. `full` makes them pills. Always square in `sharp` mode. */
+  /** Corner size of the tabs, from the theme's shape scale. Tabs on a line only have the corners away from it. The theme decides when not set. Always square in `sharp` mode. */
   radius?: Radius
   /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
   disableAnimation?: boolean

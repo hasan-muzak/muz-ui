@@ -127,7 +127,7 @@
 
     <DocsSection title="Radius">
       <p>
-        For <code>tonal</code> and <code>segmented</code>.
+        Tabs on a line are only round away from it. In the Material theme, hover one to see it.
       </p>
       <DocsDemo name="tabs/Radius" />
     </DocsSection>

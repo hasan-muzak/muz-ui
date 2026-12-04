@@ -6,7 +6,7 @@ import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import Spinner from '../../internal/Spinner.vue'
 import { useLink } from '../../internal/useLink'
-import { RADIUS_CLASS } from '../../utils/radius'
+import { RADIUS_CLASS, RADIUS_START_CLASS, RADIUS_TOP_CLASS } from '../../utils/radius'
 import MBadge from '../badge/Badge.vue'
 import MIcon from '../icon/Icon.vue'
 import MRipple from '../ripple/Ripple.vue'
@@ -61,6 +61,18 @@ const bound = computed(() => nav.value
       disabled: !!props.disabled,
     })
 
+/** The mark is the whole tab, and slides. A state layer would be a second box under it. */
+const isBox = computed(() => root.variant === 'tonal' || root.variant === 'segmented')
+const radius = computed(() => {
+  if (!root.radius)
+    return undefined
+  if (isBox.value)
+    return RADIUS_CLASS[root.radius]
+  return root.orientation === 'vertical'
+    ? RADIUS_START_CLASS[root.radius]
+    : RADIUS_TOP_CLASS[root.radius]
+})
+
 /** Classes from the tabs' `ui`, then the tab's own. */
 const part = (name: keyof TabSlots) => [root.ui?.[name], props.ui?.[name]]
 const hasIcon = computed(() => !!(slots.icon || props.icon || props.loading))
@@ -72,12 +84,12 @@ const hasBadge = computed(() => !!slots.badge || props.badge !== undefined)
   <component
     :is="tag"
     v-bind="bound"
-    :class="ui.tab({ class: [root.radius && RADIUS_CLASS[root.radius], ...part('tab'), props.class] })"
+    :class="ui.tab({ class: [radius, ...part('tab'), props.class] })"
     :aria-busy="props.loading ? 'true' : undefined"
     :data-mz-motion="motionAttr"
     data-mz-tab
   >
-    <MRipple v-if="!props.disabled" :disable-animation="still" />
+    <MRipple v-if="!props.disabled && !isBox" :disable-animation="still" />
     <span :class="ui.content({ class: part('content') })">
       <span v-if="hasIcon" :class="ui.icon({ class: part('icon') })">
         <Spinner v-if="props.loading" :still="still" />

@@ -42,7 +42,7 @@ export const tabsNormal = tv({
         indicator: 'bg-tone forced-colors:bg-[Highlight]',
       },
       tonal: {
-        tab: 'rounded-sm current:text-on-tone-container current:hover:text-on-tone-container hover:bg-on-surface/5 current:hover:bg-transparent',
+        tab: 'rounded-sm current:text-on-tone-container current:hover:text-on-tone-container',
         indicator: 'inset-0 rounded-[inherit] bg-tone-tint forced-colors:border-2 forced-colors:border-[Highlight] forced-colors:bg-transparent',
       },
       segmented: {
@@ -94,12 +94,12 @@ export const tabsNormal = tv({
     {
       boxed: false,
       orientation: 'horizontal',
-      class: { header: 'before:inset-x-0 before:bottom-0 before:border-b' },
+      class: { header: 'before:inset-x-0 before:bottom-0 before:border-b', tab: 'rounded-t-sm' },
     },
     {
       boxed: false,
       orientation: 'vertical',
-      class: { header: 'before:inset-y-0 before:end-0 before:border-e' },
+      class: { header: 'before:inset-y-0 before:end-0 before:border-e', tab: 'rounded-s-sm' },
     },
     // The mark on it: as wide as the text, or as the tab
     {

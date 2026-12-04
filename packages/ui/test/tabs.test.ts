@@ -2,7 +2,7 @@ import { enableAutoUnmount, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createSSRApp, defineComponent, h, nextTick, ref } from 'vue'
 import { renderToString } from 'vue/server-renderer'
-import { createMuz, MTab, MTabPanel, MTabs } from '../src/runtime'
+import { createMuz, MRipple, MTab, MTabPanel, MTabs } from '../src/runtime'
 import { withMuz } from './overlay-utils'
 
 enableAutoUnmount(afterEach)
@@ -144,6 +144,46 @@ describe('mTabs', () => {
     expect(panels()).toEqual(before)
     await select(1)
     expect(panels()).toEqual(after)
+  })
+
+  it.each([
+    [
+      'primary',
+      'horizontal',
+      'rounded-t-lg',
+      true,
+    ],
+    [
+      'secondary',
+      'vertical',
+      'rounded-s-lg',
+      true,
+    ],
+    [
+      'tonal',
+      'horizontal',
+      'rounded-lg',
+      false,
+    ],
+    [
+      'segmented',
+      'horizontal',
+      'rounded-lg',
+      false,
+    ],
+  ] as const)('rounds %s %s tabs, with a state layer only on a line', (variant, orientation, corner, layer) => {
+    const wrapper = mount(MTabs, {
+      props: {
+        items,
+        variant,
+        orientation,
+        radius: 'lg',
+      },
+      ...withMuz(),
+    })
+    const tab = wrapper.get('[role="tab"]')
+    expect(tab.classes().filter(name => name.startsWith('rounded'))).toEqual([corner])
+    expect(wrapper.findComponent(MRipple).exists()).toBe(layer)
   })
 
   it('is navigation when the tabs are links', () => {

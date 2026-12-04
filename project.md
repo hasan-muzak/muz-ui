@@ -471,7 +471,9 @@ one row, `MListItem`, and what is around it decides what it is:
   be measured. Only a change is animated, from the old tab to the new one
   (`useIndicator`).
 - `primary` and `secondary` are from the spec. `tonal` and `segmented` are ours,
-  for toolbars and cards.
+  for toolbars and cards. Their mark is a box that slides, so they have no
+  state layer: it would show as a second box under it. Hover changes the text.
+- Tabs on a line are round away from it only, also with `radius`.
 - `useDirection` gives Reka the page's direction, which it otherwise takes to be
   left to right. Anything on Reka with arrow keys to the side needs it.
 - `useLink` turns `to` and `href` into an element, for tabs and list rows.
