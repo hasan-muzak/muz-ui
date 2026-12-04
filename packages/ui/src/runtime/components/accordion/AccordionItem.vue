@@ -59,7 +59,7 @@ const indicatorIcon = (open: boolean): string => (open && root.indicatorOpen) ||
     :data-mz-motion="motionAttr"
   >
     <!-- The provider renders an element, which has to hand the corners on. -->
-    <MProvider class="rounded-[inherit]" :disable-animation="props.disableAnimation">
+    <MProvider local class="rounded-[inherit]" :disable-animation="props.disableAnimation">
       <AccordionHeader :as="`h${root.headingLevel}`" :class="ui.header({ class: part('header') })">
         <AccordionTrigger
           :class="ui.trigger({ class: part('trigger') })"

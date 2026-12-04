@@ -97,6 +97,8 @@ export function createMuz(options: MuzPluginOptions = {}): Muz {
         ...config.icons,
       })),
       defaults: computed(() => config.defaults ?? {}),
+      // The app's own attributes are on `<html>`, which overlays never leave.
+      portal: computed(() => ({ layers: [], defaults: config.defaults ?? {} })),
     }
 
     // False on the server, and on the client while server markup is being hydrated.

@@ -100,6 +100,9 @@
   --color-inverse-on-surface: var(--mz-color-inverse-on-surface);
   --color-inverse-primary: var(--mz-color-inverse-primary);
   --color-scrim: var(--mz-color-scrim);
+  /* What covers the page behind a dialog: `bg-overlay backdrop-blur-overlay`. */
+  --color-overlay: var(--mz-overlay);
+  --blur-overlay: var(--mz-overlay-blur);
 
   /*
    * "Tone": the accent family a component instance is using. A `tone-*` utility
@@ -204,6 +207,10 @@
     --mz-ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
 
     --mz-tint-opacity: 10%;
+
+    /* Fades the page towards its own background: white in light, black in dark. */
+    --mz-overlay: light-dark(rgb(255 255 255 / 0.7), rgb(0 0 0 / 0.7));
+    --mz-overlay-blur: 8px;
 
     /* Multiplies every library duration. 0 turns animation off, 2 is half speed. */
     --mz-motion-scale: 1;
@@ -371,6 +378,46 @@
 }
 @utility animate-collapse {
   animation: mz-collapse calc(200ms * var(--mz-motion-scale)) var(--mz-ease-standard) forwards;
+}
+
+/*
+ * Overlays. Reka UI removes an overlay on `animationend`, so leaving is a
+ * keyframe animation too, and `forwards` holds its last frame until then.
+ */
+@keyframes mz-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes mz-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes mz-dialog-in {
+  from {
+    opacity: 0;
+    translate: 0 -1rem;
+    scale: 0.96;
+  }
+}
+@keyframes mz-dialog-out {
+  to {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+@utility animate-fade-in {
+  animation: mz-fade-in calc(200ms * var(--mz-motion-scale)) linear;
+}
+@utility animate-fade-out {
+  animation: mz-fade-out calc(150ms * var(--mz-motion-scale)) linear forwards;
+}
+@utility animate-dialog-in {
+  animation: mz-dialog-in calc(250ms * var(--mz-motion-scale)) var(--mz-ease-emphasized-decelerate);
+}
+@utility animate-dialog-out {
+  animation: mz-dialog-out calc(150ms * var(--mz-motion-scale)) var(--mz-ease-standard-accelerate) forwards;
 }
 
 /* Keyboard focus indicator. Width, offset and colour come from the theme. */

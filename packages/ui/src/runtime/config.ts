@@ -4,6 +4,7 @@ import type { AccordionItemProps, AccordionProps } from './components/accordion/
 import type { AlertProps } from './components/alert/alert'
 import type { ButtonProps } from './components/button/button'
 import type { CodeBlockProps } from './components/code-block/code-block'
+import type { DialogProps } from './components/dialog/dialog'
 import type { IconProps } from './components/icon/icon'
 import type { RippleProps } from './components/ripple/ripple'
 
@@ -43,6 +44,7 @@ export interface ComponentDefaults {
   MAlert?: Partial<AlertProps>
   MButton?: Partial<ButtonProps>
   MCodeBlock?: Partial<CodeBlockProps>
+  MDialog?: Partial<DialogProps>
   MIcon?: Partial<IconProps>
   MRipple?: Partial<RippleProps>
 }
@@ -53,6 +55,8 @@ type KnownToken
     | ShapeToken
     | `elevation-${1 | 2 | 3 | 4 | 5}`
     | 'tint-opacity'
+    | 'overlay'
+    | 'overlay-blur'
     | 'motion-scale'
     | `state-${'hover' | 'focus' | 'pressed' | 'dragged'}`
     | `focus-ring-${'width' | 'offset' | 'color'}`
@@ -99,6 +103,21 @@ export const DEFAULT_RIPPLE: Record<ThemeName, RippleMode> = {
   normal: 'none',
 }
 
+/** Attributes of one `<MProvider>` element. */
+export interface ProviderLayer {
+  'data-mz-theme'?: ThemeName
+  'data-mz-scheme'?: ResolvedScheme
+  'data-mz-shape'?: ShapeName
+  'style'?: Record<string, string>
+}
+
+/** What an overlay needs to look the same outside the providers it was written in. */
+export interface PortalScope {
+  /** The providers around it, outermost first. */
+  layers: ProviderLayer[]
+  defaults: ComponentDefaults
+}
+
 /** Settings that cascade through `<MProvider>`. */
 export interface MuzContext {
   theme: Readonly<Ref<ThemeName>>
@@ -107,6 +126,8 @@ export interface MuzContext {
   disableAnimation: Readonly<Ref<boolean>>
   icons: Readonly<Ref<IconConfig>>
   defaults: Readonly<Ref<ComponentDefaults>>
+  /** For overlays, which render at the end of `<body>`. Leaves out `local` providers. */
+  portal: Readonly<Ref<PortalScope>>
 }
 
 export interface ColorSchemeController {

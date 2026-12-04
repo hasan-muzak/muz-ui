@@ -11,6 +11,7 @@ function fallbackContext(): MuzContext {
     disableAnimation: ref(false),
     icons: ref({ ...DEFAULT_ICONS }),
     defaults: ref({}),
+    portal: ref({ layers: [], defaults: {} }),
   }
 }
 

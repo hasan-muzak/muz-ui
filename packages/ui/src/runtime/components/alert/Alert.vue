@@ -128,7 +128,7 @@ function close(): void {
       :data-mz-motion="motionAttr"
     >
       <div :class="ui.inner({ class: props.ui?.inner })">
-        <MProvider :defaults="defaults" :tokens="tokens" :disable-animation="props.disableAnimation">
+        <MProvider local :defaults="defaults" :tokens="tokens" :disable-animation="props.disableAnimation">
           <div v-if="$slots.icon || iconName" :class="ui.icon({ class: props.ui?.icon })">
             <slot name="icon">
               <MIcon :name="iconName!" />

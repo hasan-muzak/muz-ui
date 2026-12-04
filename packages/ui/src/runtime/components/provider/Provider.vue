@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ComponentDefaults, MuzContext } from '../../config'
+import type { ComponentDefaults, MuzContext, ProviderLayer } from '../../config'
 import type { ProviderProps } from './provider'
 import { computed, provide } from 'vue'
 import { useMotionSetting } from '../../composables/useMotionSetting'
@@ -25,6 +25,22 @@ function mergeDefaults(base: ComponentDefaults, own: ComponentDefaults | undefin
   return merged as ComponentDefaults
 }
 
+const vars = computed(() => {
+  const all = {
+    ...iconVars(props.icons, true),
+    ...tokensToVars(props.tokens),
+  }
+  return Object.keys(all).length
+    ? all
+    : undefined
+})
+const layer = computed<ProviderLayer>(() => ({
+  'data-mz-theme': props.theme,
+  'data-mz-scheme': props.scheme,
+  'data-mz-shape': props.shape,
+  'style': vars.value,
+}))
+
 const context: MuzContext = {
   theme: computed(() => props.theme ?? parent.theme.value),
   shape: computed(() => props.shape ?? parent.shape.value),
@@ -36,29 +52,22 @@ const context: MuzContext = {
     ...props.icons,
   })),
   defaults: computed(() => mergeDefaults(parent.defaults.value, props.defaults)),
+  portal: computed(() => props.local
+    ? parent.portal.value
+    : {
+        layers: [...parent.portal.value.layers, layer.value],
+        defaults: mergeDefaults(parent.portal.value.defaults, props.defaults),
+      }),
 }
 provide(MUZ_CONTEXT, context)
-
-const vars = computed(() => {
-  const all = {
-    ...iconVars(props.icons, true),
-    ...tokensToVars(props.tokens),
-  }
-  return Object.keys(all).length
-    ? all
-    : undefined
-})
 </script>
 
 <template>
   <component
     :is="props.as"
     class="contents"
-    :data-mz-theme="props.theme"
-    :data-mz-scheme="props.scheme"
-    :data-mz-shape="props.shape"
+    v-bind="layer"
     :data-mz-motion="motionAttr"
-    :style="vars"
   >
     <slot />
   </component>

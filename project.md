@@ -464,9 +464,17 @@ storage adapter.
    Settings from config are safe. Anything from storage or media queries is
    not, and must be held back until hydration (see 5.6).
 3. IDs come from Vue's `useId()`.
-4. Teleported overlays render outside any `<MProvider>` element, so they must
-   re-apply the provider's attributes on their own root. A helper for this is
-   part of Phase 3.
+4. Teleported overlays render at the end of `<body>`, outside any `<MProvider>`
+   element. Every overlay goes through `runtime/internal/Portal.vue`, which
+   repeats the surrounding providers' attributes and tokens around it and resets
+   default props to the ones providers set. A provider that only serves a
+   component's own parts (the alert's smaller buttons) is marked `local`, so a
+   dialog opened from there does not inherit it.
+5. Overlays do not exist while closed, leave nothing in `<body>`, and all use
+   `z-50`: they stack in the order they open.
+6. A modal overlay covers the page with `bg-overlay backdrop-blur-overlay`:
+   white at 70% in light, black at 70% in dark, 8px blur (`--mz-overlay`,
+   `--mz-overlay-blur`). This is the owner's choice over Material's 32% scrim.
 
 ### 5.14 Packaging
 
@@ -582,9 +590,9 @@ The CSS file is the same three imports as above.
 |---|---|---|
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
-| **1. Material core** | Alert (**done**), Accordion (**done**, the first component on Reka UI), Link primitive (`to` / router support), IconButton, FAB, Checkbox, Radio, Switch, Chip, Divider, Progress (linear, circular), Card, Badge, Avatar, List | Next |
+| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), IconButton, FAB, Checkbox, Radio, Switch, Chip, Divider, Progress (linear, circular), Card, Badge, Avatar, List | Next |
 | **2. Forms** | Field, TextField (filled, outlined), Textarea, Select, Slider, Form with Regle, Combobox, DatePicker, file drop (VueUse `useDropZone`) | |
-| **3. Overlays** | Dialog, Menu, Popover, Tooltip, Snackbar, Sheet / Drawer, Tabs, command palette; provider attributes on teleported content | |
+| **3. Overlays** | Overlay portal and Dialog (**done**), Menu, Popover, Tooltip, Snackbar, Sheet / Drawer, Tabs, command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Skeleton, Empty state, sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | `@muz/ui/charts`; inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |

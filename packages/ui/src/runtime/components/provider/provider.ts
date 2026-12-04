@@ -14,6 +14,11 @@ export interface ProviderProps {
   defaults?: ComponentDefaults
   /** Raw token overrides: `{ 'color-primary': '#00b96b', 'shape-md': '2px' }`. */
   tokens?: TokenOverrides
+  /**
+   * Keep these settings out of dialogs opened inside, which follow the next provider up.
+   * For the parts of a component, such as smaller buttons in a toolbar.
+   */
+  local?: boolean
   /** Element to render. It uses `display: contents`, so it adds no box. @default 'div' */
   as?: string
 }

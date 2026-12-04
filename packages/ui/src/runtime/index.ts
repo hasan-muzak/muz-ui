@@ -19,6 +19,15 @@ export type { AlertLayout, AlertLive, AlertProps, AlertSize, AlertSlots, AlertVa
 export { default as MAlert } from './components/alert/Alert.vue'
 export type { ButtonProps, ButtonSize, ButtonSlots, ButtonVariant } from './components/button/button'
 export { default as MButton } from './components/button/Button.vue'
+export type {
+  DialogCloseEvent,
+  DialogCloseReason,
+  DialogPosition,
+  DialogProps,
+  DialogSize,
+  DialogSlots,
+} from './components/dialog/dialog'
+export { default as MDialog } from './components/dialog/Dialog.vue'
 export type { IconProps } from './components/icon/icon'
 export { default as MIcon } from './components/icon/Icon.vue'
 export type { ProviderProps } from './components/provider/provider'

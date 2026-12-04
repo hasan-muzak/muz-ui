@@ -9,6 +9,7 @@ export const COMPONENTS = [
   'AccordionItem',
   'Alert',
   'Button',
+  'Dialog',
   'Icon',
   'Provider',
   'Ripple',

@@ -89,7 +89,7 @@ provide(ACCORDION_CONTEXT, {
     @update:model-value="model = $event as T"
   >
     <!-- The provider renders an element, which has to hand the corners on. -->
-    <MProvider class="rounded-[inherit]" :disable-animation="props.disableAnimation">
+    <MProvider local class="rounded-[inherit]" :disable-animation="props.disableAnimation">
       <slot>
         <MAccordionItem
           v-for="(item, index) in props.items"

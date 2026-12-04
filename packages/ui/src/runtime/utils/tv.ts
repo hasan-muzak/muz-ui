@@ -33,7 +33,15 @@ export const twMergeConfig = {
     theme: {
       text: TYPE_SCALE,
       radius: ['pill'],
-      animate: ['expand', 'collapse'],
+      blur: ['overlay'],
+      animate: [
+        'expand',
+        'collapse',
+        'fade-in',
+        'fade-out',
+        'dialog-in',
+        'dialog-out',
+      ],
       shadow: [
         'elevation-1',
         'elevation-2',
