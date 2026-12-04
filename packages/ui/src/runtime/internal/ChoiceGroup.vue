@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ChoiceGroupProps, ChoiceVariant } from '../components/choice/choice'
+import type { ChoiceGroupProps, ChoiceSize, ChoiceVariant } from '../components/choice/choice'
 import type { ComponentDefaults } from '../config'
 import { computed, useAttrs, useId } from 'vue'
 import { choiceGroupMaterial } from '../components/choice/choice.material'
@@ -13,7 +13,7 @@ defineOptions({ inheritAttrs: false })
 
 const { role, settings, chips, defaults, motionAttr } = defineProps<{
   role: 'group' | 'radiogroup'
-  settings: Omit<ChoiceGroupProps, 'variant' | 'options'> & { variant?: string }
+  settings: Omit<ChoiceGroupProps, 'variant' | 'options' | 'size'> & { variant?: string, size?: ChoiceSize | 'xs' }
   /** Only a group of chips: how they are laid out. */
   chips?: 'wrap' | 'scroll'
   /** Defaults for the choices. */
@@ -34,7 +34,10 @@ const ui = computed(() => recipe.value({
   variant: chips
     ? 'chip'
     : settings.variant as ChoiceVariant | undefined,
-  size: settings.size,
+  // Only chips have `xs`, and text has to stay readable.
+  size: settings.size === 'xs'
+    ? 'sm'
+    : settings.size,
 }))
 const invalid = computed(() => !!settings.invalid || !!settings.error)
 const labelledBy = computed(() => slots.label || settings.label

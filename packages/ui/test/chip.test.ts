@@ -201,6 +201,15 @@ describe('mChipGroup', () => {
     ])
   })
 
+  it('hands `xs` down and keeps its own text readable', () => {
+    const wrapper = mount(MChipGroup, {
+      props: { options, size: 'xs', label: 'Period' },
+      ...withMuz(),
+    })
+    expect(wrapper.find('[data-variant]').classes()).toContain('h-5')
+    expect(wrapper.classes()).toContain('text-xs/5')
+  })
+
   it('leaves chips without a value alone', async () => {
     const pressed = vi.fn()
     mount({

@@ -37,6 +37,11 @@ export const chipMaterial = tv({
       elevated: { root: 'bg-surface-container-low text-on-surface shadow-elevation-1 selected:bg-tone-container selected:text-on-tone-container selected:[--mz-chip-icon:var(--mz-on-tone-container)]' },
     },
     size: {
+      xs: {
+        root: 'h-5 text-[0.6875rem]/4 [--mz-avatar-size:0.75rem] [--mz-chip-gap:0.25rem] [--mz-icon-size:0.75rem]',
+        action: 'gap-(--mz-chip-gap) px-1.5',
+        remove: 'me-0.5 size-3.5',
+      },
       sm: {
         root: 'h-6 text-xs/4 [--mz-avatar-size:1rem] [--mz-chip-gap:0.25rem] [--mz-icon-size:0.875rem]',
         action: 'gap-(--mz-chip-gap) px-2',

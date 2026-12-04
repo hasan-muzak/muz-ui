@@ -4,7 +4,7 @@ import type { ClassValue } from '../../utils/tv'
 import type { ChoiceGroupSlots, ChoiceValue } from '../choice/choice'
 
 export type ChipVariant = 'outlined' | 'tonal' | 'elevated'
-export type ChipSize = 'sm' | 'md' | 'lg'
+export type ChipSize = 'xs' | 'sm' | 'md' | 'lg'
 export type ChipGroupLayout = 'wrap' | 'scroll'
 
 /** Named parts that accept extra classes through the `ui` prop. */
@@ -29,7 +29,7 @@ export interface ChipLookProps {
   variant?: ChipVariant
   /** Accent family. Not set, a chip is grey with a `primary` icon and selection. An unselected filter shows it on the icon, and with `tonal` as a tint. */
   color?: AccentFamily
-  /** `sm` 24px, `md` 28px, `lg` 32px tall. @default 'md' */
+  /** `xs` 20px, `sm` 24px, `md` 28px, `lg` 32px tall. @default 'md' */
   size?: ChipSize
   /** Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode. */
   radius?: Radius
