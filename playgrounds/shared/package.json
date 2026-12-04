@@ -1,0 +1,13 @@
+{
+  "name": "@muz/playground-shared",
+  "type": "module",
+  "private": true,
+  "description": "The showcase page rendered by both playgrounds.",
+  "exports": {
+    "./Showcase.vue": "./Showcase.vue"
+  },
+  "dependencies": {
+    "@muz/ui": "workspace:*",
+    "vue": "catalog:"
+  }
+}

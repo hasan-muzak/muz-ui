@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@muz/ui": ["../../packages/ui/src/runtime/index.ts"]
+    },
+    "types": ["vite/client"]
+  },
+  "include": ["src", "*.ts", "*.d.ts"]
+}
