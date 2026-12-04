@@ -75,7 +75,17 @@
     </DocsSection>
 
     <DocsSection title="Colour">
+      <p>
+        Without <code>color</code> a chip is grey, with the primary colour on its icon. With it, the whole chip takes the colour.
+      </p>
       <DocsDemo name="chip/Colors" />
+
+      <DocsSection title="Filters in colour" :level="3">
+        <p>
+          A filter shows its colour when it is selected. A <code>tonal</code> one has a tint before that.
+        </p>
+        <DocsDemo name="chip/SelectedColors" />
+      </DocsSection>
     </DocsSection>
 
     <DocsSection title="States">

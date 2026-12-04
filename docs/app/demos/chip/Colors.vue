@@ -1,9 +1,18 @@
+<script setup lang="ts">
+const colors = [
+  'primary',
+  'secondary',
+  'tertiary',
+  'error',
+  'success',
+  'warning',
+  'info',
+] as const
+const variants = ['outlined', 'tonal', 'elevated'] as const
+</script>
+
 <template>
-  <MChip color="primary" :model-value="true" label="primary" />
-  <MChip color="secondary" :model-value="true" label="secondary" />
-  <MChip color="tertiary" :model-value="true" label="tertiary" />
-  <MChip color="error" :model-value="true" label="error" />
-  <MChip color="success" :model-value="true" label="success" />
-  <MChip color="warning" :model-value="true" label="warning" />
-  <MChip color="info" :model-value="true" label="info" />
+  <div v-for="variant in variants" :key="variant" class="flex w-full flex-wrap justify-center gap-2">
+    <MChip v-for="color in colors" :key="color" :variant="variant" :color="color" icon="bolt" :label="color" />
+  </div>
 </template>
