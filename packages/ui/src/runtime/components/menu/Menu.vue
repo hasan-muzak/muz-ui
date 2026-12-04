@@ -9,6 +9,7 @@ import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useMuzContext } from '../../composables/useMuz'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import Portal from '../../internal/Portal.vue'
+import { useDirection } from '../../internal/useDirection'
 import { useOverlay } from '../../internal/useOverlay'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { surfaceClass } from '../../utils/surface'
@@ -159,6 +160,7 @@ function onCloseFocus(event: Event): void {
 const parts = computed(() => props.context
   ? { root: ContextMenuRoot, trigger: ContextMenuTrigger, content: ContextMenuContent }
   : { root: DropdownMenuRoot, trigger: DropdownMenuTrigger, content: DropdownMenuContent })
+const direction = useDirection()
 const position = computed(() => props.context
   ? {}
   : {
@@ -174,7 +176,7 @@ const name = computed(() => attrs['aria-label'] || attrs['aria-labelledby']
 </script>
 
 <template>
-  <component :is="parts.root" :open="open" :modal="props.modal ?? !!props.context" @update:open="onOpenChange">
+  <component :is="parts.root" :open="open" :dir="direction" :modal="props.modal ?? !!props.context" @update:open="onOpenChange">
     <component :is="parts.trigger" v-if="$slots.trigger" as-child @click.capture="onTriggerClick">
       <slot name="trigger" :open="open" />
     </component>
