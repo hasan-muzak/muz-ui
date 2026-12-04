@@ -1,0 +1,45 @@
+minimumReleaseAgeExcludePrune: true
+trustPolicy: no-downgrade
+shellEmulator: true
+
+packages:
+  - packages/*
+  - playgrounds/*
+
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  unrs-resolver: true
+# Every dependency version lives here; package.json files reference it with "catalog:".
+catalog:
+  '@antfu/eslint-config': ^10.0.0
+  '@material/material-color-utilities': ^0.4.0
+  '@nuxt/fonts': ^1.2.2
+  '@nuxt/kit': ^4.7.1
+  '@nuxt/module-builder': ^1.0.4
+  '@nuxt/schema': ^4.7.1
+  '@regle/core': ^1.30.2
+  '@regle/nuxt': ^1.30.2
+  '@regle/rules': ^1.30.2
+  '@tailwindcss/vite': ^4.3.5
+  '@types/node': ^24.0.0
+  '@vitejs/plugin-vue': ^6.1.1
+  '@vue/test-utils': ^2.6.0
+  '@vueuse/core': ^15.1.0
+  '@vueuse/nuxt': ^15.1.0
+  defu: ^6.1.7
+  eslint: ^10.16.0
+  fontless: ^1.4.0
+  happy-dom: ^21.0.4
+  jiti: ^2.7.0
+  nuxt: ^4.7.1
+  tailwind-variants: ^4.1.0
+  tailwindcss: ^4.3.5
+  typescript: ~5.9.3
+  unbuild: ^3.6.1
+  unplugin-auto-import: ^21.1.0
+  unplugin-vue-components: ^32.1.0
+  vite: ^8.4.1
+  vitest: ^5.1.2
+  vue: ^3.5.47
+  vue-tsc: ^3.3.14
