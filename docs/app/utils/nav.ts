@@ -98,6 +98,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'water_drop',
   },
   {
+    title: 'Snackbar',
+    to: '/components/snackbar',
+    description: 'Short messages that wait for their turn and leave by themselves.',
+    icon: 'toast',
+  },
+  {
     title: 'Switch',
     to: '/components/switch',
     description: 'One thing on or off, at once.',

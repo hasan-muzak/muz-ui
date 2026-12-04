@@ -1,0 +1,12 @@
+<script setup>
+import { createSnackbarQueue } from '@muz/ui'
+
+const queue = createSnackbarQueue()
+</script>
+
+<template>
+  <MButton @click="queue.show('Here at once')">
+    Show
+  </MButton>
+  <MSnackbarHost :queue="queue" disable-animation />
+</template>

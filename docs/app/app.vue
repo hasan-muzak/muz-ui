@@ -27,5 +27,6 @@
       </div>
     </header>
     <NuxtPage />
+    <MSnackbarHost />
   </div>
 </template>
