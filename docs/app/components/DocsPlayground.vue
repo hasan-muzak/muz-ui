@@ -39,6 +39,9 @@ const fields = component.props
   .map(prop => ({ ...prop, control: props.controls[prop.name] ?? prop.control }))
   .filter(prop => prop.control.kind !== 'none')
 
+/** Set by the page and not to be changed, such as a list of steps. */
+const fixed = component.props.filter(prop => prop.name in props.initial && !fields.some(field => field.name === prop.name))
+
 const values = reactive<Record<string, unknown>>({
   ...Object.fromEntries(fields.map(prop => [
     prop.name,
@@ -56,7 +59,10 @@ const flip = ref(false)
 
 /** What is passed to the component: unset fields dropped, digits turned into numbers where the prop takes both. */
 const resolved = computed(() => Object.fromEntries(
-  fields.flatMap((prop) => {
+  [
+    ...fixed,
+    ...fields,
+  ].flatMap((prop) => {
     const value = values[prop.name]
     // An unchecked boolean without a default means "not set", so it can inherit.
     if (value === undefined || value === '' || (value === false && prop.default === undefined && prop.control.kind === 'boolean'))
@@ -115,6 +121,11 @@ const code = computed(() => {
     ? `<${props.wrap}>\n${own.replace(/^/gm, '  ')}\n</${props.wrap}>`
     : own
 })
+
+function choose(prop: typeof fields[number], event: Event): void {
+  if (prop.control.kind === 'choice')
+    values[prop.name] = prop.control.options[Number((event.target as HTMLSelectElement).value)]?.value
+}
 
 function reset(): void {
   for (const prop of fields)
@@ -177,17 +188,26 @@ const field = 'h-7 w-full min-w-0 rounded-sm border border-outline-variant bg-su
                 </option>
               </select>
 
-              <span v-else-if="prop.control.kind === 'number' && prop.control.max !== undefined" class="flex items-center gap-2">
-                <input
-                  v-model.number="values[prop.name]"
-                  type="range"
-                  :min="prop.control.min"
-                  :max="prop.control.max"
-                  :step="prop.control.step"
-                  class="min-w-0 grow accent-primary"
-                >
-                <output class="w-7 text-right font-mono tabular-nums">{{ values[prop.name] ?? '–' }}</output>
-              </span>
+              <select v-else-if="prop.control.kind === 'choice'" :value="prop.control.options.findIndex(option => JSON.stringify(option.value) === JSON.stringify(values[prop.name]))" :class="field" @change="choose(prop, $event)">
+                <option v-for="(option, index) in prop.control.options" :key="option.label" :value="index">
+                  {{ option.label }}
+                </option>
+              </select>
+
+              <MSlider
+                v-else-if="prop.control.kind === 'number' && prop.control.max !== undefined"
+                v-model="values[prop.name] as number | undefined"
+                size="sm"
+                value-label="never"
+                :aria-label="prop.name"
+                :min="prop.control.min"
+                :max="prop.control.max"
+                :step="prop.control.step"
+              >
+                <template #trailing>
+                  <span class="w-7 text-right font-mono tabular-nums">{{ values[prop.name] ?? '–' }}</span>
+                </template>
+              </MSlider>
 
               <input v-else-if="prop.control.kind === 'number'" v-model.number="values[prop.name]" type="number" :class="field">
               <input v-else v-model="values[prop.name]" type="text" :class="field" spellcheck="false">

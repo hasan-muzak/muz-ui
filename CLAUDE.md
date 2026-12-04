@@ -28,7 +28,7 @@ pnpm is not installed globally on this machine; prefix with `npx -y pnpm@12.26.0
 - Read props as `props.x` in templates too. A bare `x` skips provider defaults.
 - A utility added to `css/index.css` must be registered in `utils/tv.ts`.
 - A new component or composable must be added to `build/manifest.ts`.
-- A new component gets a docs page in the same step: demos in
+- A new component gets a docs page in the same step: a `DocsPlayground` first, demos in
   `docs/app/demos/<name>/`, a page in `docs/app/pages/components/`, an entry in
   `docs/app/utils/nav.ts`. Props are documented by their JSDoc; the API table
   and playground are generated from it.

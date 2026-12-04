@@ -1,9 +1,31 @@
+<script setup lang="ts">
+import type { UploadFunction } from '@muz/ui'
+
+/** Takes two seconds and sends nothing. */
+const upload: UploadFunction = async (_file, { onProgress, signal }) => {
+  for (let part = 1; part <= 20 && !signal.aborted; part++) {
+    await new Promise(resolve => setTimeout(resolve, 100))
+    onProgress(part / 20)
+  }
+}
+</script>
+
 <template>
   <DocsPage
     title="File upload"
     description="Choose files or drop them, and send them."
     component="MFileUpload"
   >
+    <DocsPlayground
+      component="MFileUpload"
+      :initial="{ label: 'Documents', multiple: true, modelValue: [], upload }"
+      :hide="['name', 'modelValue', 'upload']"
+      :controls="{
+        accept: { kind: 'choice', options: [{ label: 'Everything', value: undefined }, { label: 'Images', value: 'image/*' }, { label: 'PDF', value: '.pdf' }] },
+        maxSize: { kind: 'choice', options: [{ label: 'Any', value: undefined }, { label: '1 MB', value: 1_000_000 }, { label: '10 MB', value: 10_000_000 }] },
+      }"
+    />
+
     <DocsDemo name="file-upload/Basic" />
 
     <p>

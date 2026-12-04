@@ -8,6 +8,8 @@ export type Control
     /** `numeric`: the prop also takes a number, so digits are passed as one. */
     | { kind: 'text', numeric?: boolean }
     | { kind: 'number', min?: number, max?: number, step?: number }
+    /** Values that cannot be typed into a field, such as lists, by name. Only set by hand. */
+    | { kind: 'choice', options: { label: string, value: unknown }[] }
     | { kind: 'none' }
 
 export interface PropMeta {

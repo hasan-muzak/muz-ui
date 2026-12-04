@@ -125,6 +125,8 @@ export type { AutocompleteProps, ComboboxProps, SelectDivider, SelectEntry, Sele
 export { default as MSelect } from './components/select/Select.vue'
 export type { SkeletonAnimation, SkeletonProps, SkeletonShape } from './components/skeleton/skeleton'
 export { default as MSkeleton } from './components/skeleton/Skeleton.vue'
+export type { SliderMark, SliderOrientation, SliderProps, SliderSize, SliderSlots, SliderValue, SliderValueLabel, SliderValuePlacement, SliderVariant } from './components/slider/slider'
+export { default as MSlider } from './components/slider/Slider.vue'
 export { createSnackbarQueue } from './components/snackbar/queue'
 export type { SnackbarHandle, SnackbarOptions, SnackbarPromiseMessages, SnackbarQueue } from './components/snackbar/queue'
 export type {

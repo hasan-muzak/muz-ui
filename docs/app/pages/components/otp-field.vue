@@ -4,6 +4,17 @@
     description="The code from a message or an app."
     component="MOtpField"
   >
+    <DocsPlayground
+      component="MOtpField"
+      :initial="{ label: 'Code', description: 'We sent it to your phone.' }"
+      :hide="['name']"
+      :controls="{
+        length: { kind: 'number', min: 3, max: 8, step: 1 },
+        groupSize: { kind: 'number', min: 0, max: 4, step: 1 },
+        characters: { kind: 'select', options: ['digits', 'letters', 'alphanumeric'] },
+      }"
+    />
+
     <DocsDemo name="otp-field/Basic" />
 
     <p>

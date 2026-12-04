@@ -170,6 +170,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'shimmer',
   },
   {
+    title: 'Slider',
+    to: '/components/slider',
+    description: 'A number or a range on a line.',
+    icon: 'tune',
+  },
+  {
     title: 'Snackbar',
     to: '/components/snackbar',
     description: 'Short messages that wait for their turn and leave by themselves.',

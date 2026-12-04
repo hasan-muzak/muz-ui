@@ -41,6 +41,7 @@ export const COMPONENTS = [
   'Ripple',
   'Select',
   'Skeleton',
+  'Slider',
   'Snackbar',
   'SnackbarHost',
   'Stepper',

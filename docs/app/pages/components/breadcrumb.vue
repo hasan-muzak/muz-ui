@@ -4,6 +4,11 @@
     description="The way from the top of an app to the current page."
     component="MBreadcrumb"
   >
+    <DocsPlayground
+      component="MBreadcrumb"
+      :initial="{ items: [{ label: 'Home', icon: 'home', iconOnly: true, to: '/' }, { label: 'Projects', to: '/' }, { label: 'Website', to: '/' }, { label: 'Settings', to: '/' }, { label: 'Domains' }] }"
+    />
+
     <DocsDemo name="breadcrumb/Basic" />
 
     <p>

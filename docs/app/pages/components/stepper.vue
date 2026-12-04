@@ -4,6 +4,19 @@
     description="A task in steps, and how far it is."
     component="MStepper"
   >
+    <DocsPlayground
+      component="MStepper"
+      :initial="{
+        modelValue: 'role',
+        steps: [
+          { value: 'personal', label: 'Personal', description: 'Name and address', content: 'Who are you?' },
+          { value: 'role', label: 'Role', description: 'What you do', content: 'What will you do?' },
+          { value: 'summary', label: 'Summary', description: 'Check and send', content: 'Is everything right?' },
+        ],
+      }"
+      :controls="{ modelValue: { kind: 'select', options: ['personal', 'role', 'summary'] } }"
+    />
+
     <DocsDemo name="stepper/Basic" />
 
     <p>

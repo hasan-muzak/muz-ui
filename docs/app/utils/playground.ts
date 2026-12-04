@@ -16,6 +16,17 @@ export function parseDefault(raw: string | undefined): unknown {
     : number
 }
 
+/** `[{ value: 'a' }]` as it is written inside a double-quoted attribute. */
+function literal(value: unknown): string {
+  if (typeof value === 'string')
+    return `'${value.replace(/'/g, '\\\'').replace(/"/g, '&quot;')}'`
+  if (Array.isArray(value))
+    return `[${value.map(literal).join(', ')}]`
+  if (value && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype)
+    return `{ ${Object.entries(value).map(([key, entry]) => `${key}: ${literal(entry)}`).join(', ')} }`
+  return String(value)
+}
+
 /** One attribute as it would be written in a template, or nothing when it equals the default. */
 function attribute(prop: PropMeta, value: unknown): string | undefined {
   if (value === undefined || value === null || value === '')
@@ -33,6 +44,10 @@ function attribute(prop: PropMeta, value: unknown): string | undefined {
   }
   if (typeof value === 'number')
     return `:${name}="${value}"`
+  if (typeof value === 'function')
+    return `:${name}="${prop.name}"`
+  if (typeof value === 'object')
+    return `:${name}="${literal(value)}"`
   return `${name}="${String(value).replace(/"/g, '&quot;')}"`
 }
 

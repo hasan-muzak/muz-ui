@@ -27,6 +27,7 @@ import type { RadioGroupProps, RadioProps } from './components/radio/radio'
 import type { RippleProps } from './components/ripple/ripple'
 import type { AutocompleteProps, ComboboxProps, SelectProps } from './components/select/select'
 import type { SkeletonProps } from './components/skeleton/skeleton'
+import type { SliderProps } from './components/slider/slider'
 import type { SnackbarQueue } from './components/snackbar/queue'
 import type { SnackbarHostProps, SnackbarProps } from './components/snackbar/snackbar'
 import type { StepperProps } from './components/stepper/stepper'
@@ -104,6 +105,7 @@ export interface ComponentDefaults {
   MRadioGroup?: Partial<RadioGroupProps>
   MRipple?: Partial<RippleProps>
   MSkeleton?: Partial<SkeletonProps>
+  MSlider?: Partial<SliderProps>
   MSnackbar?: Partial<SnackbarProps>
   MSnackbarHost?: Partial<SnackbarHostProps>
   MStepper?: Partial<StepperProps>

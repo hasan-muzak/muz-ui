@@ -567,6 +567,11 @@ hydration. How it fits together:
   Backspace and the code a phone offers from a message are the browser's. Its
   selection is what says which box is meant: a character in it is always selected, so
   typing replaces it. A `useTextControl` masker leaves out what is not in the code.
+- `MSlider` draws its own line and thumbs. Each thumb has an invisible
+  `<input type="range">` for the keyboard, the form and screen readers. Two native
+  ranges on one line cannot be pressed reliably. Our own pointer code also gives the
+  thumb its grip (it does not jump), takes apart two thumbs in one place, and goes back
+  when a finger scrolls the page instead. A model with two numbers is a range.
 - **Chips** that can be selected use the same `useChoice` and `useChoiceGroup`,
   with markup of their own: the input lies in the chip's `<label>`, below the
   remove button. With `v-model` or a `value` in an `MChipGroup` a chip is an input,
@@ -862,7 +867,7 @@ The CSS file is the same three imports as above.
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
 | **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload and Progress (**done**), IconButton, FAB, Card | Next |
-| **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete and Combobox (**done**), Field, Slider, Form with Regle, DatePicker, file drop (VueUse `useDropZone`) | |
+| **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField and Slider (**done**), date and time pickers, Field and Form with Regle | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Empty state, sortable lists (VueUse `useSortable`) | |
