@@ -25,6 +25,9 @@
           Bind <code>v-model:open</code> to open or close it from elsewhere. <code>#trigger</code> receives <code>open</code>, for example to turn an arrow.
         </p>
         <DocsDemo name="popover/Controlled" />
+        <p>
+          To toggle it from a button, put that button in <code>#trigger</code>. With your own button and <code>v-model:open</code>, the second press can close and reopen the popover in Safari, which does not focus a button when it is clicked.
+        </p>
       </DocsSection>
 
       <DocsSection title="Form" :level="3">
