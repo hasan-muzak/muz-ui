@@ -445,7 +445,7 @@ storage adapter.
 
 `docs/` is a Nuxt app that loads the module, the components and the CSS from
 `packages/ui/src`, so editing the library hot-reloads the docs. Start it with
-`pnpm docs` (http://localhost:4000).
+`pnpm dev:docs` (http://localhost:4000).
 
 A component page is a Vue file made of five building blocks:
 

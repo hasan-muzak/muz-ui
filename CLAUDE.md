@@ -8,7 +8,7 @@ the roadmap. This file only lists the rules that are easy to break.
 pnpm is not installed globally on this machine; prefix with `npx -y pnpm@12.26.0`.
 
 - `pnpm check` — lint, build, typecheck, test. Must pass before every commit.
-- `pnpm docs` — documentation site on http://localhost:4000, runs the library
+- `pnpm dev:docs` — documentation site on http://localhost:4000, runs the library
   from source with hot reload. The main place to look at components.
 - `pnpm dev` / `pnpm dev:nuxt` — Vite (SPA) / Nuxt (SSR) playground.
 - `pnpm gen:tokens` — regenerate `css/tokens/*.colors.css` after touching

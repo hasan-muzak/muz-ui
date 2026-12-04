@@ -17,7 +17,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "check": "pnpm lint && pnpm build && pnpm typecheck && pnpm test",
-    "docs": "pnpm --filter @muz/docs dev"
+    "dev:docs": "pnpm --filter @muz/docs dev"
   },
   "devDependencies": {
     "@antfu/eslint-config": "catalog:",
