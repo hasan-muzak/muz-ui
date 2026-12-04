@@ -100,6 +100,13 @@
       <DocsDemo name="button/Feedback" />
     </DocsSection>
 
+    <DocsSection title="Animation">
+      <p>
+        With <code>disable-animation</code> hover and press still change the button, without fades or ripples. The loading spinner becomes a still icon.
+      </p>
+      <DocsDemo name="button/Animation" />
+    </DocsSection>
+
     <DocsSection title="Customisation">
       <p>
         Classes merge with conflict resolution: your class replaces the theme's class for the same property instead of fighting it.

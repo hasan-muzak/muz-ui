@@ -18,6 +18,7 @@ export default defineNuxtPlugin({
       htmlAttrs: {
         'data-mz-theme': () => muz.rootAttrs.value['data-mz-theme'],
         'data-mz-shape': () => muz.rootAttrs.value['data-mz-shape'],
+        'data-mz-motion': () => muz.rootAttrs.value['data-mz-motion'],
         'style': () => varsToStyle(muz.rootVars.value) || undefined,
       },
       script: [

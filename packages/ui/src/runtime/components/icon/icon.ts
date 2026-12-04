@@ -13,6 +13,8 @@ export interface IconProps {
   grade?: number
   /** Symbol family for this icon only. */
   variant?: IconStyle
+  /** Turn animations off (or back on with `false`) for this component. Inherits from the provider. */
+  disableAnimation?: boolean
   /** Accessible name. Without it the icon is decorative and hidden from assistive tech. */
   label?: string
 }

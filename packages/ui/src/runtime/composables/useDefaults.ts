@@ -22,7 +22,8 @@ export function useDefaults<T extends object>(props: T, name: keyof ComponentDef
 
   const passed = (key: string): boolean => {
     const given = instance?.vnode.props
-    return !!given && (key in given || hyphenate(key) in given)
+    // `undefined` counts as not passed, as it does for Vue's own defaults.
+    return !!given && (given[key] !== undefined || given[hyphenate(key)] !== undefined)
   }
 
   return new Proxy(props, {

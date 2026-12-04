@@ -23,7 +23,7 @@ pnpm is not installed globally on this machine; prefix with `npx -y pnpm@12.26.0
   literal colours, radii or shadows, no `dark:` variant in library code.
 - Use VueUse before writing a composable. Use Reka UI for focus management,
   dismissable layers and ARIA patterns (from Phase 3).
-- Components follow the eight-point contract in `project.md` §5.9.
+- Components follow the nine-point contract in `project.md` §5.9.
   `components/button/` is the reference.
 - Read props as `props.x` in templates too. A bare `x` skips provider defaults.
 - A utility added to `css/index.css` must be registered in `utils/tv.ts`.
@@ -32,6 +32,8 @@ pnpm is not installed globally on this machine; prefix with `npx -y pnpm@12.26.0
   `docs/app/demos/<name>/`, a page in `docs/app/pages/components/`, an entry in
   `docs/app/utils/nav.ts`. Props are documented by their JSDoc; the API table
   and playground are generated from it.
+- Never use `duration-*` in a component. Use `motion-*`, and resolve the
+  `disableAnimation` prop with `useMotionSetting`.
 - Components declare `class` as a prop and merge it through the recipe.
 - Class names must appear as complete strings in `.vue`, `*.material.ts`,
   `*.normal.ts` or `utils/`. Tailwind only scans those.

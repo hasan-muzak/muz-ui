@@ -50,6 +50,7 @@ export const INTERNAL_ICONS = [
   'close',
   'content_copy',
   'error',
+  'hourglass_top',
   'info',
   'progress_activity',
   'warning',
@@ -154,5 +155,8 @@ export function rootAttributes(options: MuzBuildOptions): Record<string, string>
   return {
     'data-mz-theme': options.theme ?? 'material',
     'data-mz-shape': options.shape ?? 'rounded',
+    ...(options.disableAnimation
+      ? { 'data-mz-motion': 'none' }
+      : {}),
   }
 }

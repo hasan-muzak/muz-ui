@@ -18,6 +18,8 @@ export interface CodeBlockProps {
   filename?: string
   /** Show a copy-to-clipboard button. @default true */
   copyable?: boolean
+  /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
+  disableAnimation?: boolean
   /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */
   class?: ClassValue
   /** Extra classes per part. */

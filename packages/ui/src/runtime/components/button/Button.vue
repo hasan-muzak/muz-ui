@@ -2,6 +2,7 @@
 import type { ButtonProps } from './button'
 import { computed } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
+import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { TONE_CLASS } from '../../utils/tone'
 import MIcon from '../icon/Icon.vue'
@@ -14,6 +15,7 @@ const _props = withDefaults(defineProps<ButtonProps>(), {
   color: 'primary',
   size: 'md',
   type: 'button',
+  disableAnimation: undefined,
 })
 defineSlots<{
   /** Label. */
@@ -25,6 +27,7 @@ defineSlots<{
 }>()
 
 const props = useDefaults(_props, 'MButton')
+const { animationDisabled, motionAttr } = useMotionSetting(props)
 
 const recipe = useThemeRecipe({ material: buttonMaterial, normal: buttonNormal })
 
@@ -50,15 +53,16 @@ const ui = computed(() => recipe.value({
     :aria-disabled="!isNativeButton && inactive ? 'true' : undefined"
     :aria-busy="props.loading ? 'true' : undefined"
     :tabindex="!isNativeButton && inactive ? -1 : undefined"
+    :data-mz-motion="motionAttr"
     :data-disabled="props.disabled ? '' : undefined"
     :data-loading="props.loading ? '' : undefined"
   >
-    <MRipple />
+    <MRipple :disable-animation="props.disableAnimation" />
     <slot name="leading">
       <MIcon
         v-if="props.loading"
-        name="progress_activity"
-        :class="ui.icon({ class: ['animate-spin', props.ui?.icon] })"
+        :name="animationDisabled ? 'hourglass_top' : 'progress_activity'"
+        :class="ui.icon({ class: [!animationDisabled && 'animate-spin', props.ui?.icon] })"
       />
       <MIcon v-else-if="props.icon" :name="props.icon" :class="ui.icon({ class: props.ui?.icon })" />
     </slot>

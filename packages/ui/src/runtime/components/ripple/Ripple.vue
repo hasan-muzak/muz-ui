@@ -3,6 +3,7 @@ import type { RippleProps } from './ripple'
 import { useEventListener, useParentElement, usePreferredReducedMotion } from '@vueuse/core'
 import { computed, onScopeDispose, ref, useTemplateRef } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
+import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useMuzContext } from '../../composables/useMuz'
 
 /**
@@ -13,10 +14,21 @@ import { useMuzContext } from '../../composables/useMuz'
  * `host-*` variants. Only the `wave` press animation needs script, because it
  * starts at the pointer position.
  */
-const _props = defineProps<RippleProps>()
+const _props = withDefaults(defineProps<RippleProps>(), { disableAnimation: undefined })
 const props = useDefaults(_props, 'MRipple')
 const context = useMuzContext()
 const mode = computed(() => props.mode ?? context.ripple.value)
+const { animationDisabled, motionAttr } = useMotionSetting(props)
+/** Without animation both modes become the same plain state layer. */
+const look = computed(() => animationDisabled.value
+  ? 'still'
+  : mode.value)
+
+const LOOK_CLASS: Record<string, string> = {
+  still: 'before:opacity-0 host-hover:before:opacity-hover host-active:before:opacity-pressed',
+  wave: 'before:opacity-0 before:transition-opacity before:motion-75 before:ease-linear host-hover:before:opacity-hover',
+  sweep: 'before:origin-left before:scale-x-0 before:opacity-hover before:transition-transform before:motion-300 before:ease-emphasized rtl:before:origin-right host-hover:before:scale-x-100 host-focus-visible:before:scale-x-100 host-active:before:opacity-pressed',
+}
 
 const host = useParentElement()
 const wave = useTemplateRef<HTMLElement>('wave')
@@ -107,7 +119,7 @@ function endPress(): void {
   }, MINIMUM_PRESS_MS - elapsed)
 }
 
-const target = computed(() => (mode.value === 'wave'
+const target = computed(() => (look.value === 'wave'
   ? host.value
   : null))
 const passive = { passive: true }
@@ -173,16 +185,15 @@ onScopeDispose(() => {
     v-if="mode !== 'none'"
     aria-hidden="true"
     :data-mz-ripple="mode"
+    :data-mz-motion="motionAttr"
     class="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] before:absolute before:inset-0 before:bg-current forced-colors:hidden"
-    :class="mode === 'wave'
-      ? 'before:opacity-0 before:transition-opacity before:duration-75 before:ease-linear host-hover:before:opacity-hover'
-      : 'before:origin-left before:scale-x-0 before:opacity-hover before:transition-transform before:duration-300 before:ease-emphasized rtl:before:origin-right host-hover:before:scale-x-100 host-focus-visible:before:scale-x-100 host-active:before:opacity-pressed motion-reduce:before:transition-none'"
+    :class="LOOK_CLASS[look]"
   >
     <span
-      v-if="mode === 'wave'"
+      v-if="look === 'wave'"
       ref="wave"
       :data-pressed="pressed ? '' : undefined"
-      class="absolute top-0 left-0 rounded-full bg-[radial-gradient(closest-side,currentColor_max(calc(100%-70px),65%),transparent_100%)] opacity-0 transition-opacity duration-[375ms] ease-linear data-pressed:opacity-pressed data-pressed:duration-[105ms]"
+      class="absolute top-0 left-0 rounded-full bg-[radial-gradient(closest-side,currentColor_max(calc(100%-70px),65%),transparent_100%)] opacity-0 transition-opacity motion-375 ease-linear data-pressed:opacity-pressed data-pressed:motion-105"
     />
   </span>
 </template>

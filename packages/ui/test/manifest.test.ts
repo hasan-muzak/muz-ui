@@ -80,6 +80,7 @@ describe('build options', () => {
       'content_copy',
       'error',
       'home',
+      'hourglass_top',
       'info',
       'progress_activity',
       'warning',

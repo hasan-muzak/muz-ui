@@ -8,6 +8,7 @@ function fallbackContext(): MuzContext {
     theme: ref('material'),
     shape: ref('rounded'),
     ripple: ref(DEFAULT_RIPPLE.material),
+    disableAnimation: ref(false),
     icons: ref({ ...DEFAULT_ICONS }),
     defaults: ref({}),
   }

@@ -46,6 +46,8 @@ export interface AlertProps {
    * Defaults to `assertive` for `error` and `polite` for everything else.
    */
   live?: AlertLive
+  /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
+  disableAnimation?: boolean
   /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */
   class?: ClassValue
   /** Extra classes per part. */

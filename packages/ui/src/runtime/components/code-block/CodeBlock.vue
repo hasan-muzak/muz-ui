@@ -4,6 +4,7 @@ import { useClipboard } from '@vueuse/core'
 import { computed } from 'vue'
 import { highlight } from '../../code/highlighter'
 import { useDefaults } from '../../composables/useDefaults'
+import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import MButton from '../button/Button.vue'
 import { codeBlockMaterial } from './code-block.material'
@@ -12,8 +13,10 @@ import { codeBlockNormal } from './code-block.normal'
 const _props = withDefaults(defineProps<CodeBlockProps>(), {
   lang: 'vue',
   copyable: true,
+  disableAnimation: undefined,
 })
 const props = useDefaults(_props, 'MCodeBlock')
+const { motionAttr } = useMotionSetting(props)
 
 const recipe = useThemeRecipe({ material: codeBlockMaterial, normal: codeBlockNormal })
 const ui = computed(() => recipe.value())
@@ -25,7 +28,7 @@ const { copy, copied } = useClipboard({ copiedDuring: 1500 })
 </script>
 
 <template>
-  <div :class="ui.root({ class: [props.ui?.root, props.class] })" :data-lang="props.lang">
+  <div :class="ui.root({ class: [props.ui?.root, props.class] })" :data-lang="props.lang" :data-mz-motion="motionAttr">
     <div v-if="props.filename" :class="ui.header({ class: props.ui?.header })">
       <span :class="ui.filename({ class: props.ui?.filename })">{{ props.filename }}</span>
     </div>
@@ -35,6 +38,7 @@ const { copy, copied } = useClipboard({ copiedDuring: 1500 })
       <MButton
         v-if="props.copyable"
         variant="tonal"
+        :disable-animation="props.disableAnimation"
         size="sm"
         color="secondary"
         :icon="copied ? 'check' : 'content_copy'"

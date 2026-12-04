@@ -22,7 +22,7 @@ export interface ButtonProps {
   icon?: string
   /** Trailing Material Symbols icon name. */
   trailingIcon?: string
-  /** Shows a spinner and blocks interaction. */
+  /** Shows a spinner (a still hourglass when animations are off) and blocks interaction. */
   loading?: boolean
   disabled?: boolean
   /** Stretch to the container's width. */
@@ -33,6 +33,8 @@ export interface ButtonProps {
   type?: 'button' | 'submit' | 'reset'
   /** Element or component to render. Defaults to `button`, or `a` when `href` is set. */
   as?: string | object
+  /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
+  disableAnimation?: boolean
   /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */
   class?: ClassValue
   /** Extra classes per part. */

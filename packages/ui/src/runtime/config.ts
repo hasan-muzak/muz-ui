@@ -50,6 +50,7 @@ type KnownToken
     | ShapeToken
     | `elevation-${1 | 2 | 3 | 4 | 5}`
     | 'tint-opacity'
+    | 'motion-scale'
     | `state-${'hover' | 'focus' | 'pressed' | 'dragged'}`
     | `focus-ring-${'width' | 'offset' | 'color'}`
 
@@ -68,6 +69,12 @@ export interface MuzConfig {
   shape?: ShapeName
   /** @default 'wave' for Material, 'none' for Normal */
   ripple?: RippleMode
+  /**
+   * Turn off every animation: hover fades, ripples, open and close. State changes
+   * still show, they are just instant. The OS "reduce motion" setting is respected either way.
+   * @default false
+   */
+  disableAnimation?: boolean
   icons?: Partial<IconConfig>
   defaults?: ComponentDefaults
   tokens?: TokenOverrides
@@ -94,6 +101,7 @@ export interface MuzContext {
   theme: Readonly<Ref<ThemeName>>
   shape: Readonly<Ref<ShapeName>>
   ripple: Readonly<Ref<RippleMode>>
+  disableAnimation: Readonly<Ref<boolean>>
   icons: Readonly<Ref<IconConfig>>
   defaults: Readonly<Ref<ComponentDefaults>>
 }

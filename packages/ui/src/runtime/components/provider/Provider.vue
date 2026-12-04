@@ -2,13 +2,15 @@
 import type { ComponentDefaults, MuzContext } from '../../config'
 import type { ProviderProps } from './provider'
 import { computed, provide } from 'vue'
+import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useMuzContext } from '../../composables/useMuz'
 import { DEFAULT_RIPPLE, MUZ_CONTEXT } from '../../config'
 import { iconVars, tokensToVars } from '../../utils/tokens'
 
-const props = withDefaults(defineProps<ProviderProps>(), { as: 'div' })
+const props = withDefaults(defineProps<ProviderProps>(), { as: 'div', disableAnimation: undefined })
 
 const parent = useMuzContext()
+const { animationDisabled, motionAttr } = useMotionSetting(props)
 
 function mergeDefaults(base: ComponentDefaults, own: ComponentDefaults | undefined): ComponentDefaults {
   if (!own)
@@ -28,6 +30,7 @@ const context: MuzContext = {
   shape: computed(() => props.shape ?? parent.shape.value),
   // A subtree that switches theme gets that theme's ripple unless told otherwise.
   ripple: computed(() => props.ripple ?? (props.theme ? DEFAULT_RIPPLE[props.theme] : parent.ripple.value)),
+  disableAnimation: animationDisabled,
   icons: computed(() => ({
     ...parent.icons.value,
     ...props.icons,
@@ -54,6 +57,7 @@ const vars = computed(() => {
     :data-mz-theme="props.theme"
     :data-mz-scheme="props.scheme"
     :data-mz-shape="props.shape"
+    :data-mz-motion="motionAttr"
     :style="vars"
   >
     <slot />

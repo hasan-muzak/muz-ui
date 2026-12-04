@@ -22,6 +22,16 @@
       <DocsDemo name="provider/Theme" />
     </DocsSection>
 
+    <DocsSection title="Animation">
+      <p>
+        <code>disable-animation</code> turns off every animation inside: hover fades, ripples, opening and closing. Every component has the same prop, and <code>:disable-animation="false"</code> turns it back on for one of them. For the whole app set <code>disableAnimation: true</code> in the config; for one kind of component use <code>defaults: { MAlert: { disableAnimation: true } }</code>.
+      </p>
+      <DocsDemo name="provider/Animation" />
+      <p>
+        When the operating system asks for reduced motion, transitions are off without any setting. To slow down or speed up instead, set the token <code>motion-scale</code>: <code>2</code> is half speed.
+      </p>
+    </DocsSection>
+
     <DocsSection title="Tokens">
       <p>
         <code>tokens</code> sets design tokens directly, by their name without the <code>--mz-</code> prefix.

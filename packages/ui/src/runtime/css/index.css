@@ -205,6 +205,9 @@
 
     --mz-tint-opacity: 10%;
 
+    /* Multiplies every library duration. 0 turns animation off, 2 is half speed. */
+    --mz-motion-scale: 1;
+
     --mz-icon-fill: 0;
     --mz-icon-weight: 400;
     --mz-icon-grade: 0;
@@ -227,6 +230,19 @@
     --mz-code-token-punctuation: var(--mz-color-on-surface-variant);
     --mz-code-token-comment: var(--mz-color-on-surface-variant);
     --mz-code-token-link: var(--mz-color-primary);
+  }
+
+  [data-mz-motion="none"] {
+    --mz-motion-scale: 0;
+  }
+  [data-mz-motion="full"] {
+    --mz-motion-scale: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root,
+    [data-mz-motion="full"] {
+      --mz-motion-scale: 0;
+    }
   }
 
   .light,
@@ -306,6 +322,20 @@
   --mz-on-tone: var(--mz-color-on-info);
   --mz-tone-container: var(--mz-color-info-container);
   --mz-on-tone-container: var(--mz-color-on-info-container);
+}
+
+/*
+ * `motion-200`: a transition duration that `disableAnimation` can switch off.
+ * Library components use this instead of Tailwind's `duration-*`. It sets the
+ * same variable, which must not leak to children, hence the registration.
+ */
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@utility motion-* {
+  --tw-duration: calc(--value(integer) * 1ms * var(--mz-motion-scale));
+  transition-duration: calc(--value(integer) * 1ms * var(--mz-motion-scale));
 }
 
 /* Keyboard focus indicator. Width, offset and colour come from the theme. */

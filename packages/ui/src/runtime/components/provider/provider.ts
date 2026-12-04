@@ -7,6 +7,8 @@ export interface ProviderProps {
   scheme?: ResolvedScheme
   shape?: ShapeName
   ripple?: RippleMode
+  /** Turn animations off for everything inside, or back on with `false`. */
+  disableAnimation?: boolean
   icons?: Partial<IconConfig>
   /** Default props for components inside, merged over the parent's. */
   defaults?: ComponentDefaults

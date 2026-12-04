@@ -20,6 +20,7 @@ export const ENTRY_COMPONENTS: Record<string, string> = {
 export const COMPOSABLES = [
   'useColorScheme',
   'useDefaults',
+  'useMotionSetting',
   'useMuzConfig',
   'useMuzContext',
   'useThemeRecipe',

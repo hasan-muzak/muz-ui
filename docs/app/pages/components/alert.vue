@@ -95,6 +95,13 @@
       <DocsDemo name="alert/Banner" />
     </DocsSection>
 
+    <DocsSection title="Animation">
+      <p>
+        <code>disable-animation</code> makes closing, hover and press instant, also for the buttons inside. <code>@closed</code> still fires. To change it for a whole area or app, use the provider or the config.
+      </p>
+      <DocsDemo name="alert/Animation" />
+    </DocsSection>
+
     <DocsSection title="Customisation">
       <DocsDemo name="alert/Customization" />
 

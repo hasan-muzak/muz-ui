@@ -56,7 +56,8 @@ const flip = ref(false)
 const resolved = computed(() => Object.fromEntries(
   fields.flatMap((prop) => {
     const value = values[prop.name]
-    if (value === undefined || value === '')
+    // An unchecked boolean without a default means "not set", so it can inherit.
+    if (value === undefined || value === '' || (value === false && prop.default === undefined))
       return []
     const numeric = prop.control.kind === 'text' && prop.control.numeric && /^-?\d+(?:\.\d+)?$/.test(String(value))
     return [

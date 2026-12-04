@@ -15,7 +15,7 @@ export type { RippleProps } from './components/ripple/ripple'
 export { default as MRipple } from './components/ripple/Ripple.vue'
 
 // Composables
-export { useColorScheme, useDefaults, useMuzConfig, useMuzContext, useThemeRecipe } from './composables'
+export { useColorScheme, useDefaults, useMotionSetting, useMuzConfig, useMuzContext, useThemeRecipe } from './composables'
 
 // Configuration
 export type {

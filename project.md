@@ -242,6 +242,19 @@ Two things to know:
 - `rounded-pill` is the fully-rounded *token* and goes square in `sharp` mode.
   `rounded-full` stays a true circle; use it for avatars and radio buttons.
 
+**Motion can be switched off** at four levels, nearest wins:
+`disableAnimation` in the config, on `<MProvider>`, in `defaults` for one kind
+of component, and as a prop on every component (`false` turns it back on).
+
+- It sets `data-mz-motion="none"`, which sets `--mz-motion-scale` to 0. Every
+  library duration is a `motion-200`-style utility multiplied by that token, so
+  CSS transitions need no further work, nesting works, and the app's own
+  animations are untouched. The OS "reduce motion" setting does the same.
+- Script-driven motion (the wave ripple, Vue transitions, spinners) reads
+  `useMotionSetting(props).animationDisabled`.
+- Feedback is never removed, only its movement: hover and press states are
+  instant, the spinner becomes a still hourglass, `closed` still fires.
+
 ### 5.5 Configuration and provider
 
 There are three levels. Use the highest one that works.
@@ -257,6 +270,7 @@ muz: {
   scheme: 'auto',             // default until the visitor chooses
   shape: 'rounded',
   ripple: 'wave',             // default: wave for Material, none for Normal
+  disableAnimation: false,
   icons: { style: 'outlined', weight: 400, grade: 0, fill: false, names: [...] },
   defaults: { MButton: { variant: 'tonal' } },
   prefix: 'M',
@@ -377,8 +391,11 @@ Rules:
 7. Add the component to `build/manifest.ts` and `runtime/index.ts`. A test
    fails if they disagree.
 8. Tests: behaviour, both themes, provider defaults, server render, hydration.
+9. Every component has `disableAnimation` (default `undefined`) resolved by
+   `useMotionSetting`, binds `motionAttr` on its root, and uses `motion-*`
+   instead of `duration-*`. `test/motion.test.ts` fails otherwise.
 
-`MButton` is the reference implementation of all eight rules.
+`MButton` is the reference implementation of all nine rules.
 
 **Components that contain other components.** `MAlert` sets the pattern. It
 wraps its contents in an `MProvider` that (a) gives nested buttons a fitting

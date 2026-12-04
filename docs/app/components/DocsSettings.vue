@@ -25,6 +25,12 @@ const ripple = computed<RippleMode>({
     config.ripple = value
   },
 })
+const animated = computed({
+  get: () => !config.disableAnimation,
+  set: (value) => {
+    config.disableAnimation = !value
+  },
+})
 </script>
 
 <template>
@@ -33,5 +39,15 @@ const ripple = computed<RippleMode>({
     <DocsSegmented v-model="preference" label="Colour scheme" :options="['light', 'dark', 'auto']" />
     <DocsSegmented v-model="shape" label="Shape" :options="['rounded', 'sharp']" />
     <DocsSegmented v-model="ripple" label="Ripple" :options="['wave', 'sweep', 'none']" />
+    <MButton
+      size="sm"
+      color="secondary"
+      icon="animation"
+      :variant="animated ? 'tonal' : 'text'"
+      :aria-pressed="animated"
+      aria-label="Animations"
+      :title="animated ? 'Turn animations off' : 'Turn animations on'"
+      @click="animated = !animated"
+    />
   </div>
 </template>

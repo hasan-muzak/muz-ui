@@ -19,6 +19,8 @@ export interface MuzPluginOptions extends MuzConfig {
 export interface RootAttrs {
   'data-mz-theme': string
   'data-mz-shape': string
+  /** Present only while animations are turned off. */
+  'data-mz-motion'?: 'none'
 }
 
 export interface Muz {
@@ -89,6 +91,7 @@ export function createMuz(options: MuzPluginOptions = {}): Muz {
       theme,
       shape: computed(() => config.shape ?? 'rounded'),
       ripple: computed(() => config.ripple ?? DEFAULT_RIPPLE[theme.value]),
+      disableAnimation: computed(() => config.disableAnimation ?? false),
       icons: computed<IconConfig>(() => ({
         ...DEFAULT_ICONS,
         ...config.icons,
@@ -103,6 +106,9 @@ export function createMuz(options: MuzPluginOptions = {}): Muz {
     const rootAttrs = computed<RootAttrs>(() => ({
       'data-mz-theme': context.theme.value,
       'data-mz-shape': context.shape.value,
+      'data-mz-motion': context.disableAnimation.value
+        ? 'none'
+        : undefined,
     }))
     const rootVars = computed<CssVars>(() => ({
       ...iconVars(config.icons),
@@ -113,8 +119,11 @@ export function createMuz(options: MuzPluginOptions = {}): Muz {
       let applied: string[] = []
       watchEffect(() => {
         const root = document.documentElement
-        for (const [name, value] of Object.entries(rootAttrs.value))
-          root.setAttribute(name, value)
+        for (const [name, value] of Object.entries(rootAttrs.value)) {
+          value === undefined
+            ? root.removeAttribute(name)
+            : root.setAttribute(name, value)
+        }
         for (const name of applied)
           root.style.removeProperty(name)
         applied = Object.keys(rootVars.value)

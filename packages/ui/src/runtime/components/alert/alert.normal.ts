@@ -16,7 +16,7 @@ export const alertNormal = tv({
     title: 'font-medium',
     description: ['py-0.5', ...RICH_TEXT],
     actions: 'flex flex-wrap items-center gap-2',
-    close: 'relative -me-1 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm focus-ring transition-colors duration-150 select-none hover:bg-current/10 active:bg-current/15',
+    close: 'relative -me-1 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm focus-ring transition-colors motion-150 select-none hover:bg-current/10 active:bg-current/15',
   },
   variants: {
     variant: {

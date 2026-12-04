@@ -8,7 +8,7 @@ export const buttonMaterial = tv({
   slots: {
     root: [
       'relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-pill font-medium whitespace-nowrap select-none',
-      'focus-ring transition-[background-color,border-color,color,box-shadow] duration-200 ease-standard',
+      'focus-ring transition-[background-color,border-color,color,box-shadow] motion-200 ease-standard',
       'data-disabled:pointer-events-none data-disabled:text-on-surface/38 data-disabled:shadow-none',
     ],
     label: 'relative',

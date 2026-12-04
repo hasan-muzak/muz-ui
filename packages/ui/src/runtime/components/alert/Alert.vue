@@ -3,6 +3,7 @@ import type { ComponentDefaults, TokenOverrides } from '../../config'
 import type { AlertProps } from './alert'
 import { computed } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
+import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { TONE_CLASS } from '../../utils/tone'
 import MIcon from '../icon/Icon.vue'
@@ -22,6 +23,7 @@ const _props = withDefaults(defineProps<AlertProps>(), {
   icon: undefined,
   closeLabel: 'Dismiss',
   layout: 'stacked',
+  disableAnimation: undefined,
 })
 const emit = defineEmits<{
   /** Someone asked to close the alert. Call `event.preventDefault()` to keep it open. */
@@ -45,6 +47,7 @@ defineSlots<{
 const open = defineModel<boolean>('open', { default: true })
 
 const props = useDefaults(_props, 'MAlert')
+const { animationDisabled, motionAttr } = useMotionSetting(props)
 
 const recipe = useThemeRecipe({ material: alertMaterial, normal: alertNormal })
 const ui = computed(() => recipe.value({
@@ -107,9 +110,10 @@ function close(): void {
 <template>
   <!-- Height collapses through the grid row, so no measuring is needed. -->
   <Transition
-    enter-active-class="transition-[grid-template-rows,opacity,border-width,margin] duration-200 ease-standard *:overflow-hidden *:transition-[padding] *:duration-200 *:ease-standard motion-reduce:transition-none motion-reduce:*:transition-none"
+    :css="!animationDisabled"
+    enter-active-class="transition-[grid-template-rows,opacity,border-width,margin] motion-200 ease-standard *:overflow-hidden *:transition-[padding] *:motion-200 *:ease-standard"
     enter-from-class="my-0! grid-rows-[0fr]! border-y-0! opacity-0! *:py-0!"
-    leave-active-class="pointer-events-none transition-[grid-template-rows,opacity,border-width,margin] duration-200 ease-standard *:overflow-hidden *:transition-[padding] *:duration-200 *:ease-standard motion-reduce:transition-none motion-reduce:*:transition-none"
+    leave-active-class="pointer-events-none transition-[grid-template-rows,opacity,border-width,margin] motion-200 ease-standard *:overflow-hidden *:transition-[padding] *:motion-200 *:ease-standard"
     leave-to-class="my-0! grid-rows-[0fr]! border-y-0! opacity-0! *:py-0!"
     @after-leave="emit('closed')"
   >
@@ -120,9 +124,10 @@ function close(): void {
       :class="ui.root({ class: [TONE_CLASS[color], props.ui?.root, props.class] })"
       :data-variant="props.variant"
       :data-color="color"
+      :data-mz-motion="motionAttr"
     >
       <div :class="ui.inner({ class: props.ui?.inner })">
-        <MProvider :defaults="defaults" :tokens="tokens">
+        <MProvider :defaults="defaults" :tokens="tokens" :disable-animation="props.disableAnimation">
           <div v-if="$slots.icon || iconName" :class="ui.icon({ class: props.ui?.icon })">
             <slot name="icon">
               <MIcon :name="iconName!" />

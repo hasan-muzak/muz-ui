@@ -68,6 +68,19 @@ export const twMergeConfig = {
           ],
         },
       ],
+      // Same group as Tailwind's `duration-*`, so either replaces the other.
+      'duration': [
+        {
+          motion: [
+            '75',
+            '105',
+            '150',
+            '200',
+            '300',
+            '375',
+          ],
+        },
+      ],
       'focus-ring': ['focus-ring'],
       'icon-symbols': ['icon-symbols'],
     },

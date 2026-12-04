@@ -9,7 +9,7 @@ export const buttonNormal = tv({
   slots: {
     root: [
       'relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md border border-transparent font-medium whitespace-nowrap select-none',
-      'focus-ring transition-[background-color,border-color,color,box-shadow] duration-150 ease-standard',
+      'focus-ring transition-[background-color,border-color,color,box-shadow] motion-150 ease-standard',
       'data-disabled:pointer-events-none data-disabled:opacity-50 data-disabled:shadow-none',
     ],
     label: 'relative',
