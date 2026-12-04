@@ -1,0 +1,319 @@
+/*
+ * @muz/ui — Tailwind CSS v4 bridge.
+ *
+ *   @import "tailwindcss";
+ *   @import "@muz/ui";            (this file: theme mapping, variants, utilities)
+ *   @import "@muz/ui/material";   (and/or "@muz/ui/normal": tokens + that theme's classes)
+ *
+ * Rules of the system:
+ *   - `--mz-*` custom properties are the design tokens. Themes assign them.
+ *   - `@theme inline` below maps tokens onto Tailwind utilities (bg-primary, rounded-md …).
+ *   - Colours are `light-dark()` pairs, so dark mode is the `color-scheme` property. No JS.
+ */
+
+/* Classes shared by every theme live in the component SFCs. */
+@source "../components/**/*.vue";
+@source "../utils";
+
+/* ── Variants ─────────────────────────────────────────────────────────────── */
+
+/* For app code only. Library components never use `dark:`; they use tokens. */
+@custom-variant dark (&:where(.dark, .dark *, [data-mz-scheme="dark"], [data-mz-scheme="dark"] *));
+
+@custom-variant theme-material (&:where([data-mz-theme="material"], [data-mz-theme="material"] *));
+@custom-variant theme-normal (&:where([data-mz-theme="normal"], [data-mz-theme="normal"] *));
+@custom-variant shape-sharp (&:where([data-mz-shape="sharp"], [data-mz-shape="sharp"] *));
+
+/*
+ * `host-*`: style an overlay child from the state of its parent control.
+ * Used by state layers (MRipple) so hover / focus / press feedback needs no JS.
+ */
+@custom-variant host-hover {
+  @media (hover: hover) {
+    :where(:hover:not(:disabled, [data-disabled])) > & {
+      @slot;
+    }
+  }
+}
+@custom-variant host-focus-visible {
+  :where(:focus-visible:not(:disabled, [data-disabled])) > & {
+    @slot;
+  }
+}
+@custom-variant host-active {
+  :where(:active:not(:disabled, [data-disabled])) > & {
+    @slot;
+  }
+}
+
+/* ── Tokens → Tailwind theme ──────────────────────────────────────────────── */
+
+/* Fonts are plain Tailwind theme variables so font tooling picks the families up. */
+@theme {
+  --font-sans: "Google Sans Flex", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@theme inline {
+  /* Colour roles: bg-primary, text-on-surface, border-outline-variant … */
+  --color-primary: var(--mz-color-primary);
+  --color-on-primary: var(--mz-color-on-primary);
+  --color-primary-container: var(--mz-color-primary-container);
+  --color-on-primary-container: var(--mz-color-on-primary-container);
+  --color-secondary: var(--mz-color-secondary);
+  --color-on-secondary: var(--mz-color-on-secondary);
+  --color-secondary-container: var(--mz-color-secondary-container);
+  --color-on-secondary-container: var(--mz-color-on-secondary-container);
+  --color-tertiary: var(--mz-color-tertiary);
+  --color-on-tertiary: var(--mz-color-on-tertiary);
+  --color-tertiary-container: var(--mz-color-tertiary-container);
+  --color-on-tertiary-container: var(--mz-color-on-tertiary-container);
+  --color-error: var(--mz-color-error);
+  --color-on-error: var(--mz-color-on-error);
+  --color-error-container: var(--mz-color-error-container);
+  --color-on-error-container: var(--mz-color-on-error-container);
+  --color-success: var(--mz-color-success);
+  --color-on-success: var(--mz-color-on-success);
+  --color-success-container: var(--mz-color-success-container);
+  --color-on-success-container: var(--mz-color-on-success-container);
+  --color-warning: var(--mz-color-warning);
+  --color-on-warning: var(--mz-color-on-warning);
+  --color-warning-container: var(--mz-color-warning-container);
+  --color-on-warning-container: var(--mz-color-on-warning-container);
+  --color-info: var(--mz-color-info);
+  --color-on-info: var(--mz-color-on-info);
+  --color-info-container: var(--mz-color-info-container);
+  --color-on-info-container: var(--mz-color-on-info-container);
+  --color-surface: var(--mz-color-surface);
+  --color-surface-dim: var(--mz-color-surface-dim);
+  --color-surface-bright: var(--mz-color-surface-bright);
+  --color-surface-container-lowest: var(--mz-color-surface-container-lowest);
+  --color-surface-container-low: var(--mz-color-surface-container-low);
+  --color-surface-container: var(--mz-color-surface-container);
+  --color-surface-container-high: var(--mz-color-surface-container-high);
+  --color-surface-container-highest: var(--mz-color-surface-container-highest);
+  --color-on-surface: var(--mz-color-on-surface);
+  --color-on-surface-variant: var(--mz-color-on-surface-variant);
+  --color-outline: var(--mz-color-outline);
+  --color-outline-variant: var(--mz-color-outline-variant);
+  --color-inverse-surface: var(--mz-color-inverse-surface);
+  --color-inverse-on-surface: var(--mz-color-inverse-on-surface);
+  --color-inverse-primary: var(--mz-color-inverse-primary);
+  --color-scrim: var(--mz-color-scrim);
+
+  /*
+   * "Tone": the accent family a component instance is using. A `tone-*` utility
+   * (below) points these four at one family, so a recipe writes `bg-tone text-on-tone`
+   * once instead of one compound variant per colour.
+   */
+  --color-tone: var(--mz-tone);
+  --color-on-tone: var(--mz-on-tone);
+  --color-tone-container: var(--mz-tone-container);
+  --color-on-tone-container: var(--mz-on-tone-container);
+
+  /*
+   * Shape. Tailwind's radius scale is re-pointed at the shape tokens on purpose:
+   * app code using rounded-md follows the theme and goes square in `sharp` mode.
+   * `rounded-pill` is the fully-rounded token; `rounded-full` stays a true circle.
+   */
+  --radius-xs: var(--mz-shape-xs);
+  --radius-sm: var(--mz-shape-sm);
+  --radius-md: var(--mz-shape-md);
+  --radius-lg: var(--mz-shape-lg);
+  --radius-xl: var(--mz-shape-xl);
+  --radius-2xl: var(--mz-shape-2xl);
+  --radius-3xl: var(--mz-shape-3xl);
+  --radius-4xl: var(--mz-shape-4xl);
+  --radius-pill: var(--mz-shape-full);
+
+  /* Elevation: shadow-elevation-1 … 5 */
+  --shadow-elevation-1: var(--mz-elevation-1);
+  --shadow-elevation-2: var(--mz-elevation-2);
+  --shadow-elevation-3: var(--mz-elevation-3);
+  --shadow-elevation-4: var(--mz-elevation-4);
+  --shadow-elevation-5: var(--mz-elevation-5);
+
+  /* Motion: ease-standard, ease-emphasized … */
+  --ease-standard: var(--mz-ease-standard);
+  --ease-standard-accelerate: var(--mz-ease-standard-accelerate);
+  --ease-standard-decelerate: var(--mz-ease-standard-decelerate);
+  --ease-emphasized: var(--mz-ease-emphasized);
+  --ease-emphasized-accelerate: var(--mz-ease-emphasized-accelerate);
+  --ease-emphasized-decelerate: var(--mz-ease-emphasized-decelerate);
+
+  /* State layer opacities: opacity-hover, opacity-pressed … */
+  --opacity-hover: var(--mz-state-hover);
+  --opacity-focus: var(--mz-state-focus);
+  --opacity-pressed: var(--mz-state-pressed);
+  --opacity-dragged: var(--mz-state-dragged);
+}
+
+/* Type scale roles (text-title-md, text-label-lg …) next to Tailwind's text-xs … text-9xl. */
+@theme {
+  --text-display-lg: 3.5625rem;
+  --text-display-lg--line-height: 4rem;
+  --text-display-md: 2.8125rem;
+  --text-display-md--line-height: 3.25rem;
+  --text-display-sm: 2.25rem;
+  --text-display-sm--line-height: 2.75rem;
+  --text-headline-lg: 2rem;
+  --text-headline-lg--line-height: 2.5rem;
+  --text-headline-md: 1.75rem;
+  --text-headline-md--line-height: 2.25rem;
+  --text-headline-sm: 1.5rem;
+  --text-headline-sm--line-height: 2rem;
+  --text-title-lg: 1.375rem;
+  --text-title-lg--line-height: 1.75rem;
+  --text-title-md: 1rem;
+  --text-title-md--line-height: 1.5rem;
+  --text-title-md--font-weight: 500;
+  --text-title-sm: 0.875rem;
+  --text-title-sm--line-height: 1.25rem;
+  --text-title-sm--font-weight: 500;
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5rem;
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.25rem;
+  --text-body-sm: 0.75rem;
+  --text-body-sm--line-height: 1rem;
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--font-weight: 500;
+  --text-label-md: 0.75rem;
+  --text-label-md--line-height: 1rem;
+  --text-label-md--font-weight: 500;
+  --text-label-sm: 0.6875rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--font-weight: 500;
+}
+
+/* ── Theme-independent tokens and modifiers ───────────────────────────────── */
+
+@layer theme {
+  :root {
+    /* Follow the OS until a scheme is chosen. */
+    color-scheme: light dark;
+
+    --mz-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --mz-ease-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
+    --mz-ease-standard-decelerate: cubic-bezier(0, 0, 0, 1);
+    --mz-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+    --mz-ease-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+    --mz-ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+
+    --mz-icon-fill: 0;
+    --mz-icon-weight: 400;
+    --mz-icon-grade: 0;
+  }
+
+  .light,
+  [data-mz-scheme="light"] {
+    color-scheme: light;
+  }
+
+  .dark,
+  [data-mz-scheme="dark"] {
+    color-scheme: dark;
+  }
+}
+
+/*
+ * Modifiers come after `theme` so they win over a theme's own values when both
+ * attributes sit on the same element (they always do on <html>).
+ */
+@layer base {
+  [data-mz-shape="sharp"] {
+    --mz-shape-xs: 0px;
+    --mz-shape-sm: 0px;
+    --mz-shape-md: 0px;
+    --mz-shape-lg: 0px;
+    --mz-shape-xl: 0px;
+    --mz-shape-2xl: 0px;
+    --mz-shape-3xl: 0px;
+    --mz-shape-4xl: 0px;
+    --mz-shape-full: 0px;
+  }
+
+  body {
+    background-color: var(--mz-color-surface);
+    color: var(--mz-color-on-surface);
+  }
+}
+
+/* ── Utilities ────────────────────────────────────────────────────────────── */
+
+@utility tone-primary {
+  --mz-tone: var(--mz-color-primary);
+  --mz-on-tone: var(--mz-color-on-primary);
+  --mz-tone-container: var(--mz-color-primary-container);
+  --mz-on-tone-container: var(--mz-color-on-primary-container);
+}
+@utility tone-secondary {
+  --mz-tone: var(--mz-color-secondary);
+  --mz-on-tone: var(--mz-color-on-secondary);
+  --mz-tone-container: var(--mz-color-secondary-container);
+  --mz-on-tone-container: var(--mz-color-on-secondary-container);
+}
+@utility tone-tertiary {
+  --mz-tone: var(--mz-color-tertiary);
+  --mz-on-tone: var(--mz-color-on-tertiary);
+  --mz-tone-container: var(--mz-color-tertiary-container);
+  --mz-on-tone-container: var(--mz-color-on-tertiary-container);
+}
+@utility tone-error {
+  --mz-tone: var(--mz-color-error);
+  --mz-on-tone: var(--mz-color-on-error);
+  --mz-tone-container: var(--mz-color-error-container);
+  --mz-on-tone-container: var(--mz-color-on-error-container);
+}
+@utility tone-success {
+  --mz-tone: var(--mz-color-success);
+  --mz-on-tone: var(--mz-color-on-success);
+  --mz-tone-container: var(--mz-color-success-container);
+  --mz-on-tone-container: var(--mz-color-on-success-container);
+}
+@utility tone-warning {
+  --mz-tone: var(--mz-color-warning);
+  --mz-on-tone: var(--mz-color-on-warning);
+  --mz-tone-container: var(--mz-color-warning-container);
+  --mz-on-tone-container: var(--mz-color-on-warning-container);
+}
+@utility tone-info {
+  --mz-tone: var(--mz-color-info);
+  --mz-on-tone: var(--mz-color-on-info);
+  --mz-tone-container: var(--mz-color-info-container);
+  --mz-on-tone-container: var(--mz-color-on-info-container);
+}
+
+/* Keyboard focus indicator. Width, offset and colour come from the theme. */
+@utility focus-ring {
+  outline: var(--mz-focus-ring-width) solid transparent;
+  outline-offset: var(--mz-focus-ring-offset);
+  &:focus-visible {
+    outline-color: var(--mz-focus-ring-color);
+  }
+}
+
+/*
+ * Material Symbols glyph box. Fill, weight and grade are inherited custom
+ * properties, so a parent can restyle every icon inside it with one class,
+ * and changes animate. Optical size follows font-size automatically.
+ */
+@utility icon-symbols {
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: "liga";
+  font-optical-sizing: auto;
+  font-variation-settings:
+    "FILL" var(--mz-icon-fill),
+    "wght" var(--mz-icon-weight),
+    "GRAD" var(--mz-icon-grade);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}

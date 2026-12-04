@@ -1,0 +1,46 @@
+/*
+ * Normal theme: flat, neutral dashboard look.
+ * PROVISIONAL values: they are placeholders until the reference screenshots
+ * for this theme are supplied. The token names are final; only values change.
+ */
+@import "./tokens/normal.colors.css";
+
+/* Tailwind classes used only by this theme's recipes. */
+@source "../components/**/*.normal.*";
+
+@layer theme {
+  [data-mz-theme="normal"] {
+    --mz-shape-xs: 2px;
+    --mz-shape-sm: 4px;
+    --mz-shape-md: 6px;
+    --mz-shape-lg: 8px;
+    --mz-shape-xl: 12px;
+    --mz-shape-2xl: 16px;
+    --mz-shape-3xl: 24px;
+    --mz-shape-4xl: 32px;
+    --mz-shape-full: 9999px;
+
+    --mz-elevation-1: 0 1px 2px 0 color-mix(in srgb, var(--mz-color-shadow) 6%, transparent);
+    --mz-elevation-2:
+      0 1px 3px 0 color-mix(in srgb, var(--mz-color-shadow) 10%, transparent),
+      0 1px 2px -1px color-mix(in srgb, var(--mz-color-shadow) 10%, transparent);
+    --mz-elevation-3:
+      0 4px 6px -1px color-mix(in srgb, var(--mz-color-shadow) 10%, transparent),
+      0 2px 4px -2px color-mix(in srgb, var(--mz-color-shadow) 10%, transparent);
+    --mz-elevation-4:
+      0 10px 15px -3px color-mix(in srgb, var(--mz-color-shadow) 10%, transparent),
+      0 4px 6px -4px color-mix(in srgb, var(--mz-color-shadow) 10%, transparent);
+    --mz-elevation-5:
+      0 20px 25px -5px color-mix(in srgb, var(--mz-color-shadow) 10%, transparent),
+      0 8px 10px -6px color-mix(in srgb, var(--mz-color-shadow) 10%, transparent);
+
+    --mz-state-hover: 0.06;
+    --mz-state-focus: 0.1;
+    --mz-state-pressed: 0.1;
+    --mz-state-dragged: 0.14;
+
+    --mz-focus-ring-width: 2px;
+    --mz-focus-ring-offset: 2px;
+    --mz-focus-ring-color: var(--mz-color-primary);
+  }
+}

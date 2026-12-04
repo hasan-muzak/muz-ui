@@ -1,0 +1,51 @@
+/*
+ * Material theme: Material Design 3 tokens.
+ * Reference: github.com/material-components/material-web (docs/theming, tokens).
+ */
+@import "./tokens/material.colors.css";
+
+/* Tailwind classes used only by this theme's recipes. */
+@source "../components/**/*.material.*";
+
+@layer theme {
+  [data-mz-theme="material"] {
+    /* Shape scale (M3 corner tokens). */
+    --mz-shape-xs: 4px;
+    --mz-shape-sm: 8px;
+    --mz-shape-md: 12px;
+    --mz-shape-lg: 16px;
+    --mz-shape-xl: 28px;
+    --mz-shape-2xl: 32px;
+    --mz-shape-3xl: 48px;
+    --mz-shape-4xl: 64px;
+    --mz-shape-full: 9999px;
+
+    /* Elevation levels 1–5: key shadow + ambient shadow. */
+    --mz-elevation-1:
+      0 1px 2px 0 color-mix(in srgb, var(--mz-color-shadow) 30%, transparent),
+      0 1px 3px 1px color-mix(in srgb, var(--mz-color-shadow) 15%, transparent);
+    --mz-elevation-2:
+      0 1px 2px 0 color-mix(in srgb, var(--mz-color-shadow) 30%, transparent),
+      0 2px 6px 2px color-mix(in srgb, var(--mz-color-shadow) 15%, transparent);
+    --mz-elevation-3:
+      0 1px 3px 0 color-mix(in srgb, var(--mz-color-shadow) 30%, transparent),
+      0 4px 8px 3px color-mix(in srgb, var(--mz-color-shadow) 15%, transparent);
+    --mz-elevation-4:
+      0 2px 3px 0 color-mix(in srgb, var(--mz-color-shadow) 30%, transparent),
+      0 6px 10px 4px color-mix(in srgb, var(--mz-color-shadow) 15%, transparent);
+    --mz-elevation-5:
+      0 4px 4px 0 color-mix(in srgb, var(--mz-color-shadow) 30%, transparent),
+      0 8px 12px 6px color-mix(in srgb, var(--mz-color-shadow) 15%, transparent);
+
+    /* State layers. */
+    --mz-state-hover: 0.08;
+    --mz-state-focus: 0.12;
+    --mz-state-pressed: 0.12;
+    --mz-state-dragged: 0.16;
+
+    /* Focus ring (md-focus-ring). */
+    --mz-focus-ring-width: 3px;
+    --mz-focus-ring-offset: 2px;
+    --mz-focus-ring-color: var(--mz-color-secondary);
+  }
+}
