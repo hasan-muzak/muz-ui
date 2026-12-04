@@ -4,6 +4,8 @@ import type { SelectOption } from '../components/select/select'
 import type { PickerKind, PickerModel, PickerSettings } from './usePicker'
 import { PopoverContent, PopoverRoot } from 'reka-ui'
 import { computed, mergeProps, nextTick, shallowRef, useAttrs, useId, useTemplateRef, watch } from 'vue'
+import { partAvatarProps } from '../components/avatar/avatar'
+import MAvatar from '../components/avatar/Avatar.vue'
 import MIcon from '../components/icon/Icon.vue'
 import { menuMaterial } from '../components/menu/menu.material'
 import { menuNormal } from '../components/menu/menu.normal'
@@ -381,7 +383,7 @@ defineExpose({
     </template>
     <template v-if="$slots.leading || single?.avatar" #leading>
       <slot name="leading">
-        <img :src="single!.avatar" alt="" class="-me-0.5 size-[calc(var(--mz-field-line)+2px)] rounded-full object-cover">
+        <MAvatar v-bind="partAvatarProps(single!.avatar!, labelOf(single!))" class="-me-0.5 [--mz-avatar:calc(var(--mz-field-line)+2px)]" />
       </slot>
     </template>
     <template #default="{ control: shared, inputClass, floating, tagClass, placeholderClass }">

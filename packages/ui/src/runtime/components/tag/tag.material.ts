@@ -12,7 +12,7 @@ export const tagMaterial = tv({
     action: 'flex min-w-0 grow items-center rounded-[inherit] outline-none',
     dot: 'size-[0.6em] shrink-0 rounded-full bg-tone forced-color-adjust-none',
     icon: 'shrink-0',
-    avatar: '-ms-0.5 size-(--mz-avatar-size) shrink-0 rounded-full object-cover',
+    avatar: '-ms-0.5 [--mz-avatar:var(--mz-avatar-size)]',
     name: 'flex items-center self-stretch border-e border-current/20 font-normal',
     label: 'truncate',
     // Larger to press than it looks.

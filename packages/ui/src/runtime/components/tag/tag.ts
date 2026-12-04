@@ -1,6 +1,7 @@
 import type { Radius } from '../../utils/radius'
 import type { LabelColor } from '../../utils/tone'
 import type { ClassValue } from '../../utils/tv'
+import type { AvatarData } from '../avatar/avatar'
 
 export type TagVariant = 'tonal' | 'outlined' | 'filled'
 export type TagSize = 'sm' | 'md' | 'lg'
@@ -45,8 +46,8 @@ export interface TagProps extends TagLookProps {
   icon?: string
   /** A dot before the text: in the accent colour, or in any CSS colour for tags people colour themselves. */
   dot?: boolean | string
-  /** Address of a small round picture before the text. */
-  avatar?: string
+  /** Address of a small round picture before the text, or an object with the props of `MAvatar`. */
+  avatar?: string | AvatarData
   /** Makes it a link. */
   href?: string
   /** Element or component to render when it can be pressed, such as `button` or `NuxtLink`. */
@@ -68,7 +69,7 @@ export interface TagData {
   name?: string
   icon?: string
   dot?: boolean | string
-  avatar?: string
+  avatar?: string | AvatarData
   color?: LabelColor
   href?: string
   removable?: boolean

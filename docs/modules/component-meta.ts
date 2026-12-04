@@ -89,8 +89,15 @@ function controlFor(schema: Schema, unset: boolean): Control {
       ? { kind: 'text', numeric: true }
       : { kind: 'text' }
   }
-  if (names.includes('number'))
-    return { kind: 'number' }
+  if (names.includes('number')) {
+    // Names, or any number: the names say more.
+    return literals.length > 0
+      ? {
+          kind: 'select',
+          options: ordered(literals),
+        }
+      : { kind: 'number' }
+  }
   return { kind: 'none' }
 }
 

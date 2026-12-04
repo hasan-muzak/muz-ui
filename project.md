@@ -437,6 +437,18 @@ control: a button, or a checkbox or radio button when it is selected. Badges and
 tags also take `color="neutral"` (`tone-neutral`). `tonal` is `bg-tone-tint`
 everywhere, 10% of the accent.
 
+**Avatars.** `MAvatar` is a picture, the initials of `name`, or an icon, in this order.
+
+- The picture is in the server's markup, so it can fail before hydration. It is
+  asked again on mount (`decode()`), and the initials take its place.
+- The holes around a dot and between the avatars of a group are cut with masks. A
+  ring in the background's colour would be wrong in dialogs and on hovered rows.
+  The mask is on the box inside: on the root it would also cut the dot.
+- Sizes inside are shares of the avatar (`cqw`, `%`), so `class="size-16"` is enough.
+- Tags, chips, rows and options render their `avatar` with it
+  (`partAvatarProps`), in the colour of the text around it (`color="inherit"`).
+- A circle also in `sharp` mode, unless `radius` is set.
+
 **Lists and menus.** Vuetify, MUI and the rest build menus out of list items,
 and a row turns up everywhere: settings, sidebars, rails, submenus. So there is
 one row, `MListItem`, and what is around it decides what it is:
@@ -805,7 +817,7 @@ The CSS file is the same three imports as above.
 |---|---|---|
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
-| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider and List (**done**), IconButton, FAB, Progress (linear, circular), Card, Avatar | Next |
+| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List and Avatar (**done**), IconButton, FAB, Progress (linear, circular), Card | Next |
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete and Combobox (**done**), Field, Slider, Form with Regle, DatePicker, file drop (VueUse `useDropZone`) | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |

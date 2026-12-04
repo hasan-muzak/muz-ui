@@ -4,6 +4,8 @@ import type { SelectOption } from '../components/select/select'
 import type { Picker, PickerRow, PickerSettings } from './usePicker'
 import { useVirtualizer } from '@tanstack/vue-virtual'
 import { computed, nextTick, onMounted, useTemplateRef, watch } from 'vue'
+import { partAvatarProps } from '../components/avatar/avatar'
+import MAvatar from '../components/avatar/Avatar.vue'
 import MHighlight from '../components/highlight/Highlight.vue'
 import MIcon from '../components/icon/Icon.vue'
 import { listMaterial } from '../components/list/list.material'
@@ -211,7 +213,7 @@ function checkIcon(row: PickerRow): string {
               <MIcon :name="checkIcon(row)" :fill="checkIcon(row) !== 'check_box_outline_blank'" :class="parts.box({ checked: checkIcon(row) !== 'check_box_outline_blank' })" />
             </span>
             <span v-if="row.type === 'option' && (row.option.avatar || row.option.icon)" :class="ui.leading()">
-              <img v-if="row.option.avatar" :src="row.option.avatar" alt="" :class="ui.avatar()">
+              <MAvatar v-if="row.option.avatar" v-bind="partAvatarProps(row.option.avatar, row.label)" :class="ui.avatar()" />
               <MIcon v-else :name="row.option.icon!" :class="ui.icon()" />
             </span>
             <slot v-if="row.type === 'option'" name="option" :option="row.option" :selected="isSelected(row)" :active="activeIndex === index" :search="search">

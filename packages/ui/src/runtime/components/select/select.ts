@@ -1,4 +1,5 @@
 import type { AccentFamily } from '../../color/roles'
+import type { AvatarData } from '../avatar/avatar'
 import type { FieldProps, FieldSlots } from '../field/field'
 
 export type SelectValue = string | number | boolean
@@ -12,8 +13,8 @@ export interface SelectOption {
   description?: string
   /** Material Symbols icon before the text. */
   icon?: string
-  /** Address of a round picture before the text. */
-  avatar?: string
+  /** Address of a round picture before the text, or an object with the props of `MAvatar`. */
+  avatar?: string | AvatarData
   /** Text at the end of the row. */
   trailing?: string | number
   /** Accent family of the row. */

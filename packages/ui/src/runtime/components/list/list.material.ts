@@ -26,7 +26,7 @@ export const listMaterial = tv({
     action: 'flex min-w-0 grow cursor-pointer items-center rounded-[inherit] text-start outline-none select-none data-disabled:cursor-default data-disabled:pointer-events-none',
     leading: 'flex min-w-(--mz-icon-size) shrink-0 items-center justify-center',
     icon: 'text-on-surface-variant forced-colors:text-inherit transition-colors motion-150 group-current/row:text-inherit group-data-disabled/row:text-inherit',
-    avatar: 'size-(--mz-avatar-size) rounded-full object-cover',
+    avatar: '[--mz-avatar:var(--mz-avatar-size)]',
     text: 'flex min-w-0 grow flex-col',
     title: 'truncate',
     description: 'line-clamp-2 text-on-surface-variant forced-colors:text-inherit group-data-disabled/row:text-inherit',

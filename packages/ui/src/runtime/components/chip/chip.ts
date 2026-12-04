@@ -1,6 +1,7 @@
 import type { AccentFamily } from '../../color/roles'
 import type { Radius } from '../../utils/radius'
 import type { ClassValue } from '../../utils/tv'
+import type { AvatarData } from '../avatar/avatar'
 import type { ChoiceGroupSlots, ChoiceValue } from '../choice/choice'
 
 export type ChipVariant = 'outlined' | 'tonal' | 'elevated' | 'text'
@@ -44,8 +45,8 @@ export interface ChipProps extends ChipLookProps {
   label?: string
   /** Leading Material Symbols icon name. */
   icon?: string
-  /** Address of a small round picture before the text. */
-  avatar?: string
+  /** Address of a small round picture before the text, or an object with the props of `MAvatar`. */
+  avatar?: string | AvatarData
   /** Trailing Material Symbols icon name, such as `arrow_drop_down` for a chip that opens something. */
   trailingIcon?: string
   /** What it stands for in an `MChipGroup`. A chip without a value is a button there too. */
@@ -77,7 +78,7 @@ export interface ChipOption {
   value: ChoiceValue
   label?: string
   icon?: string
-  avatar?: string
+  avatar?: string | AvatarData
   loading?: boolean
   disabled?: boolean
   [key: string]: unknown

@@ -11,6 +11,8 @@ import Spinner from '../../internal/Spinner.vue'
 import { useLink } from '../../internal/useLink'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { TONE_CLASS } from '../../utils/tone'
+import { partAvatarProps } from '../avatar/avatar'
+import MAvatar from '../avatar/Avatar.vue'
 import MIcon from '../icon/Icon.vue'
 import MMenu from '../menu/Menu.vue'
 import MRipple from '../ripple/Ripple.vue'
@@ -344,7 +346,7 @@ const hasLeading = computed(() => !!(slots.leading || props.icon || props.avatar
           <span v-if="hasLeading" :class="ui.leading({ class: props.ui?.leading })">
             <Spinner v-if="props.loading" :still="still" />
             <slot v-else name="leading">
-              <img v-if="props.avatar" :src="props.avatar" alt="" :class="ui.avatar({ class: props.ui?.avatar })">
+              <MAvatar v-if="props.avatar" v-bind="partAvatarProps(props.avatar, props.title)" :class="ui.avatar({ class: props.ui?.avatar })" />
               <MIcon v-else-if="props.icon" :name="props.icon" :class="ui.icon({ class: props.ui?.icon })" />
             </slot>
           </span>

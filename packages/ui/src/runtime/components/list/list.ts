@@ -2,6 +2,7 @@ import type { AccentFamily } from '../../color/roles'
 import type { Radius } from '../../utils/radius'
 import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
+import type { AvatarData } from '../avatar/avatar'
 
 export type ListValue = string | number | boolean
 export type ListSize = 'sm' | 'md' | 'lg'
@@ -64,8 +65,8 @@ export interface ListItemProps {
   description?: string
   /** Leading Material Symbols icon name. */
   icon?: string
-  /** Address of a round picture before the text. */
-  avatar?: string
+  /** Address of a round picture before the text, or an object with the props of `MAvatar`. */
+  avatar?: string | AvatarData
   /** Keep room for an icon, to line up with rows that have one. */
   inset?: boolean
   /** Text at the end, such as a count or a keyboard shortcut. */

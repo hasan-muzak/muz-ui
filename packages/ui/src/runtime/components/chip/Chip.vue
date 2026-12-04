@@ -11,6 +11,8 @@ import { CHIP_GROUP, CHIP_GROUP_KIND } from '../../internal/useChoiceGroup'
 import { useRemoval } from '../../internal/useRemoval'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { TONE_CLASS } from '../../utils/tone'
+import { partAvatarProps } from '../avatar/avatar'
+import MAvatar from '../avatar/Avatar.vue'
 import MIcon from '../icon/Icon.vue'
 import MRipple from '../ripple/Ripple.vue'
 import { chipMaterial } from './chip.material'
@@ -225,7 +227,7 @@ const { onKeydown } = useRemoval(root, {
         <Spinner v-if="spinsInFront" :still="animationDisabled" />
         <template v-else>
           <span v-if="hasIcon" class="flex transition-opacity motion-150" :class="checkedIcon && 'opacity-[calc(1-var(--mz-checked,0))]'">
-            <img v-if="props.avatar" :src="props.avatar" alt="" :class="ui.avatar({ class: props.ui?.avatar })">
+            <MAvatar v-if="props.avatar" v-bind="partAvatarProps(props.avatar, props.label)" :class="ui.avatar({ class: props.ui?.avatar })" />
             <MIcon v-else :name="props.icon!" :class="ui.icon({ class: props.ui?.icon })" />
           </span>
           <MIcon v-if="checkedIcon" :name="checkedIcon" class="opacity-(--mz-checked,0) transition-opacity motion-150" />

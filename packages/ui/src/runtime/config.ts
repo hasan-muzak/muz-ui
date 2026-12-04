@@ -2,6 +2,7 @@ import type { ComputedRef, InjectionKey, Ref } from 'vue'
 import type { ColorTokenName } from './color/roles'
 import type { AccordionItemProps, AccordionProps } from './components/accordion/accordion'
 import type { AlertProps } from './components/alert/alert'
+import type { AvatarGroupProps, AvatarProps } from './components/avatar/avatar'
 import type { BadgeProps } from './components/badge/badge'
 import type { ButtonProps } from './components/button/button'
 import type { CheckboxGroupProps, CheckboxProps } from './components/checkbox/checkbox'
@@ -62,6 +63,8 @@ export interface ComponentDefaults {
   MAccordion?: Partial<AccordionProps>
   MAccordionItem?: Partial<AccordionItemProps>
   MAlert?: Partial<AlertProps>
+  MAvatar?: Partial<AvatarProps>
+  MAvatarGroup?: Partial<AvatarGroupProps>
   MBadge?: Partial<BadgeProps>
   MButton?: Partial<ButtonProps>
   MCheckbox?: Partial<CheckboxProps>

@@ -22,7 +22,7 @@ export const chipNormal = tv({
     input: 'absolute inset-0 m-0 size-full cursor-pointer appearance-none opacity-0 aria-disabled:cursor-progress disabled:cursor-not-allowed',
     leading: 'grid shrink-0 place-items-center *:col-start-1 *:row-start-1',
     icon: 'text-(--mz-chip-icon,var(--mz-tone))',
-    avatar: 'size-(--mz-avatar-size) rounded-full object-cover',
+    avatar: '[--mz-avatar:var(--mz-avatar-size)]',
     label: 'truncate',
     trailingIcon: '-me-1 shrink-0',
     remove: [

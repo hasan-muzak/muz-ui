@@ -26,6 +26,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'manage_search',
   },
   {
+    title: 'Avatar',
+    to: '/components/avatar',
+    description: 'People and things as a picture or their initials, alone or in a group.',
+    icon: 'account_circle',
+  },
+  {
     title: 'Badge',
     to: '/components/badge',
     description: 'A status, a count or something new.',

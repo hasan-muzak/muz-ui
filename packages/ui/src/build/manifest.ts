@@ -9,6 +9,8 @@ export const COMPONENTS = [
   'AccordionItem',
   'Alert',
   'Autocomplete',
+  'Avatar',
+  'AvatarGroup',
   'Badge',
   'Button',
   'Checkbox',

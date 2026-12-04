@@ -9,6 +9,8 @@ import Spinner from '../../internal/Spinner.vue'
 import { useRemoval } from '../../internal/useRemoval'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { TONE_CLASS } from '../../utils/tone'
+import { partAvatarProps } from '../avatar/avatar'
+import MAvatar from '../avatar/Avatar.vue'
 import MIcon from '../icon/Icon.vue'
 import MRipple from '../ripple/Ripple.vue'
 import { tagMaterial } from './tag.material'
@@ -92,7 +94,7 @@ const rest = computed(() => {
       <MRipple v-if="pressable" />
       <Spinner v-if="props.loading && !props.removable" :still="animationDisabled" :class="ui.icon({ class: props.ui?.icon })" />
       <slot v-else name="leading">
-        <img v-if="props.avatar" :src="props.avatar" alt="" :class="ui.avatar({ class: props.ui?.avatar })">
+        <MAvatar v-if="props.avatar" v-bind="partAvatarProps(props.avatar, props.label)" :class="ui.avatar({ class: props.ui?.avatar })" />
         <MIcon v-else-if="props.icon" :name="props.icon" :class="ui.icon({ class: props.ui?.icon })" />
         <span
           v-else-if="props.dot"
