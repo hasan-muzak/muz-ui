@@ -45,6 +45,8 @@ export const twMergeConfig = {
         'slide-out',
         'pop-in',
         'pop-out',
+        'spinner-turn',
+        'spinner-dash',
       ],
       shadow: [
         'elevation-1',

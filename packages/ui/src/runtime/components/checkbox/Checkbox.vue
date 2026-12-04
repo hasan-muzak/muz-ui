@@ -37,7 +37,7 @@ const model = defineModel<boolean | ChoiceValue[]>({ default: false })
 const indeterminate = defineModel<boolean>('indeterminate', { default: false })
 
 const props = useDefaults(_props, 'MCheckbox')
-const { motionAttr } = useMotionSetting(props)
+const { animationDisabled, motionAttr } = useMotionSetting(props)
 
 const group = useGroupOf(CHECKBOX_GROUP)
 const initial = model.value
@@ -76,6 +76,7 @@ const state = useChoice({
     :state="state"
     :value="props.value"
     :indeterminate="indeterminate"
+    :still="animationDisabled"
     :motion-attr="motionAttr"
   >
     <template v-if="$slots.default" #default>

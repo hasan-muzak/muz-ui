@@ -2,7 +2,7 @@ import { enableAutoUnmount, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createSSRApp, h, nextTick, ref } from 'vue'
 import { renderToString } from 'vue/server-renderer'
-import { createMuz, MBadge, MButton, MCheckbox, MCheckboxGroup, MProvider, MRadio, MRadioGroup } from '../src/runtime'
+import { createMuz, MBadge, MButton, MCheckbox, MCheckboxGroup, MProvider, MRadio, MRadioGroup, MSwitch } from '../src/runtime'
 import { settle, withMuz } from './overlay-utils'
 
 enableAutoUnmount(afterEach)
@@ -450,6 +450,177 @@ describe('mRadioGroup', () => {
     await click(1)
     expect(model.value).toBe('b')
     expect(states()).toBe('ox')
+  })
+})
+
+describe('mSwitch', () => {
+  it('is a switch, with icons and text inside', async () => {
+    const { model, wrapper } = bound(MSwitch, false, {
+      label: 'Backups',
+      checkedIcon: 'check',
+      uncheckedIcon: 'close',
+      checkedText: 'ON',
+      uncheckedText: 'OFF',
+    })
+    const input = inputs()[0]!
+    expect(input.getAttribute('role')).toBe('switch')
+    expect(input.labels![0]!.textContent!.trim()).toBe('Backups')
+    expect(wrapper.find('[data-mz-control]').text()).toBe('ONOFFcheckclose')
+    await click(0)
+    expect(model.value).toBe(true)
+    expect(wrapper.attributes('data-state')).toBe('checked')
+  })
+
+  it('gives the thumb slot its state', async () => {
+    mount(MSwitch, {
+      slots: {
+        thumb: ({ checked }: any) => h('i', String(checked)),
+      },
+      ...withMuz(),
+    })
+    expect(document.querySelector('i')!.textContent).toBe('false')
+    await click(0)
+    expect(document.querySelector('i')!.textContent).toBe('true')
+  })
+
+  it('takes part in a form, including reset', async () => {
+    const wrapper = mount({
+      render: () => h('form', [
+        h(MSwitch, { name: 'a' }),
+      ]),
+    }, withMuz())
+    const form = wrapper.element as HTMLFormElement
+    await click(0)
+    expect(new FormData(form).get('a')).toBe('on')
+    form.reset()
+    await settle()
+    expect(wrapper.find('[data-state]').attributes('data-state')).toBe('unchecked')
+  })
+
+  it('rounds the track with `radius`', () => {
+    const wrapper = mount(MSwitch, {
+      props: { radius: 'sm' },
+      ...withMuz(),
+    })
+    const track = wrapper.find('[data-mz-control]').classes()
+    expect(track).toContain('rounded-sm')
+    expect(track).not.toContain('rounded-pill')
+  })
+})
+
+describe('size of the control', () => {
+  it('follows `size`, or `controlSize` without changing the text', () => {
+    for (const [component, theme] of [
+      [MCheckbox, 'material'],
+      [MRadio, 'normal'],
+      [MSwitch, 'material'],
+    ] as const) {
+      const classes = (props: object) => {
+        const wrapper = mount(component as any, {
+          props,
+          ...withMuz({ theme }),
+        })
+        const list = wrapper.classes()
+        wrapper.unmount()
+        return {
+          control: list.find(name => name.startsWith('[--mz-choice-size:0') || name.startsWith('[--mz-choice-size:1') || name.startsWith('[--mz-track-size')),
+          text: list.find(name => name.startsWith('text-') && name.includes('/') && !name.includes('on-')),
+        }
+      }
+      const normal = classes({})
+      const large = classes({ controlSize: 'xl' })
+      expect(large.text).toBe(normal.text)
+      expect(large.control).not.toBe(normal.control)
+      expect(classes({ size: 'lg', controlSize: 'md' }).control).toBe(normal.control)
+    }
+  })
+
+  it('comes from the group', () => {
+    const wrapper = mount(MRadioGroup, {
+      props: { options, controlSize: 'xl' },
+      ...withMuz(),
+    })
+    expect(wrapper.findAll('.\\[--mz-choice-size\\:1\\.5rem\\]')).toHaveLength(3)
+  })
+})
+
+describe('loading', () => {
+  it('shows a spinner, keeps focus and its value, and blocks changes', async () => {
+    for (const component of [MCheckbox, MRadio, MSwitch]) {
+      const wrapper = mount({
+        render: () => h('form', [
+          h(component as any, {
+            name: 'a',
+            value: 'x',
+            modelValue: component === MRadio
+              ? 'x'
+              : true,
+            loading: true,
+          }),
+        ]),
+      }, withMuz())
+      const input = inputs()[0]!
+      input.focus()
+      expect(document.activeElement).toBe(input)
+      expect(input.disabled).toBe(false)
+      expect(input.getAttribute('aria-busy')).toBe('true')
+      expect(input.getAttribute('aria-disabled')).toBe('true')
+      expect(wrapper.html()).toContain('animate-spin')
+      await click(0)
+      expect(states()).toBe('x')
+      expect(new FormData(wrapper.element as HTMLFormElement).get('a')).toBe('x')
+      wrapper.unmount()
+    }
+  })
+
+  it('shows a still icon without animations', () => {
+    const wrapper = mount(MSwitch, {
+      props: { loading: true, disableAnimation: true },
+      ...withMuz(),
+    })
+    expect(wrapper.html()).not.toContain('animate-spin')
+    expect(wrapper.text()).toContain('hourglass_top')
+  })
+
+  it('spins where the group was changed, and blocks the rest', async () => {
+    const loading = ref(false)
+    const model = ref<any[]>([])
+    const wrapper = mount({
+      render: () => h(MCheckboxGroup, {
+        options,
+        'selectAll': 'All',
+        'loading': loading.value,
+        'modelValue': model.value,
+        'onUpdate:modelValue': (value: any) => {
+          model.value = value
+          loading.value = true
+        },
+      }),
+    }, withMuz())
+    const spinning = () => inputs().map(input => input.getAttribute('aria-busy') === 'true'
+      ? 's'
+      : '.').join('')
+    await click(2)
+    expect(spinning()).toBe('..s.')
+    expect(inputs().every(input => input.getAttribute('aria-disabled') === 'true')).toBe(true)
+    await click(0)
+    await click(1)
+    expect(model.value).toEqual(['b'])
+    expect(states()).toBe('-oxo')
+
+    loading.value = false
+    await settle()
+    await click(0)
+    expect(model.value).toEqual(['a', 'b', 'c'])
+    expect(spinning()).toBe('s...')
+
+    // Loading that no change has caused.
+    loading.value = false
+    await settle()
+    loading.value = true
+    await settle()
+    expect(spinning()).toBe('ssss')
+    expect(wrapper.find('[role="group"]').attributes('aria-busy')).toBe('true')
   })
 })
 

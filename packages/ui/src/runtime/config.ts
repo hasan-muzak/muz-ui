@@ -12,6 +12,7 @@ import type { IconProps } from './components/icon/icon'
 import type { PopoverProps } from './components/popover/popover'
 import type { RadioGroupProps, RadioProps } from './components/radio/radio'
 import type { RippleProps } from './components/ripple/ripple'
+import type { SwitchProps } from './components/switch/switch'
 import type { TooltipProps } from './components/tooltip/tooltip'
 
 /** The visual language. Each theme supplies tokens and one recipe per component. */
@@ -60,6 +61,7 @@ export interface ComponentDefaults {
   MRadio?: Partial<RadioProps>
   MRadioGroup?: Partial<RadioGroupProps>
   MRipple?: Partial<RippleProps>
+  MSwitch?: Partial<SwitchProps>
   MTooltip?: Partial<TooltipProps>
 }
 

@@ -53,6 +53,8 @@ const describedBy = computed(() => [
     :aria-invalid="role === 'radiogroup' && invalid ? 'true' : undefined"
     :class="ui.root({ class: [settings.ui?.root, settings.class] })"
     :data-disabled="settings.disabled ? '' : undefined"
+    :aria-busy="settings.loading ? 'true' : undefined"
+    :data-loading="settings.loading ? '' : undefined"
     :data-invalid="invalid ? '' : undefined"
     :data-mz-motion="motionAttr"
   >

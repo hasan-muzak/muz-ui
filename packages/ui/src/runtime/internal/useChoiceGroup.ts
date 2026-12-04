@@ -10,6 +10,10 @@ export interface ChoiceGroupContext {
   /** Every choice is natively required, so the browser's own validation works. */
   required: ComputedRef<boolean>
   invalid: ComputedRef<boolean>
+  /** Nothing in the group can be changed now. */
+  loading: ComputedRef<boolean>
+  /** Whether this is the choice the group is waiting for. */
+  isSpinning: (value: ChoiceValue | undefined) => boolean
   isChecked: (value: ChoiceValue | undefined) => boolean
   isDisabled: (value: ChoiceValue | undefined) => boolean
   toggle: (value: ChoiceValue | undefined, checked: boolean) => void
@@ -24,6 +28,7 @@ const LOOK_PROPS = [
   'variant',
   'color',
   'size',
+  'controlSize',
   'controlPosition',
   'radius',
   'elevation',
@@ -54,8 +59,18 @@ export interface ChoiceGroupOptions<T> {
   isLocked?: (model: T, value: ChoiceValue | undefined) => boolean
 }
 
+/** Stands for "select all" where a value is expected. */
+export const ALL = Symbol('all')
+type Changed = ChoiceValue | typeof ALL | undefined
+
+export interface ChoiceGroupState {
+  /** Say that "select all" was pressed, which does not go through the group. */
+  changed: (what: typeof ALL) => void
+  isSpinning: (what: Changed) => boolean
+}
+
 /** The state shared by `MCheckboxGroup` and `MRadioGroup`. */
-export function useChoiceGroup<T>(options: ChoiceGroupOptions<T>): void {
+export function useChoiceGroup<T>(options: ChoiceGroupOptions<T>): ChoiceGroupState {
   const { props, model } = options
   const generatedName = useId()
   const revision = shallowRef(0)
@@ -76,7 +91,17 @@ export function useChoiceGroup<T>(options: ChoiceGroupOptions<T>): void {
     })
   }
 
+  // What `loading` is about: the last change, until loading has ended.
+  const last = shallowRef<{ what: Changed }>()
+  watch(() => props.loading, (loading) => {
+    if (!loading)
+      last.value = undefined
+  })
+  const isSpinning = (what: Changed): boolean => !!props.loading && (!last.value || last.value.what === what)
+
   provide(options.key, {
+    loading: computed(() => !!props.loading),
+    isSpinning,
     name: computed(() => props.name ?? (options.needsName
       ? generatedName
       : undefined)),
@@ -84,8 +109,18 @@ export function useChoiceGroup<T>(options: ChoiceGroupOptions<T>): void {
     invalid: computed(() => !!props.invalid || !!props.error),
     isChecked: value => options.has(model.value, value),
     isDisabled: value => !!props.disabled || !!options.isLocked?.(model.value, value),
-    toggle: (value, checked) => set(options.change(latest, value, checked)),
+    toggle(value, checked) {
+      last.value = { what: value }
+      set(options.change(latest, value, checked))
+    },
     revision,
   })
   onFormReset(options.root, () => set(initial))
+
+  return {
+    isSpinning,
+    changed(what) {
+      last.value = { what }
+    },
+  }
 }

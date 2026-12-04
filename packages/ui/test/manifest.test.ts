@@ -83,7 +83,6 @@ describe('build options', () => {
       'home',
       'hourglass_top',
       'info',
-      'progress_activity',
       'warning',
     ])
   })

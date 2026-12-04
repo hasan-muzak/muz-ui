@@ -79,6 +79,7 @@ useChoiceGroup<ChoiceValue | undefined>({
         :badge="option.badge"
         :description="option.description"
         :icon="option.icon"
+        :loading="option.loading"
         :disabled="option.disabled"
       >
         <template v-if="$slots.optionLabel" #default>

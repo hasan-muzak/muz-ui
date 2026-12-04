@@ -20,6 +20,7 @@ export const COMPONENTS = [
   'Radio',
   'RadioGroup',
   'Ripple',
+  'Switch',
   'Tooltip',
 ] as const
 

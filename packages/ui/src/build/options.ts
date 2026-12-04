@@ -53,7 +53,6 @@ export const INTERNAL_ICONS = [
   'expand_more',
   'hourglass_top',
   'info',
-  'progress_activity',
   'warning',
 ]
 

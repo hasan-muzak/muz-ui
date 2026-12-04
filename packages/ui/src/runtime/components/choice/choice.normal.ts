@@ -9,19 +9,36 @@ import { tv } from '../../utils/tv'
 export const choiceNormal = tv({
   slots: {
     root: 'group/choice relative text-start text-on-surface data-disabled:text-on-surface-variant',
-    input: 'peer absolute top-0 left-0 z-1 m-0 size-full cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed',
+    input: 'peer absolute top-0 left-0 z-1 m-0 size-full cursor-pointer appearance-none opacity-0 aria-disabled:cursor-progress disabled:cursor-not-allowed',
     control: [
-      'relative mt-[calc((1lh-var(--mz-choice-size))/2)] flex size-(--mz-choice-size) shrink-0 border border-outline bg-surface text-on-surface shadow-elevation-1',
+      'relative mt-[calc((1lh-var(--mz-choice-size))/2)] flex shrink-0 border border-outline bg-surface text-on-surface shadow-elevation-1',
       'transition-[background-color,border-color] motion-150 ease-standard',
-      'peer-enabled:peer-hover:border-tone',
       'peer-checked:border-tone peer-checked:bg-tone peer-checked:text-tone peer-checked:[--mz-checked:1]',
       'group-data-invalid/choice:border-tone',
       'peer-disabled:border-outline-variant peer-disabled:bg-surface-container-high peer-disabled:shadow-none',
     ],
     // Out of flow, because the border would make it smaller than the control.
     mark: 'forced-colors:text-[CanvasText]! pointer-events-none absolute -inset-px size-(--mz-choice-size)',
-    ripple: '-inset-[calc((2.25rem-var(--mz-choice-size))/2+1px)]! rounded-full!',
-    icon: 'mt-[calc((1lh-var(--mz-icon-size))/2)] shrink-0 text-on-surface-variant transition-colors motion-150 peer-checked:text-tone group-data-disabled/choice:text-inherit',
+    // In place of the control, and as large. It grows in as the control fades.
+    spinner: 'absolute -inset-px size-(--mz-choice-size) text-tone transition-[opacity,scale] motion-200 ease-standard [--mz-icon-size:var(--mz-choice-size)] starting:scale-50 starting:opacity-0',
+    // The same distance around every size, and less than the gap before the text.
+    ripple: '-inset-[calc(0.4375rem+1px)]! rounded-full!',
+    // Moves from one end of the track to the other. `inset` rather than a translation, because the track can have any width.
+    socket: [
+      'absolute -inset-y-px start-[calc(var(--mz-checked,0)*(100%-var(--mz-choice-size)+2px)-1px)] flex size-(--mz-choice-size) items-center justify-center rounded-[inherit]',
+      'transition-[inset-inline-start] motion-200 ease-standard',
+    ],
+    thumb: [
+      'relative grid place-items-center rounded-[inherit] transition-[width,height,background-color,color] motion-200 ease-standard forced-colors:bg-[CanvasText]! forced-colors:text-[Canvas]!',
+      '[--mz-icon-size:calc(var(--mz-choice-size)*0.6)] group-data-loading/choice:[--mz-icon-size:calc(var(--mz-choice-size)*0.62)]',
+      'size-[calc(var(--mz-choice-size)-4px)] bg-surface text-on-surface-variant shadow-elevation-2',
+      'group-has-[>:checked]/choice:bg-on-tone group-has-[>:checked]/choice:text-tone',
+      'group-data-disabled/choice:bg-surface group-data-disabled/choice:text-on-surface-variant group-data-disabled/choice:shadow-none',
+    ],
+    // Both texts share one cell, so the track does not change its width.
+    track: 'grid grow items-center text-[length:calc(var(--mz-choice-size)*0.5)] leading-none font-medium whitespace-nowrap *:col-start-1 *:row-start-1 *:transition-opacity *:motion-200',
+    trackText: '',
+    icon: 'mt-[calc((1lh-var(--mz-icon-size))/2)] shrink-0 text-on-surface-variant transition-colors motion-150 peer-checked:text-tone peer-disabled:text-inherit',
     text: 'min-w-0 grow wrap-break-word',
     // Links have to be above the input to be clickable.
     label: '[&_a]:relative [&_a]:z-2 [&_a]:text-tone [&_a]:underline [&_a]:underline-offset-2',
@@ -35,17 +52,33 @@ export const choiceNormal = tv({
   variants: {
     type: {
       checkbox: {
+        // The box makes room for the spinner.
         control: [
-          'rounded-sm',
+          'peer-data-loading:border-transparent! peer-data-loading:bg-transparent! peer-data-loading:shadow-none!',
+          'size-(--mz-choice-size) rounded-sm',
+          'peer-[:hover:not([data-disabled])]:border-tone',
           'peer-data-indeterminate:border-tone peer-data-indeterminate:bg-tone peer-data-indeterminate:text-tone peer-data-indeterminate:[--mz-mixed:1]',
           'peer-disabled:peer-data-indeterminate:border-outline-variant peer-disabled:peer-data-indeterminate:bg-surface-container-high',
         ],
-        mark: 'text-on-tone group-data-disabled/choice:text-on-surface-variant',
+        mark: 'transition-[opacity,scale] motion-150 group-data-loading/choice:scale-50 group-data-loading/choice:opacity-0 text-on-tone group-data-disabled/choice:text-on-surface-variant',
       },
       radio: {
-        control: 'rounded-full',
-        mark: 'text-on-tone group-data-disabled/choice:text-on-surface-variant scale-(--mz-checked,0) transition-[scale] motion-200 ease-emphasized-decelerate',
+        // The spinner takes the place of the ring; the dot stays.
+        control: 'peer-data-loading:border-transparent! peer-data-loading:bg-transparent! peer-data-loading:shadow-none! size-(--mz-choice-size) rounded-full peer-[:hover:not([data-disabled])]:border-tone',
+        mark: 'text-on-tone group-data-disabled/choice:text-on-surface-variant scale-(--mz-checked,0) transition-[scale,color] motion-200 ease-emphasized-decelerate group-data-loading/choice:scale-[calc(var(--mz-checked,0)*0.8)] group-data-loading/choice:text-tone',
       },
+      switch: {
+        root: '[--mz-choice-size:var(--mz-track-size)]',
+        control: [
+          'h-(--mz-choice-size) min-w-[calc(var(--mz-choice-size)*1.8)] rounded-pill border-transparent bg-outline shadow-none peer-checked:border-transparent',
+          'peer-[:hover:not([data-disabled])]:bg-on-surface-variant peer-[:hover:checked:not([data-disabled])]:bg-tone/90',
+          'peer-disabled:border-transparent peer-disabled:bg-surface-container-highest peer-disabled:peer-checked:bg-on-surface/20',
+        ],
+      },
+    },
+    // An unselected thumb is as large as a selected one when there is something in it.
+    filledThumb: {
+      true: { control: '' },
     },
     variant: {
       plain: {
@@ -57,15 +90,23 @@ export const choiceNormal = tv({
           'focus-ring has-[>input:focus-visible]:outline-(--mz-focus-ring-color)',
           'has-[>:checked]:border-tone has-[>:checked]:bg-tone-tint has-[>[data-indeterminate]]:border-tone has-[>[data-indeterminate]]:bg-tone-tint',
           'data-invalid:border-tone',
-          'has-[>input:enabled:hover]:border-outline has-[>input:enabled:hover:checked]:border-tone',
+          'has-[>input:hover:not([data-disabled])]:border-outline has-[>input:hover:checked:not([data-disabled])]:border-tone',
           'data-disabled:border-outline-variant data-disabled:bg-surface-container-low',
         ],
       },
     },
     size: {
-      sm: { root: 'gap-2 text-xs/5 [--mz-choice-size:0.875rem] [--mz-icon-size:1rem]', description: 'text-xs/4' },
-      md: { root: 'gap-2.5 text-sm/5 [--mz-choice-size:1rem] [--mz-icon-size:1.25rem]', description: 'text-xs/4' },
-      lg: { root: 'gap-3 text-base/6 [--mz-choice-size:1.125rem] [--mz-icon-size:1.5rem]', description: 'text-sm/5' },
+      sm: { root: 'gap-3 text-xs/5 [--mz-icon-size:1rem]', description: 'text-xs/4' },
+      md: { root: 'gap-3.5 text-sm/5 [--mz-icon-size:1.25rem]', description: 'text-xs/4' },
+      lg: { root: 'gap-4 text-base/6 [--mz-icon-size:1.5rem]', description: 'text-sm/5' },
+    },
+    // A switch is taller than a box of the same size.
+    controlSize: {
+      xs: { root: '[--mz-choice-size:0.75rem] [--mz-track-size:0.875rem]' },
+      sm: { root: '[--mz-choice-size:0.875rem] [--mz-track-size:1rem]' },
+      md: { root: '[--mz-choice-size:1rem] [--mz-track-size:1.25rem]' },
+      lg: { root: '[--mz-choice-size:1.125rem] [--mz-track-size:1.5rem]' },
+      xl: { root: '[--mz-choice-size:1.375rem] [--mz-track-size:1.75rem]' },
     },
     controlPosition: {
       start: { root: 'inline-flex w-fit max-w-full align-middle' },

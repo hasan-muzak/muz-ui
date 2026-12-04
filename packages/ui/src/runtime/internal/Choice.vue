@@ -13,9 +13,10 @@ import { useThemeRecipe } from '../composables/useThemeRecipe'
 import { RADIUS_CLASS } from '../utils/radius'
 import { surfaceClass } from '../utils/surface'
 import { TONE_CLASS } from '../utils/tone'
+import Spinner from './Spinner.vue'
 
 /**
- * What a checkbox and a radio button have in common: a native input over
+ * What a checkbox, a radio button and a switch have in common: a native input over
  * everything, the control, and the text. Not exported.
  *
  * The input is on top rather than inside a `<label>`, so that a press anywhere
@@ -23,14 +24,23 @@ import { TONE_CLASS } from '../utils/tone'
  */
 defineOptions({ inheritAttrs: false })
 
-const { type, settings, state, value, indeterminate, motionAttr } = defineProps<{
-  type: 'checkbox' | 'radio'
+const { type, settings, state, value, indeterminate, still, motionAttr, thumb } = defineProps<{
+  type: 'checkbox' | 'radio' | 'switch'
   /** The component's props, with the provider's defaults. */
   settings: ChoiceProps
   state: ChoiceState
   value?: ChoiceValue
   indeterminate?: boolean
+  /** Animations are off. */
+  still?: boolean
   motionAttr?: 'none' | 'full'
+  /** Only a switch: what is in it. */
+  thumb?: {
+    checkedIcon?: string
+    uncheckedIcon?: string
+    checkedText?: string
+    uncheckedText?: string
+  }
 }>()
 const slots = defineSlots<{
   default?: () => unknown
@@ -38,6 +48,7 @@ const slots = defineSlots<{
   badge?: () => unknown
   description?: () => unknown
   actions?: () => unknown
+  thumb?: () => unknown
 }>()
 
 const attrs = useAttrs()
@@ -53,6 +64,11 @@ const describedBy = computed(() => [
   settings.error && `${id.value}-error`,
 ].filter(Boolean).join(' ') || undefined)
 
+// A select-all box is blocked by its group, which says so through the attribute.
+const ariaDisabled = computed(() => state.busy.value
+  ? 'true'
+  : attrs['aria-disabled'] as 'true' | undefined)
+
 /**
  * `checked` is here and not a binding of its own, because Vue writes those while
  * hydrating, which would undo a click made before that.
@@ -67,7 +83,9 @@ const ui = computed(() => recipe.value({
   type,
   variant: settings.variant,
   size: settings.size,
+  controlSize: settings.controlSize ?? settings.size,
   controlPosition: settings.controlPosition,
+  filledThumb: state.loading.value || !!slots.thumb || !!thumb?.uncheckedIcon,
   bare: !hasText.value && settings.variant !== 'card',
 }))
 const isCard = computed(() => settings.variant === 'card')
@@ -92,6 +110,7 @@ const nested = computed<ComponentDefaults>(() => ({
     :class="ui.root({ class: [TONE_CLASS[state.invalid.value ? 'error' : settings.color ?? 'primary'], isCard && radius, isCard && surfaceClass(settings), settings.ui?.root, settings.class] })"
     :data-state="indeterminate ? 'indeterminate' : state.checked.value ? 'checked' : 'unchecked'"
     :data-disabled="state.disabled.value ? '' : undefined"
+    :data-loading="state.loading.value ? '' : undefined"
     :data-invalid="state.invalid.value ? '' : undefined"
     :data-mz-motion="motionAttr"
   >
@@ -99,23 +118,49 @@ const nested = computed<ComponentDefaults>(() => ({
       v-bind="inputAttrs"
       :id="id"
       :ref="state.setInput"
-      :type="type"
+      :type="type === 'switch' ? 'checkbox' : type"
+      :role="type === 'switch' ? 'switch' : undefined"
       :name="state.name.value"
       :value="value"
       :disabled="state.disabled.value"
       :required="state.required.value"
+      :aria-disabled="ariaDisabled"
+      :aria-busy="state.loading.value ? 'true' : undefined"
       :aria-invalid="state.invalid.value ? 'true' : undefined"
       :aria-describedby="describedBy"
       :data-indeterminate="indeterminate ? '' : undefined"
+      :data-disabled="state.disabled.value || state.busy.value ? '' : undefined"
+      :data-loading="state.loading.value ? '' : undefined"
       data-mz-host
       :class="ui.input({ class: settings.ui?.input })"
       @change="state.onChange"
+      @click="state.onClick"
+      @keydown="state.onKeydown"
     >
-    <span v-if="isCard" class="pointer-events-none absolute inset-0 rounded-[inherit]"><MRipple /></span>
+    <span v-if="isCard" data-mz-control class="pointer-events-none absolute inset-0 rounded-[inherit]"><MRipple /></span>
 
-    <span aria-hidden="true" :class="ui.control({ class: [!isCard && type === 'checkbox' && radius, settings.ui?.control] })">
-      <MRipple v-if="!isCard" :class="ui.ripple()" />
-      <svg viewBox="0 0 18 18" fill="none" :class="ui.mark({ class: settings.ui?.mark })">
+    <span aria-hidden="true" data-mz-control :class="ui.control({ class: [!isCard && type !== 'radio' && radius, settings.ui?.control] })">
+      <template v-if="type === 'switch'">
+        <span v-if="thumb?.checkedText || thumb?.uncheckedText" :class="ui.track()">
+          <span :class="ui.trackText({ class: ['ps-[0.8em] pe-[2em] text-on-tone opacity-(--mz-checked,0) group-data-disabled/choice:text-inherit', settings.ui?.trackText] })">{{ thumb.checkedText }}</span>
+          <span :class="ui.trackText({ class: ['ps-[2em] pe-[0.8em] text-on-surface opacity-[calc(1-var(--mz-checked,0))] group-data-disabled/choice:text-inherit', settings.ui?.trackText] })">{{ thumb.uncheckedText }}</span>
+        </span>
+        <span :class="ui.socket()">
+          <MRipple v-if="!isCard" :class="ui.ripple()" />
+          <span :class="ui.thumb({ class: settings.ui?.thumb })">
+            <Spinner v-if="state.loading.value" :still="still" />
+            <slot v-else name="thumb">
+              <MIcon v-if="thumb?.checkedIcon" :name="thumb.checkedIcon" class="col-start-1 row-start-1 opacity-(--mz-checked,0) transition-opacity motion-150" />
+              <MIcon v-if="thumb?.uncheckedIcon" :name="thumb.uncheckedIcon" class="col-start-1 row-start-1 opacity-[calc(1-var(--mz-checked,0))] transition-opacity motion-150" />
+            </slot>
+          </span>
+        </span>
+      </template>
+      <MRipple v-else-if="!isCard" :class="ui.ripple()" />
+      <span v-if="state.loading.value && type !== 'switch'" :class="ui.spinner()">
+        <Spinner track :still="still" />
+      </span>
+      <svg v-if="type !== 'switch'" viewBox="0 0 18 18" fill="none" :class="ui.mark({ class: settings.ui?.mark })">
         <template v-if="type === 'checkbox'">
           <path
             d="m4.25 9.25 3.25 3.25 6.25-6.5"

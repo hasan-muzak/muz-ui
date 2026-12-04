@@ -137,7 +137,8 @@ describe('mButton', () => {
     })
     expect(wrapper.attributes('aria-busy')).toBe('true')
     expect(wrapper.attributes('disabled')).toBeDefined()
-    expect(wrapper.find('[data-mz-icon]').text()).toBe('progress_activity')
+    expect(wrapper.find('[data-mz-spinner]').exists()).toBe(true)
+    expect(wrapper.text()).not.toContain('save')
   })
 
   it('renders leading and trailing icons', () => {

@@ -5,7 +5,7 @@ import { computed, useTemplateRef } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import ChoiceGroup from '../../internal/ChoiceGroup.vue'
-import { CHECKBOX_GROUP, lookDefaults, useChoiceGroup } from '../../internal/useChoiceGroup'
+import { ALL, CHECKBOX_GROUP, lookDefaults, useChoiceGroup } from '../../internal/useChoiceGroup'
 import MCheckbox from './Checkbox.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -42,7 +42,7 @@ const { motionAttr } = useMotionSetting(props)
 const defaults = computed(() => lookDefaults('MCheckbox', props))
 const root = useTemplateRef<InstanceType<typeof ChoiceGroup>>('root')
 
-useChoiceGroup<ChoiceValue[]>({
+const { changed, isSpinning } = useChoiceGroup<ChoiceValue[]>({
   key: CHECKBOX_GROUP,
   props,
   model,
@@ -62,6 +62,7 @@ const selectable = computed(() => props.disabled
   : (props.options ?? []).filter(option => !option.disabled).map(option => option.value))
 const selected = computed(() => selectable.value.filter(value => model.value.includes(value)).length)
 function setAll(checked: boolean): void {
+  changed(ALL)
   const others = model.value.filter(value => !selectable.value.includes(value))
   model.value = checked
     ? [
@@ -92,8 +93,11 @@ function setAll(checked: boolean): void {
         v-if="props.selectAll && props.max === undefined"
         :label="props.selectAll"
         :disabled="!selectable.length"
+        :loading="isSpinning(ALL)"
+        :aria-disabled="props.loading ? 'true' : undefined"
         :model-value="selectable.length > 0 && selected === selectable.length"
         :indeterminate="selected > 0 && selected < selectable.length"
+        @click="props.loading && $event.preventDefault()"
         @update:model-value="setAll($event as boolean)"
       />
       <MCheckbox
@@ -105,6 +109,7 @@ function setAll(checked: boolean): void {
         :badge="option.badge"
         :description="option.description"
         :icon="option.icon"
+        :loading="option.loading"
         :disabled="option.disabled"
       >
         <template v-if="$slots.optionLabel" #default>

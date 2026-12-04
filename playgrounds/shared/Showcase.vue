@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { AccentFamily, ButtonSize, ButtonVariant, IconStyle, RippleMode, ShapeName, ThemeName } from '@muz/ui'
-import { MAccordion, MAccordionItem, MButton, MCheckbox, MCheckboxGroup, MDialog, MDrawer, MIcon, MPopover, MProvider, MRadio, MRadioGroup, MTooltip, useColorScheme, useMuzConfig } from '@muz/ui'
+import { MAccordion, MAccordionItem, MButton, MCheckbox, MCheckboxGroup, MDialog, MDrawer, MIcon, MPopover, MProvider, MRadio, MRadioGroup, MSwitch, MTooltip, useColorScheme, useMuzConfig } from '@muz/ui'
 import { computed, ref } from 'vue'
 
 /**
@@ -249,13 +249,14 @@ function simulate(): void {
 
     <section class="flex flex-col gap-4">
       <h2 class="text-title-md">
-        Checkbox and radio
+        Checkbox, radio and switch
       </h2>
       <MCheckboxGroup v-model="channels" label="Notify me by" select-all="Everything" :options="[{ value: 'email', label: 'Email' }, { value: 'sms', label: 'SMS', badge: 'New' }]" />
       <MRadioGroup v-model="plan" label="Plan" variant="card" control-position="end" :columns="2">
         <MRadio value="free" label="Free" description="One project." />
         <MRadio value="pro" label="Pro" description="As many as you like." />
       </MRadioGroup>
+      <MSwitch label="Daily backups" checked-icon="check" unchecked-icon="close" />
       <output class="font-mono text-xs">{{ plan }} {{ channels }}</output>
     </section>
 

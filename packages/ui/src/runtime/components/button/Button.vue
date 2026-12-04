@@ -4,6 +4,7 @@ import { computed } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
+import Spinner from '../../internal/Spinner.vue'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { TONE_CLASS } from '../../utils/tone'
 import MIcon from '../icon/Icon.vue'
@@ -60,11 +61,7 @@ const ui = computed(() => recipe.value({
   >
     <MRipple :disable-animation="props.disableAnimation" />
     <slot name="leading">
-      <MIcon
-        v-if="props.loading"
-        :name="animationDisabled ? 'hourglass_top' : 'progress_activity'"
-        :class="ui.icon({ class: [!animationDisabled && 'animate-spin', props.ui?.icon] })"
-      />
+      <Spinner v-if="props.loading" :still="animationDisabled" :class="ui.icon({ class: props.ui?.icon })" />
       <MIcon v-else-if="props.icon" :name="props.icon" :class="ui.icon({ class: props.ui?.icon })" />
     </slot>
     <span v-if="$slots.default" :class="ui.label({ class: props.ui?.label })"><slot /></span>

@@ -424,13 +424,13 @@ event after the exit animation. Slots that can dismiss receive `close`.
 
 ### 5.10 Forms (Phase 2)
 
-**Checkbox and radio (built)** are native inputs, not Reka's. The browser then
+**Checkbox, radio and switch (built)** are native inputs, not Reka's. The browser then
 does form submission, validation, labels and arrow keys, and they work before
 hydration. How it fits together:
 
-- `internal/Choice.vue` draws both, from one recipe in `components/choice/`.
+- `internal/Choice.vue` draws all three, from one recipe in `components/choice/`.
   `useChoice` keeps the native input and the model equal, `useChoiceGroup` is
-  the state of the two groups. A switch should be a third `type`.
+  the state of the two groups.
 - The input is invisible and covers the whole component. Every press is one
   native click, and links and buttons sit above it (`z-2`). A `<label>` around
   everything could not contain buttons.
@@ -438,7 +438,16 @@ hydration. How it fits together:
   before hydration. On mount the model adopts such a click. `checked` is bound
   through `v-bind="object"`, because Vue resets a plain `:checked` on hydration.
 - A control whose input covers more than its state layer marks the input
-  `data-mz-host`, and `MRipple` then follows the input.
+  `data-mz-host` and the part with the layer `data-mz-control`, and `MRipple`
+  then follows the input.
+- Everything in the control is a fraction of `--mz-choice-size`, which
+  `controlSize` sets; `size` sets the text and, by default, the control. The
+  state layer reaches 7px past the control, and the gap before the text is 14px.
+- `loading` is not `disabled`: the input keeps focus and its value in the form,
+  and a prevented click leaves it as it was. In a group the spinner is on the
+  choice that was changed last.
+- `internal/Spinner.vue` is the busy mark of every control, buttons included. A
+  glyph from the icon font wobbles when it turns.
 - `error`, `invalid`, `required` and `disabled` are plain props. `MField` will
   set them from Regle.
 - A group hands its look down through `MProvider` defaults, so one choice can
@@ -634,7 +643,7 @@ The CSS file is the same three imports as above.
 |---|---|---|
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
-| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio and Badge (**done**), IconButton, FAB, Switch, Chip, Divider, Progress (linear, circular), Card, Avatar, List | Next |
+| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch and Badge (**done**), IconButton, FAB, Chip, Divider, Progress (linear, circular), Card, Avatar, List | Next |
 | **2. Forms** | Field, TextField (filled, outlined), Textarea, Select, Slider, Form with Regle, Combobox, DatePicker, file drop (VueUse `useDropZone`) | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip and Popover (**done**), Menu, Snackbar, Tabs, command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |

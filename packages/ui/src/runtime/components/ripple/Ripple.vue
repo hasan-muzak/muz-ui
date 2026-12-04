@@ -31,8 +31,8 @@ const LOOK_CLASS: Record<string, string> = {
 }
 
 const parent = useParentElement()
-/** The parent, or the input in front of it that covers more than the parent. */
-const host = computed(() => parent.value?.parentElement?.querySelector<HTMLElement>(':scope > input[data-mz-host]') ?? parent.value)
+/** The parent, or the input it belongs to when that covers more than the parent. */
+const host = computed(() => parent.value?.closest('[data-mz-control]')?.parentElement?.querySelector<HTMLElement>(':scope > input[data-mz-host]') ?? parent.value)
 const wave = useTemplateRef<HTMLElement>('wave')
 const reducedMotion = usePreferredReducedMotion()
 const pressed = ref(false)

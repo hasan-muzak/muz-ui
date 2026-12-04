@@ -1,19 +1,25 @@
 import type { ComputedRef } from 'vue'
-import type { ChoiceProps } from '../components/choice/choice'
+import type { ChoiceProps, ChoiceValue } from '../components/choice/choice'
 import type { ChoiceGroupContext } from './useChoiceGroup'
 import { computed, getCurrentInstance, inject, nextTick, onMounted, shallowRef, watch } from 'vue'
 import { onFormReset } from './formReset'
 
-/** What `internal/Choice.vue` needs to know about one checkbox or radio button. */
+/** What `internal/Choice.vue` needs to know about one checkbox, radio button or switch. */
 export interface ChoiceState {
   checked: ComputedRef<boolean>
   disabled: ComputedRef<boolean>
+  /** Shows a spinner. */
+  loading: ComputedRef<boolean>
+  /** Cannot be changed now, but keeps focus and its value in a form. */
+  busy: ComputedRef<boolean>
   required: ComputedRef<boolean>
   invalid: ComputedRef<boolean>
   name: ComputedRef<string | undefined>
   /** Ref callback for the native input. */
   setInput: (element: unknown) => void
   onChange: () => void
+  onClick: (event: Event) => void
+  onKeydown: (event: KeyboardEvent) => void
 }
 
 /** The group around this choice. One with a `v-model` of its own does not belong to it. */
@@ -52,6 +58,9 @@ export function useChoice(options: {
     nextTick(sync)
   }
 
+  const value = (): ChoiceValue | undefined => (props as { value?: ChoiceValue }).value
+  const busy = computed(() => !!props.loading || !!group?.loading.value)
+
   onMounted(() => {
     const el = input.value!
     // Different already: the visitor was faster than hydration. Of two radio
@@ -75,7 +84,9 @@ export function useChoice(options: {
 
   return {
     checked,
-    disabled: computed(() => !!props.disabled || !!group?.isDisabled((props as { value?: string }).value)),
+    disabled: computed(() => !!props.disabled || !!group?.isDisabled(value())),
+    loading: computed(() => !!props.loading || !!group?.isSpinning(value())),
+    busy,
     required: computed(() => !!props.required || !!group?.required.value),
     invalid: computed(() => !!props.invalid || !!props.error || !!group?.invalid.value),
     name: computed(() => props.name ?? group?.name.value),
@@ -83,5 +94,15 @@ export function useChoice(options: {
       input.value = (element as HTMLInputElement | null) ?? undefined
     },
     onChange,
+    // A prevented click leaves the input as it was.
+    onClick(event) {
+      if (busy.value)
+        event.preventDefault()
+    },
+    // Arrow keys would still move to the next radio button.
+    onKeydown(event) {
+      if (busy.value && input.value?.type === 'radio' && event.key.startsWith('Arrow'))
+        event.preventDefault()
+    },
   }
 }

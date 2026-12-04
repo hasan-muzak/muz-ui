@@ -7,6 +7,8 @@ import type { ClassValue } from '../../utils/tv'
 export type ChoiceValue = string | number | boolean
 export type ChoiceVariant = 'plain' | 'card'
 export type ChoiceSize = 'sm' | 'md' | 'lg'
+/** Size of the box, circle or switch alone. */
+export type ChoiceControlSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type ChoiceControlPosition = 'start' | 'end'
 
 /** Named parts that accept extra classes through the `ui` prop. */
@@ -18,6 +20,10 @@ export interface ChoiceSlots {
   control?: string
   /** The check mark or dot. */
   mark?: string
+  /** The moving part of a switch. */
+  thumb?: string
+  /** Text inside a switch. */
+  trackText?: string
   icon?: string
   text?: string
   label?: string
@@ -34,8 +40,10 @@ export interface ChoiceLookProps extends SurfaceProps {
   variant?: ChoiceVariant
   /** Accent family. @default 'primary' */
   color?: AccentFamily
-  /** @default 'md' */
+  /** Size of the text, the spacing and the control. @default 'md' */
   size?: ChoiceSize
+  /** Size of the control alone. Follows `size` when not set. */
+  controlSize?: ChoiceControlSize
   /** Side of the text the control is on. `end` takes the full width. @default 'start' */
   controlPosition?: ChoiceControlPosition
   /** Corner size of the card, or of the box without one. The theme decides when not set. Always square in `sharp` mode. */
@@ -60,6 +68,8 @@ export interface ChoiceProps extends ChoiceLookProps {
   /** Marks it as invalid without a message. */
   invalid?: boolean
   required?: boolean
+  /** Shows a spinner and blocks changes. Unlike `disabled` it keeps focus and is still part of a submitted form. */
+  loading?: boolean
   disabled?: boolean
   /** Name in a submitted form. */
   name?: string
@@ -77,6 +87,7 @@ export interface ChoiceOption {
   badge?: string
   description?: string
   icon?: string
+  loading?: boolean
   disabled?: boolean
   [key: string]: unknown
 }
@@ -108,6 +119,8 @@ export interface ChoiceGroupProps extends ChoiceLookProps {
   /** Marks the group as invalid without a message. */
   invalid?: boolean
   required?: boolean
+  /** Blocks changes, with a spinner on the choice that was just changed, or on all of them if none was. */
+  loading?: boolean
   disabled?: boolean
   /** Name in a submitted form. */
   name?: string

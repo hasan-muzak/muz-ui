@@ -35,7 +35,7 @@ defineSlots<{
 const model = defineModel<ChoiceValue | undefined>({ default: undefined })
 
 const props = useDefaults(_props, 'MRadio')
-const { motionAttr } = useMotionSetting(props)
+const { animationDisabled, motionAttr } = useMotionSetting(props)
 
 const group = useGroupOf(RADIO_GROUP)
 const initial = model.value
@@ -65,6 +65,7 @@ const state = useChoice({
     :settings="props"
     :state="state"
     :value="props.value"
+    :still="animationDisabled"
     :motion-attr="motionAttr"
   >
     <template v-if="$slots.default" #default>
