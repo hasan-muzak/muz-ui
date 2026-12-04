@@ -463,6 +463,15 @@ panels out between the steps, the other variants have them beside. `next` in the
 last step sends `finish`. When the button that was pressed disappears with its
 panel, focus goes to the new panel.
 
+**Progress.** `MProgressBar` and `MProgressCircle` are two components, because a bar
+has a label and a buffer and a circle has a middle. They share `useProgress`. No
+`value` means nobody knows how long it takes. The bar moves by one transform, which
+carries both the part that is done and the rest behind Material's gap. The
+percentage is rounded down, so nothing says 100% before it is done. Without
+animations an unknown value is stripes or an hourglass. `internal/Spinner.vue` stays
+the busy mark inside controls. A file that is sent has one of them in its row, which
+keeps its height.
+
 **Lists and menus.** Vuetify, MUI and the rest build menus out of list items,
 and a row turns up everywhere: settings, sidebars, rails, submenus. So there is
 one row, `MListItem`, and what is around it decides what it is:
@@ -848,7 +857,7 @@ The CSS file is the same three imports as above.
 |---|---|---|
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
-| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper and File upload (**done**), IconButton, FAB, Progress (linear, circular), Card | Next |
+| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload and Progress (**done**), IconButton, FAB, Card | Next |
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete and Combobox (**done**), Field, Slider, Form with Regle, DatePicker, file drop (VueUse `useDropZone`) | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |

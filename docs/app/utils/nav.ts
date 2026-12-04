@@ -128,6 +128,18 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'chat_bubble',
   },
   {
+    title: 'Progress bar',
+    to: '/components/progress-bar',
+    description: 'How far something is, as a line.',
+    icon: 'horizontal_rule',
+  },
+  {
+    title: 'Progress circle',
+    to: '/components/progress-circle',
+    description: 'How far something is, as a circle.',
+    icon: 'progress_activity',
+  },
+  {
     title: 'Radio',
     to: '/components/radio',
     description: 'One choice out of a few.',

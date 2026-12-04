@@ -515,6 +515,31 @@
 @utility animate-spinner-dash {
   animation: mz-spinner-dash 1.5s ease-in-out infinite;
 }
+/* Two bars that grow and shrink on their way, as Material's. */
+@keyframes mz-progress-long {
+  0% {
+    inset-inline: -35% 100%;
+  }
+  60%,
+  100% {
+    inset-inline: 100% -90%;
+  }
+}
+@keyframes mz-progress-short {
+  0% {
+    inset-inline: -200% 100%;
+  }
+  60%,
+  100% {
+    inset-inline: 107% -8%;
+  }
+}
+@utility animate-progress-long {
+  animation: mz-progress-long 2.1s cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite;
+}
+@utility animate-progress-short {
+  animation: mz-progress-short 2.1s cubic-bezier(0.165, 0.84, 0.44, 1) 1.15s infinite backwards;
+}
 @utility animate-skeleton-pulse {
   animation: mz-skeleton-pulse 2s ease-in-out infinite;
 }

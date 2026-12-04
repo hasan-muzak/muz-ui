@@ -20,6 +20,8 @@ import type { ListGroupProps, ListItemProps, ListProps } from './components/list
 import type { MenuProps } from './components/menu/menu'
 import type { NumberFieldProps } from './components/number-field/number-field'
 import type { PopoverProps } from './components/popover/popover'
+import type { ProgressBarProps } from './components/progress-bar/progress-bar'
+import type { ProgressCircleProps } from './components/progress-circle/progress-circle'
 import type { RadioGroupProps, RadioProps } from './components/radio/radio'
 import type { RippleProps } from './components/ripple/ripple'
 import type { AutocompleteProps, ComboboxProps, SelectProps } from './components/select/select'
@@ -94,6 +96,8 @@ export interface ComponentDefaults {
   MSelect?: Partial<SelectProps>
   MNumberField?: Partial<NumberFieldProps>
   MPopover?: Partial<PopoverProps>
+  MProgressBar?: Partial<ProgressBarProps>
+  MProgressCircle?: Partial<ProgressCircleProps>
   MRadio?: Partial<RadioProps>
   MRadioGroup?: Partial<RadioGroupProps>
   MRipple?: Partial<RippleProps>

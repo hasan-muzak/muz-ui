@@ -26,13 +26,17 @@
       </p>
       <DocsDemo name="file-upload/Upload" />
       <p>
-        <code>fetch</code> cannot tell how much has been sent. Use <code>XMLHttpRequest</code> or your storage provider's client for that, or leave <code>onProgress</code> out.
+        <code>progress="circle"</code> puts it around the button that stops the file.
+      </p>
+      <DocsDemo name="file-upload/Circle" />
+      <p>
+        <code>fetch</code> cannot tell how much has been sent. Use <code>XMLHttpRequest</code> or your storage provider's client for that, or leave <code>onProgress</code> out: the bar then only moves.
       </p>
     </DocsSection>
 
     <DocsSection title="A picture">
       <p>
-        The default slot replaces the box with anything. It receives the <code>preview</code> of a picture.
+        The default slot replaces the box with anything. It receives the <code>preview</code> of a picture, and how far it has been sent.
       </p>
       <DocsDemo name="file-upload/Picture" />
     </DocsSection>

@@ -33,6 +33,8 @@ export const COMPONENTS = [
   'NumberField',
   'Popover',
   'Provider',
+  'ProgressBar',
+  'ProgressCircle',
   'Radio',
   'RadioGroup',
   'Ripple',

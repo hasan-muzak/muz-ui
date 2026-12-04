@@ -18,13 +18,15 @@ export const fileUploadNormal = tv({
     description: ['text-on-surface-variant group-data-disabled/upload:text-on-surface/38', ...RICH_TEXT, '[&_a]:text-tone'],
     error: 'flex min-w-0 animate-fade-in items-start gap-1 wrap-anywhere text-error [--mz-icon-size:1rem]',
     list: 'm-0 flex list-none flex-col gap-2 p-0 pt-3',
-    file: 'relative flex min-w-0 animate-fade-in items-center gap-3 overflow-hidden rounded-md border border-outline-variant',
+    file: 'relative flex min-w-0 animate-fade-in items-center gap-3 rounded-md border border-outline-variant',
     thumb: 'flex shrink-0 items-center justify-center overflow-hidden rounded-sm',
     name: 'truncate font-medium [a&]:rounded-xs [a&]:focus-ring [a&]:hover:underline',
-    meta: 'flex min-w-0 items-center gap-1 text-on-surface-variant tabular-nums [--mz-icon-size:0.875rem]',
+    meta: 'flex min-w-0 items-center min-h-[1lh] gap-1.5 text-on-surface-variant tabular-nums [--mz-icon-size:0.875rem]',
     actions: 'ms-auto flex shrink-0 items-center',
-    progress: 'absolute inset-x-0 bottom-0 h-0.5 bg-tone-tint',
-    bar: 'h-full origin-left bg-tone transition-[scale] motion-200 ease-standard forced-colors:bg-[Highlight] rtl:origin-right',
+    progress: 'min-w-8 grow',
+    /** The button that takes a file away, with a circle around it. */
+    remove: 'relative flex items-center justify-center',
+    circle: 'pointer-events-none absolute',
   },
   variants: {
     variant: {

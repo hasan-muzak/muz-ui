@@ -108,6 +108,10 @@ export type {
   PopoverSlots,
 } from './components/popover/popover'
 export { default as MPopover } from './components/popover/Popover.vue'
+export type { ProgressBarProps, ProgressBarSize, ProgressBarSlots } from './components/progress-bar/progress-bar'
+export { default as MProgressBar } from './components/progress-bar/ProgressBar.vue'
+export type { ProgressCircleProps, ProgressCircleSize, ProgressCircleSlots } from './components/progress-circle/progress-circle'
+export { default as MProgressCircle } from './components/progress-circle/ProgressCircle.vue'
 export type { ProviderProps } from './components/provider/provider'
 export { default as MProvider } from './components/provider/Provider.vue'
 export type { RadioGroupProps, RadioProps } from './components/radio/radio'

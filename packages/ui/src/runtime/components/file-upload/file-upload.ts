@@ -97,6 +97,8 @@ export interface FileUploadProps {
   disabled?: boolean
   /** Name in a submitted form. It has the files that were chosen, not those that are on the server. Not used with `upload`. */
   name?: string
+  /** While a file is sent: a `bar` below its name, or a `circle` around the button that stops it. @default 'bar' */
+  progress?: 'bar' | 'circle'
   /** Leave the list of files out, to show them your own way. */
   hideFiles?: boolean
   /** Accessible name of the button that removes a file. @default 'Remove' */

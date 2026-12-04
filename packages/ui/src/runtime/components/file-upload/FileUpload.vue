@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T extends UploadItem | UploadItem[] | null">
-import type { FileUploadProps, RejectedFile, UploadedFile, UploadItem } from './file-upload'
+import type { FileUploadProps, RejectedFile, UploadedFile, UploadItem, UploadStatus } from './file-upload'
 import { useDropZone } from '@vueuse/core'
 import { computed, nextTick, onBeforeUnmount, onMounted, shallowReactive, shallowRef, toRaw, useAttrs, useId, useTemplateRef, watch } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
@@ -14,6 +14,8 @@ import { TONE_CLASS } from '../../utils/tone'
 import MButton from '../button/Button.vue'
 import MFileIcon from '../file-icon/FileIcon.vue'
 import MIcon from '../icon/Icon.vue'
+import MProgressBar from '../progress-bar/ProgressBar.vue'
+import MProgressCircle from '../progress-circle/ProgressCircle.vue'
 import MProvider from '../provider/Provider.vue'
 import { fileUploadMaterial } from './file-upload.material'
 import { fileUploadNormal } from './file-upload.normal'
@@ -27,6 +29,7 @@ const _props = withDefaults(defineProps<FileUploadProps>(), {
   icon: 'cloud_upload',
   browseLabel: 'Browse files',
   browseVariant: 'text',
+  progress: 'bar',
   removeLabel: 'Remove',
   retryLabel: 'Try again',
   waitingLabel: 'Waiting',
@@ -43,14 +46,14 @@ const emit = defineEmits<{
   uploading: [uploading: boolean]
 }>()
 const slots = defineSlots<{
-  /** Replaces what is in the box, and the box with it. Receives `files`, `dragging` and the `preview` of the first file. The whole slot is the button. */
-  default?: (props: { files: UploadItem[], dragging: boolean, preview: string | undefined }) => unknown
+  /** Replaces what is in the box, and the box with it. Receives `files` and `dragging`, and of the first file the `preview`, `status` and `progress`. The whole slot is the button. */
+  default?: (props: { files: UploadItem[], dragging: boolean, preview: string | undefined, status: UploadStatus, progress: number | undefined }) => unknown
   /** Replaces the label text. */
   label?: () => unknown
   /** Replaces `description`. Links in it work. */
   description?: () => unknown
   /** Replaces what is in each row of the list. */
-  file?: (props: { file: UploadItem, status: string, progress: number, error: string | undefined, preview: string | undefined, remove: () => void, retry: () => void }) => unknown
+  file?: (props: { file: UploadItem, status: UploadStatus, progress: number | undefined, error: string | undefined, preview: string | undefined, remove: () => void, retry: () => void }) => unknown
 }>()
 /** The file, or with `multiple` a list. They are `File`s, or objects with a `name` for what is on the server. */
 const model = defineModel<T>()
@@ -229,7 +232,9 @@ const rows = computed(() => files.value.map((item) => {
   const size = typeof item.size === 'number'
     ? formatBytes(item.size, locale.value)
     : undefined
-  const percent = new Intl.NumberFormat(locale.value, { style: 'percent' }).format(state.progress)
+  const percent = state.status === 'uploading' && state.progress !== undefined
+    ? new Intl.NumberFormat(locale.value, { style: 'percent' }).format(state.progress)
+    : undefined
   return {
     item,
     key: key(item),
@@ -246,9 +251,9 @@ const rows = computed(() => files.value.map((item) => {
     preview: previewOf(item),
     meta: [
       size,
-      state.status === 'uploading'
-        ? percent
-        : state.status === 'waiting' && props.waitingLabel,
+      state.status === 'waiting'
+        ? props.waitingLabel
+        : props.progress === 'circle' && percent,
     ].filter(Boolean).join(' · '),
   }
 }))
@@ -398,7 +403,7 @@ defineExpose({
         >
         <template v-if="$slots.default">
           <span :id="`${id}-browse`" class="sr-only">{{ props.browseLabel }}</span>
-          <slot :files="files" :dragging="isOverDropZone && canChange" :preview="previewOf(files[0])" />
+          <slot :files="files" :dragging="isOverDropZone && canChange" :preview="previewOf(files[0])" :status="rows[0]?.status ?? 'idle'" :progress="rows[0]?.progress" />
         </template>
         <template v-else>
           <MIcon v-if="props.icon && props.variant !== 'button'" :name="props.icon" :class="ui.icon({ class: props.ui?.icon })" />
@@ -465,26 +470,29 @@ defineExpose({
               <div v-if="row.status === 'error'" role="alert" :class="ui.meta({ class: ['text-error', props.ui?.meta] })">
                 <MIcon name="error" />{{ row.error }}
               </div>
-              <div v-else-if="row.meta" :class="ui.meta({ class: props.ui?.meta })">
-                <MIcon v-if="row.status === 'done'" name="check_circle" class="text-success" /><bdi>{{ row.meta }}</bdi>
+              <div v-else-if="row.meta || row.status === 'uploading'" :class="ui.meta({ class: props.ui?.meta })">
+                <MIcon v-if="row.status === 'done'" name="check_circle" class="text-success" /><bdi v-if="row.meta" class="whitespace-nowrap">{{ row.meta }}</bdi>
+                <template v-if="row.status === 'uploading' && props.progress === 'bar'">
+                  <MProgressBar :value="row.progress === undefined ? undefined : row.progress * 100" :color="props.color" :aria-labelledby="`${id}-${row.key}`" :class="ui.progress()" />
+                  <bdi v-if="row.percent" aria-hidden="true" class="whitespace-nowrap">{{ row.percent }}</bdi>
+                </template>
               </div>
             </div>
             <div v-if="canChange" :class="ui.actions()">
               <MButton v-if="row.status === 'error'" size="sm" variant="text" :aria-describedby="`${id}-${row.key}`" @click="retry(row.item as File)">
                 {{ props.retryLabel }}
               </MButton>
-              <MButton data-mz-remove size="sm" variant="text" color="secondary" icon="close" :aria-label="`${props.removeLabel} ${row.item.name}`" @click="remove(row.item)" />
-            </div>
-            <div
-              v-if="row.status === 'uploading' || row.status === 'waiting'"
-              role="progressbar"
-              aria-valuemin="0"
-              aria-valuemax="100"
-              :aria-valuenow="Math.round(row.progress * 100)"
-              :aria-labelledby="`${id}-${row.key}`"
-              :class="ui.progress()"
-            >
-              <div :class="ui.bar()" :style="{ scale: `${row.progress} 1` }" />
+              <span :class="ui.remove()">
+                <MProgressCircle
+                  v-if="props.progress === 'circle' && (row.status === 'uploading' || row.status === 'waiting')"
+                  :size="28"
+                  :value="row.status === 'waiting' ? 0 : row.progress === undefined ? undefined : row.progress * 100"
+                  :color="props.color"
+                  :aria-labelledby="`${id}-${row.key}`"
+                  :class="ui.circle()"
+                />
+                <MButton data-mz-remove size="sm" variant="text" color="secondary" icon="close" :aria-label="`${props.removeLabel} ${row.item.name}`" @click="remove(row.item)" />
+              </span>
             </div>
           </slot>
         </li>

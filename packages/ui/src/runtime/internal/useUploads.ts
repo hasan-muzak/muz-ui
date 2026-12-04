@@ -3,13 +3,13 @@ import { computed, onBeforeUnmount, onMounted, reactive, shallowReactive, watch 
 
 export interface UploadState {
   status: UploadStatus
-  /** From 0 to 1. */
-  progress: number
+  /** From 0 to 1. Nothing until the app's function says how far it is. */
+  progress?: number
   error?: string
 }
 
 const AT_ONCE = 3
-const IDLE: UploadState = { status: 'idle', progress: 0 }
+const IDLE: UploadState = { status: 'idle' }
 
 /** Sends the files in `items` one after another, and stops those that are taken out. */
 export function useUploads(options: {
@@ -69,7 +69,7 @@ export function useUploads(options: {
     }
   }
   function start(file: File): void {
-    states.set(file, reactive<UploadState>({ status: 'waiting', progress: 0 }))
+    states.set(file, reactive<UploadState>({ status: 'waiting' }))
     next()
   }
   function stop(file: File): void {
