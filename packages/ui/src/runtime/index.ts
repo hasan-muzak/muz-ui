@@ -27,7 +27,7 @@ export type { BreadcrumbItem, BreadcrumbProps, BreadcrumbSeparator, BreadcrumbSi
 export { default as MBreadcrumb } from './components/breadcrumb/Breadcrumb.vue'
 export type { ButtonProps, ButtonSize, ButtonSlots, ButtonVariant } from './components/button/button'
 export { default as MButton } from './components/button/Button.vue'
-export type { CalendarDay, CalendarOptions, CalendarProps, CalendarSelection, CalendarShortcut, CalendarSize, CalendarSlots, CalendarValue } from './components/calendar/calendar'
+export type { CalendarDay, CalendarFooter, CalendarOptions, CalendarProps, CalendarSelection, CalendarShortcut, CalendarSize, CalendarSlots, CalendarValue } from './components/calendar/calendar'
 export { default as MCalendar } from './components/calendar/Calendar.vue'
 export type { CheckboxGroupProps, CheckboxProps } from './components/checkbox/checkbox'
 export { default as MCheckbox } from './components/checkbox/Checkbox.vue'

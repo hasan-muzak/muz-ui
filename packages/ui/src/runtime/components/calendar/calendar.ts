@@ -26,6 +26,22 @@ export interface CalendarDay {
   disabled: boolean
 }
 
+/** What the slots below the days receive. */
+export interface CalendarFooter<T = CalendarValue> {
+  /** What is chosen now, which with `confirm` is not the value yet. */
+  value: T
+  /** How many days, months or years that are. */
+  count: number
+  /** `5 days`, in the language. */
+  text: string
+  /** It is not the value yet. */
+  changed: boolean
+  apply: () => void
+  cancel: () => void
+  /** Chooses nothing. */
+  clear: () => void
+}
+
 /** Named parts that accept extra classes through the `ui` prop. */
 export interface CalendarSlots {
   root?: string
@@ -74,6 +90,14 @@ export interface CalendarOptions {
   gaps?: boolean
   /** Buttons that choose something with one press, such as the last 7 days. */
   shortcuts?: CalendarShortcut<any>[]
+  /** Shows Cancel and Apply. What is chosen becomes the value with Apply. */
+  confirm?: boolean
+  /** Shows how much is chosen, such as `5 days`. With `confirm` when not set. */
+  summary?: boolean
+  /** @default 'Cancel' */
+  cancelLabel?: string
+  /** @default 'Apply' */
+  applyLabel?: string
   /** Today, which is marked. The visitor's when not set, and only once the page runs. */
   today?: string
   /** Language tag. Inherits from the provider. */

@@ -44,6 +44,16 @@
       <DocsDemo name="calendar/Multiple" />
     </DocsSection>
 
+    <DocsSection title="Cancel and apply">
+      <p>
+        With <code>confirm</code> the value changes when someone presses Apply, and not with each day. How much is chosen is shown beside it, as it is with <code>summary</code> alone.
+      </p>
+      <p>
+        The <code>summary</code> and <code>actions</code> slots replace the text or the buttons, and <code>footer</code> everything. They receive <code>value</code>, <code>count</code>, <code>text</code>, <code>changed</code>, <code>apply</code>, <code>cancel</code> and <code>clear</code>.
+      </p>
+      <DocsDemo name="calendar/Confirm" />
+    </DocsSection>
+
     <DocsSection title="Limits">
       <p>
         <code>min</code> and <code>max</code> are the first and last day, <code>disabledDates</code> a list or a function. A range cannot go over them, unless <code>gaps</code> is set, and has at least <code>minDays</code> and at most <code>maxDays</code>.

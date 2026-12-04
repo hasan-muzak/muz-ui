@@ -49,6 +49,28 @@ export function weekNumberOf(date: CalendarDate): number {
   return Math.floor(thursday.compare(start) / 7) + 1
 }
 
+/** Browsers and Node do not agree on which space is the narrow one, and the server's text has to be the same. */
+export const plainSpaces = (text: string): string => text.replace(/[\u00A0\u2009\u202F]/g, ' ')
+
+/** `5 days`, in the language. */
+export function countText(count: number, unit: DateUnit, locale: string): string {
+  return plainSpaces(new Intl.NumberFormat(locale, { style: 'unit', unit, unitDisplay: 'long' }).format(count))
+}
+/** From one to the other, with both. */
+export function countBetween([start, end]: DateRange, unit: DateUnit): number {
+  const [from, to] = [
+    readDate(start),
+    readDate(end),
+  ]
+  if (!from || !to)
+    return 0
+  return 1 + (unit === 'day'
+    ? to.compare(from)
+    : unit === 'month'
+      ? (to.year - from.year) * 12 + to.month - from.month
+      : to.year - from.year)
+}
+
 /* ── For apps ── */
 
 /** Today where the visitor is, as `2026-12-05`. On the server, where the server is: use it in events and effects, not while rendering. */
@@ -84,7 +106,7 @@ export function endOfDate(date: string, unit: 'week' | 'month' | 'year', firstDa
 
 /** A date for people. Never a day off, whatever the time zone: the text has none. */
 export function formatDay(date: CalendarDate, locale: string, options: Intl.DateTimeFormatOptions): string {
-  return new Intl.DateTimeFormat(locale, { calendar: 'gregory', ...options, timeZone: 'UTC' }).format(toCalendarDate(date).toDate('UTC'))
+  return plainSpaces(new Intl.DateTimeFormat(locale, { calendar: 'gregory', ...options, timeZone: 'UTC' }).format(toCalendarDate(date).toDate('UTC')))
 }
 /** `formatDate('2026-12-05', 'tr')` is `5 Ara 2026`. Other looks with the options of `Intl.DateTimeFormat`. Empty for no date. */
 export function formatDate(date: string | null | undefined, locale: string, options: Intl.DateTimeFormatOptions = { dateStyle: 'medium' }): string {
@@ -100,6 +122,6 @@ export function formatDateRange(range: DateRange | null | undefined, locale: str
     readDate(range?.[1]),
   ]
   return start && end
-    ? new Intl.DateTimeFormat(locale, { calendar: 'gregory', ...options, timeZone: 'UTC' }).formatRange(start.toDate('UTC'), end.toDate('UTC'))
+    ? plainSpaces(new Intl.DateTimeFormat(locale, { calendar: 'gregory', ...options, timeZone: 'UTC' }).formatRange(start.toDate('UTC'), end.toDate('UTC')))
     : ''
 }

@@ -31,6 +31,8 @@ export const calendarNormal = tv({
       'data-[preview=start]:before:start-1/2 data-[preview]:before:border-y data-[preview]:before:border-dashed data-[preview]:before:border-tone/60',
       'data-[preview=end]:before:rounded-e-md data-[preview=end]:before:border-e data-[preview=first]:before:rounded-s-md data-[preview=first]:before:border-s data-[preview=last]:before:end-1/2',
       'first-of-type:before:rounded-s-md last-of-type:before:rounded-e-md',
+      // At the edge it ends, and goes on in the next week.
+      'first-of-type:data-[preview]:before:border-s last-of-type:data-[preview]:before:border-e',
     ],
     day: [
       'relative inline-flex cursor-pointer items-center justify-center rounded-md text-(length:--mz-day-font,inherit) tabular-nums focus-ring [--mz-focus-ring-offset:1px] hover:bg-on-surface/8 active:bg-on-surface/12',
@@ -40,7 +42,7 @@ export const calendarNormal = tv({
       'aria-disabled:cursor-not-allowed aria-disabled:bg-transparent aria-disabled:text-on-surface/38! aria-disabled:ring-on-surface/38! aria-disabled:data-selected:bg-on-surface/12',
       'data-readonly:pointer-events-none',
     ],
-    footer: 'pt-2 empty:hidden',
+    footer: 'mt-1 border-t border-outline-variant pt-2',
   },
   variants: {
     size: {

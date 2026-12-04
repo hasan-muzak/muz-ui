@@ -1,14 +1,15 @@
 <script setup lang="ts" generic="T extends CalendarValue = string | null">
 import type { CalendarDate } from '@internationalized/date'
 import type { DateRange, DateUnit } from '../../utils/date'
-import type { CalendarDay, CalendarProps, CalendarShortcut, CalendarValue } from './calendar'
+import type { CalendarDay, CalendarFooter, CalendarProps, CalendarShortcut, CalendarValue } from './calendar'
 import { computed, nextTick, shallowRef, useTemplateRef, watch } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useMuzContext } from '../../composables/useMuz'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
+import PickerFooter from '../../internal/PickerFooter.vue'
 import { useToday } from '../../internal/useToday'
-import { firstDayFor, formatDay, isBefore, readDate, startOfWeek, weekNumberOf, writeDate } from '../../utils/date'
+import { countBetween, countText, firstDayFor, formatDate, formatDay, isBefore, readDate, startOfWeek, weekNumberOf, writeDate } from '../../utils/date'
 import { toLength } from '../../utils/length'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { surfaceClass } from '../../utils/surface'
@@ -26,18 +27,27 @@ const _props = withDefaults(defineProps<CalendarProps>(), {
   size: 'md',
   previousLabel: 'Previous',
   nextLabel: 'Next',
+  summary: undefined,
+  cancelLabel: 'Cancel',
+  applyLabel: 'Apply',
   bordered: undefined,
   disableAnimation: undefined,
 })
 const emit = defineEmits<{
   /** Something was chosen, also when it was already. Of a range, once both ends are. */
   select: [value: T]
+  /** The cancel button was pressed, and the value is what is chosen again. */
+  cancel: []
 }>()
 defineSlots<{
   /** Content of a day. Receives `date`, `label`, `selected`, `today` and `disabled`. */
   day?: (props: CalendarDay) => unknown
-  /** Below the days. */
-  footer?: () => unknown
+  /** Everything below the days. Receives `value`, `count`, `text`, `changed`, `apply`, `cancel` and `clear`. */
+  footer?: (props: CalendarFooter<T>) => unknown
+  /** Replaces the text of `summary`. Receives the same. */
+  summary?: (props: CalendarFooter<T>) => unknown
+  /** Replaces the buttons of `confirm`. Receives the same. */
+  actions?: (props: CalendarFooter<T>) => unknown
 }>()
 /** `2026-12-05`, a list with `selection="multiple"`, or first and last with `selection="range"`. `null` when nothing is chosen. */
 const model = defineModel<T>()
@@ -53,12 +63,18 @@ const unit = computed(() => props.unit ?? 'day')
 
 /* ── What is chosen ── */
 
+/** With `confirm`, until it is applied. */
+const draft = shallowRef<T>()
+const hasDraft = shallowRef(false)
+const current = computed(() => (hasDraft.value
+  ? draft.value
+  : model.value) as CalendarValue | undefined)
 /** Of a range, while the second end is missing. */
 const anchor = shallowRef<string>()
 const chosen = computed<string[]>(() => {
   if (anchor.value)
     return [anchor.value]
-  const value = model.value as CalendarValue | undefined
+  const value = current.value
   return (Array.isArray(value)
     ? value
     : [value]).filter(entry => !!readDate(entry)) as string[]
@@ -323,6 +339,11 @@ function isTooFar({ date, key }: Cell): boolean {
 }
 
 function update(value: CalendarValue): void {
+  if (props.confirm) {
+    draft.value = value as T
+    hasDraft.value = JSON.stringify(value ?? null) !== JSON.stringify(model.value ?? null)
+    return
+  }
   model.value = value as T
   nextTick(() => emit('select', model.value as T))
 }
@@ -373,7 +394,50 @@ function cancel(): void {
   anchor.value = undefined
 }
 // Chosen from outside in the meantime.
-watch(model, cancel)
+watch(model, forget)
+function forget(): void {
+  hasDraft.value = false
+  cancel()
+}
+function apply(): void {
+  if (hasDraft.value)
+    model.value = draft.value as T
+  forget()
+  nextTick(() => emit('select', model.value as T))
+}
+const footer = computed<CalendarFooter<T>>(() => {
+  const count = range.value
+    ? countBetween(range.value, unit.value)
+    : keys.value.size
+  return {
+    value: (current.value ?? null) as T,
+    count,
+    text: props.selection === 'single'
+      ? formatDate(chosen.value[0], locale.value, {
+          day: { dateStyle: 'medium' } as const,
+          month: { month: 'long', year: 'numeric' } as const,
+          year: { year: 'numeric' } as const,
+        }[unit.value])
+      : count
+        ? countText(count, unit.value, locale.value)
+        : '',
+    changed: hasDraft.value,
+    apply,
+    cancel() {
+      forget()
+      emit('cancel')
+    },
+    clear() {
+      cancel()
+      update(props.selection === 'multiple'
+        ? []
+        : null)
+    },
+  }
+})
+/** What a form gets: the value, and not what may still become it. */
+const submitted = computed(() => [model.value as CalendarValue | undefined].flat().filter(date => !!readDate(date)) as string[])
+const hasSummary = computed(() => props.summary ?? !!props.confirm)
 
 function press(shortcut: CalendarShortcut): void {
   const value = typeof shortcut.value === 'function'
@@ -665,13 +729,30 @@ defineExpose({
           </div>
         </div>
       </div>
-      <div v-if="$slots.footer" :class="ui.footer({ class: props.ui?.footer })">
-        <slot name="footer" />
+      <div v-if="$slots.footer || $slots.summary || $slots.actions || hasSummary || props.confirm" :class="ui.footer({ class: props.ui?.footer })">
+        <slot name="footer" v-bind="footer">
+          <PickerFooter
+            :summary="hasSummary ? footer.text : ''"
+            :confirm="props.confirm"
+            :can-apply="footer.changed && !anchor && !props.disabled && !props.readonly"
+            :cancel-label="props.cancelLabel"
+            :apply-label="props.applyLabel"
+            @apply="footer.apply"
+            @cancel="footer.cancel"
+          >
+            <template v-if="$slots.summary" #summary>
+              <slot name="summary" v-bind="footer" />
+            </template>
+            <template v-if="$slots.actions" #actions>
+              <slot name="actions" v-bind="footer" />
+            </template>
+          </PickerFooter>
+        </slot>
       </div>
     </div>
 
     <template v-if="props.name">
-      <input v-for="date in anchor ? [] : chosen" :key="date" type="hidden" :name="props.name" :value="date" :disabled="props.disabled">
+      <input v-for="date in submitted" :key="date" type="hidden" :name="props.name" :value="date" :disabled="props.disabled">
     </template>
   </div>
 </template>

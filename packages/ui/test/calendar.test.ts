@@ -279,6 +279,62 @@ describe('mCalendar', () => {
     expect(calendar({ modelValue: null, fontSize: 14 }).wrapper.attributes('style')).toContain('--mz-day-font: 0.875rem')
   })
 
+  it('waits for Apply', async () => {
+    const { press, value, wrapper } = calendar({
+      modelValue: ['2026-12-01', '2026-12-02'],
+      selection: 'range',
+      confirm: true,
+    })
+    const button = (text: string) => wrapper.findAll('button').find(one => one.text() === text)!
+    const summary = () => wrapper.findAll('[aria-live]').at(-1)!.text()
+    expect([
+      summary(),
+      button('Apply').attributes('disabled'),
+    ]).toEqual(['2 days', ''])
+    await press('2026-12-09')
+    await press('2026-12-13')
+    expect([
+      summary(),
+      value(),
+    ]).toEqual([
+      '5 days',
+      ['2026-12-01', '2026-12-02'],
+    ])
+    await button('Cancel').trigger('click')
+    expect([
+      summary(),
+      wrapper.emitted('cancel')?.length,
+    ]).toEqual(['2 days', 1])
+    await press('2026-12-09')
+    await press('2026-12-13')
+    await button('Apply').trigger('click')
+    await settle()
+    expect([
+      value(),
+      wrapper.emitted('select'),
+    ]).toEqual([
+      ['2026-12-09', '2026-12-13'],
+      [
+        [
+          ['2026-12-09', '2026-12-13'],
+        ],
+      ],
+    ])
+  })
+
+  it('counts in the language and the unit', () => {
+    const text = (props: object) => calendar({ selection: 'range', summary: true, ...props }).wrapper.findAll('[aria-live]').at(-1)!.text()
+    expect(text({
+      modelValue: ['2026-12-01', '2026-12-31'],
+      locale: 'tr',
+    })).toBe('31 gün')
+    expect(text({
+      modelValue: ['2026-11', '2027-02'],
+      unit: 'month',
+    })).toBe('4 months')
+    expect(text({ modelValue: null })).toBe('')
+  })
+
   it('is part of a form', () => {
     const { wrapper } = calendar({
       modelValue: ['2026-12-01', '2026-12-02'],
