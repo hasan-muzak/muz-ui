@@ -122,6 +122,18 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'sell',
   },
   {
+    title: 'Text field',
+    to: '/components/text-field',
+    description: 'One line of text: names, addresses, passwords and searches.',
+    icon: 'text_fields',
+  },
+  {
+    title: 'Textarea',
+    to: '/components/textarea',
+    description: 'More than one line of text. It grows with what is in it.',
+    icon: 'notes',
+  },
+  {
     title: 'Tooltip',
     to: '/components/tooltip',
     description: 'A few words on hover and keyboard focus.',

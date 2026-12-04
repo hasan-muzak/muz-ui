@@ -308,6 +308,9 @@ importers:
       '@muz/ui':
         specifier: workspace:*
         version: link:../packages/ui
+      '@regle/rules':
+        specifier: 'catalog:'
+        version: 1.30.2(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3))
       '@vueuse/core':
         specifier: 'catalog:'
         version: 15.1.0(vue@3.5.47(typescript@5.9.3))

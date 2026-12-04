@@ -12,6 +12,7 @@
   "dependencies": {
     "@muz/playground-shared": "workspace:*",
     "@muz/ui": "workspace:*",
+    "@regle/rules": "catalog:",
     "@vueuse/core": "catalog:",
     "nuxt": "catalog:",
     "tailwindcss": "catalog:",
