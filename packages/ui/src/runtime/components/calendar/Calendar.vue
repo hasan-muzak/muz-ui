@@ -405,9 +405,14 @@ function apply(): void {
   forget()
   nextTick(() => emit('select', model.value as T))
 }
+/** What a press here would choose. */
+const preview = computed<DateRange | undefined>(() => anchor.value && pointed.value && pointed.value !== anchor.value && view.value === unit.value
+  ? [anchor.value, pointed.value].sort() as DateRange
+  : undefined)
 const footer = computed<CalendarFooter<T>>(() => {
-  const count = range.value
-    ? countBetween(range.value, unit.value)
+  const between = preview.value ?? range.value
+  const count = between
+    ? countBetween(between, unit.value)
     : keys.value.size
   return {
     value: (current.value ?? null) as T,
@@ -569,9 +574,6 @@ function onKeydown(event: KeyboardEvent, cell: Cell): void {
 
 /* ── What it looks like ── */
 
-const preview = computed<DateRange | undefined>(() => anchor.value && pointed.value && pointed.value !== anchor.value && view.value === unit.value
-  ? [anchor.value, pointed.value].sort() as DateRange
-  : undefined)
 function stateOf(cell: Cell): Record<string, unknown> {
   if (view.value !== unit.value || cell.isOutside)
     return {}

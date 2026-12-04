@@ -580,6 +580,8 @@ hydration. How it fits together:
 - `MCalendar` is our own and not Reka's: one grid for days, months and years, in which
   the same code chooses and moves. The server does not know which day it is for the
   visitor, so nothing that depends on today is rendered before mount (`useToday`).
+- With `confirm` a calendar keeps what is chosen to itself until Apply. The form, `v-model`
+  and `select` know nothing of it. Its footer can be replaced in parts or as a whole.
 - `MClock` is columns, or a dial that is one `slider` for a screen reader. Whatever is
   pressed, the result is a time that can be chosen: the nearest one in that hour.
 - A checkbox, radio or switch without a description has an ordinary label, one size

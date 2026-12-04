@@ -284,6 +284,7 @@ describe('mCalendar', () => {
       modelValue: ['2026-12-01', '2026-12-02'],
       selection: 'range',
       confirm: true,
+      name: 'stay',
     })
     const button = (text: string) => wrapper.findAll('button').find(one => one.text() === text)!
     const summary = () => wrapper.findAll('[aria-live]').at(-1)!.text()
@@ -293,6 +294,8 @@ describe('mCalendar', () => {
     ]).toEqual(['2 days', ''])
     await press('2026-12-09')
     await press('2026-12-13')
+    // Not in the form yet
+    expect(wrapper.findAll('input').map(input => input.element.value)).toEqual(['2026-12-01', '2026-12-02'])
     expect([
       summary(),
       value(),
