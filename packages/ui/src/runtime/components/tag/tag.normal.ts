@@ -13,7 +13,8 @@ export const tagNormal = tv({
     dot: 'size-[0.6em] shrink-0 rounded-full bg-tone forced-color-adjust-none',
     icon: 'shrink-0',
     avatar: '-ms-0.5 [--mz-avatar:var(--mz-avatar-size)]',
-    name: 'flex items-center self-stretch border-e border-current/20 font-normal',
+    // A short, faint line: it parts the name from the value without boxing them in.
+    name: 'relative flex items-center self-stretch font-normal after:absolute after:inset-y-[28%] after:end-0 after:w-px after:bg-current/15',
     label: 'truncate',
     // Larger to press than it looks.
     remove: [

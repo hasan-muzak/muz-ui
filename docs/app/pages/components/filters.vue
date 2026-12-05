@@ -11,7 +11,7 @@
 
     <DocsSection title="Types">
       <p>
-        <code>select</code> chooses one option and <code>multiselect</code> several: up to eight are all in sight, more go in a list to search. A <code>count</code> beside an option says how many results it has, and one with <code>0</code> cannot be chosen. <code>daterange</code> takes two days, <code>numberrange</code> a minimum and a maximum with a <code>prefix</code> or <code>suffix</code>, <code>boolean</code> a switch, <code>text</code> words. <code>format</code> writes the tag of any of them.
+        <code>select</code> chooses one option and <code>multiselect</code> several: up to eight are all in sight, more go in a list to search. <code>control</code> chooses for itself: <code>list</code>, <code>select</code> for a dropdown, or <code>search</code> for one to type in. A <code>count</code> beside an option says how many results it has, and one with <code>0</code> cannot be chosen. <code>daterange</code> takes two days, <code>numberrange</code> a minimum and a maximum with a <code>prefix</code> or <code>suffix</code>, <code>boolean</code> a switch, <code>text</code> words. <code>format</code> writes the tag of any of them.
       </p>
     </DocsSection>
 

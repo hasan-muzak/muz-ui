@@ -33,6 +33,12 @@ export interface FilterDefinition {
   type: FilterType
   /** The choices of `select` and `multiselect`: objects, or values that are their own text. */
   options?: (FilterOption | FilterOptionValue)[]
+  /**
+   * How the options of a `select` or `multiselect` are chosen: `list` all in sight (radios or
+   * checkboxes), `select` a dropdown, `search` a dropdown to type in. Not set: `list` up to eight
+   * options, `search` above.
+   */
+  control?: 'list' | 'select' | 'search'
   /** What it is when reset. Not set means no filter; a filter at its default has no tag. */
   default?: unknown
   /** Also a button of its own beside the others, which says `+ label` while it is not set. */

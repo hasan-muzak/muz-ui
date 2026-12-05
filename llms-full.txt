@@ -3161,6 +3161,17 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `total` | `number` |  | How many rows there are on all pages together, with `server`. |
 | `lockWhileLoading` | `boolean` | `true` | With `server`, sorting and other pages wait while `loading`, so clicks do not send one request after another. |
 | `selectable` | `boolean \| TableSelectable` |  | A checkbox in each row. Use `v-model:selected`. |
+| `allSelected` | `boolean` | `false` | Every row that matches is selected, also those of other pages, which with `server` the table has no keys of. Offered once the whole page is selected. Use `v-model:all-selected`. |
+| `search` | `string` | `''` | What the search of the toolbar looks for. Use `v-model:search`. Without `server` the table finds the rows itself. |
+| `searchable` | `boolean` |  | A search field in the toolbar. It looks in the text of every column that is shown, unless the column says `searchable: false`. |
+| `searchPlaceholder` | `string` | `'Search'` |  |
+| `columnPicker` | `boolean` |  | A Columns menu in the toolbar, to hide and show columns. Use `v-model:hidden-columns`. |
+| `hiddenColumns` | `string[]` |  | Keys of the columns that are hidden. Not set, those that say `hidden` are. Use `v-model:hidden-columns`. |
+| `columnsLabel` | `string` | `'Columns'` | Name of the Columns menu. |
+| `resultsText` | `((count: number) => string)` | ``${count} results`` | What the toolbar says of the rows while nothing else is in it. |
+| `selectedText` | `((count: number, all: boolean) => string)` | ``${count} selected`, `All ${count} selected`` | How many rows are selected, in the toolbar. `all` with `allSelected`. |
+| `selectAllText` | `((count: number) => string)` | ``Select all ${count}`` | The button that selects every row that matches. |
+| `clearSelectionLabel` | `string` | `'Clear selection'` |  |
 | `rowSelectable` | `((row: T) => boolean)` | `all` | Which rows can be selected. |
 | `rowExpandable` | `((row: T) => boolean)` | `all` | Which rows have something to expand, with the `expanded` slot. |
 | `reorderable` | `boolean` |  | Columns can be dragged to another place. Use `v-model:order` to keep it. |
@@ -3189,19 +3200,25 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `empty` | Replaces the empty state, such as with an `MEmptyState` of your own. |
 | `empty-actions` | Buttons in the empty state, below `emptyDescription`: what can be done about it. |
 | `footer` | At the start of the footer, such as what to do with the selected rows. |
+| `toolbar` | The start of the toolbar above the table, such as `MFilters`. Without it the toolbar says how many rows there are. |
+| `toolbar-actions` | The end of the toolbar, such as Export or New. |
+| `bulk-actions` | What to do with the selected rows. Once rows are selected the toolbar is these, how many, and Clear selection. `all` is `allSelected`: every row that matches, also those not loaded. |
 
 | Event | Payload | Description |
 |---|---|---|
 | `rowClick` | `[row: T, event: MouseEvent \| KeyboardEvent]` |  |
+| `update:search` | `[value: string]` |  |
 | `update:selected` | `[value: TableKey[]]` |  |
 | `update:page` | `[value: number]` |  |
 | `update:pageSize` | `[value: number \| undefined]` |  |
 | `update:sort` | `[value: TableSort[]]` |  |
 | `update:expanded` | `[value: TableKey[]]` |  |
 | `update:order` | `[value: string[] \| undefined]` |  |
+| `update:allSelected` | `[value: boolean]` |  |
+| `update:hiddenColumns` | `[value: string[] \| undefined]` |  |
 | `update:widths` | `[value: Record<string, number>]` |  |
 
-Parts for `ui`: `root`, `scroller`, `table`, `thead`, `th`, `sort`, `sortIcon`, `body`, `tr`, `td`, `cardLabel`, `control`, `expanded`, `empty`, `skeleton`, `progress`, `footer`, `dropLine`, `resizer`.
+Parts for `ui`: `root`, `scroller`, `table`, `thead`, `th`, `sort`, `sortIcon`, `body`, `tr`, `td`, `cardLabel`, `control`, `expanded`, `empty`, `skeleton`, `progress`, `footer`, `dropLine`, `resizer`, `toolbar`, `search`, `bulk`, `bulkCount`.
 
 ### Tag
 

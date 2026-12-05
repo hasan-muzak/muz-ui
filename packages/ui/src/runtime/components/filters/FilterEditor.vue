@@ -8,6 +8,7 @@ import MCheckboxGroup from '../checkbox/CheckboxGroup.vue'
 import MDateRangeField from '../date-field/DateRangeField.vue'
 import MNumberField from '../number-field/NumberField.vue'
 import MRadioGroup from '../radio/RadioGroup.vue'
+import MSelect from '../select/Select.vue'
 import MSwitch from '../switch/Switch.vue'
 import MTextField from '../text-field/TextField.vue'
 
@@ -45,7 +46,11 @@ const entries = computed(() => options.value.map(option => ({
   trailing: option.count?.toLocaleString(),
   disabled: option.disabled || option.count === 0,
 })))
-const isShort = computed(() => options.value.length <= SHORT)
+/** `list`, `select` or `search`: what the definition says, or what suits the number of options. */
+const control = computed(() => props.definition.control ?? (options.value.length <= SHORT
+  ? 'list'
+  : 'search'))
+const isMultiple = computed(() => props.definition.type === 'multiselect')
 
 const one = computed(() => props.value as FilterOptionValue | undefined)
 const many = computed(() => (props.value ?? []) as FilterOptionValue[])
@@ -62,7 +67,7 @@ function setRange(end: 'min' | 'max', value: number | null | undefined): void {
 
 <template>
   <MRadioGroup
-    v-if="props.definition.type === 'select' && isShort"
+    v-if="props.definition.type === 'select' && control === 'list'"
     :model-value="one"
     :options="choices"
     size="sm"
@@ -72,7 +77,7 @@ function setRange(end: 'min' | 'max', value: number | null | undefined): void {
     @update:model-value="emit('update', $event)"
   />
   <MCheckboxGroup
-    v-else-if="props.definition.type === 'multiselect' && isShort"
+    v-else-if="props.definition.type === 'multiselect' && control === 'list'"
     :model-value="many"
     :options="choices"
     size="sm"
@@ -81,11 +86,23 @@ function setRange(end: 'min' | 'max', value: number | null | undefined): void {
     :disable-animation="props.disableAnimation"
     @update:model-value="emit('update', $event)"
   />
-  <MAutocomplete
-    v-else-if="props.definition.type === 'select' || props.definition.type === 'multiselect'"
+  <MSelect
+    v-else-if="(props.definition.type === 'select' || isMultiple) && control === 'select'"
     :model-value="picked"
     :options="entries"
-    :multiple="props.definition.type === 'multiselect'"
+    :multiple="isMultiple"
+    :placeholder="props.definition.placeholder"
+    :aria-label="props.definition.label"
+    :disabled="props.disabled"
+    :disable-animation="props.disableAnimation"
+    clearable
+    @update:model-value="emit('update', $event)"
+  />
+  <MAutocomplete
+    v-else-if="props.definition.type === 'select' || isMultiple"
+    :model-value="picked"
+    :options="entries"
+    :multiple="isMultiple"
     :placeholder="props.definition.placeholder"
     :aria-label="props.definition.label"
     :disabled="props.disabled"

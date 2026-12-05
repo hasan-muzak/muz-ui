@@ -115,6 +115,9 @@ export const invoiceFilters: FilterDefinition[] = [
     key: 'customer',
     label: 'Customer',
     type: 'select',
+    // A dropdown, though five would fit in sight.
+    control: 'select',
+    placeholder: 'Any customer',
     options: [
       'Acme',
       'Globex',

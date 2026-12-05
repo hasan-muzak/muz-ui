@@ -1166,6 +1166,7 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
   - Types are `select`, `multiselect`, `daterange`, `numberrange`, `boolean`, `text` and
     `custom` (the `#filter-<key>` slot, which also replaces any built-in control). Up to
     eight options are radios or checkboxes in sight; more are an `MAutocomplete` to search.
+    `control` (`list`, `select`, `search`) overrides it per filter.
     An option's `count` shows beside it and `0` cannot be chosen.
   - A filter is set when it is not empty and not at its `default`; Reset goes back to the
     default, so "Sort: Newest" never shows as a filter. The model holds only filters that
