@@ -266,6 +266,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'timelapse',
   },
   {
+    title: 'Timeline',
+    to: '/components/timeline',
+    description: 'What happened, in order.',
+    icon: 'timeline',
+  },
+  {
     title: 'Tooltip',
     to: '/components/tooltip',
     description: 'A few words on hover and keyboard focus.',

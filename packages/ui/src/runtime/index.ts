@@ -184,6 +184,9 @@ export { default as MTextarea } from './components/textarea/Textarea.vue'
 export type { TimeFieldProps, TimeRangeFieldProps } from './components/time-field/time-field'
 export { default as MTimeField } from './components/time-field/TimeField.vue'
 export { default as MTimeRangeField } from './components/time-field/TimeRangeField.vue'
+export type { TimelineAlign, TimelineDotVariant, TimelineItemData, TimelineItemProps, TimelineItemSlots, TimelineLine, TimelineLookProps, TimelineOrientation, TimelineProps, TimelineSide, TimelineSize, TimelineSlots, TimelineTimePlacement, TimelineVariant } from './components/timeline/timeline'
+export { default as MTimeline } from './components/timeline/Timeline.vue'
+export { default as MTimelineItem } from './components/timeline/TimelineItem.vue'
 export type {
   TooltipAlign,
   TooltipProps,

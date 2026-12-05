@@ -472,6 +472,16 @@ panels out between the steps, the other variants have them beside. `next` in the
 last step sends `finish`. When the button that was pressed disappears with its
 panel, focus goes to the new panel.
 
+**Timeline.** For what happened; what someone has to do is a stepper. `items` or
+`MTimelineItem`s, which know nothing of each other, so everything between two of them is CSS:
+
+- An event is a subgrid of its list. Circles and times share a column, however wide.
+- The line above a circle belongs to the event before. It takes its look from there
+  through a sibling selector (`data-mz-line`, `data-mz-dashed`).
+- Sides and ends are custom properties and not `group-*`, because an event can have a
+  timeline in it.
+- `alternate` becomes one side in a container narrower than 28rem.
+
 **Progress.** `MProgressBar` and `MProgressCircle` are two components, because a bar
 has a label and a buffer and a circle has a middle. They share `useProgress`. No
 `value` means nobody knows how long it takes. The bar moves by one transform, which
@@ -913,7 +923,7 @@ The CSS file is the same three imports as above.
 |---|---|---|
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
-| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload, Progress and Kbd (**done**), IconButton, FAB, Card | Next |
+| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload, Progress, Kbd and Timeline (**done**), IconButton, FAB, Card | Next |
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |

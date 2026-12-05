@@ -61,6 +61,8 @@ export const COMPONENTS = [
   'Textarea',
   'TimeField',
   'TimeRangeField',
+  'Timeline',
+  'TimelineItem',
   'Tooltip',
 ] as const
 

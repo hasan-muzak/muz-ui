@@ -42,6 +42,7 @@ import type { TagGroupProps, TagProps } from './components/tag/tag'
 import type { TextFieldProps } from './components/text-field/text-field'
 import type { TextareaProps } from './components/textarea/textarea'
 import type { TimeFieldProps, TimeRangeFieldProps } from './components/time-field/time-field'
+import type { TimelineItemProps, TimelineProps } from './components/timeline/timeline'
 import type { TooltipProps } from './components/tooltip/tooltip'
 
 /** The visual language. Each theme supplies tokens and one recipe per component. */
@@ -131,6 +132,8 @@ export interface ComponentDefaults {
   MTextarea?: Partial<TextareaProps>
   MTimeField?: Partial<TimeFieldProps>
   MTimeRangeField?: Partial<TimeRangeFieldProps>
+  MTimeline?: Partial<TimelineProps>
+  MTimelineItem?: Partial<TimelineItemProps>
   MTooltip?: Partial<TooltipProps>
 }
 
