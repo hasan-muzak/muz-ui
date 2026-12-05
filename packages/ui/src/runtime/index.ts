@@ -72,9 +72,13 @@ export { default as MCohortTable } from './components/cohort-table/CohortTable.v
 export { default as MCombobox } from './components/combobox/Combobox.vue'
 export type { CommandCenterProps, CommandCenterSlots, CommandFilters, CommandGroup, CommandItem, CommandSize, CommandValue } from './components/command-center/command-center'
 export { default as MCommandCenter } from './components/command-center/CommandCenter.vue'
+export type { CopyButtonProps, CopyButtonSlots } from './components/copy-button/copy-button'
+export { default as MCopyButton } from './components/copy-button/CopyButton.vue'
 export type { DateFieldProps, DateFieldSlots, DateFooter, DateInputProps, DateMessages, DateRangeFieldProps, DateTimeOptions, RangeInputProps } from './components/date-field/date-field'
 export { default as MDateField } from './components/date-field/DateField.vue'
 export { default as MDateRangeField } from './components/date-field/DateRangeField.vue'
+export type { DescriptionItem, DescriptionListOrientation, DescriptionListProps, DescriptionListSize, DescriptionListSlots } from './components/description-list/description-list'
+export { default as MDescriptionList } from './components/description-list/DescriptionList.vue'
 export type {
   DialogCloseEvent,
   DialogCloseReason,

@@ -214,6 +214,41 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 Parts for `ui`: `root`, `label`, `description`, `items`, `error`.
 
+### Copy button
+
+Copies a value, and says so.
+
+#### MCopyButton
+
+```ts
+import { MCopyButton } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/copy-button/CopyButton.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` (required) | `string \| number \| (() => string)` |  | What it copies, or a function that returns it when pressed. |
+| `label` | `string` | `'Copy'` | What pressing it does, for a screen reader and the tooltip, such as `Copy API key`. |
+| `copiedLabel` | `string` | `'Copied'` | Said and shown once it has copied. |
+| `duration` | `number` | `1500` | How long it shows that it copied, in milliseconds. |
+| `variant` | `'outlined' \| 'tonal' \| 'elevated' \| 'text' \| 'filled'` | `'text'` | Emphasis of the button. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'sm'` | `sm` 28px, `md` 32px, `lg` 40px tall. |
+| `tooltip` | `boolean` | `true` | A tooltip with `label`, while it is only an icon. |
+| `disabled` | `boolean` |  |  |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `CopyButtonSlots` |  | Extra classes per part. |
+
+| Slot | Description |
+|---|---|
+| `default` | A label beside the icon, which makes it a button with text. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `copy` | `[value: string]` |  |
+
+Parts for `ui`: `root`, `button`.
+
 ### Menu
 
 Actions and choices that open from a button or a right click.
@@ -2792,6 +2827,38 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `default` | Text. |
 
 Parts for `ui`: `root`, `dot`, `icon`, `label`.
+
+### Description list
+
+Labels and their values, on the page of one thing.
+
+#### MDescriptionList
+
+```ts
+import { MDescriptionList } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/description-list/DescriptionList.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `DescriptionItem[]` | `[]` |  |
+| `orientation` | `'vertical' \| 'horizontal'` | `'horizontal'` | `horizontal` puts the label beside its value, and below it when there is no room. |
+| `columns` | `1 \| 2 \| 3 \| 4` | `1` | Items side by side when there is room, one below the other when not. |
+| `labelWidth` | `string \| number` | `160` | Width of the labels beside their values: a number (`160` is `10rem`) or any CSS length. |
+| `divided` | `boolean` |  | A line between the items. |
+| `size` | `'sm' \| 'md'` | `'md'` | `sm` for a dense list, such as in a popover. |
+| `emptyText` | `string` | `'Not set'` | In place of an empty value. |
+| `copyLabel` | `string` | `'Copy'` | Name of a copy button, before the item's label. |
+| `loading` | `boolean` |  | The values are skeletons, the labels are there. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `DescriptionListSlots` |  | Extra classes per part. |
+
+| Slot | Description |
+|---|---|
+| `value` | Replaces every value that has no slot of its own. |
+
+Parts for `ui`: `root`, `list`, `item`, `label`, `value`, `text`, `empty`, `copy`.
 
 ### Code block
 

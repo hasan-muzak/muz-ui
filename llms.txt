@@ -13,6 +13,7 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 
 - [Button](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/button.vue): Buttons let people take an action or make a choice with one tap. `MButton`
 - [Chip](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/chip.vue): A small control for filters, suggestions and actions that belong to the content. `MChip`, `MChipGroup`
+- [Copy button](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/copy-button.vue): Copies a value, and says so. `MCopyButton`
 - [Menu](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/menu.vue): Actions and choices that open from a button or a right click. `MMenu`
 
 ## Forms
@@ -68,6 +69,7 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 
 - [Avatar](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/avatar.vue): Someone or something as a picture, their initials or an icon. `MAvatar`, `MAvatarGroup`
 - [Badge](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/badge.vue): A short label for a status, a count or something new. `MBadge`
+- [Description list](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/description-list.vue): Labels and their values, on the page of one thing. `MDescriptionList`
 - [Code block](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/code-block.vue): Syntax-highlighted code whose colours follow the theme and colour scheme. `MCodeBlock`
 - [Highlight](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/highlight.vue): Marks what someone searched for in a text. `MHighlight`
 - [Icon](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/icon.vue): Material Symbols as a variable font, with fill, weight and grade. `MIcon`

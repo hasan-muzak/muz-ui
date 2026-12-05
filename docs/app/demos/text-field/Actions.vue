@@ -1,17 +1,15 @@
 <script setup lang="ts">
-import { useClipboard } from '@vueuse/core'
 import { ref } from 'vue'
 
 const link = 'https://acme.dev/join/8f3k'
 const code = ref('')
-const { copy, copied } = useClipboard()
 </script>
 
 <template>
   <div class="grid w-full max-w-xs gap-4">
     <MTextField label="Invite link" readonly :model-value="link">
       <template #trailing>
-        <MButton :icon="copied ? 'check' : 'content_copy'" aria-label="Copy the link" @click="copy(link)" />
+        <MCopyButton :value="link" label="Copy the link" />
       </template>
     </MTextField>
     <MTextField v-model="code" label="Discount code">

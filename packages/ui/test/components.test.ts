@@ -416,8 +416,10 @@ describe('mCodeBlock', () => {
     expect(wrapper.text()).toContain('App.vue')
     expect(wrapper.find('pre').text()).toBe(code)
     expect(wrapper.find('button').attributes('aria-label')).toBe('Copy code')
-    expect(wrapper.find('button').classes()).toContain('absolute')
-    expect(wrapper.find('button').classes()).not.toContain('relative')
+    // The copy button's root sits in the corner: its own `relative` gives way.
+    const corner = wrapper.find('button').element.parentElement!.classList
+    expect(corner).toContain('absolute')
+    expect(corner).not.toContain('relative')
     expect(mount(MCodeBlock, {
       props: { code, copyable: false },
       ...withMuz(),

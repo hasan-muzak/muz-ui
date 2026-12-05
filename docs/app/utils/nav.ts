@@ -29,6 +29,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'filter_alt',
       },
       {
+        title: 'Copy button',
+        to: '/components/copy-button',
+        description: 'Copies a value, and says so.',
+        icon: 'content_copy',
+      },
+      {
         title: 'Menu',
         to: '/components/menu',
         description: 'Actions and choices from a button or a right click.',
@@ -297,6 +303,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         to: '/components/badge',
         description: 'A status, a count or something new.',
         icon: 'new_label',
+      },
+      {
+        title: 'Description list',
+        to: '/components/description-list',
+        description: 'Labels and their values, on the page of one thing.',
+        icon: 'list_alt',
       },
       {
         title: 'Code block',

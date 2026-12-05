@@ -19,7 +19,9 @@ import type { ClockProps } from './components/clock/clock'
 import type { CodeBlockProps } from './components/code-block/code-block'
 import type { CohortTableProps } from './components/cohort-table/cohort-table'
 import type { CommandCenterProps } from './components/command-center/command-center'
+import type { CopyButtonProps } from './components/copy-button/copy-button'
 import type { DateFieldProps, DateRangeFieldProps } from './components/date-field/date-field'
+import type { DescriptionListProps } from './components/description-list/description-list'
 import type { DialogProps } from './components/dialog/dialog'
 import type { DividerProps } from './components/divider/divider'
 import type { DrawerProps } from './components/drawer/drawer'
@@ -151,6 +153,8 @@ export interface ComponentDefaults {
   MSidebar?: Partial<SidebarProps>
   MNumberField?: Partial<NumberFieldProps>
   MOtpField?: Partial<OtpFieldProps>
+  MCopyButton?: Partial<CopyButtonProps>
+  MDescriptionList?: Partial<DescriptionListProps>
   MEmptyState?: Partial<EmptyStateProps>
   MPageHeader?: Partial<PageHeaderProps>
   MPagination?: Partial<PaginationProps>

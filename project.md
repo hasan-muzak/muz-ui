@@ -1136,7 +1136,20 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
   - The title is a paragraph, a heading only with `level`: inside a card it is not part of the
     page's outline.
   - `MTable` without rows and `MCommandCenter` without results (and while loading) show a
-    small one, so every empty place in the library looks the same.
+    small one, so every empty place in the library looks the same. A table's own takes
+    `emptyDescription` and an `empty-actions` slot.
+- `MDescriptionList` (**done**) is the labels and values on the page of one thing, a `dl` of
+  `items`. The label is beside its value and goes below it by flex-wrap once the value has
+  less than 10rem; `vertical` puts it above. `columns` (1–4) is a container query on the list's
+  own width, not a breakpoint of the screen, so a list in a narrow card stays one column.
+  `divided` gives every item a line below and cuts the last row's off with `overflow-clip`, so
+  it works in any number of columns. An empty value says `emptyText`; `copy` and `mono` are
+  per item, for IDs and keys; `loading` keeps the labels and shows skeletons for the values.
+- `MCopyButton` (**done**) is the one copy button: `MCodeBlock` and the field demos use it.
+  VueUse's `useClipboard` with `legacy`, so a page without HTTPS (an app on a local network)
+  copies too. The tooltip says `label`, and stays open with `copiedLabel` after a press,
+  which would otherwise close it; a separate `role="status"` says it to a screen reader,
+  because a changed name on a focused button is not read again.
 - Still to come: a side panel beside the content, and ready-made layouts for
   sign-in and settings, when a project needs them.
 
