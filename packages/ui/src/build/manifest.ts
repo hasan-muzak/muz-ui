@@ -20,6 +20,7 @@ export const COMPONENTS = [
   'Card',
   'CardGroup',
   'CardSection',
+  'ChartCard',
   'Checkbox',
   'CheckboxGroup',
   'Chip',

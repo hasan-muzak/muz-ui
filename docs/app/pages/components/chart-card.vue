@@ -1,0 +1,46 @@
+<script setup lang="ts">
+const data = Array.from({ length: 24 }, (_, hour) => ({
+  time: Date.UTC(2026, 11, 5, hour),
+  requests: Math.round(40 + 25 * Math.sin(hour / 3) + (hour * 7) % 9),
+  errors: Math.round(3 + 2 * Math.cos(hour / 2)),
+}))
+</script>
+
+<template>
+  <DocsPage
+    title="Chart card"
+    description="The large chart of a dashboard: a card with what it shows, the totals in its legend and room for what to group by."
+    component="MChartCard"
+  >
+    <DocsPlayground
+      component="MChartCard"
+      :initial="{ title: 'Requests over time', data, x: 'time', xType: 'time', series: [{ key: 'requests', name: 'Requests' }, { key: 'errors', name: 'Errors' }], class: 'w-[36rem] max-w-full' }"
+      :hide="['data', 'x', 'series', 'format', 'xFormat', 'references', 'active', 'hidden']"
+    />
+
+    <DocsDemo name="chart-card/Basic" />
+
+    <DocsSection title="A dashboard">
+      <p>
+        In an <code>MCardGroup</code> with <code>columns</code>, two beside each other from a wide screen on. <code>chart</code> is <code>line</code>, <code>area</code> or <code>bar</code>, and the props of that chart go through, such as <code>stacked</code>.
+      </p>
+      <DocsDemo name="chart-card/Dashboard" />
+    </DocsSection>
+
+    <DocsSection title="Totals">
+      <p>
+        The legend shows the <code>sum</code> of each series, also of only one. <code>summary</code> can be <code>average</code>, <code>min</code>, <code>max</code>, <code>last</code>, a function or <code>false</code>. It is written with <code>format</code>, as the axis is.
+      </p>
+      <DocsDemo name="chart-card/Summary" />
+    </DocsSection>
+
+    <DocsSection title="No data and loading">
+      <p>
+        While <code>loading</code>, a bar runs at the top and what is there stays. Without anything yet, the chart draws a made-up line. A legend without values has the names only.
+      </p>
+      <DocsDemo name="chart-card/States" />
+    </DocsSection>
+
+    <DocsApi component="MChartCard" />
+  </DocsPage>
+</template>

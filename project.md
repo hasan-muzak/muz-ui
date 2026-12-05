@@ -814,6 +814,15 @@ on the look (limits, dropping, pasting, sending, previews, the form) and is shar
   - `MHistogramControls` with `:for` puts the buttons in the header of a card. A card knows
     nothing about a histogram, and the other way round.
   - Time goes from left to right, also in a page that does not.
+- **`MChartCard`** (`components/chart-card/`) is the large chart of a dashboard: an `MCard`
+  with the title as a label, actions such as what to group by, and a line, area or bar chart.
+  - The legend is there also for one series, as it says the total: `summary` is `sum` by
+    default, or `average`, `min`, `max`, `last`, a function, `false`. Written with `format`,
+    as the axis. A series with its own `value` keeps it, and without values there is none.
+  - Its props are those of the charts, and it hands on only what the chosen one knows.
+  - Lines are `linear` here: a dashboard has many values that go up and down, and a curve
+    makes waves of them.
+  - The Normal theme draws the grid broken, as Cloudflare does.
 - **`MMetric`** (`components/metric/`) is an `MCard` made for one number: its title as a
   label, the value short (`1.01K`), the change from `previous` coloured by `better`, a
   limit with `max`, and a chart along the bottom from `trend`.
@@ -1009,7 +1018,7 @@ The CSS file is the same three imports as above.
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Empty state, sortable lists (VueUse `useSortable`) | |
-| **6. Charts and code** | Line, area, bar, donut and radar chart, histogram (done); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
+| **6. Charts and code** | Line, area, bar, donut and radar chart, histogram, metric, chart card (done); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |
 | **8. Hardening** | Automatic icon-name detection for subsetting, docs sidebar and search, visual regression tests, CI, first SaaS migration | |
 

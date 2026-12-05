@@ -33,6 +33,8 @@ export type { Breakpoint, CardGroupColumns, CardGroupProps, CardHeadingLevel, Ca
 export { default as MCard } from './components/card/Card.vue'
 export { default as MCardGroup } from './components/card/CardGroup.vue'
 export { default as MCardSection } from './components/card/CardSection.vue'
+export type { ChartCardChart, ChartCardProps, ChartCardSlots, ChartCardSummary } from './components/chart-card/chart-card'
+export { default as MChartCard } from './components/chart-card/ChartCard.vue'
 export { default as MAreaChart } from './components/chart/AreaChart.vue'
 export { default as MBarChart } from './components/chart/BarChart.vue'
 export type { AreaChartProps, BarChartProps, ChartColor, ChartCurve, ChartFormat, ChartReference, ChartRow, ChartSeries, ChartSlots, ChartTooltipItem, ChartTooltipScope, DonutChartProps, DonutChartSelection, DonutChartSlots, DonutChartTotal, LineChartProps, RadarChartProps, RadarChartSlots } from './components/chart/chart'

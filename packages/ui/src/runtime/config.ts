@@ -8,6 +8,7 @@ import type { BreadcrumbProps } from './components/breadcrumb/breadcrumb'
 import type { ButtonProps } from './components/button/button'
 import type { CalendarProps } from './components/calendar/calendar'
 import type { CardGroupProps, CardProps, CardSectionProps } from './components/card/card'
+import type { ChartCardProps } from './components/chart-card/chart-card'
 import type { AreaChartProps, BarChartProps, DonutChartProps, LineChartProps, RadarChartProps } from './components/chart/chart'
 import type { CheckboxGroupProps, CheckboxProps } from './components/checkbox/checkbox'
 import type { ChipGroupProps, ChipProps } from './components/chip/chip'
@@ -93,6 +94,7 @@ export interface ComponentDefaults {
   MCard?: Partial<CardProps>
   MCardGroup?: Partial<CardGroupProps>
   MCardSection?: Partial<CardSectionProps>
+  MChartCard?: Partial<ChartCardProps>
   MCheckbox?: Partial<CheckboxProps>
   MCheckboxGroup?: Partial<CheckboxGroupProps>
   MChip?: Partial<ChipProps>

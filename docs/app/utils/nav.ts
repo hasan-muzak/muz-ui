@@ -179,6 +179,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'bar_chart',
       },
       {
+        title: 'Chart card',
+        to: '/components/chart-card',
+        description: 'The large chart of a dashboard, on a card with its totals.',
+        icon: 'query_stats',
+      },
+      {
         title: 'Donut chart',
         to: '/components/donut-chart',
         description: 'Parts of a whole, and how large each is.',
