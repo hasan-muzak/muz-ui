@@ -17,6 +17,10 @@ export { default as MAccordion } from './components/accordion/Accordion.vue'
 export { default as MAccordionItem } from './components/accordion/AccordionItem.vue'
 export type { AlertLayout, AlertLive, AlertProps, AlertSize, AlertSlots, AlertVariant } from './components/alert/alert'
 export { default as MAlert } from './components/alert/Alert.vue'
+export type { AppBarProps, AppBarSlots } from './components/app-bar/app-bar'
+export { default as MAppBar } from './components/app-bar/AppBar.vue'
+export type { AppLayoutHeaderWidth, AppLayoutProps, AppLayoutSlots, AppLayoutVariant, LayoutBreakpoint } from './components/app-layout/app-layout'
+export { default as MAppLayout } from './components/app-layout/AppLayout.vue'
 export { default as MAutocomplete } from './components/autocomplete/Autocomplete.vue'
 export type { AvatarColor, AvatarContentProps, AvatarData, AvatarGroupProps, AvatarGroupSlots, AvatarLookProps, AvatarOverlap, AvatarProps, AvatarSize, AvatarSlots, AvatarVariant } from './components/avatar/avatar'
 export { default as MAvatar } from './components/avatar/Avatar.vue'
@@ -240,6 +244,7 @@ export type {
   IconStyle,
   MuzConfig,
   MuzContext,
+  MuzStorage,
   ResolvedScheme,
   RippleMode,
   SchemePreference,
@@ -248,7 +253,7 @@ export type {
   TokenOverrides,
 } from './config'
 
-export { createMuz } from './plugin'
+export { createMuz, localStorageAdapter } from './plugin'
 export type { Muz, MuzPluginOptions } from './plugin'
 export { cohortHeat, cohortMeans, cohortShown } from './utils/cohort'
 export { addToDate, endOfDate, formatDate, formatDateRange, formatTime, startOfDate, todayDate } from './utils/date'

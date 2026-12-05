@@ -1,11 +1,11 @@
 import type { App, ComputedRef, EffectScope, Reactive, Ref } from 'vue'
 import type { SnackbarQueue } from './components/snackbar/queue'
-import type { ColorSchemeController, IconConfig, MuzConfig, MuzContext, ResolvedScheme, SchemePreference } from './config'
+import type { ColorSchemeController, IconConfig, MuzConfig, MuzContext, MuzStorage, ResolvedScheme, SchemePreference } from './config'
 import type { CssVars } from './utils/tokens'
 import { useColorMode } from '@vueuse/core'
 import { computed, effectScope, reactive, ref, watchEffect } from 'vue'
 import { createSnackbarQueue } from './components/snackbar/queue'
-import { DEFAULT_ICONS, DEFAULT_RIPPLE, DEFAULT_STORAGE_KEY, MUZ_CONFIG, MUZ_CONTEXT, MUZ_SCHEME, MUZ_SNACKBARS } from './config'
+import { DEFAULT_ICONS, DEFAULT_RIPPLE, DEFAULT_STORAGE_KEY, MUZ_CONFIG, MUZ_CONTEXT, MUZ_SCHEME, MUZ_SNACKBARS, MUZ_STORAGE } from './config'
 import { iconVars, tokensToVars } from './utils/tokens'
 
 export interface MuzPluginOptions extends MuzConfig {
@@ -16,6 +16,34 @@ export interface MuzPluginOptions extends MuzConfig {
    * @default true
    */
   syncRoot?: boolean
+  /**
+   * Where a visitor's choices are kept, such as a folded sidebar. `localStorage` by default;
+   * the Nuxt module uses cookies, so the server renders them. Server rendering without Nuxt
+   * needs cookies too, or the first render differs.
+   */
+  storage?: MuzStorage
+}
+
+/** `localStorage`, and nothing where there is none, such as on a server or in a private window that refuses it. */
+export function localStorageAdapter(): MuzStorage {
+  return {
+    get: (key) => {
+      try {
+        return globalThis.localStorage?.getItem(key) ?? undefined
+      }
+      catch {
+        return undefined
+      }
+    },
+    set: (key, value) => {
+      try {
+        value === undefined
+          ? globalThis.localStorage?.removeItem(key)
+          : globalThis.localStorage?.setItem(key, value)
+      }
+      catch {}
+    },
+  }
 }
 
 export interface RootAttrs {
@@ -37,6 +65,7 @@ export interface Muz {
   rootAttrs: ComputedRef<RootAttrs>
   /** Custom properties the document root must carry. */
   rootVars: ComputedRef<CssVars>
+  storage: MuzStorage
   /** Stops watchers. Only needed when creating instances outside an app. */
   dispose: () => void
 }
@@ -83,7 +112,7 @@ function createColorScheme(config: Reactive<MuzConfig>, settled: Ref<boolean>): 
  *   app.use(createMuz({ theme: 'material', shape: 'rounded' }))
  */
 export function createMuz(options: MuzPluginOptions = {}): Muz {
-  const { syncRoot = true, ...initial } = options
+  const { syncRoot = true, storage = localStorageAdapter(), ...initial } = options
   // Detached: lives as long as the app, and is never shared between SSR requests.
   const scope: EffectScope = effectScope(true)
 
@@ -148,12 +177,14 @@ export function createMuz(options: MuzPluginOptions = {}): Muz {
       snackbar,
       rootAttrs,
       rootVars,
+      storage,
       dispose: () => scope.stop(),
       install(app: App) {
         app.provide(MUZ_CONFIG, config)
         app.provide(MUZ_CONTEXT, context)
         app.provide(MUZ_SCHEME, scheme)
         app.provide(MUZ_SNACKBARS, snackbar)
+        app.provide(MUZ_STORAGE, storage)
 
         if (typeof document === 'undefined')
           return

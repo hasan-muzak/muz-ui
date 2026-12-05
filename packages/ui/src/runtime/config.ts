@@ -2,6 +2,8 @@ import type { ComputedRef, InjectionKey, Ref } from 'vue'
 import type { ColorTokenName } from './color/roles'
 import type { AccordionItemProps, AccordionProps } from './components/accordion/accordion'
 import type { AlertProps } from './components/alert/alert'
+import type { AppBarProps } from './components/app-bar/app-bar'
+import type { AppLayoutProps } from './components/app-layout/app-layout'
 import type { AvatarGroupProps, AvatarProps } from './components/avatar/avatar'
 import type { BadgeProps } from './components/badge/badge'
 import type { BarListProps } from './components/bar-list/bar-list'
@@ -92,6 +94,8 @@ export interface ComponentDefaults {
   MAccordion?: Partial<AccordionProps>
   MAccordionItem?: Partial<AccordionItemProps>
   MAlert?: Partial<AlertProps>
+  MAppBar?: Partial<AppBarProps>
+  MAppLayout?: Partial<AppLayoutProps>
   MAvatar?: Partial<AvatarProps>
   MAvatarGroup?: Partial<AvatarGroupProps>
   MBadge?: Partial<BadgeProps>
@@ -270,7 +274,19 @@ export interface ColorSchemeController {
   toggle: () => void
 }
 
+/**
+ * Where a visitor's small choices are kept between visits, such as a folded sidebar. The only
+ * place the library reads storage. Cookies in Nuxt, so the server renders what was chosen;
+ * `localStorage` elsewhere, where the first render is in the browser.
+ */
+export interface MuzStorage {
+  get: (key: string) => string | undefined
+  /** `undefined` forgets it. */
+  set: (key: string, value: string | undefined) => void
+}
+
 export const MUZ_CONTEXT: InjectionKey<MuzContext> = Symbol('muz.context')
+export const MUZ_STORAGE: InjectionKey<MuzStorage> = Symbol('muz.storage')
 export const MUZ_SCHEME: InjectionKey<ColorSchemeController> = Symbol('muz.scheme')
 export const MUZ_SNACKBARS: InjectionKey<SnackbarQueue> = Symbol('muz.snackbars')
 export const MUZ_CONFIG: InjectionKey<MuzConfig> = Symbol('muz.config')

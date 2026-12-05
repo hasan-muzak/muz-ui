@@ -1,5 +1,5 @@
 import type { Component } from 'vue'
-import { MAccordion, MAccordionItem, MAlert, MAreaChart, MAutocomplete, MAvatar, MAvatarGroup, MBadge, MBarChart, MBarList, MBreadcrumb, MButton, MCalendar, MCard, MCardGroup, MCardSection, MChartCard, MCheckbox, MCheckboxGroup, MChip, MChipGroup, MClock, MCohortTable, MCombobox, MCommandCenter, MDateField, MDateRangeField, MDialog, MDivider, MDonutChart, MDrawer, MFileField, MFileIcon, MFileUpload, MHeatmapChart, MHighlight, MHistogram, MHistogramControls, MIcon, MKbd, MLineChart, MList, MListGroup, MListItem, MMenu, MMetric, MNavigationRail, MNotifications, MNumberField, MOtpField, MPagination, MPopover, MProgressBar, MProgressCircle, MProvider, MRadarChart, MRadio, MRadioGroup, MRipple, MSelect, MSidebar, MSkeleton, MSlider, MSnackbar, MSnackbarHost, MStepper, MSwitch, MTab, MTable, MTabPanel, MTabs, MTag, MTagGroup, MTextarea, MTextField, MTimeField, MTimeline, MTimelineItem, MTimeRangeField, MTooltip } from '@muz/ui'
+import { MAccordion, MAccordionItem, MAlert, MAppBar, MAppLayout, MAreaChart, MAutocomplete, MAvatar, MAvatarGroup, MBadge, MBarChart, MBarList, MBreadcrumb, MButton, MCalendar, MCard, MCardGroup, MCardSection, MChartCard, MCheckbox, MCheckboxGroup, MChip, MChipGroup, MClock, MCohortTable, MCombobox, MCommandCenter, MDateField, MDateRangeField, MDialog, MDivider, MDonutChart, MDrawer, MFileField, MFileIcon, MFileUpload, MHeatmapChart, MHighlight, MHistogram, MHistogramControls, MIcon, MKbd, MLineChart, MList, MListGroup, MListItem, MMenu, MMetric, MNavigationRail, MNotifications, MNumberField, MOtpField, MPagination, MPopover, MProgressBar, MProgressCircle, MProvider, MRadarChart, MRadio, MRadioGroup, MRipple, MSelect, MSidebar, MSkeleton, MSlider, MSnackbar, MSnackbarHost, MStepper, MSwitch, MTab, MTable, MTabPanel, MTabs, MTag, MTagGroup, MTextarea, MTextField, MTimeField, MTimeline, MTimelineItem, MTimeRangeField, MTooltip } from '@muz/ui'
 import { MCodeBlock } from '@muz/ui/code'
 
 /** Every library component by tag name: what edited demos and the playground can render. */
@@ -7,6 +7,8 @@ export const library: Record<string, Component> = {
   MAccordion,
   MAccordionItem,
   MAlert,
+  MAppBar,
+  MAppLayout,
   MAreaChart,
   MAutocomplete,
   MAvatar,

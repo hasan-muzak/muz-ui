@@ -166,6 +166,9 @@
   --color-chart-8: var(--mz-chart-8);
   /* What covers the page behind a dialog: `bg-overlay backdrop-blur-overlay`. */
   --color-overlay: var(--mz-overlay);
+  /* An app of panes: the window behind them, and a pane, raised from it in both schemes. */
+  --color-app: var(--mz-app);
+  --color-pane: var(--mz-pane);
   --blur-overlay: var(--mz-overlay-blur);
 
   /*
@@ -275,6 +278,14 @@
     /* Fades the page towards its own background: white in light, black in dark. */
     --mz-overlay: light-dark(rgb(255 255 255 / 0.7), rgb(0 0 0 / 0.7));
     --mz-overlay-blur: 8px;
+
+    /*
+     * Material puts panes on a window of their own colour. No pair of surface roles stays
+     * in the same order in both schemes, so these choose per scheme: white on a tinted
+     * window in light, a step lighter than the window in dark.
+     */
+    --mz-app: light-dark(var(--mz-color-surface-container), var(--mz-color-surface-container-lowest));
+    --mz-pane: light-dark(var(--mz-color-surface-container-lowest), var(--mz-color-surface-container-low));
 
     /* Multiplies every library duration. 0 turns animation off, 2 is half speed. */
     --mz-motion-scale: 1;

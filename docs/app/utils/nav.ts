@@ -239,6 +239,18 @@ export const PAGE_GROUPS: NavGroup[] = [
     icon: 'dashboard',
     pages: [
       {
+        title: 'App layout',
+        to: '/components/app-layout',
+        description: 'The frame of an app: navigation, a header, the content and a footer, with a drawer on a narrow screen.',
+        icon: 'dashboard',
+      },
+      {
+        title: 'App bar',
+        to: '/components/app-bar',
+        description: 'The bar at the top of a page: a button for the navigation, the title and actions.',
+        icon: 'top_panel_open',
+      },
+      {
         title: 'Accordion',
         to: '/components/accordion',
         description: 'Sections that open and close under their headings.',

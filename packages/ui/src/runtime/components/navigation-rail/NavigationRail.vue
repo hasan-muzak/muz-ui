@@ -3,13 +3,14 @@ import type { FunctionalComponent, VNode } from 'vue'
 import type { ListValue } from '../list/list'
 import type { NavigationRailItem, NavigationRailProps } from './navigation-rail'
 import { createReusableTemplate } from '@vueuse/core'
-import { computed, h, resolveDynamicComponent } from 'vue'
+import { computed, h, inject, resolveDynamicComponent, watch } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import Account from '../../internal/Account.vue'
 import { toLength } from '../../utils/length'
 import { TONE_CLASS } from '../../utils/tone'
+import { APP_LAYOUT } from '../app-layout/context'
 import MBadge from '../badge/Badge.vue'
 import MIcon from '../icon/Icon.vue'
 import MMenu from '../menu/Menu.vue'
@@ -96,13 +97,21 @@ function attrsOf(item: NavigationRailItem): Record<string, unknown> {
       : {}),
   }
 }
+/** In a layout's drawer a choice closes the drawer. A sidebar's sections only show their rows. */
+const layout = inject(APP_LAYOUT, null)
+function closeDrawer(): void {
+  if (layout?.inDrawer)
+    layout.drawer.value = false
+}
 function choose(item: NavigationRailItem): void {
   if (item.disabled || item.items?.length)
     return
   if (item.value !== undefined)
     model.value = item.value
   emit('select', item)
+  closeDrawer()
 }
+watch(selected, closeDrawer)
 function badgeLabel(badge: NavigationRailItem['badge']): string | undefined {
   return typeof badge === 'boolean'
     ? undefined

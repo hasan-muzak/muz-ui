@@ -8,6 +8,8 @@ export const COMPONENTS = [
   'Accordion',
   'AccordionItem',
   'Alert',
+  'AppBar',
+  'AppLayout',
   'AreaChart',
   'Autocomplete',
   'Avatar',

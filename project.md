@@ -654,7 +654,8 @@ whole navigation, ready to use, made of it, `MList`, `MTabs` and `MMenu`.
   is who is signed in below everything: an avatar that opens a menu headed by the name and
   the email (`internal/Account.vue`). Without a rail it is a row at the bottom of the sidebar,
   and its avatar when folded. The `footer` slots stay for anything else.
-- Not yet: kept between visits, and a modal drawer on phones. Both belong to the layouts.
+- In an `MAppLayout` it folds with the layout, which keeps that between visits; in the layout's
+  drawer it never folds and a row closes the drawer (5.12).
 
 **Snackbars.** `useSnackbar()` gives the app's queue, `<MSnackbarHost />` in the
 root component shows it, and `MSnackbar` is the bar alone.
@@ -1002,20 +1003,46 @@ on the look (limits, dropping, pasting, sending, previews, the form) and is shar
 
 ### 5.12 Layout system (Phase 4)
 
-Two levels:
+Every project has a layout of its own (a Cloudflare-like dashboard in one, panes in another),
+so the library gives the frame they share and lets the parts be ours: `MAppLayout` (**done**)
+places a navigation, a header, the content and a footer; `MAppBar` (**done**) is the header;
+the navigation is an `MSidebar` or an `MNavigationRail`.
 
-- **Primitives**: `MApp` (root), `MAppBar`, `MNavigationDrawer`,
-  `MNavigationRail` (**done**), `MSidebar` (**done**, the drawer with sections), `MMain`, `MPage`, `MPageHeader`, `MContainer`.
-  CSS grid with named areas; dimensions are tokens
-  (`--mz-layout-drawer-width` …).
-- **Ready-made layouts** composed from them: `MDashboardLayout` (drawer + top
-  bar + content), `MAuthLayout` (centred or split), `MSettingsLayout` (section
-  nav + content), `MDocsLayout`. Additional layouts supplied later slot in here.
-
-Responsive behaviour uses VueUse `useBreakpoints` and container queries. The
-drawer's collapsed state must survive a server render without a flash, so it is
-stored in a cookie in Nuxt and in `localStorage` in SPAs, behind one small
-storage adapter.
+- **The layout owns the lines between its parts.** `bordered` (the default) is one surface with
+  lines, `inset` Material's panes, `plain` neither. A sidebar in it is `plain`, so nothing is
+  drawn twice. `headerWidth`: `content` above the content only, `full` above the navigation
+  too.
+- **Two roles for panes**, `bg-app` and `bg-pane` (`--mz-app`, `--mz-pane`). No pair of the
+  surface roles keeps its order in both schemes (`surface-container` is darker than
+  `surface` in light and lighter in dark), so the pane would sink in dark. They are
+  `light-dark()` of two roles each: a container window with the lowest pane in light, the
+  lowest window with a low pane in dark.
+- **Container queries, not media queries.** The root is `@container/app` and `breakpoint`
+  (`md` 768, `lg` 1024, `xl` 1280; `utils/layout.ts`) is its width, so a layout in a box
+  behaves as on a screen that wide, the server renders the right thing and nothing measures.
+  The one script that measures is a resize observer that closes the drawer when the layout
+  grows past the breakpoint.
+- **Under the breakpoint** the navigation is Material's modal navigation drawer
+  (`internal/LayoutDrawer.vue`, an `MDrawer` on the start side), opened by the menu button
+  that `MAppBar` has inside a layout with a navigation. The navigation slot is rendered again
+  in it, with a context (`APP_LAYOUT`, `inDrawer`) that tells a sidebar not to fold and a
+  sidebar or rail to close the drawer on a choice. A sidebar gives its own rail `null`, as
+  its sections only show rows. Without a `header` slot the layout has a bar with `title` on a
+  narrow layout only.
+- With `headerWidth="full"` the bar's menu button folds the navigation on a wide layout, as in
+  a mail app, and the sidebar drops its own button. Which of the two it does is read from
+  whether the navigation is shown, at the click, as CSS decides that.
+- **Kept between visits** with `persist` (`true` or a name, for more than one layout): the
+  folded state goes through `MuzStorage` (`get`/`set` of strings), given to `createMuz` as
+  `storage` and provided as `MUZ_STORAGE`. Vite uses `localStorageAdapter()`; Nuxt a cookie
+  (`utils/cookie.ts`, a year, `SameSite=Lax`) read from the request, so the server renders it
+  folded and the first render matches. Nuxt's `useCookie` was tried and dropped: inside the
+  plugin it did not see the request's cookies. Names are `<name>-collapsed`, as a colon is
+  not allowed in a cookie's name. Read once in setup; `v-model:collapsed` works with or
+  without it.
+- A link to the content is the first thing a keyboard reaches; the content is `main`.
+- Still to come: `MPageHeader`, a side panel beside the content, and ready-made layouts for
+  sign-in and settings, when a project needs them.
 
 ### 5.13 Rules for SSR and SPA
 
@@ -1172,7 +1199,7 @@ The CSS file is the same three imports as above.
 | **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload, Progress, Kbd, Timeline and Card (**done**), IconButton, FAB | Next |
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command center (**done**) | |
-| **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), layout primitives and ready-made layouts (5.12) | |
+| **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header and ready-made layouts (5.12) | |
 | **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state, sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |

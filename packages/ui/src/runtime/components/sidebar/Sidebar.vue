@@ -2,13 +2,14 @@
 import type { ListEntry, ListValue } from '../list/list'
 import type { NavigationRailItem } from '../navigation-rail/navigation-rail'
 import type { SidebarProps, SidebarSection } from './sidebar'
-import { computed, watch } from 'vue'
+import { computed, inject, provide, watch } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useMuzContext } from '../../composables/useMuz'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import Account from '../../internal/Account.vue'
 import { toLength } from '../../utils/length'
+import { APP_LAYOUT } from '../app-layout/context'
 import MButton from '../button/Button.vue'
 import MList from '../list/List.vue'
 import MNavigationRail from '../navigation-rail/NavigationRail.vue'
@@ -40,8 +41,8 @@ defineSlots<{
 const model = defineModel<ListValue>()
 /** Value of the section that is shown: its `value`, or its label. The one with the selected row, or the first, when not set. */
 const section = defineModel<ListValue>('section')
-/** Folded to its icons. Works without `v-model` too. */
-const collapsed = defineModel<boolean>('collapsed', { default: false })
+/** Folded to its icons. Works without `v-model` too; in an `MAppLayout` it is the layout's, kept with `persist`. */
+const collapsedModel = defineModel<boolean | undefined>('collapsed', { default: undefined })
 
 const props = useDefaults(_props, 'MSidebar')
 const { theme } = useMuzContext()
@@ -49,8 +50,31 @@ const { animationDisabled, motionAttr } = useMotionSetting(props)
 const recipe = useThemeRecipe({ material: sidebarMaterial, normal: sidebarNormal })
 const part = (name: keyof NonNullable<SidebarProps['ui']>) => props.ui?.[name]
 
+// ── Folding ──────────────────────────────────────────────────────────────────────────────
+
+const layout = inject(APP_LAYOUT, null)
+/** In a layout's drawer it is never folded, and a row closes the drawer. */
+const inDrawer = !!layout?.inDrawer
+const collapsed = computed({
+  get: () => collapsedModel.value ?? layout?.collapsed.value ?? false,
+  set: (value) => {
+    collapsedModel.value = value
+    if (layout && !inDrawer)
+      layout.collapsed.value = value
+  },
+})
+// In a layout whose header is across, its menu button folds it.
+const canFold = computed(() => props.collapsible && !inDrawer)
+const hasToggle = computed(() => canFold.value && !layout?.barToggles.value)
+function onSelect(): void {
+  if (inDrawer)
+    layout!.drawer.value = false
+}
+// Its rail chooses sections, which only show their rows.
+provide(APP_LAYOUT, null)
+
 const hasSections = computed(() => !!props.sections?.length)
-const isFolded = computed(() => props.collapsible && collapsed.value)
+const isFolded = computed(() => canFold.value && collapsed.value)
 const ui = computed(() => recipe.value({
   variant: props.variant,
   collapsed: isFolded.value,
@@ -141,9 +165,9 @@ function toggle() {
       :class="ui.rail({ class: part('rail') })"
       @update:model-value="section = $event"
     >
-      <template v-if="props.collapsible || $slots.railHeader" #header>
+      <template v-if="hasToggle || $slots.railHeader" #header>
         <MButton
-          v-if="props.collapsible"
+          v-if="hasToggle"
           variant="text"
           :icon="toggleIcon"
           :aria-label="toggleLabel"
@@ -163,12 +187,12 @@ function toggle() {
       :style="{ width: panelWidth }"
       :inert="hasSections && isFolded"
     >
-      <div v-if="$slots.header || (props.collapsible && !hasSections)" :class="ui.header({ class: part('header') })">
+      <div v-if="$slots.header || (hasToggle && !hasSections)" :class="ui.header({ class: part('header') })">
         <div v-if="$slots.header" class="flex min-w-0 grow items-center">
           <slot name="header" :collapsed="isFolded" />
         </div>
         <MButton
-          v-if="props.collapsible && !hasSections"
+          v-if="hasToggle && !hasSections"
           variant="text"
           :icon="toggleIcon"
           :aria-label="toggleLabel"
@@ -193,6 +217,7 @@ function toggle() {
           :disable-animation="animationDisabled"
           :class="ui.list({ class: part('list') })"
           :style="{ '--mz-sidebar-font': toLength(props.fontSize), '--mz-sidebar-icon': toLength(props.iconSize) }"
+          @select="onSelect"
         />
       </div>
 
