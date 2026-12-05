@@ -95,6 +95,8 @@ export type {
   DrawerSlots,
 } from './components/drawer/drawer'
 export { default as MDrawer } from './components/drawer/Drawer.vue'
+export type { EmptyStateOrbitItem, EmptyStateProps, EmptyStateScene, EmptyStateSize, EmptyStateSlots, EmptyStateVariant } from './components/empty-state/empty-state'
+export { default as MEmptyState } from './components/empty-state/EmptyState.vue'
 export type { FieldLabelPlacement, FieldProps, FieldSize, FieldSlots, FieldVariant, TextProps } from './components/field/field'
 export type { FileFieldProps, FileFieldSlots } from './components/file-field/file-field'
 export { default as MFileField } from './components/file-field/FileField.vue'

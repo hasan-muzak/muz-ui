@@ -1116,6 +1116,27 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
   there is no room: flex-wrap with a basis for the text, no container query. The back button
   and the actions reach above and below by the difference to the title's line, so they stand
   on it.
+- `MEmptyState` (**done**) is what a place shows while there is nothing in it: a picture, a
+  title, a description, actions, and a footer slot. Decisions:
+  - **The picture is drawn from the theme's own parts, not from image files.** Rings that fade
+    out, small boxes around them (`orbit`: icon names, or people as avatars) and a scene in the
+    middle (`icon`, `list`, `chart`, or `none`). Illustration sets (unDraw, Storyset and the
+    like) were weighed and left out: each has its own style and palette, does not follow the
+    theme, the dark scheme or the corners, and their licences do not all allow shipping them
+    inside a library. An app that has its own illustrations puts them in the `illustration`
+    slot (the whole picture) or the `scene` slot (the middle, rings stay); drawn in
+    `currentColor` and the token colours they follow the scheme.
+  - Every length of the picture is a number of `--mz-empty-u`, which the size sets (`sm` 0.75,
+    `md` 1, `lg` 1.25 of 1px in rem). Where the boxes of `orbit` are is a fixed list in the
+    component, nearest and largest first, with a wider list for the wide scenes. Fixed places
+    look composed; a random or computed layout did not.
+  - `loading` sends waves out from the middle (an infinite animation, left out without
+    animations and with reduced motion) and sets `aria-busy`. The boxes come in one after the
+    other, scaled by the motion setting.
+  - The title is a paragraph, a heading only with `level`: inside a card it is not part of the
+    page's outline.
+  - `MTable` without rows and `MCommandCenter` without results (and while loading) show a
+    small one, so every empty place in the library looks the same.
 - Still to come: a side panel beside the content, and ready-made layouts for
   sign-in and settings, when a project needs them.
 
@@ -1283,7 +1304,7 @@ The CSS file is the same three imports as above.
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle (**done**) | **Done** |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command center (**done**) | |
 | **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header (**done**), ready-made layouts (5.12) | |
-| **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state, sortable lists (VueUse `useSortable`) | |
+| **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state (**done**), sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |
 | **8. Hardening** | Automatic icon-name detection for subsetting, docs sidebar and search, visual regression tests, CI, first SaaS migration | |

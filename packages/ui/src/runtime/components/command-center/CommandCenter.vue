@@ -16,6 +16,7 @@ import MBadge from '../badge/Badge.vue'
 import MButton from '../button/Button.vue'
 import MChipGroup from '../chip/ChipGroup.vue'
 import MDialog from '../dialog/Dialog.vue'
+import MEmptyState from '../empty-state/EmptyState.vue'
 import MHighlight from '../highlight/Highlight.vue'
 import MIcon from '../icon/Icon.vue'
 import MKbd from '../kbd/Kbd.vue'
@@ -508,14 +509,18 @@ const [DefineLeading, Leading] = createReusableTemplate<{ item: CommandItem }>()
 
           <!-- Still looking, it holds the place of the results, so nothing jumps and nothing says there are none. -->
           <div v-if="!entries.length && props.loading" role="status" :class="ui.empty({ class: part('empty') })">
-            <MIcon name="manage_search" :class="ui.emptyIcon()" />
-            <span :class="ui.emptyTitle()">{{ props.loadingLabel }}</span>
+            <MEmptyState size="sm" icon="manage_search" :title="props.loadingLabel" loading :disable-animation="animationDisabled" class="p-0" />
           </div>
           <div v-else-if="!entries.length" role="status" :class="ui.empty({ class: part('empty') })">
             <slot name="empty" :search="search">
-              <MIcon name="search_off" :class="ui.emptyIcon()" />
-              <span :class="ui.emptyTitle()">{{ props.emptyText }}</span>
-              <span v-if="typed" :class="ui.emptyDescription()">{{ props.emptyDescription }}</span>
+              <MEmptyState
+                size="sm"
+                icon="search_off"
+                :title="props.emptyText"
+                :description="typed ? props.emptyDescription : undefined"
+                :disable-animation="animationDisabled"
+                class="p-0"
+              />
             </slot>
           </div>
         </div>

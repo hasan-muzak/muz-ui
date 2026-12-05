@@ -61,7 +61,7 @@ export const tableNormal = tv({
     cardLabel: 'hidden text-start text-on-surface-variant stacked:block',
     control: 'w-0 px-0 text-center stacked:row-start-1 stacked:block stacked:w-auto! stacked:px-0 stacked:pt-0',
     expanded: 'border-b border-outline-variant bg-(--mz-table-bg) p-0 not-data-open:border-b-0 stacked:block stacked:border-0 stacked:bg-transparent',
-    empty: 'border-b-0 bg-(--mz-table-bg) px-(--mz-table-inset) py-10 text-center text-on-surface-variant stacked:block',
+    empty: 'border-b-0 bg-(--mz-table-bg) px-(--mz-table-inset) py-6 text-center text-on-surface-variant stacked:block',
     skeleton: '',
     progress: 'absolute inset-x-0 z-3 -translate-y-1/2',
     footer: 'flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 border-t border-outline-variant px-(--mz-table-inset) text-on-surface-variant',

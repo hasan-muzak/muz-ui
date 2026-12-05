@@ -57,6 +57,8 @@ export const twMergeConfig = {
         'progress-short',
         'skeleton-pulse',
         'skeleton-wave',
+        'empty-pop',
+        'empty-wave',
       ],
       shadow: [
         'elevation-1',

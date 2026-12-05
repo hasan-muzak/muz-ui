@@ -80,6 +80,7 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 ## Feedback
 
 - [Alert](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/alert.vue): Tells people about a status, a problem or a result, in the place it concerns. `MAlert`
+- [Empty state](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/empty-state.vue): What a place shows while there is nothing in it: why, and what to do about it. `MEmptyState`
 - [Notifications](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/notifications.vue): What happened while you were away: a bell with a count, a list, and one opened with a way back. `MNotifications`
 - [Progress bar](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/progress-bar.vue): How far something is, as a line. `MProgressBar`
 - [Progress circle](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/progress-circle.vue): How far something is, as a circle. `MProgressCircle`

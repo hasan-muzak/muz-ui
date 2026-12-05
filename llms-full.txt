@@ -3065,7 +3065,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Space in the rows, and their text. |
 | `striped` | `boolean` |  | Every other row has a tint. |
 | `loading` | `boolean` |  | New rows are on their way. A bar shows it, and without rows the cells are skeletons. |
-| `emptyText` | `string` | `'No data'` | In the table when there are no rows. |
+| `emptyText` | `string` | `'No data'` | Title of the empty state in the table when there are no rows. The `empty` slot replaces it all. |
 | `selectLabel` | `string` | `'Select row'` | Name of the checkbox of a row. |
 | `selectAllLabel` | `string` | `'Select all'` | Name of the checkbox of all rows. |
 | `expandLabel` | `string` | `'Expand row'` | Name of the button that expands a row. |
@@ -3079,7 +3079,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | Slot | Description |
 |---|---|
 | `expanded` | Below a row that is expanded. A button to expand is in each row once this is given. |
-| `empty` | Replaces `emptyText`. |
+| `empty` | Replaces the empty state, such as with an `MEmptyState` of your own. |
 | `footer` | At the start of the footer, such as what to do with the selected rows. |
 
 | Event | Payload | Description |
@@ -3307,6 +3307,44 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `closed` | `[]` |  |
 
 Parts for `ui`: `root`, `inner`, `icon`, `body`, `content`, `title`, `description`, `actions`, `close`.
+
+### Empty state
+
+What a place shows while there is nothing in it: why, and what to do about it.
+
+#### MEmptyState
+
+```ts
+import { MEmptyState } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/empty-state/EmptyState.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `title` | `string` |  | What is not there, or what is going on: "No invoices yet", "No files found". |
+| `description` | `string` |  | Why, and what can be done about it. One or two lines. |
+| `icon` | `string` | `'inbox'` | Material Symbols icon in the middle of the picture, and in the row that stands out in `list`. |
+| `scene` | `'none' \| 'icon' \| 'chart' \| 'list'` | `'icon'` | The middle of the picture: `icon` a box with `icon`, `list` rows of which one stands out, `chart` the bars of a chart. `none` leaves the picture out, with the rings and `orbit`. |
+| `orbit` | `EmptyStateOrbitItem[]` |  | Small boxes around the middle, nearest first: names of icons, such as the kinds of a file, or people as `{ name, src }`. Up to eight; those further out are smaller and fainter. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'neutral'` | Accent family of what stands out in the scene. `neutral` keeps it in the text's colour. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | `sm` for inside a card or a table, `md` for a section, `lg` for a whole page. |
+| `variant` | `'outlined' \| 'plain' \| 'dashed'` | `'plain'` | `outlined` and `dashed` draw a box around it. `dashed` says something can be put there. |
+| `loading` | `boolean` |  | Still working on it, such as while syncing: waves go out from the middle. |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` |  | Makes the title a heading of this level. A paragraph when not set. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `EmptyStateSlots` |  | Extra classes per part. |
+
+| Slot | Description |
+|---|---|
+| `illustration` | Replaces the whole picture, such as with an illustration of your own. |
+| `scene` | Replaces the middle of the picture. The rings and `orbit` stay around it. |
+| `title` | Replaces the text of the title. |
+| `description` | Replaces the description. |
+| `actions` | Buttons below the text: what can be done about it. |
+| `default` | Below the actions, such as a link to the docs. |
+
+Parts for `ui`: `root`, `art`, `rings`, `ring`, `wave`, `satellite`, `mark`, `scene`, `tile`, `row`, `bar`, `text`, `title`, `description`, `actions`, `footer`.
 
 ### Notifications
 

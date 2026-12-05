@@ -359,6 +359,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'error',
       },
       {
+        title: 'Empty state',
+        to: '/components/empty-state',
+        description: 'What a place shows while there is nothing in it, and what to do about it.',
+        icon: 'inbox',
+      },
+      {
         title: 'Notifications',
         to: '/components/notifications',
         description: 'What happened while you were away: a bell with a count, a list, and one opened with a way back.',

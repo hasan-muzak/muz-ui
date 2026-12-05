@@ -154,7 +154,7 @@ export interface TableProps<T extends TableRow = TableRow> {
   striped?: boolean
   /** New rows are on their way. A bar shows it, and without rows the cells are skeletons. */
   loading?: boolean
-  /** In the table when there are no rows. @default 'No data' */
+  /** Title of the empty state in the table when there are no rows. The `empty` slot replaces it all. @default 'No data' */
   emptyText?: string
   /** Name of the checkbox of a row. @default 'Select row' */
   selectLabel?: string

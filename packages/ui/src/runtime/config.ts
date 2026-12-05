@@ -23,6 +23,7 @@ import type { DateFieldProps, DateRangeFieldProps } from './components/date-fiel
 import type { DialogProps } from './components/dialog/dialog'
 import type { DividerProps } from './components/divider/divider'
 import type { DrawerProps } from './components/drawer/drawer'
+import type { EmptyStateProps } from './components/empty-state/empty-state'
 import type { FileFieldProps } from './components/file-field/file-field'
 import type { FileIconProps } from './components/file-icon/file-icon'
 import type { FileUploadProps } from './components/file-upload/file-upload'
@@ -150,6 +151,7 @@ export interface ComponentDefaults {
   MSidebar?: Partial<SidebarProps>
   MNumberField?: Partial<NumberFieldProps>
   MOtpField?: Partial<OtpFieldProps>
+  MEmptyState?: Partial<EmptyStateProps>
   MPageHeader?: Partial<PageHeaderProps>
   MPagination?: Partial<PaginationProps>
   MPopover?: Partial<PopoverProps>

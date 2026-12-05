@@ -38,6 +38,7 @@ export const COMPONENTS = [
   'Divider',
   'DonutChart',
   'Drawer',
+  'EmptyState',
   'FileField',
   'FileIcon',
   'FileUpload',

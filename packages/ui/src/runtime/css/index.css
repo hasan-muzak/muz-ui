@@ -665,6 +665,35 @@
   animation: mz-pop-out calc(200ms * var(--mz-motion-scale)) var(--mz-ease-standard-accelerate) forwards;
 }
 
+/*
+ * An empty state's picture. The boxes around it come one after the other, each at `--d`
+ * milliseconds, and wait unseen until then. The wave goes out from the middle while it is
+ * still working; it is left out without animations, so it is not scaled.
+ */
+@keyframes mz-empty-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@keyframes mz-empty-wave {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2.7;
+  }
+}
+@utility animate-empty-pop {
+  animation: mz-empty-pop calc(300ms * var(--mz-motion-scale)) var(--mz-ease-emphasized-decelerate)
+    calc(var(--d, 0) * 1ms * var(--mz-motion-scale)) backwards;
+}
+@utility animate-empty-wave {
+  animation: mz-empty-wave 3.2s var(--mz-ease-standard-decelerate) infinite;
+}
+
 @utility animate-snackbar-in {
   animation: mz-snackbar-in calc(250ms * var(--mz-motion-scale)) var(--mz-ease-emphasized-decelerate);
 }

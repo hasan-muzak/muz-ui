@@ -12,6 +12,7 @@ import { pageCount } from '../../utils/pagination'
 import { cellValue, moveColumn, nextSort, orderColumns, rowKeyOf, sortRows } from '../../utils/table'
 import { CARD } from '../card/context'
 import MCheckbox from '../checkbox/Checkbox.vue'
+import MEmptyState from '../empty-state/EmptyState.vue'
 import MIcon from '../icon/Icon.vue'
 import MPagination from '../pagination/Pagination.vue'
 import MProgressBar from '../progress-bar/ProgressBar.vue'
@@ -46,7 +47,7 @@ defineSlots<{
   [header: `header-${string}`]: ((props: { column: TableColumn<T>, sort?: TableSort }) => unknown) | undefined
   /** Below a row that is expanded. A button to expand is in each row once this is given. */
   expanded?: (props: { row: T, index: number }) => unknown
-  /** Replaces `emptyText`. */
+  /** Replaces the empty state, such as with an `MEmptyState` of your own. */
   empty?: () => unknown
   /** At the start of the footer, such as what to do with the selected rows. */
   footer?: (props: { selected: TableKey[], total: number, page: number, pages: number }) => unknown
@@ -998,7 +999,7 @@ defineExpose({
           <tr class="stacked:block">
             <td :colspan="span" :class="ui.empty({ class: part('empty') })">
               <slot name="empty">
-                {{ props.emptyText }}
+                <MEmptyState size="sm" :title="props.emptyText" :disable-animation="animationDisabled" class="p-0" />
               </slot>
             </td>
           </tr>
