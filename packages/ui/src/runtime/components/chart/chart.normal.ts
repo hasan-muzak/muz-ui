@@ -17,6 +17,8 @@ export const chartNormal = tv({
       line: { swatch: 'w-3 border-t-[length:var(--mz-series-line)] border-current' },
       area: { swatch: 'size-2 rounded-[2px] bg-current shape-sharp:rounded-none' },
       bar: { swatch: 'size-2 rounded-[2px] bg-current shape-sharp:rounded-none' },
+      donut: { swatch: 'size-2 rounded-[2px] bg-current shape-sharp:rounded-none' },
+      radar: { swatch: 'size-2 rounded-[2px] bg-current shape-sharp:rounded-none', line: 'fill-none' },
     },
     horizontal: {
       true: {
@@ -43,7 +45,7 @@ export const chartNormal = tv({
       true: { marks: 'animate-chart-grow', shapes: 'animate-chart-reveal' },
     },
     loading: {
-      true: { plot: 'opacity-50' },
+      true: { plot: 'opacity-50', round: 'opacity-50' },
     },
   },
 })

@@ -783,7 +783,18 @@ on the look (limits, dropping, pasting, sending, previews, the form) and is shar
 - **The grid is at 5%**, like the guides of a nested list. The line at zero is at 15%.
 - Thickness is in pixels (`lineWidth`, or `width` of a series): it is a line. Dots and
   dashes grow with it.
-- Not there yet: `MDonutChart`.
+- **`MDonutChart` and `MRadarChart`** draw themselves, as nothing about a circle is like an
+  axis. What all five share is in `internal/`: `useChartPointer` (mouse, finger, keys and
+  what a screen reader hears), `ChartLegend` and `ChartTooltip`.
+- **Donut.** A pie is a donut with `thickness` 100, so there is no second component. The
+  slices turn by a value that is tweened, not by CSS: between two arcs the browser would
+  take the short way through the middle. Above `max` (8) the smallest rows are one slice,
+  as more colours cannot be told apart. A slice that is almost nothing still gets two
+  pixels. `active` and `hidden` are names, because the order of the rows can change.
+- **Radar.** Its size is container units: the height, or the width without the room that
+  the names need at the sides. Its scale is of all series, also the hidden ones, because
+  without an axis nobody would see that it has changed. Sines are rounded: their last
+  digits are not the same in Node and in the browser.
 - `@muz/ui/code` (**built**): `MCodeBlock` with filename and copy button.
   Highlighting is synchronous, so server and client render the same markup
   with no flash of plain text. Token colours are custom properties
@@ -966,7 +977,7 @@ The CSS file is the same three imports as above.
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Empty state, sortable lists (VueUse `useSortable`) | |
-| **6. Charts and code** | Line, area and bar chart (done); donut chart; inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
+| **6. Charts and code** | Line, area, bar, donut and radar chart (done); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |
 | **8. Hardening** | Automatic icon-name detection for subsetting, docs sidebar and search, visual regression tests, CI, first SaaS migration | |
 

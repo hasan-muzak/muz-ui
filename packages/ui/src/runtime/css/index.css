@@ -564,6 +564,12 @@
     scale: var(--mz-chart-from, 1 0);
   }
 }
+/* A donut is drawn around. */
+@keyframes mz-chart-sweep {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
 @keyframes mz-caret {
   0%,
   50% {
@@ -579,6 +585,9 @@
 }
 @utility animate-chart-grow {
   animation: mz-chart-grow calc(400ms * var(--mz-motion-scale)) var(--mz-ease-emphasized-decelerate);
+}
+@utility animate-chart-sweep {
+  animation: mz-chart-sweep calc(700ms * var(--mz-motion-scale)) var(--mz-ease-standard);
 }
 /* Stands still without animations, as it would look right either way. */
 @utility animate-caret {

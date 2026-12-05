@@ -52,6 +52,7 @@ export const twMergeConfig = {
         'caret',
         'chart-reveal',
         'chart-grow',
+        'chart-sweep',
         'progress-long',
         'progress-short',
         'skeleton-pulse',

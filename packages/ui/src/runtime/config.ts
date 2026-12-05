@@ -8,7 +8,7 @@ import type { BreadcrumbProps } from './components/breadcrumb/breadcrumb'
 import type { ButtonProps } from './components/button/button'
 import type { CalendarProps } from './components/calendar/calendar'
 import type { CardGroupProps, CardProps, CardSectionProps } from './components/card/card'
-import type { AreaChartProps, BarChartProps, LineChartProps } from './components/chart/chart'
+import type { AreaChartProps, BarChartProps, DonutChartProps, LineChartProps, RadarChartProps } from './components/chart/chart'
 import type { CheckboxGroupProps, CheckboxProps } from './components/checkbox/checkbox'
 import type { ChipGroupProps, ChipProps } from './components/chip/chip'
 import type { ClockProps } from './components/clock/clock'
@@ -103,6 +103,7 @@ export interface ComponentDefaults {
   MFileIcon?: Partial<FileIconProps>
   MFileField?: Partial<FileFieldProps>
   MFileUpload?: Partial<FileUploadProps>
+  MDonutChart?: Partial<DonutChartProps>
   MDrawer?: Partial<DrawerProps>
   MIcon?: Partial<IconProps>
   MKbd?: Partial<KbdProps>
@@ -122,6 +123,7 @@ export interface ComponentDefaults {
   MPopover?: Partial<PopoverProps>
   MProgressBar?: Partial<ProgressBarProps>
   MProgressCircle?: Partial<ProgressCircleProps>
+  MRadarChart?: Partial<RadarChartProps>
   MRadio?: Partial<RadioProps>
   MRadioGroup?: Partial<RadioGroupProps>
   MRipple?: Partial<RippleProps>

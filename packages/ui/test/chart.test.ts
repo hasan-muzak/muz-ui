@@ -1,7 +1,8 @@
 import { enableAutoUnmount, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
-import { MAreaChart, MBarChart, MLineChart } from '../src/runtime'
+import { MAreaChart, MBarChart, MDonutChart, MLineChart, MRadarChart } from '../src/runtime'
 import { alone, createScale, drawSeries, layOut, nearest, readRows, readSeries, rowLabels, titleText, valueText } from '../src/runtime/utils/chart'
+import { drawSlices, readSlices, visibleShares } from '../src/runtime/utils/donut'
 import { settle, withMuz } from './overlay-utils'
 
 enableAutoUnmount(afterEach)
@@ -236,5 +237,152 @@ describe('lines', () => {
     const lines = wrapper.findAll('path[stroke-width]')
     expect(lines.map(line => line.attributes('stroke-width'))).toEqual(['3', '1'])
     expect(lines[1]!.attributes('stroke-dasharray')).toBe('2.5 2.5')
+  })
+})
+
+describe('mDonutChart', () => {
+  const VISITS = [
+    { name: 'Chrome', value: 600 },
+    { name: 'Safari', value: 300 },
+    { name: 'Firefox', value: 100 },
+  ]
+  const read = (data: any[], options = {}) => readSlices(data, {
+    x: 'name',
+    series: 'value',
+    max: 8,
+    othersLabel: 'Others',
+    ...options,
+  })
+  const donut = (props = {}, slots = {}) => mount(MDonutChart, {
+    props: { data: VISITS, disableAnimation: true, ...props },
+    slots,
+    ...withMuz(),
+  })
+
+  it('puts rows with the same name together, and the smallest in one slice', () => {
+    expect(read([
+      ...VISITS,
+      { name: 'Chrome', value: 50 },
+    ])[0]!.value).toBe(650)
+    const few = read([
+      { name: 'Small', value: 5 },
+      ...VISITS,
+    ], { max: 3 })
+    expect(few.map(({ name, value }) => [name, value])).toEqual([
+      ['Chrome', 600],
+      ['Safari', 300],
+      ['Others', 105],
+    ])
+    expect(few[2]!.css).toBe('var(--mz-chart-neutral)')
+    expect(few[2]!.row).toBeUndefined()
+  })
+  it('takes colours in order or by name', () => {
+    expect(read(VISITS, {
+      colors: ['primary'],
+    }).map(({ css }) => css)).toEqual(['var(--mz-color-primary)', 'var(--mz-chart-2)', 'var(--mz-chart-3)'])
+    expect(read(VISITS, {
+      colors: { Firefox: 'error' },
+    })[2]!.css).toBe('var(--mz-chart-error)')
+  })
+  it('leaves room for what is almost nothing', () => {
+    const shares = visibleShares([0.999, 0.001, 0], 0.01)
+    expect(shares[1]).toBe(0.01)
+    expect(shares[2]).toBe(0)
+    expect(shares[0]! + shares[1]!).toBeCloseTo(1)
+    expect(drawSlices(shares, {
+      thickness: 30,
+      half: false,
+      gap: 1,
+      corner: 0,
+    }).map(({ d }) => !!d)).toEqual([true, true, false])
+  })
+
+  it('shows the whole in the middle and the shares in the legend', () => {
+    const wrapper = donut()
+    expect(wrapper.text()).toContain('1,000')
+    expect(wrapper.findAll('button').map(el => el.text())).toEqual(['Chrome60%', 'Safari30%', 'Firefox10%'])
+    expect(donut({ thickness: 100, legend: false }).text()).toBe('')
+  })
+  it('counts again without what is hidden', async () => {
+    const wrapper = donut()
+    await wrapper.findAll('button')[0]!.trigger('click')
+    expect(wrapper.emitted('update:hidden')).toEqual([
+      [
+        ['Chrome'],
+      ],
+    ])
+    expect(wrapper.findAll('button').map(el => el.text())).toEqual(['Chrome–', 'Safari75%', 'Firefox25%'])
+    expect(wrapper.text()).toContain('400')
+  })
+  it('goes round with the keys, and says what it is at', async () => {
+    const wrapper = donut()
+    const plot = wrapper.get('[role=slider]')
+    await plot.trigger('keydown', { key: 'ArrowLeft' })
+    expect(plot.attributes('aria-valuetext')).toBe('Firefox: 100, 10%')
+    await plot.trigger('keydown', { key: 'ArrowRight' })
+    expect(wrapper.emitted('update:active')).toEqual([
+      ['Firefox'],
+      ['Chrome'],
+    ])
+    await plot.trigger('keydown', { key: 'Enter' })
+    expect(wrapper.emitted('select')).toEqual([
+      [
+        { ...VISITS[0], row: VISITS[0] },
+      ],
+    ])
+  })
+  it('reads a slice in the middle when there is no tooltip', async () => {
+    const wrapper = donut({ tooltip: false, legend: false })
+    await wrapper.get('[role=slider]').trigger('keydown', { key: 'End' })
+    expect(wrapper.text()).toBe('100Firefox')
+  })
+  it('says that there is nothing', () => {
+    expect(donut({ data: [] }).text()).toBe('No data')
+    expect(donut({ data: null, loading: true }).text()).toBe('')
+  })
+})
+
+describe('mRadarChart', () => {
+  const SCORES = ['Speed', 'Search', 'Privacy', 'Design'].map((name, index) => ({
+    name,
+    a: 80 - index * 10,
+    b: index === 2
+      ? null
+      : 20,
+  }))
+  const radar = (props = {}) => mount(MRadarChart, {
+    props: {
+      data: SCORES,
+      x: 'name',
+      series: ['a', 'b'],
+      max: 100,
+      ...props,
+    },
+    ...withMuz(),
+  })
+  const lines = (wrapper: ReturnType<typeof radar>) => wrapper.findAll('path[stroke-width]').map(line => line.attributes('d'))
+
+  it('draws each series around the middle, without what is missing', () => {
+    const [a, b] = lines(radar())
+    expect(a).toBe('M50.00 10.00L85.00 50.00L50.00 80.00L25.00 50.00Z')
+    expect(b!.match(/[ML]/g)).toHaveLength(3)
+  })
+  it('keeps its scale when a series is hidden', () => {
+    const before = lines(radar({ max: undefined }))
+    expect(lines(radar({
+      max: undefined,
+      hidden: ['a'],
+    }))).toEqual([before[1]])
+  })
+  it('goes round with the keys', async () => {
+    const wrapper = radar()
+    const plot = wrapper.get('[role=slider]')
+    await plot.trigger('keydown', { key: 'ArrowUp' })
+    expect(plot.attributes('aria-valuetext')).toBe('Design: A 50, B 20')
+    await plot.trigger('keydown', { key: 'ArrowUp' })
+    expect(plot.attributes('aria-valuetext')).toBe('Privacy: A 60, B –')
+  })
+  it('says that there is nothing', () => {
+    expect(radar({ data: [], legend: false }).text()).toBe('No data')
   })
 })

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { ChartTooltipScope } from '../components/chart/chart'
+import type { ChartUi } from '../components/chart/chart.material'
 import { useElementSize, useWindowSize } from '@vueuse/core'
 import { computed, onMounted, ref, useTemplateRef } from 'vue'
 import Portal from './Portal.vue'
@@ -13,7 +15,16 @@ const props = defineProps<{
   x: number
   y: number
   still: boolean
-  look: string
+  /** Classes of the `ui` prop. */
+  look?: string
+  ui: ChartUi
+  scope: ChartTooltipScope
+  swatchOf: (key: string) => Record<string, string>
+  /** Keys of the series with a broken line. */
+  dashed?: string[]
+  /** Writes the share behind each value. */
+  share?: (value: number) => string
+  totalLabel?: string
 }>()
 
 const GAP = 12
@@ -44,10 +55,25 @@ onMounted(() => requestAnimationFrame(() => requestAnimationFrame(() => {
     <div
       ref="box"
       aria-hidden="true"
-      :class="[props.look, glides && 'transition-transform motion-105 ease-standard-decelerate', !width && 'invisible']"
+      :class="[props.ui.tooltip({ class: ['animate-fade-in', props.look] }), glides && 'transition-transform motion-105 ease-standard-decelerate', !width && 'invisible']"
       :style="{ transform: `translate(${place.left}px, ${place.top}px)` }"
     >
-      <slot />
+      <slot>
+        <div v-if="props.scope.title" :class="props.ui.tooltipTitle()">
+          {{ props.scope.title }}
+        </div>
+        <div :class="props.ui.tooltipItems()">
+          <template v-for="item in props.scope.items" :key="item.key">
+            <span :class="props.ui.swatch({ class: props.dashed?.includes(item.key) && 'border-dashed' })" :style="props.swatchOf(item.key)" />
+            <span :class="props.ui.tooltipName()">{{ item.name }}</span>
+            <span :class="props.ui.tooltipValue()"><bdi>{{ item.text }}</bdi><template v-if="props.share && item.share !== undefined"> ({{ props.share(item.share) }})</template></span>
+          </template>
+          <div v-if="props.scope.total" :class="props.ui.tooltipTotal()">
+            <span>{{ props.totalLabel ?? 'Total' }}</span>
+            <bdi class="font-medium tabular-nums">{{ props.scope.total }}</bdi>
+          </div>
+        </div>
+      </slot>
     </div>
   </Portal>
 </template>

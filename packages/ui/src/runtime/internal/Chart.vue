@@ -1,17 +1,18 @@
 <script setup lang="ts">
 import type { ChartSettings, ChartTooltipItem, ChartTooltipScope } from '../components/chart/chart'
 import type { Scale, Span } from '../utils/chart'
-import { onClickOutside, useElementSize, useEventListener } from '@vueuse/core'
-import { computed, ref, useAttrs, useId, useTemplateRef, watch } from 'vue'
+import { useElementSize } from '@vueuse/core'
+import { computed, ref, useAttrs, useId, useTemplateRef } from 'vue'
 import { chartMaterial } from '../components/chart/chart.material'
 import { chartNormal } from '../components/chart/chart.normal'
-import MRipple from '../components/ripple/Ripple.vue'
 import { useMotionSetting } from '../composables/useMotionSetting'
 import { useMuzContext } from '../composables/useMuz'
 import { useThemeRecipe } from '../composables/useThemeRecipe'
 import { alone, chartColor, createScale, drawSeries, layOut, nearest, placeOf, readRows, readSeries, readValue, rowLabels, titleText, valueText } from '../utils/chart'
 import { toLength } from '../utils/length'
+import ChartLegend from './ChartLegend.vue'
 import ChartTooltip from './ChartTooltip.vue'
+import { useChartPointer } from './useChartPointer'
 
 /**
  * The engine of the line, area and bar chart.
@@ -302,37 +303,21 @@ const height = computed(() => {
 
 /* ── Pointing at it ── */
 
-/** The row someone points at, or went to with the keys, in this chart. Another one can only set `active`. */
-const isHere = ref(false)
-const pointer = ref({ x: 0, y: 0 })
-const current = computed(() => active.value !== null && active.value >= 0 && active.value < data.value.length && !isEmpty.value
-  ? active.value
-  : undefined)
 const canPoint = computed(() => props.tooltip !== false || props.cursor !== false)
 const cursor = computed(() => props.cursor ?? (isHorizontal.value
   ? 'band'
   : 'line'))
 
-function leave(): void {
-  if (!isHere.value)
-    return
-  isHere.value = false
-  active.value = null
-}
 /** With the keys the box is at the height of the highest value. */
-function goTo(index: number, event?: PointerEvent): void {
+function tooltipPlace(index: number, event?: PointerEvent): { x: number, y: number } {
   const area = plot.value!.getBoundingClientRect()
   const at = rows.value.at[index]!
-  active.value = index
-  isHere.value = true
-  if (isHorizontal.value) {
-    pointer.value = { x: event?.clientX ?? area.left + area.width / 2, y: area.top + area.height * at / 100 }
-    return
-  }
+  if (isHorizontal.value)
+    return { x: event?.clientX ?? area.left + area.width / 2, y: area.top + area.height * at / 100 }
   const highest = spans.value.reduce((most, list) => list[index]
     ? Math.max(most, scale.value.at(Math.max(...list[index])))
     : most, 0)
-  pointer.value = {
+  return {
     x: area.left + area.width * at / 100,
     // A finger covers what is below it.
     y: event?.pointerType === 'mouse'
@@ -340,68 +325,22 @@ function goTo(index: number, event?: PointerEvent): void {
       : area.top + area.height * (1 - Math.min(100, highest) / 100),
   }
 }
-function onPointer(event: PointerEvent): void {
-  if (isEmpty.value || !canPoint.value)
-    return
-  const area = plot.value!.getBoundingClientRect()
-  const position = isHorizontal.value
-    ? (event.clientY - area.top) / area.height
-    : (event.clientX - area.left) / area.width
-  goTo(nearest(rows.value.at, position * 100), event)
-}
-function onLeave(event: PointerEvent): void {
-  // After a tap it stays, until someone taps elsewhere.
-  if (event.pointerType === 'mouse')
-    leave()
-}
-onClickOutside(plot, leave)
-useEventListener('scroll', leave, { passive: true, capture: true })
-
-function onKey(event: KeyboardEvent): void {
-  const last = data.value.length - 1
-  if (isEmpty.value)
-    return
-  const from = current.value ?? last
-  const page = Math.max(1, Math.round(last / 10))
-  const next = ({
-    ArrowLeft: from - 1,
-    ArrowRight: from + 1,
-    // In a horizontal chart the rows go down.
-    ArrowUp: from + (isHorizontal.value
-      ? -1
-      : 1),
-    ArrowDown: from + (isHorizontal.value
-      ? 1
-      : -1),
-    PageUp: from + page,
-    PageDown: from - page,
-    Home: 0,
-    End: last,
-  } as Record<string, number>)[event.key]
-  if (event.key === 'Escape' && isHere.value) {
-    event.stopPropagation()
-    leave()
-  }
-  else if (event.key === 'Enter' && current.value !== undefined) {
-    choose()
-  }
-  else if (next !== undefined) {
-    event.preventDefault()
-    goTo(Math.max(0, Math.min(last, next)))
-  }
-}
-function onFocus(): void {
-  if (plot.value!.matches(':focus-visible') && !isEmpty.value)
-    goTo(current.value ?? data.value.length - 1)
-}
-function choose(): void {
-  if (current.value !== undefined)
-    emit('select', { index: current.value, row: data.value[current.value]! })
-}
-// Fewer rows than before.
-watch(() => data.value.length, (length) => {
-  if (active.value !== null && active.value >= length)
-    active.value = null
+const { isHere, pointer, current, attributes, listeners } = useChartPointer({
+  plot,
+  active,
+  count: () => data.value.length,
+  enabled: () => !isEmpty.value && canPoint.value,
+  isVertical: () => isHorizontal.value,
+  indexAt(event) {
+    const area = plot.value!.getBoundingClientRect()
+    const position = isHorizontal.value
+      ? (event.clientY - area.top) / area.height
+      : (event.clientX - area.left) / area.width
+    return nearest(rows.value.at, position * 100)
+  },
+  placeOf: tooltipPlace,
+  spoken,
+  choose: index => emit('select', { index, row: data.value[index]! }),
 })
 
 function scopeOf(index: number): ChartTooltipScope {
@@ -430,9 +369,12 @@ function scopeOf(index: number): ChartTooltipScope {
 const scope = computed(() => current.value === undefined
   ? undefined
   : scopeOf(current.value))
-const spoken = computed(() => scope.value && `${scope.value.title}: ${scope.value.items.map(item => `${item.name} ${item.text}`).join(', ')}${scope.value.total
-  ? `, ${props.totalLabel ?? 'Total'} ${scope.value.total}`
-  : ''}`)
+function spoken(index: number): string {
+  const { title: name, items, total } = scopeOf(index)
+  return `${name}: ${items.map(item => `${item.name} ${item.text}`).join(', ')}${total
+    ? `, ${props.totalLabel ?? 'Total'} ${total}`
+    : ''}`
+}
 const dots = computed(() => current.value === undefined || type === 'bar'
   ? []
   : shown.value.flatMap((entry, index) => {
@@ -457,21 +399,6 @@ const legend = computed(() => props.sparkline
 /** The series someone points at in the legend. The others step back. */
 const picked = ref<string>()
 const fade = (key: string): string | false => !!picked.value && picked.value !== key && !hidden.value.includes(picked.value) && 'opacity-20'
-/** Only with the keys. After a click the button keeps the focus, long after the pointer has left it. */
-function pickFocused(event: FocusEvent, key: string): void {
-  if ((event.target as HTMLElement).matches(':focus-visible'))
-    picked.value = key
-}
-function toggle(key: string): void {
-  const next = hidden.value.includes(key)
-    ? hidden.value.filter(other => other !== key)
-    : [...hidden.value, key]
-  // Without any there would be nothing to look at.
-  hidden.value = series.value.every(entry => next.includes(entry.key))
-    ? []
-    : next
-}
-
 const ui = computed(() => recipe.value({
   type,
   horizontal: isHorizontal.value,
@@ -505,25 +432,16 @@ const GHOST = 'M0 70C12 62 18 40 30 46S48 78 60 62S78 22 100 30'
     :aria-busy="props.loading ? 'true' : undefined"
     :data-mz-motion="motionAttr"
   >
-    <ul v-if="legend" role="list" :class="ui.legend({ class: [legend === 'bottom' ? 'order-last pt-3' : 'pb-3', part('legend')] })">
-      <li v-for="entry in series" :key="entry.key" class="contents">
-        <button
-          type="button"
-          :class="ui.legendItem({ class: part('legendItem') })"
-          :aria-pressed="!hidden.includes(entry.key)"
-          @click="toggle(entry.key)"
-          @pointerenter="picked = entry.key"
-          @pointerleave="picked = undefined"
-          @focus="pickFocused($event, entry.key)"
-          @blur="picked = undefined"
-        >
-          <MRipple :disable-animation="animationDisabled" />
-          <span :class="ui.swatch({ class: entry.dashed && 'border-dashed' })" :style="swatchOf(entry.key)" />
-          <span class="truncate">{{ entry.name }}</span>
-          <span v-if="entry.value" :class="ui.legendValue()">{{ entry.value }}</span>
-        </button>
-      </li>
-    </ul>
+    <ChartLegend
+      v-if="legend"
+      v-model:hidden="hidden"
+      v-model:picked="picked"
+      :entries="series.map(entry => ({ ...entry, swatch: swatchOf(entry.key) }))"
+      :ui="ui"
+      :still="animationDisabled"
+      :item-class="part('legendItem')"
+      :class="ui.legend({ class: [legend === 'bottom' ? 'order-last pt-3' : 'pb-3', part('legend')] })"
+    />
 
     <!-- Time goes from left to right in every language. Names of a horizontal chart are where its text begins. -->
     <div :class="ui.body({ class: part('body') })" :dir="isHorizontal ? undefined : 'ltr'" :style="{ paddingInlineEnd: valueRoom }">
@@ -545,21 +463,9 @@ const GHOST = 'M0 70C12 62 18 40 30 46S48 78 60 62S78 22 100 30'
         ref="plot"
         class="col-start-2"
         :class="ui.plot({ class: part('plot') })"
-        :role="canPoint && !isEmpty ? 'slider' : 'img'"
-        :tabindex="canPoint && !isEmpty ? 0 : undefined"
         :aria-label="props.label ?? series.map(entry => entry.name).join(', ')"
-        :aria-orientation="canPoint && !isEmpty ? (isHorizontal ? 'vertical' : 'horizontal') : undefined"
-        :aria-valuemin="canPoint && !isEmpty ? 0 : undefined"
-        :aria-valuemax="canPoint && !isEmpty ? data.length - 1 : undefined"
-        :aria-valuenow="canPoint && !isEmpty ? current ?? data.length - 1 : undefined"
-        :aria-valuetext="canPoint && !isEmpty ? spoken ?? title(data.length - 1) : undefined"
-        @pointermove="onPointer"
-        @pointerdown="onPointer"
-        @pointerleave="onLeave"
-        @keydown="onKey"
-        @focus="onFocus"
-        @blur="leave"
-        @click="choose"
+        v-bind="attributes"
+        v-on="listeners"
       >
         <template v-if="showsGrid">
           <div
@@ -710,23 +616,20 @@ const GHOST = 'M0 70C12 62 18 40 30 46S48 78 60 62S78 22 100 30'
       </div>
     </div>
 
-    <ChartTooltip v-if="isHere && scope && props.tooltip !== false" :x="pointer.x" :y="pointer.y" :still="animationDisabled" :look="ui.tooltip({ class: ['animate-fade-in', part('tooltip')] })">
-      <slot name="tooltip" v-bind="scope">
-        <div :class="ui.tooltipTitle()">
-          {{ scope.title }}
-        </div>
-        <div :class="ui.tooltipItems()">
-          <template v-for="item in scope.items" :key="item.key">
-            <span :class="ui.swatch({ class: series.find(entry => entry.key === item.key)?.dashed && 'border-dashed' })" :style="swatchOf(item.key)" />
-            <span :class="ui.tooltipName()">{{ item.name }}</span>
-            <span :class="ui.tooltipValue()"><bdi>{{ item.text }}</bdi><template v-if="props.stacked === 'percent' && item.share !== undefined"> ({{ shareText.format(item.share) }})</template></span>
-          </template>
-          <div v-if="scope.total" :class="ui.tooltipTotal()">
-            <span>{{ props.totalLabel ?? 'Total' }}</span>
-            <bdi class="font-medium tabular-nums">{{ scope.total }}</bdi>
-          </div>
-        </div>
-      </slot>
+    <ChartTooltip
+      v-if="isHere && scope && props.tooltip !== false"
+      :x="pointer.x"
+      :y="pointer.y"
+      :still="animationDisabled"
+      :ui="ui"
+      :look="part('tooltip')"
+      :scope="scope"
+      :swatch-of="swatchOf"
+      :dashed="series.filter(entry => entry.dashed).map(entry => entry.key)"
+      :share="props.stacked === 'percent' ? shareText.format : undefined"
+      :total-label="props.totalLabel"
+    >
+      <slot v-if="$slots.tooltip" name="tooltip" v-bind="scope" />
     </ChartTooltip>
   </figure>
 </template>

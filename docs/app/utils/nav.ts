@@ -179,10 +179,22 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'bar_chart',
       },
       {
+        title: 'Donut chart',
+        to: '/components/donut-chart',
+        description: 'Parts of a whole, and how large each is.',
+        icon: 'donut_large',
+      },
+      {
         title: 'Line chart',
         to: '/components/line-chart',
         description: 'How something changes over time.',
         icon: 'show_chart',
+      },
+      {
+        title: 'Radar chart',
+        to: '/components/radar-chart',
+        description: 'Things compared in several ways at once.',
+        icon: 'hexagon',
       },
     ],
   },

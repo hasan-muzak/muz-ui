@@ -168,5 +168,106 @@ export interface BarChartProps extends ChartProps {
   radius?: Radius
 }
 
+/** Named parts of a donut chart that accept extra classes through the `ui` prop. */
+export interface DonutChartSlots {
+  root?: string
+  /** The box with the donut. */
+  plot?: string
+  slice?: string
+  center?: string
+  legend?: string
+  legendItem?: string
+  tooltip?: string
+}
+/** What is in the middle of a donut: the whole, or a slice. */
+export interface DonutChartTotal {
+  name: string
+  value: number
+  text: string
+}
+export interface DonutChartSelection {
+  name: string
+  value: number
+  /** Not there for the slice with the rest. */
+  row?: ChartRow
+}
+
+export interface DonutChartProps {
+  /** A row for each slice, in the order they are shown. Can be missing while they are on their way. */
+  data: ChartRow[] | null | undefined
+  /** Field with the name of a slice. @default 'name' */
+  x?: string
+  /** Field with its value. @default 'value' */
+  series?: string
+  /** Colours in the order of the rows, or by name: `{ Chrome: 1, Others: 'neutral' }`. The chart colours when not set. */
+  colors?: ChartColor[] | Record<string, ChartColor>
+  /** Name for screen readers, such as `Visits by country`. */
+  label?: string
+  /** How wide it is: a number or any CSS length. Never wider than its place. @default 200 */
+  size?: number | string
+  /** How much of the radius is filled, in percent. `100` is a pie. @default 30 */
+  thickness?: number
+  /** The upper half of a circle. */
+  half?: boolean
+  /** Corners of the slices. Always square in `sharp` mode. @default 'xs' */
+  radius?: Radius
+  /** Most slices there are. The smallest of the others are one together. @default 8 */
+  max?: number
+  /** Name of the slice with the rest. @default 'Others' */
+  othersLabel?: string
+  /** How values are written: options for `Intl.NumberFormat`, or a function. In the middle its `place` is `axis`. */
+  format?: ChartFormat
+  /** Show the sum in the middle, where there is room. Without a tooltip it is the slice that is pointed at. @default true */
+  center?: boolean
+  /** Name of the sum. @default 'Total' */
+  totalLabel?: string
+  /** Names of the slices. Pressing one hides it. At the `end` they are in rows, and go below when it is narrow. @default 'end' */
+  legend?: boolean | 'end' | 'top' | 'bottom'
+  /** What is behind the names. @default 'share' */
+  legendValue?: 'share' | 'value' | 'both' | false
+  /** Show the value while pointing at a slice. @default true */
+  tooltip?: boolean
+  /** New values are on their way. What is there stays. */
+  loading?: boolean
+  /** Shown without values. @default 'No data' */
+  emptyText?: string
+  /** Turn animations off (or back on with `false`). Inherits from the provider. */
+  disableAnimation?: boolean
+  /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */
+  class?: ClassValue
+  /** Extra classes per part. */
+  ui?: DonutChartSlots
+}
+
+/** Named parts of a radar chart that accept extra classes through the `ui` prop. */
+export type RadarChartSlots = Pick<ChartSlots, 'root' | 'legend' | 'legendItem' | 'xAxis' | 'yAxis' | 'plot' | 'grid' | 'cursor' | 'line' | 'dot' | 'empty' | 'tooltip'>
+
+export interface RadarChartProps extends Pick<ChartProps, 'data' | 'label' | 'format' | 'xFormat' | 'min' | 'max' | 'tooltip' | 'loading' | 'emptyText' | 'disableAnimation' | 'class'> {
+  /** Field with the name of a row. Each row is a direction, so there should be three at least. */
+  x: string
+  /** Fields with the values, or objects with a `key` and more. All are measured the same way. */
+  series: string | (string | ChartSeries)[]
+  /** Of all of it, with the names and the legend: a number or any CSS length, also `100%`. @default 280 */
+  height?: number | string
+  /** About how many lines there are around the middle. @default 5 */
+  ticks?: number
+  /** The lines behind: from name to name, or round. @default 'polygon' */
+  grid?: 'polygon' | 'circle' | false
+  /** Show the values of the lines. */
+  yAxis?: boolean
+  /** Fill what is inside a line. @default true */
+  filled?: boolean
+  /** How thick the lines are, in pixels. A series can have its own `width`. @default 2 */
+  lineWidth?: number
+  /** Show a dot at every value. */
+  points?: boolean
+  /** A line to the row that is pointed at. @default true */
+  cursor?: boolean
+  /** Names of the series. Pressing one hides it. @default shown for more than one series */
+  legend?: ChartLegend
+  /** Extra classes per part. */
+  ui?: RadarChartSlots
+}
+
 /** What the engine behind the three is given. */
 export type ChartSettings = ChartProps & Partial<Omit<LineChartProps, keyof ChartProps | 'cursor'> & Omit<AreaChartProps, keyof LineChartProps> & Omit<BarChartProps, keyof ChartProps>>
