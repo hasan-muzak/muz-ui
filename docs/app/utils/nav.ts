@@ -347,6 +347,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'arrow_forward_ios',
       },
       {
+        title: 'Pagination',
+        to: '/components/pagination',
+        description: 'Pages of a long list, with their size.',
+        icon: 'last_page',
+      },
+      {
         title: 'Stepper',
         to: '/components/stepper',
         description: 'A task in steps, and how far it is.',

@@ -127,6 +127,8 @@ export type { NumberFieldControls, NumberFieldProps, NumberFieldSlots } from './
 export { default as MNumberField } from './components/number-field/NumberField.vue'
 export type { OtpCharacters, OtpFieldProps, OtpFieldSize, OtpFieldSlots, OtpFieldVariant } from './components/otp-field/otp-field'
 export { default as MOtpField } from './components/otp-field/OtpField.vue'
+export type { PageItem, PaginationProps, PaginationSize, PaginationSlots } from './components/pagination/pagination'
+export { default as MPagination } from './components/pagination/Pagination.vue'
 export type {
   PopoverAlign,
   PopoverAnchor,
@@ -241,6 +243,7 @@ export type { KeyName, KeyPlatform } from './utils/keys'
 export type { TextMask } from './utils/mask'
 export { metricChange } from './utils/metric'
 export type { MetricChange } from './utils/metric'
+export { pageCount, pageItems } from './utils/pagination'
 // Authoring helpers (for building your own components on the same system)
 export { RADIUS_CLASS } from './utils/radius'
 export type { Radius } from './utils/radius'

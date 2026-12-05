@@ -463,6 +463,15 @@ text colour, as tall as a line of it (`1lh`), so it fits on every background and
 nothing moves when the text arrives. Deliberately without ready-made cards and
 tables: they would never have the size of the real ones.
 
+**Pagination.** `MPagination` takes `total` and `v-model:page` (from 1), and `pageSizes` adds a
+select for `v-model:page-size`. Our own and not Reka's: which pages get a button is one function
+(`utils/pagination.ts`), and that is all Reka's would do.
+- Once there are enough pages there are always as many buttons, so they do not move away under the
+  pointer. A gap of one page is that page.
+- A new page size keeps the first thing that was shown on the page.
+- Buttons have no neutral colour, so those of other pages take the colour of the text. The current
+  page is tonal in Material and in a box in Normal, as on Cloudflare.
+
 **Stepper.** One component for both directions, driven by `steps`. A step counts as
 done once someone has been past it, and going back does not undo that; `complete`
 on the step decides otherwise. It is a list of buttons with `aria-current="step"`,
@@ -1017,7 +1026,7 @@ The CSS file is the same three imports as above.
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
-| **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Empty state, sortable lists (VueUse `useSortable`) | |
+| **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state, sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | Line, area, bar, donut and radar chart, histogram, metric, chart card (done); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |
 | **8. Hardening** | Automatic icon-name detection for subsetting, docs sidebar and search, visual regression tests, CI, first SaaS migration | |

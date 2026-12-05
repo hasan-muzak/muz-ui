@@ -49,6 +49,7 @@ export const COMPONENTS = [
   'Metric',
   'NumberField',
   'OtpField',
+  'Pagination',
   'Popover',
   'Provider',
   'ProgressBar',
