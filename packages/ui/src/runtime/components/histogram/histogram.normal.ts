@@ -13,7 +13,7 @@ export const histogramNormal = tv({
     liveDot: 'size-2 shrink-0 rounded-full bg-current',
     // Time goes from left to right in every language.
     body: 'flex min-w-0 items-start gap-1 select-none',
-    pan: 'w-6 shrink-0 px-0',
+    pan: 'shrink-0',
     yAxis: 'relative shrink-0 text-end text-[0.6875rem]/4 whitespace-nowrap text-on-surface-variant tabular-nums',
     main: 'relative min-w-0 grow',
     plot: 'relative cursor-crosshair touch-pan-y rounded-xs focus-ring [--mz-focus-ring-offset:2px]',

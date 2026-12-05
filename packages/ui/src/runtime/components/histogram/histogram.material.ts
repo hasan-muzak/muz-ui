@@ -11,7 +11,7 @@ export const histogramMaterial = tv({
     // Time goes from left to right in every language. Dragging across it must not
     // select the times on the axis and the handles.
     body: 'flex min-w-0 items-start gap-1 select-none',
-    pan: 'w-6 shrink-0 px-0',
+    pan: 'shrink-0',
     yAxis: 'relative shrink-0 text-end text-[0.6875rem]/4 whitespace-nowrap text-on-surface-variant tabular-nums',
     main: 'relative min-w-0 grow',
     plot: 'relative cursor-crosshair touch-pan-y rounded-xs focus-ring [--mz-focus-ring-offset:2px]',
