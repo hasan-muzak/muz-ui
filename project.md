@@ -804,8 +804,7 @@ on the look (limits, dropping, pasting, sending, previews, the form) and is shar
   - `live` moves a track, not the bars, so it is one transform for all of them. It waits
     while someone reads a bar. Zooming keeps it, as that only says how far to look back.
     It steps a whole second at a time and does not slide: a slide that never stops looked
-    restless.
-    The server never reads the clock.
+    restless. The server never reads the clock.
   - A handle writes its time only while it is pointed at, has focus or the range changes.
     Always written, the two ends hid the ends of the axis.
   - Times are given back like they were given: a number, a `Date`, or text with or
@@ -813,6 +812,21 @@ on the look (limits, dropping, pasting, sending, previews, the form) and is shar
   - `MHistogramControls` with `:for` puts the buttons in the header of a card. A card knows
     nothing about a histogram, and the other way round.
   - Time goes from left to right, also in a page that does not.
+- **`MMetric`** (`components/metric/`) is an `MCard` made for one number: its title as a
+  label, the value short (`1.01K`), the change from `previous` coloured by `better`, a
+  limit with `max`, and a chart along the bottom from `trend`.
+  - There is no row component. `MCardGroup` already lays cards out: one card each, or
+    `joined` in one box with lines that follow the columns. Its `columns` takes
+    `{ base, sm, md, lg, xl, 2xl }`, in CSS through custom properties and not with
+    `useBreakpoints`, so the server renders the same columns as the browser.
+  - It has a `surface` unless it or its group says otherwise: the see-through background
+    of fields, now also a prop of `MCard` and `MCardGroup`. It keeps the variant's line.
+    In a `joined` group the group has it.
+  - The chart is the shape only: no tooltip, no cursor, not focusable. The number is above it.
+  - Nothing is `-` (never a dash of another length). A chart without values draws a made-up
+    line, its own in each chart from `useId`, so the server draws the same one.
+  - `loader`: `skeleton` stands in for the numbers on the first load, `progress` keeps them.
+    Skeletons stand still by default everywhere: a page with many of them flickered.
 - `@muz/ui/code` (**built**): `MCodeBlock` with filename and copy button.
   Highlighting is synchronous, so server and client render the same markup
   with no flash of plain text. Token colours are custom properties

@@ -197,6 +197,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'show_chart',
       },
       {
+        title: 'Metric',
+        to: '/components/metric',
+        description: 'A number at a glance, how it changed and where it is going.',
+        icon: 'monitoring',
+      },
+      {
         title: 'Radar chart',
         to: '/components/radar-chart',
         description: 'Things compared in several ways at once.',

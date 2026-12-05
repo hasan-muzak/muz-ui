@@ -26,6 +26,7 @@ import type { IconProps } from './components/icon/icon'
 import type { KbdProps } from './components/kbd/kbd'
 import type { ListGroupProps, ListItemProps, ListProps } from './components/list/list'
 import type { MenuProps } from './components/menu/menu'
+import type { MetricProps } from './components/metric/metric'
 import type { NumberFieldProps } from './components/number-field/number-field'
 import type { OtpFieldProps } from './components/otp-field/otp-field'
 import type { PopoverProps } from './components/popover/popover'
@@ -115,6 +116,7 @@ export interface ComponentDefaults {
   MListGroup?: Partial<ListGroupProps>
   MListItem?: Partial<ListItemProps>
   MMenu?: Partial<MenuProps>
+  MMetric?: Partial<MetricProps>
   MAreaChart?: Partial<AreaChartProps>
   MAutocomplete?: Partial<AutocompleteProps>
   MClock?: Partial<ClockProps>

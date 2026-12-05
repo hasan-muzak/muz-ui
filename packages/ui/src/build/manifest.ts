@@ -45,6 +45,7 @@ export const COMPONENTS = [
   'ListGroup',
   'ListItem',
   'Menu',
+  'Metric',
   'NumberField',
   'OtpField',
   'Popover',
