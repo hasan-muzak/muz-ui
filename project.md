@@ -52,7 +52,7 @@ and why. Rows marked **changed** are where the original idea was adjusted.
 | Shape | `shape: 'rounded' \| 'sharp'`. `sharp` sets every shape token to 0. | One attribute, no component changes. Works for both themes. |
 | Ripple | `ripple: 'wave' \| 'sweep' \| 'none'`. `wave` is the Material ripple; `sweep` is the low-opacity bar from the leading edge. | `sweep` and all hover feedback are pure CSS. Only the `wave` press needs script, because it starts at the pointer. |
 | Provider (**your Ant Design question**) | Both. App-wide settings go in `nuxt.config` / `createMuz()`. `<MProvider>` overrides a subtree, including raw tokens like Ant's `theme.token`. | App-wide settings are known at build time, so they compile to CSS with no runtime cost and no SSR flash. A provider is still needed for local overrides (a dark sidebar, a branded section). See [5.5](#55-configuration-and-provider). |
-| Charts (**changed**) | [TanStack Charts](https://github.com/TanStack/charts) instead of nuxt-charts. | Measured during evaluation: ~51 KB gzip for line + area + bar + donut + sparkline, real SVG from server render, colours through CSS variables. nuxt-charts measured ~169 KB, renders no SVG on the server, and targets Nuxt only. Trade-off: TanStack Charts is young (1.0 in October 2026), so the version is pinned. Fallback: Unovis (~67 KB, client-only). |
+| Charts (**changed twice**) | Our own, with `d3-shape` for curves and `d3-array` for round numbers. | nuxt-charts was measured at ~169 KB, renders no SVG on the server and is for Nuxt only. TanStack Charts was the plan after that, until its code was read: the server draws for a guessed width of 640px and the browser draws again after measuring, so a chart jumps on every load. Ours is placed in percent, so what the server sends is already right and a new width is only layout. What is left to write, axes, tooltip and keys, is what we would have replaced anyway. |
 | Code blocks | Shiki, exposed as `@muz/ui/code`. | As requested. A separate entry so apps without code blocks do not bundle it. |
 | Documentation (**added on request**) | A Nuxt app in `docs/` with playgrounds, editable examples and API tables generated from source. See [5.15](#515-documentation-site). | Modelled on the structure of the Material UI component pages: lead, examples by topic, API. |
 | Forms | [Regle](https://reglejs.dev) (`@regle/core`, `@regle/rules`, `@regle/nuxt`) installed and auto-imported by default. | As requested. Form components will read Regle field state directly. |
@@ -77,7 +77,7 @@ expensively later, so they are also listed under [Open questions](#open-question
 | Utilities | VueUse | 15 |
 | Behaviour primitives | Reka UI | 2.12 |
 | Forms | Regle | 1.30 |
-| Charts | TanStack Charts *(Phase 6)* | 1.5, pinned |
+| Charts | `d3-shape`, `d3-array` (only maths, no drawing) | 3 |
 | Code | Shiki *(Phase 6)* | 4 |
 | Colour science | @material/material-color-utilities (bundled, build time) | 0.4 |
 | Fonts | @nuxt/fonts / fontless | 1.2 / 1.4 |
@@ -136,7 +136,6 @@ Entry points of the package:
 | `@muz/ui/material`, `@muz/ui/normal` | Theme CSS |
 | `@muz/ui/color` | Scheme generation (build time, or opt-in at runtime) |
 | `@muz/ui/code` | `MCodeBlock`, `highlight()`, `registerLanguages()` |
-| `@muz/ui/charts` | Reserved for Phase 6 |
 
 ---
 
@@ -760,10 +759,31 @@ on the look (limits, dropping, pasting, sending, previews, the form) and is shar
 
 ### 5.11 Charts and code (Phase 6)
 
-- `@muz/ui/charts`: `MLineChart`, `MAreaChart`, `MBarChart`, `MDonutChart`,
-  `MSparkline` as thin wrappers over TanStack Charts marks. Series colours come
-  from tokens through CSS variables, so charts follow theme and scheme with no
-  re-render. A chart palette (`--mz-chart-1 … 8`) will be added per theme.
+- **`MLineChart`, `MAreaChart` and `MBarChart`** are three thin components over
+  `internal/Chart.vue`. They are in the main entry: two small packages that are only
+  loaded by who uses a chart are no reason for a second one.
+- **Percent, never pixels.** `utils/chart.ts` turns data into positions from 0 to 100.
+  Curves are drawn into a box of 100 by 100 that is stretched, with lines that keep
+  their thickness (`vector-effect`). Bars, dots, the grid and labels are elements. So
+  nothing is measured to draw, and server and browser say the same. The width is
+  measured for one thing: how many labels fit below.
+- **The axis of the values is a column that fits its text.** It keeps the room for what it
+  would say with all series and with each alone, so hiding a large series in the legend
+  does not make the chart wider.
+- **Labels below are at times people count in**: midnight, a Monday, the first of a month.
+  Moments are read in `timeZone` (UTC), as the server does not know the visitor's.
+- **Colours.** `--mz-chart-1 … 8` per theme and scheme, checked for colour blindness
+  beside their neighbours and for 3:1 on the surface. A series keeps its colour when
+  others are hidden. One that is alone is `primary`. `success`, `warning` and so on have
+  their own chart version, because the text colours are too heavy for a large shape.
+- **Pointing.** A broken line behind the marks and a tooltip beside it. The tooltip is in
+  a portal, as cards cut off what sticks out. `v-model:active` is the row, so charts can
+  point together and a card can show the value itself. The plot is a `slider` for screen
+  readers: arrow keys go from row to row and the values are its text.
+- **The grid is at 5%**, like the guides of a nested list. The line at zero is at 15%.
+- Thickness is in pixels (`lineWidth`, or `width` of a series): it is a line. Dots and
+  dashes grow with it.
+- Not there yet: `MDonutChart`.
 - `@muz/ui/code` (**built**): `MCodeBlock` with filename and copy button.
   Highlighting is synchronous, so server and client render the same markup
   with no flash of plain text. Token colours are custom properties
@@ -946,7 +966,7 @@ The CSS file is the same three imports as above.
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Empty state, sortable lists (VueUse `useSortable`) | |
-| **6. Charts and code** | `@muz/ui/charts`; inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
+| **6. Charts and code** | Line, area and bar chart (done); donut chart; inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |
 | **8. Hardening** | Automatic icon-name detection for subsetting, docs sidebar and search, visual regression tests, CI, first SaaS migration | |
 
@@ -992,8 +1012,6 @@ errors, no hydration mismatches.
   server-only variant that sends finished HTML.
 - **Editable examples need Vue's template compiler in the browser.** That is a
   setting of the docs app only (`vue.runtimeCompiler`), not of the library.
-- **TanStack Charts is young.** Keep the version pinned and wrap it fully, so
-  swapping to Unovis would only touch `@muz/ui/charts`.
 - **Normal theme values are placeholders.** Token names, slots and variants
   are final; colours, radii, shadows and the Button recipe will change.
 - **`icons.names` is manual** until automatic detection is built. An icon that
@@ -1009,7 +1027,7 @@ errors, no hydration mismatches.
    only linked?
 2. **Reka UI** (which brings Floating UI) for dialogs, menus and other complex primitives. Agree, or do
    you want those written on VueUse alone?
-3. **TanStack Charts** instead of nuxt-charts. Agree, given it is new?
+3. **Our own charts** in place of a library (decided, see the table at the top).
 4. **Default icon family**: `outlined` (Material's default) or `rounded` (which
    matches Google Sans Flex better)?
 5. **Sweep ripple**: when the pointer leaves, the bar currently retracts to the

@@ -131,8 +131,8 @@ describe('component source', () => {
   })
 
   it('gives every component the prop', () => {
-    // A section moves with its card. Nothing in a divider, a key or marked text moves. A picker's is in what they share.
+    // A section moves with its card. Nothing in a divider, a key or marked text moves. A picker's and a chart's is in what they share.
     for (const file of files.filter(file => file.endsWith('.vue') && !/(?:CardSection|Divider|FileIcon|Highlight|Kbd)\.vue$/.test(file)))
-      expect(readFileSync(join(root, file), 'utf8'), file).toMatch(/useMotionSetting\(|<(?:Picker|DateInput)\n/)
+      expect(readFileSync(join(root, file), 'utf8'), file).toMatch(/useMotionSetting\(|<(?:Picker|DateInput|Chart)\n/)
   })
 })

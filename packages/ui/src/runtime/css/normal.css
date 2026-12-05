@@ -57,6 +57,25 @@
       drop-shadow(0 17.5px 8px color-mix(in srgb, var(--mz-color-shadow) 9%, transparent))
       drop-shadow(0 5px 1px color-mix(in srgb, var(--mz-color-shadow) 5%, transparent));
 
+    /*
+     * Series of a chart, in this order. Neighbours can be told apart with any kind of colour
+     * vision, and each has 3:1 on the theme's surfaces. Another order or colour has to be checked again.
+     */
+    --mz-chart-1: light-dark(#0c6dce, #2880e3);
+    --mz-chart-2: light-dark(#d05401, #e76620);
+    --mz-chart-3: light-dark(#00a081, #0db592);
+    --mz-chart-4: light-dark(#b67c03, #cd8d06);
+    --mz-chart-5: light-dark(#d33f7f, #f45d9a);
+    --mz-chart-6: light-dark(#028717, #239a2b);
+    --mz-chart-7: light-dark(#6b4de3, #7b61f8);
+    --mz-chart-8: light-dark(#ca1f2b, #e0393d);
+    /* What means something good or bad. The text colours are too heavy for a large shape. */
+    --mz-chart-success: var(--mz-chart-6);
+    --mz-chart-info: var(--mz-chart-1);
+    --mz-chart-warning: var(--mz-chart-4);
+    --mz-chart-error: var(--mz-chart-8);
+    --mz-chart-neutral: var(--mz-color-outline);
+
     --mz-state-hover: 0.06;
     --mz-state-focus: 0.1;
     --mz-state-pressed: 0.1;

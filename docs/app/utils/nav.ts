@@ -20,6 +20,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'error',
   },
   {
+    title: 'Area chart',
+    to: '/components/area-chart',
+    description: 'How something changes, and how much of it there is.',
+    icon: 'area_chart',
+  },
+  {
     title: 'Autocomplete',
     to: '/components/autocomplete',
     description: 'Find something in a list by typing.',
@@ -36,6 +42,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     to: '/components/badge',
     description: 'A status, a count or something new.',
     icon: 'new_label',
+  },
+  {
+    title: 'Bar chart',
+    to: '/components/bar-chart',
+    description: 'Amounts beside each other, or on top of each other.',
+    icon: 'bar_chart',
   },
   {
     title: 'Breadcrumb',
@@ -144,6 +156,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     to: '/components/kbd',
     description: 'Keys of the keyboard, alone or as a shortcut.',
     icon: 'keyboard',
+  },
+  {
+    title: 'Line chart',
+    to: '/components/line-chart',
+    description: 'How something changes over time.',
+    icon: 'show_chart',
   },
   {
     title: 'List',

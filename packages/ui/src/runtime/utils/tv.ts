@@ -50,6 +50,8 @@ export const twMergeConfig = {
         'spinner-turn',
         'spinner-dash',
         'caret',
+        'chart-reveal',
+        'chart-grow',
         'progress-long',
         'progress-short',
         'skeleton-pulse',

@@ -117,6 +117,15 @@
   --color-scrim: var(--mz-color-scrim);
   /* Headings of groups and other text that should step back: `text-muted`. */
   --color-muted: var(--mz-muted);
+  /* Series of a chart, for a legend or number beside it: bg-chart-1 … */
+  --color-chart-1: var(--mz-chart-1);
+  --color-chart-2: var(--mz-chart-2);
+  --color-chart-3: var(--mz-chart-3);
+  --color-chart-4: var(--mz-chart-4);
+  --color-chart-5: var(--mz-chart-5);
+  --color-chart-6: var(--mz-chart-6);
+  --color-chart-7: var(--mz-chart-7);
+  --color-chart-8: var(--mz-chart-8);
   /* What covers the page behind a dialog: `bg-overlay backdrop-blur-overlay`. */
   --color-overlay: var(--mz-overlay);
   --blur-overlay: var(--mz-overlay-blur);
@@ -540,6 +549,21 @@
 @utility animate-progress-short {
   animation: mz-progress-short 2.1s cubic-bezier(0.165, 0.84, 0.44, 1) 1.15s infinite backwards;
 }
+/* A line is drawn from its start. The space around is for what sticks out: dots and the width of the line. */
+@keyframes mz-chart-reveal {
+  from {
+    clip-path: inset(-1rem 100% -1rem -1rem);
+  }
+  to {
+    clip-path: inset(-1rem -1rem -1rem -1rem);
+  }
+}
+/* Bars grow from zero, which the chart sets as the origin. */
+@keyframes mz-chart-grow {
+  from {
+    scale: var(--mz-chart-from, 1 0);
+  }
+}
 @keyframes mz-caret {
   0%,
   50% {
@@ -549,6 +573,12 @@
   100% {
     opacity: 0;
   }
+}
+@utility animate-chart-reveal {
+  animation: mz-chart-reveal calc(700ms * var(--mz-motion-scale)) var(--mz-ease-standard);
+}
+@utility animate-chart-grow {
+  animation: mz-chart-grow calc(400ms * var(--mz-motion-scale)) var(--mz-ease-emphasized-decelerate);
 }
 /* Stands still without animations, as it would look right either way. */
 @utility animate-caret {

@@ -8,6 +8,7 @@ import type { BreadcrumbProps } from './components/breadcrumb/breadcrumb'
 import type { ButtonProps } from './components/button/button'
 import type { CalendarProps } from './components/calendar/calendar'
 import type { CardGroupProps, CardProps, CardSectionProps } from './components/card/card'
+import type { AreaChartProps, BarChartProps, LineChartProps } from './components/chart/chart'
 import type { CheckboxGroupProps, CheckboxProps } from './components/checkbox/checkbox'
 import type { ChipGroupProps, ChipProps } from './components/chip/chip'
 import type { ClockProps } from './components/clock/clock'
@@ -83,6 +84,7 @@ export interface ComponentDefaults {
   MAvatar?: Partial<AvatarProps>
   MAvatarGroup?: Partial<AvatarGroupProps>
   MBadge?: Partial<BadgeProps>
+  MBarChart?: Partial<BarChartProps>
   MBreadcrumb?: Partial<BreadcrumbProps>
   MButton?: Partial<ButtonProps>
   MCalendar?: Partial<CalendarProps>
@@ -104,10 +106,12 @@ export interface ComponentDefaults {
   MDrawer?: Partial<DrawerProps>
   MIcon?: Partial<IconProps>
   MKbd?: Partial<KbdProps>
+  MLineChart?: Partial<LineChartProps>
   MList?: Partial<ListProps>
   MListGroup?: Partial<ListGroupProps>
   MListItem?: Partial<ListItemProps>
   MMenu?: Partial<MenuProps>
+  MAreaChart?: Partial<AreaChartProps>
   MAutocomplete?: Partial<AutocompleteProps>
   MClock?: Partial<ClockProps>
   MCombobox?: Partial<ComboboxProps>
