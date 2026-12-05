@@ -63,7 +63,8 @@ export const emptyStateNormal = tv({
     accent: {
       true: {
         tile: 'border-transparent bg-tone-tint text-tone',
-        row: 'data-lit:border-tone',
+        // Faint: a brand colour that is near white in the dark would glare as a full line.
+        row: 'data-lit:border-tone/35',
         rowDot: 'in-data-lit:bg-tone-tint in-data-lit:text-tone',
         bar: 'data-lit:bg-tone',
       },

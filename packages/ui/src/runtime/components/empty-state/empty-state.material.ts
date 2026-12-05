@@ -70,7 +70,8 @@ export const emptyStateMaterial = tv({
     accent: {
       true: {
         tile: 'border-transparent bg-tone-container text-on-tone-container',
-        row: 'data-lit:border-tone',
+        // Faint: a brand colour that is near white in the dark would glare as a full line.
+        row: 'data-lit:border-tone/35',
         rowDot: 'in-data-lit:bg-tone-container in-data-lit:text-on-tone-container',
         bar: 'data-lit:bg-tone',
       },
