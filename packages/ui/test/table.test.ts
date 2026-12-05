@@ -416,6 +416,19 @@ describe('mTable', () => {
       empty: () => 'Nobody yet',
     }).text()).toContain('Nobody yet')
   })
+  it('says why there are no rows, with what can be done about it', () => {
+    const wrapper = create({
+      rows: [],
+      emptyText: 'No members yet',
+      emptyDescription: 'People you invite show up here.',
+    }, {
+      'empty-actions': () => h('button', 'Invite people'),
+    })
+    const cell = wrapper.get('td')
+    expect(cell.get('p').text()).toBe('No members yet')
+    expect(cell.text()).toContain('People you invite show up here.')
+    expect(cell.get('button').text()).toBe('Invite people')
+  })
   it('puts a skeleton where its column\'s text would be', () => {
     const wrapper = create({
       rows: null,

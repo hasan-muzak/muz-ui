@@ -12,7 +12,22 @@ const columns = [
       <MTable :rows="null" :columns="columns" loading :page-size="4" label="Members" />
     </MCard>
     <MCard title="Empty" flush>
-      <MTable :rows="[]" :columns="columns" label="Members" empty-text="No members yet" />
+      <MTable
+        :rows="[]"
+        :columns="columns"
+        label="Members"
+        empty-text="No members yet"
+        empty-description="People you invite show up here once they accept."
+      >
+        <template #empty-actions>
+          <MButton size="sm" variant="outlined">
+            Copy invite link
+          </MButton>
+          <MButton size="sm" icon="person_add">
+            Invite people
+          </MButton>
+        </template>
+      </MTable>
     </MCard>
   </div>
 </template>

@@ -156,6 +156,8 @@ export interface TableProps<T extends TableRow = TableRow> {
   loading?: boolean
   /** Title of the empty state in the table when there are no rows. The `empty` slot replaces it all. @default 'No data' */
   emptyText?: string
+  /** Below `emptyText`, smaller: why there are no rows, or what brings them. */
+  emptyDescription?: string
   /** Name of the checkbox of a row. @default 'Select row' */
   selectLabel?: string
   /** Name of the checkbox of all rows. @default 'Select all' */

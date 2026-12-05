@@ -99,7 +99,7 @@ const columns = [
 
     <DocsSection title="Loading and empty">
       <p>
-        Without rows yet, <code>loading</code> fills the table with skeletons, each where its column's text would be. Without rows at all, it shows a small <code>MEmptyState</code> under the header with <code>emptyText</code> as its title; the <code>empty</code> slot takes one of your own, with a description and actions. A table narrower than its <code>stack</code> shows cards, and an empty one only the empty state.
+        Without rows yet, <code>loading</code> fills the table with skeletons, each where its column's text would be. Without rows at all, it shows a small <code>MEmptyState</code> under the header: <code>emptyText</code> is its title, <code>emptyDescription</code> the smaller line below, and the <code>empty-actions</code> slot its buttons. The <code>empty</code> slot replaces it all. A table narrower than its <code>stack</code> shows cards, and an empty one only the empty state.
       </p>
       <DocsDemo name="table/States" />
     </DocsSection>

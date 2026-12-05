@@ -3066,6 +3066,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `striped` | `boolean` |  | Every other row has a tint. |
 | `loading` | `boolean` |  | New rows are on their way. A bar shows it, and without rows the cells are skeletons. |
 | `emptyText` | `string` | `'No data'` | Title of the empty state in the table when there are no rows. The `empty` slot replaces it all. |
+| `emptyDescription` | `string` |  | Below `emptyText`, smaller: why there are no rows, or what brings them. |
 | `selectLabel` | `string` | `'Select row'` | Name of the checkbox of a row. |
 | `selectAllLabel` | `string` | `'Select all'` | Name of the checkbox of all rows. |
 | `expandLabel` | `string` | `'Expand row'` | Name of the button that expands a row. |
@@ -3080,6 +3081,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|
 | `expanded` | Below a row that is expanded. A button to expand is in each row once this is given. |
 | `empty` | Replaces the empty state, such as with an `MEmptyState` of your own. |
+| `empty-actions` | Buttons in the empty state, below `emptyDescription`: what can be done about it. |
 | `footer` | At the start of the footer, such as what to do with the selected rows. |
 
 | Event | Payload | Description |

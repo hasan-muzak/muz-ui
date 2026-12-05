@@ -46,11 +46,13 @@ defineSlots<{
   /** Replaces the label of a column, such as `#header-status`. */
   [header: `header-${string}`]: ((props: { column: TableColumn<T>, sort?: TableSort }) => unknown) | undefined
   /** Below a row that is expanded. A button to expand is in each row once this is given. */
-  expanded?: (props: { row: T, index: number }) => unknown
+  'expanded'?: (props: { row: T, index: number }) => unknown
   /** Replaces the empty state, such as with an `MEmptyState` of your own. */
-  empty?: () => unknown
+  'empty'?: () => unknown
+  /** Buttons in the empty state, below `emptyDescription`: what can be done about it. */
+  'empty-actions'?: () => unknown
   /** At the start of the footer, such as what to do with the selected rows. */
-  footer?: (props: { selected: TableKey[], total: number, page: number, pages: number }) => unknown
+  'footer'?: (props: { selected: TableKey[], total: number, page: number, pages: number }) => unknown
 }>()
 const slots = useSlots()
 // Columns it is sorted by, the first one first.
@@ -1002,7 +1004,17 @@ defineExpose({
           <tr class="stacked:block">
             <td :colspan="span" :class="ui.empty({ class: part('empty') })">
               <slot name="empty">
-                <MEmptyState size="sm" :title="props.emptyText" :disable-animation="animationDisabled" class="p-0" />
+                <MEmptyState
+                  size="sm"
+                  :title="props.emptyText"
+                  :description="props.emptyDescription"
+                  :disable-animation="animationDisabled"
+                  class="p-0"
+                >
+                  <template v-if="$slots['empty-actions']" #actions>
+                    <slot name="empty-actions" />
+                  </template>
+                </MEmptyState>
               </slot>
             </td>
           </tr>
