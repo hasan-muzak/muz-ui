@@ -1,0 +1,107 @@
+# @muz/ui
+
+> A Vue 3 and Nuxt UI framework on Tailwind CSS v4: ready-made components with a Material and a Normal theme, light and dark schemes, server rendering, VueUse, Reka UI, Material Symbols and Regle.
+
+Components are `M` + their name and are auto-imported in Nuxt. Style with the colour roles as Tailwind classes (`bg-surface`, `text-on-surface-variant`, `border-outline-variant`), never literal colours or `dark:`. `llms-full.txt` has the setup and every prop, slot and event.
+
+## Docs
+
+- [Full reference](https://github.com/hasan-muzak/muz-ui/blob/main/llms-full.txt): setup, conventions and the API of every component
+- [Project definition](https://github.com/hasan-muzak/muz-ui/blob/main/project.md): architecture, decisions and roadmap
+
+## Actions
+
+- [Button](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/button.vue): Buttons let people take an action or make a choice with one tap. `MButton`
+- [Chip](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/chip.vue): A small control for filters, suggestions and actions that belong to the content. `MChip`, `MChipGroup`
+- [Menu](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/menu.vue): Actions and choices that open from a button or a right click. `MMenu`
+
+## Forms
+
+- [Autocomplete](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/autocomplete.vue): Find one or more out of a list by typing. Only what is in the list can be chosen. `MAutocomplete`
+- [Checkbox](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/checkbox.vue): Options that are on or off independently of each other. `MCheckbox`, `MCheckboxGroup`
+- [Combobox](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/combobox.vue): A text field with suggestions. It takes what is not in the list, too. `MCombobox`
+- [File field](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/file-field.vue): Files in a field as high as the others. `MFileField`
+- [File upload](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/file-upload.vue): Choose files or drop them, and send them. `MFileUpload`, `MFileIcon`
+- [Number field](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/number-field.vue): Amounts, prices and percentages, in the notation of the visitor's language. `MNumberField`
+- [OTP field](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/otp-field.vue): The code from a message or an app. `MOtpField`
+- [Radio](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/radio.vue): One choice out of a few, all visible. `MRadioGroup`, `MRadio`
+- [Select](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/select.vue): One or more out of a list. For lists that are long or not known yet, use an autocomplete. `MSelect`
+- [Slider](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/slider.vue): A number or a range on a line. `MSlider`
+- [Switch](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/switch.vue): Turns one thing on or off, at once. `MSwitch`
+- [Text field](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/text-field.vue): One line of text: names, addresses, passwords and searches. `MTextField`
+- [Textarea](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/textarea.vue): More than one line of text. It grows with what is in it. `MTextarea`
+
+## Date and time
+
+- [Calendar](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/calendar.vue): Days, months or years to choose from: one, some, or from one to another. `MCalendar`
+- [Clock](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/clock.vue): A time, from columns or on a dial. `MClock`
+- [Date field](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/date-field.vue): A date that can be typed or chosen, with a time when needed. `MDateField`
+- [Date range field](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/date-range-field.vue): A first and a last day, in one field or two. `MDateRangeField`
+- [Time field](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/time-field.vue): A time that can be typed or chosen. `MTimeField`
+- [Time range field](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/time-range-field.vue): From one time to another, also past midnight. `MTimeRangeField`
+
+## Charts
+
+- [Area chart](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/area-chart.vue): How something changes, and how much of it there is. `MAreaChart`
+- [Bar chart](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/bar-chart.vue): Amounts beside each other, or on top of each other. `MBarChart`
+- [Bar list](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/bar-list.vue): How many of each, with a bar for its share: the top statistics of a dashboard. `MBarList`
+- [Chart card](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/chart-card.vue): The large chart of a dashboard: a card with what it shows, the totals in its legend and room for what to group by. `MChartCard`
+- [Cohort table](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/cohort-table.vue): How groups that started together go on: retention, revenue and more by period. `MCohortTable`
+- [Donut chart](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/donut-chart.vue): Parts of a whole, and how large each is. `MDonutChart`
+- [Heatmap chart](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/heatmap-chart.vue): A value for two things at once, such as the hour and the day, as tiles from faint to full. `MHeatmapChart`
+- [Histogram](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/histogram.vue): When things happened, such as logs, and the part of it to look at. `MHistogram`, `MHistogramControls`
+- [Line chart](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/line-chart.vue): How something changes over time. `MLineChart`
+- [Metric](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/metric.vue): A number at a glance: how it changed, where it is going and how close it is to a limit. `MMetric`
+- [Radar chart](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/radar-chart.vue): Things compared in several ways at once. `MRadarChart`
+
+## Layout
+
+- [App layout](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/app-layout.vue): The frame of an app: navigation, a header, the content and a footer, with a drawer on a narrow screen. `MAppLayout`
+- [App bar](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/app-bar.vue): The bar at the top of a page: a button for the navigation, the title and actions. `MAppBar`
+- [Accordion](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/accordion.vue): A list of headings, each opening a section below it. `MAccordion`, `MAccordionItem`
+- [Card](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/card.vue): A box for anything, from a number to a whole table. `MCard`, `MCardSection`, `MCardGroup`
+- [Divider](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/divider.vue): A thin line between things. `MDivider`
+
+## Data display
+
+- [Avatar](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/avatar.vue): Someone or something as a picture, their initials or an icon. `MAvatar`, `MAvatarGroup`
+- [Badge](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/badge.vue): A short label for a status, a count or something new. `MBadge`
+- [Code block](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/code-block.vue): Syntax-highlighted code whose colours follow the theme and colour scheme. `MCodeBlock`
+- [Highlight](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/highlight.vue): Marks what someone searched for in a text. `MHighlight`
+- [Icon](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/icon.vue): Material Symbols as a variable font, with fill, weight and grade. `MIcon`
+- [Kbd](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/kbd.vue): Keys of the keyboard, alone or as a shortcut. `MKbd`
+- [List](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/list.vue): Rows of text, links and actions: from a settings page to a sidebar. `MList`, `MListItem`, `MListGroup`
+- [Table](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/table.vue): Rows of data to sort, page, select and expand, as cards on small screens. `MTable`
+- [Tag](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/tag.vue): A label on something: a category, an owner, a property. `MTag`, `MTagGroup`
+- [Timeline](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/timeline.vue): What happened, in order. `MTimeline`, `MTimelineItem`
+
+## Feedback
+
+- [Alert](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/alert.vue): Tells people about a status, a problem or a result, in the place it concerns. `MAlert`
+- [Notifications](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/notifications.vue): What happened while you were away: a bell with a count, a list, and one opened with a way back. `MNotifications`
+- [Progress bar](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/progress-bar.vue): How far something is, as a line. `MProgressBar`
+- [Progress circle](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/progress-circle.vue): How far something is, as a circle. `MProgressCircle`
+- [Skeleton](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/skeleton.vue): The shape of something that is still loading. `MSkeleton`
+- [Snackbar](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/snackbar.vue): Short messages about what just happened. They wait for their turn and leave by themselves. `MSnackbar`, `MSnackbarHost`
+
+## Navigation
+
+- [Breadcrumb](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/breadcrumb.vue): The way from the top of an app to the current page. `MBreadcrumb`
+- [Navigation rail](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/navigation-rail.vue): The few main places of an app, as icons with a name, down the side. `MNavigationRail`
+- [Pagination](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/pagination.vue): Pages of a long list, with their size. `MPagination`
+- [Sidebar](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/sidebar.vue): The navigation of an app, ready to use: sections in a rail, rows beside it, folds to its icons. `MSidebar`
+- [Stepper](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/stepper.vue): A task in steps, and how far it is. `MStepper`
+- [Tabs](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/tabs.vue): Switch between parts of a page that belong together. `MTabs`, `MTab`, `MTabPanel`
+
+## Overlays
+
+- [Command center](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/command-center.vue): Search and jump anywhere from one box: groups, filters, pages of their own, and a shortcut to open it. `MCommandCenter`
+- [Dialog](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/dialog.vue): Asks for a decision or a short task, on top of the page. `MDialog`
+- [Drawer](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/drawer.vue): A panel that slides in from an edge of the screen. `MDrawer`
+- [Popover](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/popover.vue): A small panel next to the button that opens it. `MPopover`
+- [Tooltip](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/tooltip.vue): A few words about an element, shown on hover and keyboard focus. `MTooltip`
+
+## Theming
+
+- [Provider](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/provider.vue): Overrides theme, colour scheme, shape, ripple, icons, default props or tokens for part of the page. `MProvider`
+- [Ripple](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/ripple.vue): Hover and press feedback for any interactive surface. `MRipple`
