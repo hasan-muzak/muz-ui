@@ -23,7 +23,7 @@ const { copy, copied } = useClipboard()
     </MTextField>
     <MTextField type="search" aria-label="Search" placeholder="Search or jump to">
       <template #trailing>
-        <kbd class="rounded-xs border border-outline-variant px-1.5 font-mono text-label-sm">/</kbd>
+        <MKbd keys="/" size="sm" />
       </template>
     </MTextField>
   </div>

@@ -21,7 +21,7 @@
 
       <DocsSection title="Icons and shortcuts" :level="3">
         <p>
-          <code>inset</code> lines a row without an icon up with the others. <code>trailing</code> only shows a shortcut; listening for it is up to the app.
+          <code>inset</code> lines a row without an icon up with the others. The <code>trailing</code> slot has room for a <NuxtLink to="/components/kbd">shortcut</NuxtLink>. It is only shown; listening for it is up to the app.
         </p>
         <DocsDemo name="menu/Icons" />
       </DocsSection>

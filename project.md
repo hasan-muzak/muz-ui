@@ -449,6 +449,15 @@ everywhere, 10% of the accent.
   (`partAvatarProps`), in the colour of the text around it (`color="inherit"`).
 - A circle also in `sharp` mode, unless `radius` is set.
 
+**Kbd.** `MKbd keys="mod+shift+k"` shows a shortcut and does not listen for one; VueUse
+does that. Names and signs of keys are in `utils/keys.ts`.
+
+- Everything is mixed from `currentColor`, so it has no `color` prop and fits on a filled
+  button, in a tooltip and in a disabled row.
+- Keys with a sign have an icon. Control has one only on a Mac, because elsewhere the key
+  says Ctrl. A screen reader always gets the name.
+- The platform is known after the first render, as the server cannot know it.
+
 **Breadcrumb and skeleton.** `MBreadcrumb` takes `items`, the current page last and
 without a link. `max` puts the middle into an `MMenu`. `MSkeleton` is a tint of the
 text colour, as tall as a line of it (`1lh`), so it fits on every background and
@@ -904,7 +913,7 @@ The CSS file is the same three imports as above.
 |---|---|---|
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
-| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload and Progress (**done**), IconButton, FAB, Card | Next |
+| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload, Progress and Kbd (**done**), IconButton, FAB, Card | Next |
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |

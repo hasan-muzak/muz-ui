@@ -20,6 +20,7 @@ import type { FileIconProps } from './components/file-icon/file-icon'
 import type { FileUploadProps } from './components/file-upload/file-upload'
 import type { HighlightProps } from './components/highlight/highlight'
 import type { IconProps } from './components/icon/icon'
+import type { KbdProps } from './components/kbd/kbd'
 import type { ListGroupProps, ListItemProps, ListProps } from './components/list/list'
 import type { MenuProps } from './components/menu/menu'
 import type { NumberFieldProps } from './components/number-field/number-field'
@@ -97,6 +98,7 @@ export interface ComponentDefaults {
   MFileUpload?: Partial<FileUploadProps>
   MDrawer?: Partial<DrawerProps>
   MIcon?: Partial<IconProps>
+  MKbd?: Partial<KbdProps>
   MList?: Partial<ListProps>
   MListGroup?: Partial<ListGroupProps>
   MListItem?: Partial<ListItemProps>

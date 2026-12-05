@@ -1,5 +1,5 @@
 import type { Component } from 'vue'
-import { MAccordion, MAccordionItem, MAlert, MAutocomplete, MAvatar, MAvatarGroup, MBadge, MBreadcrumb, MButton, MCalendar, MCheckbox, MCheckboxGroup, MChip, MChipGroup, MClock, MCombobox, MDateField, MDateRangeField, MDialog, MDivider, MDrawer, MFileField, MFileIcon, MFileUpload, MHighlight, MIcon, MList, MListGroup, MListItem, MMenu, MNumberField, MOtpField, MPopover, MProgressBar, MProgressCircle, MProvider, MRadio, MRadioGroup, MRipple, MSelect, MSkeleton, MSlider, MSnackbar, MSnackbarHost, MStepper, MSwitch, MTab, MTabPanel, MTabs, MTag, MTagGroup, MTextarea, MTextField, MTimeField, MTimeRangeField, MTooltip } from '@muz/ui'
+import { MAccordion, MAccordionItem, MAlert, MAutocomplete, MAvatar, MAvatarGroup, MBadge, MBreadcrumb, MButton, MCalendar, MCheckbox, MCheckboxGroup, MChip, MChipGroup, MClock, MCombobox, MDateField, MDateRangeField, MDialog, MDivider, MDrawer, MFileField, MFileIcon, MFileUpload, MHighlight, MIcon, MKbd, MList, MListGroup, MListItem, MMenu, MNumberField, MOtpField, MPopover, MProgressBar, MProgressCircle, MProvider, MRadio, MRadioGroup, MRipple, MSelect, MSkeleton, MSlider, MSnackbar, MSnackbarHost, MStepper, MSwitch, MTab, MTabPanel, MTabs, MTag, MTagGroup, MTextarea, MTextField, MTimeField, MTimeRangeField, MTooltip } from '@muz/ui'
 import { MCodeBlock } from '@muz/ui/code'
 
 /** Every library component by tag name: what edited demos and the playground can render. */
@@ -31,6 +31,7 @@ export const library: Record<string, Component> = {
   MFileUpload,
   MHighlight,
   MIcon,
+  MKbd,
   MList,
   MListGroup,
   MListItem,

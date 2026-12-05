@@ -9,7 +9,7 @@
   <MButton variant="tonal">
     Search
     <template #trailing>
-      <kbd class="rounded-xs bg-on-surface/10 px-1 font-mono text-[0.625rem]">⌘K</kbd>
+      <MKbd keys="mod+k" size="sm" />
     </template>
   </MButton>
 </template>

@@ -75,8 +75,8 @@
       <ul>
         <li>Digits fill in a part and go on to the next one. A separator goes on as well, so <code>1/5/26</code> is enough.</li>
         <li>Left and right change the part, up and down its value, Page Up and Page Down by five.</li>
-        <li>Backspace empties a part, and the whole after <kbd>Ctrl A</kbd>.</li>
-        <li><kbd>Alt ↓</kbd> opens the panel. Escape closes it.</li>
+        <li>Backspace empties a part, and the whole after <MKbd keys="mod+a" />.</li>
+        <li><MKbd keys="alt+down" /> opens the panel. Escape closes it.</li>
       </ul>
     </DocsSection>
 

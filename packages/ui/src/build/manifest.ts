@@ -31,6 +31,7 @@ export const COMPONENTS = [
   'FileUpload',
   'Highlight',
   'Icon',
+  'Kbd',
   'List',
   'ListGroup',
   'ListItem',

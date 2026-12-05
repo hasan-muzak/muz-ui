@@ -83,6 +83,8 @@ export type { HighlightProps, HighlightSlots } from './components/highlight/high
 export { default as MHighlight } from './components/highlight/Highlight.vue'
 export type { IconProps } from './components/icon/icon'
 export { default as MIcon } from './components/icon/Icon.vue'
+export type { KbdProps, KbdSize, KbdSlots, KbdVariant } from './components/kbd/kbd'
+export { default as MKbd } from './components/kbd/Kbd.vue'
 export type {
   ListDividerData,
   ListEntry,
@@ -214,6 +216,7 @@ export type { Muz, MuzPluginOptions } from './plugin'
 
 export { addToDate, endOfDate, formatDate, formatDateRange, formatTime, startOfDate, todayDate } from './utils/date'
 export type { DateRange, DateUnit } from './utils/date'
+export type { KeyName, KeyPlatform } from './utils/keys'
 export type { TextMask } from './utils/mask'
 // Authoring helpers (for building your own components on the same system)
 export { RADIUS_CLASS } from './utils/radius'
@@ -222,10 +225,10 @@ export { colorSchemeScript } from './utils/scheme-script'
 export type { Elevation, SurfaceProps } from './utils/surface'
 export { TONE_CLASS } from './utils/tone'
 export type { LabelColor } from './utils/tone'
-export { tv } from './utils/tv'
 
 /** Identity helper for a shared config file used by both the app and the build. */
 export function defineMuzConfig<T extends import('./config').MuzConfig>(config: T): T {
   return config
 }
+export { tv } from './utils/tv'
 export type { ClassValue, VariantProps } from './utils/tv'

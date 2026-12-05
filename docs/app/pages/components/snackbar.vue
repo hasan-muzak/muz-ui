@@ -151,7 +151,7 @@ $muz.snackbar.error('The server does not answer')`
 
     <DocsSection title="Accessibility">
       <p>
-        Messages are read out without moving focus: errors at once, the others when the screen reader is done. <kbd>F8</kbd> goes to them, and <kbd>Escape</kbd> closes the one with focus. Focus then goes back to where it was.
+        Messages are read out without moving focus: errors at once, the others when the screen reader is done. <MKbd keys="F8" /> goes to them, and <MKbd keys="escape" /> closes the one with focus. Focus then goes back to where it was.
       </p>
       <p>
         The time stops under the pointer, while something in there has focus, and while the window does not. In a tab in the background it starts when you are back. A swipe towards the edge closes a snackbar.

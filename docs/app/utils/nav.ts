@@ -134,6 +134,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'star',
   },
   {
+    title: 'Kbd',
+    to: '/components/kbd',
+    description: 'Keys of the keyboard, alone or as a shortcut.',
+    icon: 'keyboard',
+  },
+  {
     title: 'List',
     to: '/components/list',
     description: 'Rows for settings, results and sidebars.',
