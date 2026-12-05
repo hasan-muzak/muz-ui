@@ -1,0 +1,55 @@
+import type { AccentFamily } from '../../color/roles'
+import type { ClassValue } from '../../utils/tv'
+import type { BreadcrumbItem } from '../breadcrumb/breadcrumb'
+
+export type PageHeaderSize = 'sm' | 'md' | 'lg'
+
+/** Named parts that accept extra classes through the `ui` prop. */
+export interface PageHeaderSlots {
+  root?: string
+  breadcrumb?: string
+  /** The row with the title and the actions. */
+  main?: string
+  /** The button that goes back, the icon and the text. */
+  lead?: string
+  back?: string
+  icon?: string
+  /** The title, its meta and the description. */
+  text?: string
+  /** The title and its meta, on one line. */
+  heading?: string
+  title?: string
+  meta?: string
+  description?: string
+  actions?: string
+  /** What is below: tabs, filters. */
+  bottom?: string
+}
+
+export interface PageHeaderProps {
+  title?: string
+  /** One or two lines below the title. */
+  description?: string
+  /** The way to this page, above the title. */
+  breadcrumb?: BreadcrumbItem[]
+  /** Where the back button before the title goes: a route for the router, or an address. */
+  back?: string | object
+  /** Name of the back button, for a screen reader. @default 'Back' */
+  backLabel?: string
+  /** Material Symbols icon before the title, in a box of `color`. */
+  icon?: string
+  /** Accent family of the icon's box. @default 'primary' */
+  color?: AccentFamily
+  /** Level of the title's heading. One page has one `h1`. @default 1 */
+  level?: 1 | 2 | 3 | 4 | 5 | 6
+  /** Title of 14px, 16px or 20px. @default 'md' */
+  size?: PageHeaderSize
+  /** A line below it, between the header and the page. */
+  divided?: boolean
+  /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
+  disableAnimation?: boolean
+  /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */
+  class?: ClassValue
+  /** Extra classes per part. */
+  ui?: PageHeaderSlots
+}

@@ -22,6 +22,7 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 - [Combobox](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/combobox.vue): A text field with suggestions. It takes what is not in the list, too. `MCombobox`
 - [File field](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/file-field.vue): Files in a field as high as the others. `MFileField`
 - [File upload](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/file-upload.vue): Choose files or drop them, and send them. `MFileUpload`, `MFileIcon`
+- [Form](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/form.vue): Validation with Regle, messages on the fields, and a submit button that waits. `MForm`, `MFormField`
 - [Number field](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/number-field.vue): Amounts, prices and percentages, in the notation of the visitor's language. `MNumberField`
 - [OTP field](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/otp-field.vue): The code from a message or an app. `MOtpField`
 - [Radio](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/radio.vue): One choice out of a few, all visible. `MRadioGroup`, `MRadio`
@@ -58,6 +59,7 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 
 - [App layout](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/app-layout.vue): The frame of an app: navigation, a header, the content and a footer, with a drawer on a narrow screen. `MAppLayout`
 - [App bar](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/app-bar.vue): The bar at the top of a page: a button for the navigation, the title and actions. `MAppBar`
+- [Page header](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/page-header.vue): The top of a page: where it is, its title, and what can be done on it. `MPageHeader`
 - [Accordion](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/accordion.vue): A list of headings, each opening a section below it. `MAccordion`, `MAccordionItem`
 - [Card](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/card.vue): A box for anything, from a number to a whole table. `MCard`, `MCardSection`, `MCardGroup`
 - [Divider](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/divider.vue): A thin line between things. `MDivider`

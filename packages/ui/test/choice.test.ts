@@ -152,7 +152,7 @@ describe('mCheckbox', () => {
     expect(input.required).toBe(true)
     expect(input.getAttribute('aria-invalid')).toBe('true')
     const label = input.labels![0]!
-    expect(label.textContent!.replace(/\s+/g, ' ').trim()).toBe('Backups* (daily) New')
+    expect(label.textContent!.replace(/\s+/g, ' ').trim()).toBe('Backups * (daily) New')
     const ids = input.getAttribute('aria-describedby')!.split(' ')
     expect(ids[0]).toBe('mine')
     expect(ids.slice(1).map(id => document.getElementById(id)!.textContent!.trim())).toEqual(['Kept for a week.', 'errorPick one.'])

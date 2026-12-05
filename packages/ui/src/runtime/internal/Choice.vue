@@ -193,7 +193,7 @@ const nested = computed<ComponentDefaults>(() => ({
     <div v-if="hasText" :class="ui.text({ class: settings.ui?.text })">
       <label v-if="hasLabel" :for="id" :class="ui.label({ class: settings.ui?.label })">
         <slot>{{ settings.label }}</slot>
-        <span v-if="settings.required" aria-hidden="true" class="text-error">*</span>
+        <span v-if="settings.required" aria-hidden="true" class="text-error"> *</span>
         <!-- Spaces, or the name is read as one word. -->
         {{ ' ' }}
         <span v-if="$slots.sublabel || settings.sublabel" :class="ui.sublabel({ class: settings.ui?.sublabel })">

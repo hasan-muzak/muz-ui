@@ -102,6 +102,9 @@ export type { FileIconProps, FileIconSize } from './components/file-icon/file-ic
 export { default as MFileIcon } from './components/file-icon/FileIcon.vue'
 export type { FileOptions, FileUploadProps, FileUploadSize, FileUploadSlots, FileUploadVariant, RejectedFile, UploadContext, UploadedFile, UploadFunction, UploadItem, UploadStatus } from './components/file-upload/file-upload'
 export { default as MFileUpload } from './components/file-upload/FileUpload.vue'
+export type { FormFieldProps, FormFieldRules, FormFieldSlots, FormFieldValidation, FormProps, FormSlots, FormValidation } from './components/form/form'
+export { default as MForm } from './components/form/Form.vue'
+export { default as MFormField } from './components/form/FormField.vue'
 export type { HighlightProps, HighlightSlots } from './components/highlight/highlight'
 export { default as MHighlight } from './components/highlight/Highlight.vue'
 export type { HistogramApi, HistogramBar, HistogramControlsProps, HistogramProps, HistogramRange, HistogramSeries, HistogramSlots, HistogramTime, HistogramTooltipScope } from './components/histogram/histogram'
@@ -142,6 +145,8 @@ export type { NumberFieldControls, NumberFieldProps, NumberFieldSlots } from './
 export { default as MNumberField } from './components/number-field/NumberField.vue'
 export type { OtpCharacters, OtpFieldProps, OtpFieldSize, OtpFieldSlots, OtpFieldVariant } from './components/otp-field/otp-field'
 export { default as MOtpField } from './components/otp-field/OtpField.vue'
+export type { PageHeaderProps, PageHeaderSize, PageHeaderSlots } from './components/page-header/page-header'
+export { default as MPageHeader } from './components/page-header/PageHeader.vue'
 export type { PageItem, PaginationProps, PaginationSize, PaginationSlots } from './components/pagination/pagination'
 export { default as MPagination } from './components/pagination/Pagination.vue'
 export type {

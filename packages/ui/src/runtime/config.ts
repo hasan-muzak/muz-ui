@@ -26,6 +26,7 @@ import type { DrawerProps } from './components/drawer/drawer'
 import type { FileFieldProps } from './components/file-field/file-field'
 import type { FileIconProps } from './components/file-icon/file-icon'
 import type { FileUploadProps } from './components/file-upload/file-upload'
+import type { FormFieldProps, FormProps } from './components/form/form'
 import type { HighlightProps } from './components/highlight/highlight'
 import type { HistogramControlsProps, HistogramProps } from './components/histogram/histogram'
 import type { IconProps } from './components/icon/icon'
@@ -37,6 +38,7 @@ import type { NavigationRailProps } from './components/navigation-rail/navigatio
 import type { NotificationsProps } from './components/notifications/notifications'
 import type { NumberFieldProps } from './components/number-field/number-field'
 import type { OtpFieldProps } from './components/otp-field/otp-field'
+import type { PageHeaderProps } from './components/page-header/page-header'
 import type { PaginationProps } from './components/pagination/pagination'
 import type { PopoverProps } from './components/popover/popover'
 import type { ProgressBarProps } from './components/progress-bar/progress-bar'
@@ -121,6 +123,8 @@ export interface ComponentDefaults {
   MFileIcon?: Partial<FileIconProps>
   MFileField?: Partial<FileFieldProps>
   MFileUpload?: Partial<FileUploadProps>
+  MForm?: Partial<FormProps>
+  MFormField?: Partial<FormFieldProps>
   MDonutChart?: Partial<DonutChartProps>
   MDrawer?: Partial<DrawerProps>
   MHistogram?: Partial<HistogramProps>
@@ -146,6 +150,7 @@ export interface ComponentDefaults {
   MSidebar?: Partial<SidebarProps>
   MNumberField?: Partial<NumberFieldProps>
   MOtpField?: Partial<OtpFieldProps>
+  MPageHeader?: Partial<PageHeaderProps>
   MPagination?: Partial<PaginationProps>
   MPopover?: Partial<PopoverProps>
   MProgressBar?: Partial<ProgressBarProps>

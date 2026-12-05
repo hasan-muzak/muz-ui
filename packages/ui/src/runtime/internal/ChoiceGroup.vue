@@ -70,7 +70,7 @@ const describedBy = computed(() => [
         <slot name="label">
           {{ settings.label }}
         </slot>
-        <span v-if="settings.required" aria-hidden="true" class="text-error">*</span>
+        <span v-if="settings.required" aria-hidden="true" class="text-error"> *</span>
       </div>
       <div v-if="$slots.description || settings.description" :id="`${id}-description`" :class="ui.description({ class: settings.ui?.description })">
         <slot name="description">

@@ -674,6 +674,55 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` |  | By the kind of file when not set. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | `sm` 24px, `md` 32px, `lg` 40px. |
 
+### Form
+
+Validation with Regle, messages on the fields, and a submit button that waits.
+
+#### MForm
+
+```ts
+import { MForm } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/form/Form.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `regle` | `FormValidation` |  | Regle's `r$`. It validates when the form is sent, and the form sends only valid values. Without it the browser validates. |
+| `onSubmit` | `((data: any, event: SubmitEvent) => unknown)` |  | Called with valid values: Regle's `data`, or the form's `FormData` without `regle`. While a promise it returns is running the form is pending, and its submit buttons show a spinner. Bind it as `@submit`. |
+| `onInvalid` | `((result: unknown) => void)` |  | Called with Regle's result when the values are not valid, after the first invalid field has focus. Bind it as `@invalid`. |
+| `disabled` | `boolean` |  | Turns off every field and button in it. |
+| `ui` | `FormSlots` |  | Extra classes per part. |
+
+| Slot | Description |
+|---|---|
+| `default` | The fields and buttons. Receives `pending`, while the submit handler runs. |
+
+Parts for `ui`: `root`.
+
+#### MFormField
+
+```ts
+import { MFormField } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/form/FormField.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `field` | `FormFieldValidation` |  | One field of Regle's `r$`, such as `r$.email`. Its first message, `required` and invalid state go to the control inside. |
+| `error` | `string` |  | A message of its own, such as one from the server. It wins over the field's. |
+| `invalid` | `boolean` |  | Marks the control as invalid without a message. |
+| `required` | `boolean` |  | Marks the control as required. Read from the field's rules when not set. |
+| `disabled` | `boolean` |  |  |
+| `ui` | `FormFieldSlots` |  | Extra classes per part. |
+
+| Slot | Description |
+|---|---|
+| `default` | One control: a text field, a select, a group of checkboxes. It needs no `error` or `required` of its own. |
+
+Parts for `ui`: `root`.
+
 ### Number field
 
 Amounts, prices and percentages, in the notation of the visitor's language.
@@ -2380,6 +2429,45 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `actions` | Buttons at the end, such as help, notifications and who is signed in. |
 
 Parts for `ui`: `root`, `menu`, `title`, `actions`.
+
+### Page header
+
+The top of a page: where it is, its title, and what can be done on it.
+
+#### MPageHeader
+
+```ts
+import { MPageHeader } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/page-header/PageHeader.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `title` | `string` |  |  |
+| `description` | `string` |  | One or two lines below the title. |
+| `breadcrumb` | `BreadcrumbItem[]` |  | The way to this page, above the title. |
+| `back` | `string \| object` |  | Where the back button before the title goes: a route for the router, or an address. |
+| `backLabel` | `string` | `'Back'` | Name of the back button, for a screen reader. |
+| `icon` | `string` |  | Material Symbols icon before the title, in a box of `color`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family of the icon's box. |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` | Level of the title's heading. One page has one `h1`. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Title of 14px, 16px or 20px. |
+| `divided` | `boolean` |  | A line below it, between the header and the page. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `PageHeaderSlots` |  | Extra classes per part. |
+
+| Slot | Description |
+|---|---|
+| `breadcrumb` | Replaces the breadcrumb. |
+| `leading` | Replaces the back button and the icon, such as an avatar or a logo. |
+| `title` | Replaces the text of the title. The heading stays. |
+| `meta` | Beside the title, such as a badge or a tag for its state. |
+| `description` | Replaces the description. |
+| `actions` | Buttons at the end, below the title when there is no room. |
+| `default` | Below the rest, such as tabs or filters. |
+
+Parts for `ui`: `root`, `breadcrumb`, `main`, `lead`, `back`, `icon`, `text`, `heading`, `title`, `meta`, `description`, `actions`, `bottom`.
 
 ### Accordion
 

@@ -268,7 +268,8 @@ Things to know:
   (`text-xs`): rows, labels, fields, buttons, body text. Secondary text (descriptions, group
   labels, counts, key hints) is 11px (`text-[0.6875rem]`). One step up, 14px (`text-sm`,
   medium), is only for the title of a container: a card, dialog, drawer, the notifications
-  panel, the app bar, and for a search field. Larger sizes come with `size="lg"`, and figures
+  panel, the app bar, and for a search field. A page's title (`MPageHeader`) is one step more,
+  16px. Larger sizes come with `size="lg"`, and figures
   (a metric's value, a clock) are display type. Components that defaulted to `lg` (the
   sidebar, the command center's rows) are `md` now; the user found 14px and 16px text
   inconsistent with the fields and buttons.
@@ -899,11 +900,34 @@ on the look (limits, dropping, pasting, sending, previews, the form) and is shar
 
 - Regle owns validation state. `useRegle` and its helpers are auto-imported in
   both Nuxt and Vite; individual rules are imported from `@regle/rules`.
-- `<MField>` will take a Regle field (`r$.email`) and derive label state, error
-  text, `aria-invalid` and `aria-describedby` from it. Inputs inside a field
-  need no validation props of their own.
-- `<MForm>` will wrap submit handling: validate, focus the first invalid field,
-  expose pending state to the submit button.
+
+**Form and form field (built).** `MForm` sends, `MFormField` hands one Regle field to the
+control inside it. Named `MFormField` and not `MField`: `FieldProps` and `internal/Field.vue`
+are already the text fields' shared box.
+
+- **The control reads them through `useDefaults`**, the one place where a component's props
+  come from: a prop passed to the control, then the field and the form around it, then the
+  provider's defaults, then its own. So no control has code for forms, every one works at
+  once, and a prop on the control still wins. `internal/formContext.ts` has the list of
+  controls (`CONTROLS`); the first of them inside a field takes it and provides `null`, so
+  the checkboxes of a group do not each show the group's message.
+- The field gives `error` (Regle's first message once the field is touched, or its own
+  `error`, such as the server's, which wins), `invalid`, `required` (from an active
+  `required` or `requiredIf` rule) and `disabled`. Regle's types are not imported: a field
+  is anything with `$errors`, `$error`, `$touch` and `$rules`.
+- **Leaving a field touches it**, on `focusout` of its element, a tick later: not while focus
+  is still inside, or in a panel it opened (something in it is `aria-expanded`). With
+  `autoDirty: false` nothing complains before that, which is what the docs recommend.
+- `MForm` with `regle` sets `novalidate`, runs `$validate()`, puts focus on the first
+  `[aria-invalid="true"]` (or the first control in that group), and calls `@submit` with
+  Regle's `data` only when it is valid. Without `regle` the browser validates and
+  `@submit` gets the `FormData`.
+- `@submit` is a prop (`onSubmit`), not an event, so the form can wait for the promise it
+  returns. Meanwhile the form is `aria-busy`, a second submit does nothing, and every
+  `type="submit"` `MButton` in it is `loading`, also through `useDefaults`.
+- A reset puts back the first values (the controls listen for it) and then
+  `$reset({ toInitialState: true })`, after them, so what they write is not touched.
+- `disabled` on the form turns off every control and button in it.
 
 ### 5.11 Charts and code (Phase 6)
 
@@ -1086,7 +1110,13 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
   not allowed in a cookie's name. Read once in setup; `v-model:collapsed` works with or
   without it.
 - A link to the content is the first thing a keyboard reaches; the content is `main`.
-- Still to come: `MPageHeader`, a side panel beside the content, and ready-made layouts for
+- `MPageHeader` (**done**) is the top of a page: breadcrumb, a back button (`back`, a route or
+  an address), an icon, the title as `h1` (`level` for another), `meta` beside it, a
+  description, actions, and below them tabs or filters. The actions wrap below the title when
+  there is no room: flex-wrap with a basis for the text, no container query. The back button
+  and the actions reach above and below by the difference to the title's line, so they stand
+  on it.
+- Still to come: a side panel beside the content, and ready-made layouts for
   sign-in and settings, when a project needs them.
 
 ### 5.13 Rules for SSR and SPA
@@ -1250,9 +1280,9 @@ The CSS file is the same three imports as above.
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
 | **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload, Progress, Kbd, Timeline and Card (**done**), IconButton, FAB | Next |
-| **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle | |
+| **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle (**done**) | **Done** |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command center (**done**) | |
-| **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header and ready-made layouts (5.12) | |
+| **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header (**done**), ready-made layouts (5.12) | |
 | **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state, sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |

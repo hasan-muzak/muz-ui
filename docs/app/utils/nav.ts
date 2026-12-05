@@ -71,6 +71,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'upload_file',
       },
       {
+        title: 'Form',
+        to: '/components/form',
+        description: 'Validation with Regle, messages on the fields, and a submit button that waits.',
+        icon: 'fact_check',
+      },
+      {
         title: 'Number field',
         to: '/components/number-field',
         description: 'Amounts, prices and percentages, in the notation of the language.',
@@ -249,6 +255,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         to: '/components/app-bar',
         description: 'The bar at the top of a page: a button for the navigation, the title and actions.',
         icon: 'top_panel_open',
+      },
+      {
+        title: 'Page header',
+        to: '/components/page-header',
+        description: 'The top of a page: where it is, its title, and what can be done on it.',
+        icon: 'title',
       },
       {
         title: 'Accordion',
