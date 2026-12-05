@@ -22,7 +22,8 @@ export const emptyStateMaterial = tv({
     tile: 'flex size-[calc(56*var(--mz-empty-u))] items-center justify-center rounded-md border shadow-elevation-1 [--mz-icon-size:calc(28*var(--mz-empty-u))]',
     row: [
       'flex h-[calc(36*var(--mz-empty-u))] w-[calc(152*var(--mz-empty-u))] items-center gap-[calc(8*var(--mz-empty-u))] rounded-sm border bg-surface px-[calc(8*var(--mz-empty-u))]',
-      'not-data-lit:border-outline-variant not-data-lit:*:opacity-45 data-lit:shadow-elevation-2',
+      // The row that stands out is lifted, in front of the others: lighter in the dark, with a shadow in the light.
+      'not-data-lit:border-outline-variant not-data-lit:*:opacity-45 data-lit:scale-104 data-lit:bg-surface-bright data-lit:shadow-elevation-3',
     ],
     rows: 'flex flex-col gap-[calc(8*var(--mz-empty-u))]',
     person: 'shadow-elevation-1',
@@ -70,16 +71,13 @@ export const emptyStateMaterial = tv({
       true: {
         tile: 'border-transparent bg-tone-container text-on-tone-container',
         row: 'data-lit:border-tone',
-        rows: 'flex flex-col gap-[calc(8*var(--mz-empty-u))]',
-        person: 'shadow-elevation-1',
         rowDot: 'in-data-lit:bg-tone-container in-data-lit:text-on-tone-container',
         bar: 'data-lit:bg-tone',
       },
       false: {
         tile: 'border-outline-variant bg-surface text-on-surface',
-        row: 'data-lit:border-outline',
-        rows: 'flex flex-col gap-[calc(8*var(--mz-empty-u))]',
-        person: 'shadow-elevation-1',
+        // A line in the text's colour would glare in the dark; it is lifted instead.
+        row: 'data-lit:border-outline-variant',
         rowDot: 'in-data-lit:bg-on-surface/12 in-data-lit:text-on-surface',
         bar: 'data-lit:bg-on-surface/60',
       },
