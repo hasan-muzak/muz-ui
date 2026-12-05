@@ -7,6 +7,7 @@ import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useMuzContext } from '../../composables/useMuz'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
+import Account from '../../internal/Account.vue'
 import { toLength } from '../../utils/length'
 import MButton from '../button/Button.vue'
 import MList from '../list/List.vue'
@@ -92,6 +93,7 @@ const railItems = computed<NavigationRailItem[]>(() => (props.sections ?? []).ma
   value: keyOf(one),
   badge: one.badge,
   disabled: one.disabled,
+  end: one.end,
   active: one === current.value,
   // Folded, its rows are a menu beside it, under its name: the drawer that had them is gone.
   items: isFolded.value
@@ -132,6 +134,7 @@ function toggle() {
       :model-value="currentKey"
       :items="railItems"
       :color="props.color"
+      :account="props.account"
       :font-size="props.railFontSize"
       :icon-size="props.railIconSize"
       :disable-animation="animationDisabled"
@@ -195,6 +198,9 @@ function toggle() {
 
       <div v-if="$slots.footer" :class="ui.footer({ class: part('footer') })">
         <slot name="footer" :collapsed="isFolded" />
+      </div>
+      <div v-if="props.account && !hasSections" :class="ui.account({ class: part('account') })">
+        <Account :account="props.account" :row="!isFolded" :color="props.color" :still="animationDisabled" />
       </div>
     </div>
   </aside>

@@ -9,6 +9,8 @@ export const navigationRailNormal = tv({
     root: 'flex h-full w-20 shrink-0 flex-col items-center gap-2 py-3 text-on-surface-variant',
     header: 'flex shrink-0 flex-col items-center gap-2 pb-3',
     items: 'm-0 flex w-full list-none flex-col items-center gap-3 p-0',
+    /** Places at the bottom, such as settings. */
+    end: 'm-0 flex w-full list-none flex-col items-center gap-3 p-0',
     item: [
       'group/rail relative flex w-full cursor-pointer flex-col items-center gap-1 rounded-sm px-1 pb-0.5 text-center outline-none select-none',
       'data-disabled:pointer-events-none data-disabled:text-on-surface/38 forced-colors:data-disabled:text-[GrayText]',
@@ -26,7 +28,9 @@ export const navigationRailNormal = tv({
     // Regular, as the rows beside it; the spec's medium weight looked a size larger. The current one stands out.
     label: 'max-w-full truncate text-xs/4 transition-colors motion-200 group-current/rail:font-medium group-current/rail:text-on-surface group-data-disabled/rail:text-inherit',
     badge: 'absolute start-[calc(50%+0.375rem)] top-0.5',
-    footer: 'mt-auto flex shrink-0 flex-col items-center gap-2 pt-3',
+    footer: 'mt-auto flex w-full shrink-0 flex-col items-center gap-3 pt-3',
+    /** Who is signed in, at the very bottom. */
+    account: '',
   },
   variants: {
     align: {

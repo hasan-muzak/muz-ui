@@ -612,6 +612,10 @@ whole navigation, ready to use, made of it, `MList`, `MTabs` and `MMenu`.
 - A group of `MList` folds with `collapsible` (and `v-model:open`): its heading is the
   button, with Reka's Collapsible and the same animation as a row with items. A group with the
   current row starts open. In a rail and a menu it does not fold.
+- A place or section with `end` is at the bottom of the rail, such as settings, and `account`
+  is who is signed in below everything: an avatar that opens a menu headed by the name and
+  the email (`internal/Account.vue`). Without a rail it is a row at the bottom of the sidebar,
+  and its avatar when folded. The `footer` slots stay for anything else.
 - Not yet: kept between visits, and a modal drawer on phones. Both belong to the layouts.
 
 **Snackbars.** `useSnackbar()` gives the app's queue, `<MSnackbarHost />` in the

@@ -21,18 +21,29 @@ const items = [
     value: 'archive',
     disabled: true,
   },
+  {
+    label: 'Settings',
+    icon: 'settings',
+    value: 'settings',
+    end: true,
+  },
 ]
+const account = {
+  name: 'Ada Lovelace',
+  description: 'ada@example.com',
+  items: [
+    { title: 'Profile', icon: 'person' },
+    { title: 'Sign out', icon: 'logout' },
+  ],
+}
 </script>
 
 <template>
   <div class="flex h-[30rem] w-full overflow-hidden rounded-md border border-outline-variant">
-    <MNavigationRail v-model="place" :items="items" label="Main">
+    <MNavigationRail v-model="place" :items="items" :account="account" label="Main">
       <template #header>
         <MButton variant="text" icon="menu" aria-label="Menu" />
         <MButton variant="tonal" color="tertiary" icon="edit" aria-label="Write" size="lg" />
-      </template>
-      <template #footer>
-        <MButton variant="text" icon="settings" aria-label="Settings" />
       </template>
     </MNavigationRail>
     <div class="grow border-s border-outline-variant p-6 text-sm text-on-surface-variant">

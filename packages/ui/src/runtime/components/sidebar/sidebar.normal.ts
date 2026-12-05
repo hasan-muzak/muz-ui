@@ -13,6 +13,7 @@ export const sidebarNormal = tv({
     body: 'min-h-0 grow overflow-x-hidden overflow-y-auto overscroll-contain [scrollbar-width:thin]',
     list: '',
     footer: 'flex shrink-0 flex-col gap-2 p-3 empty:hidden',
+    account: 'shrink-0 border-t border-outline-variant p-2',
   },
   variants: {
     variant: {
@@ -21,7 +22,7 @@ export const sidebarNormal = tv({
       filled: { root: 'bg-surface-container-low' },
     },
     collapsed: {
-      true: { header: 'flex-col justify-center px-0', footer: 'items-center px-0' },
+      true: { header: 'flex-col justify-center px-0', footer: 'items-center px-0', account: 'flex justify-center px-0' },
     },
     // A size of their own for the text of the rows, through `fontSize`.
     sized: {

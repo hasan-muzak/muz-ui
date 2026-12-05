@@ -101,6 +101,41 @@ describe('mNavigationRail', () => {
     })
     expect(wrapper.get('li button').attributes('aria-haspopup')).toBe('menu')
   })
+
+  it('puts places with end at the bottom, and who is signed in below them', () => {
+    const wrapper = rail({
+      items: [
+        ...places,
+        {
+          label: 'Settings',
+          icon: 'settings',
+          value: 'settings',
+          end: true,
+        },
+      ],
+      account: {
+        name: 'Ada Lovelace',
+        items: [
+          { title: 'Sign out' },
+        ],
+      },
+    })
+    const lists = wrapper.findAll('nav ul')
+    expect(lists).toHaveLength(2)
+    expect(lists[1]!.text()).toContain('Settings')
+    expect(lists[0]!.text()).not.toContain('Settings')
+    const account = wrapper.get('button[aria-label="Account: Ada Lovelace"]')
+    expect(account.attributes('aria-haspopup')).toBe('menu')
+    expect(lists[1]!.element.compareDocumentPosition(account.element) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  it('shows only the avatar of an account without a menu', () => {
+    const wrapper = rail({
+      account: { name: 'Ada Lovelace' },
+    })
+    expect(wrapper.find('button[aria-label^="Account"]').exists()).toBe(false)
+    expect(wrapper.text()).toContain('AL')
+  })
 })
 
 describe('mSidebar', () => {
@@ -143,6 +178,23 @@ describe('mSidebar', () => {
     expect(wrapper.find('nav').exists()).toBe(false)
     expect(wrapper.get('aside > div').attributes('inert')).toBeUndefined()
     expect(wrapper.get('aside > div').attributes('style')).toContain('width: 3.75rem')
+  })
+
+  it('has who is signed in as a row without a rail, and as an avatar when folded', async () => {
+    const wrapper = sidebar({
+      sections: undefined,
+      items: sections[0]!.items,
+      account: {
+        name: 'Ada Lovelace',
+        description: 'ada@example.com',
+        items: [
+          { title: 'Sign out' },
+        ],
+      },
+    })
+    expect(wrapper.get('button[aria-label="Account: Ada Lovelace"]').text()).toContain('ada@example.com')
+    await wrapper.setProps({ collapsed: true })
+    expect(wrapper.get('button[aria-label="Account: Ada Lovelace"]').text()).not.toContain('ada@example.com')
   })
 
   it('stays open when it cannot fold', () => {

@@ -34,7 +34,6 @@ const current = computed(() => projects.find(one => one.value === project.value)
       </template>
       <template #rail-footer>
         <MButton variant="text" icon="help" aria-label="Help" />
-        <MAvatar name="Ada Lovelace" size="sm" />
       </template>
     </MSidebar>
   </Frame>

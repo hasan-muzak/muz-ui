@@ -1,5 +1,6 @@
 import type { AccentFamily } from '../../color/roles'
 import type { ClassValue } from '../../utils/tv'
+import type { AvatarContentProps } from '../avatar/avatar'
 import type { ListEntry, ListValue } from '../list/list'
 
 /** Named parts of a navigation rail that accept extra classes through the `ui` prop. */
@@ -18,6 +19,10 @@ export interface NavigationRailSlots {
   badge?: string
   /** Below the destinations, at the bottom. */
   footer?: string
+  /** The places at the bottom. */
+  end?: string
+  /** The avatar of who is signed in. */
+  account?: string
 }
 
 /** A destination of a rail. */
@@ -34,10 +39,24 @@ export interface NavigationRailItem {
   badge?: string | number | boolean
   /** Rows of a menu next to it, in place of choosing it. */
   items?: ListEntry[]
+  /** At the bottom of the rail, such as settings. */
+  end?: boolean
   disabled?: boolean
   href?: string
   to?: string | object
   [key: string]: unknown
+}
+
+/** Who is signed in: an avatar at the very bottom, with a menu of what they can do. */
+export interface NavigationAccount extends AvatarContentProps {
+  /** Their name. The initials and the colour of the avatar come from it. */
+  name: string
+  /** Below the name, such as the email. */
+  description?: string
+  /** Rows of its menu, such as the profile and signing out. Without them it is only the avatar. */
+  items?: ListEntry[]
+  /** Of the button, for screen readers. @default 'Account: ' and the name */
+  label?: string
 }
 
 export interface NavigationRailProps {
@@ -49,6 +68,8 @@ export interface NavigationRailProps {
   fontSize?: number | string
   /** Of the icons: a number or any CSS length. The pill grows with it. @default 24 */
   iconSize?: number | string
+  /** Who is signed in, at the very bottom: an avatar that opens a menu. */
+  account?: NavigationAccount
   /** Where the destinations are: at the top, below the header, or in the middle. @default 'start' */
   align?: 'start' | 'center'
   /** Name for screen readers, such as `Main`. */

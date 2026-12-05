@@ -2,10 +2,12 @@
 import type { FunctionalComponent, VNode } from 'vue'
 import type { ListValue } from '../list/list'
 import type { NavigationRailItem, NavigationRailProps } from './navigation-rail'
+import { createReusableTemplate } from '@vueuse/core'
 import { computed, h, resolveDynamicComponent } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
+import Account from '../../internal/Account.vue'
 import { toLength } from '../../utils/length'
 import { TONE_CLASS } from '../../utils/tone'
 import MBadge from '../badge/Badge.vue'
@@ -41,6 +43,11 @@ const { animationDisabled, motionAttr } = useMotionSetting(props)
 const recipe = useThemeRecipe({ material: navigationRailMaterial, normal: navigationRailNormal })
 const ui = computed(() => recipe.value({ align: props.align }))
 const part = (name: keyof NonNullable<NavigationRailProps['ui']>) => props.ui?.[name]
+
+/** The places at the top, and those at the bottom, such as settings. */
+const top = computed(() => (props.items ?? []).filter(item => !item.end))
+const bottom = computed(() => (props.items ?? []).filter(item => item.end))
+const [DefinePlaces, Places] = createReusableTemplate<{ places: NavigationRailItem[], end?: boolean }>()
 
 const isActive = (item: NavigationRailItem): boolean => !!item.active || (item.value !== undefined && model.value === item.value)
 
@@ -173,29 +180,36 @@ Destination.props = ['item']
     <div v-if="$slots.header" :class="ui.header({ class: part('header') })">
       <slot name="header" />
     </div>
-    <ul :class="ui.items({ class: part('items') })">
-      <li v-for="(item, index) in props.items" :key="item.value === undefined ? index : String(item.value)" class="flex w-full justify-center">
-        <!-- Its rows are a menu beside it, as in a list that is a rail. -->
-        <MMenu
-          v-if="item.items?.length && !item.disabled"
-          :items="item.items"
-          side="right"
-          align="start"
-          :offset="4"
-          :color="props.color"
-          :disable-animation="animationDisabled"
-          :model-value="selected"
-          @update:model-value="selected = $event"
-        >
-          <template #trigger>
-            <Destination :item="item" />
-          </template>
-        </MMenu>
-        <Destination v-else :item="item" />
-      </li>
-    </ul>
-    <div v-if="$slots.footer" :class="ui.footer({ class: part('footer') })">
+    <DefinePlaces v-slot="{ places, end }">
+      <ul :class="end ? ui.end({ class: part('items') }) : ui.items({ class: part('items') })">
+        <li v-for="(item, index) in places" :key="item.value === undefined ? index : String(item.value)" class="flex w-full justify-center">
+          <!-- Its rows are a menu beside it, as in a list that is a rail. -->
+          <MMenu
+            v-if="item.items?.length && !item.disabled"
+            :items="item.items"
+            side="right"
+            :align="end ? 'end' : 'start'"
+            :offset="4"
+            :color="props.color"
+            :disable-animation="animationDisabled"
+            :model-value="selected"
+            @update:model-value="selected = $event"
+          >
+            <template #trigger>
+              <Destination :item="item" />
+            </template>
+          </MMenu>
+          <Destination v-else :item="item" />
+        </li>
+      </ul>
+    </DefinePlaces>
+    <Places :places="top" />
+    <div v-if="bottom.length || $slots.footer || props.account" :class="ui.footer({ class: part('footer') })">
+      <Places v-if="bottom.length" :places="bottom" end />
       <slot name="footer" />
+      <div v-if="props.account" :class="ui.account({ class: part('account') })">
+        <Account :account="props.account" :color="props.color" :still="animationDisabled" />
+      </div>
     </div>
   </nav>
 </template>

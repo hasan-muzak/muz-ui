@@ -39,13 +39,13 @@ const sections = [
     />
 
     <p>
-      An app with parts of its own, such as analytics, security and settings, gives each part as a section with its rows. The sections are in a Material rail and the rows of the current one beside it, in a list as in a Material drawer: groups with a heading that fold with <code>collapsible</code>, rows that fold out, a count at the end. <code>v-model</code> is the selected row, <code>v-model:section</code> the section; a row chosen in another section shows that one. The button at the top folds the rows away and leaves the rail, whose sections then open their rows in a menu.
+      An app with parts of its own, such as analytics, security and settings, gives each part as a section with its rows. The sections are in a Material rail and the rows of the current one beside it, in a list as in a Material drawer: groups with a heading that fold with <code>collapsible</code>, rows that fold out, a count at the end. <code>v-model</code> is the selected row, <code>v-model:section</code> the section; a row chosen in another section shows that one. The button at the top folds the rows away and leaves the rail, whose sections then open their rows in a menu. A section with <code>end</code> is at the bottom of the rail, such as settings, and <code>account</code> is who is signed in, below everything: an avatar with a menu of <code>items</code>.
     </p>
     <DocsDemo name="sidebar/Basic" />
 
     <DocsSection title="Without sections">
       <p>
-        <code>items</code> is one list. Folded, it is a rail of icons: a name is a tooltip and the rows inside a row a menu.
+        <code>items</code> is one list. Folded, it is a rail of icons: a name is a tooltip and the rows inside a row a menu. The <code>account</code> is a row with the name at the bottom, and its avatar when folded.
       </p>
       <DocsDemo name="sidebar/Items" />
     </DocsSection>

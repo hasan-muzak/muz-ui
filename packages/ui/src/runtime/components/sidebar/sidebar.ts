@@ -2,6 +2,7 @@ import type { AccentFamily } from '../../color/roles'
 import type { Radius } from '../../utils/radius'
 import type { ClassValue } from '../../utils/tv'
 import type { ListEntry, ListValue } from '../list/list'
+import type { NavigationAccount } from '../navigation-rail/navigation-rail'
 
 /** How it stands apart from the page: not at all, by a line, or by its own colour. */
 export type SidebarVariant = 'plain' | 'bordered' | 'filled'
@@ -23,6 +24,8 @@ export interface SidebarSlots {
   /** The list of rows. */
   list?: string
   footer?: string
+  /** Who is signed in, below the footer, without a rail. */
+  account?: string
 }
 
 /** A part of the app with its own rows, such as Measure or Protect. */
@@ -37,6 +40,8 @@ export interface SidebarSection {
   items: ListEntry[]
   /** A count on the icon, or `true` for a dot. */
   badge?: string | number | boolean
+  /** At the bottom of the rail, such as settings. */
+  end?: boolean
   disabled?: boolean
 }
 
@@ -47,6 +52,8 @@ export interface SidebarProps {
   sections?: SidebarSection[]
   /** `plain` is part of what it is on, `bordered` has a line at its end, `filled` its own colour. @default 'plain' */
   variant?: SidebarVariant
+  /** Who is signed in, at the very bottom: an avatar in the rail, or a row with the name without one. Its `items` are a menu. */
+  account?: NavigationAccount
   /** Can be folded to its icons. @default true */
   collapsible?: boolean
   /** Of the rows when it is open: a number or any CSS length. @default '16rem' */

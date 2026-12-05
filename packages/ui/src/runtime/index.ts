@@ -128,7 +128,7 @@ export type { MenuCloseEvent, MenuCloseReason, MenuProps, MenuSlots } from './co
 export { default as MMenu } from './components/menu/Menu.vue'
 export type { MetricBetter, MetricChangeMode, MetricChart, MetricFormat, MetricLoader, MetricProps, MetricSlots } from './components/metric/metric'
 export { default as MMetric } from './components/metric/Metric.vue'
-export type { NavigationRailItem, NavigationRailProps, NavigationRailSlots } from './components/navigation-rail/navigation-rail'
+export type { NavigationAccount, NavigationRailItem, NavigationRailProps, NavigationRailSlots } from './components/navigation-rail/navigation-rail'
 export { default as MNavigationRail } from './components/navigation-rail/NavigationRail.vue'
 export type { NumberFieldControls, NumberFieldProps, NumberFieldSlots } from './components/number-field/number-field'
 export { default as MNumberField } from './components/number-field/NumberField.vue'

@@ -24,7 +24,7 @@ const items = [
     />
 
     <p>
-      As in Material 3: 80dp wide, the current place in a pill behind a filled icon, and its name below. Three to seven places read well; more go in an <code>MSidebar</code>. The header holds a menu button or a FAB, the footer what is always at hand.
+      As in Material 3: 80dp wide, the current place in a pill behind a filled icon, and its name below. Three to seven places read well; more go in an <code>MSidebar</code>. Places with <code>end</code> are at the bottom, such as settings, and <code>account</code> below them: an avatar that opens a menu headed by the name. The header holds a menu button or a FAB, the footer slot anything else at hand.
     </p>
     <DocsDemo name="navigation-rail/Basic" />
 

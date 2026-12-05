@@ -1,4 +1,4 @@
-import type { ListEntry, SidebarSection } from '@muz/ui'
+import type { ListEntry, NavigationAccount, SidebarSection } from '@muz/ui'
 
 /** A made-up app for the sidebar demos: four parts, each with its own rows. */
 export const sections: SidebarSection[] = [
@@ -77,12 +77,13 @@ export const sections: SidebarSection[] = [
     ],
   },
   {
-    label: 'Admin',
-    icon: 'admin_panel_settings',
+    label: 'Settings',
+    icon: 'settings',
+    end: true,
     items: [
       { title: 'Members', icon: 'group', value: 'members' },
       { title: 'Billing', icon: 'credit_card', value: 'billing' },
-      { title: 'Settings', icon: 'settings', value: 'settings' },
+      { title: 'General', icon: 'tune', value: 'general' },
     ],
   },
 ]
@@ -129,3 +130,15 @@ export const items: ListEntry[] = [
     ],
   },
 ]
+
+/** Who is signed in. Made up. */
+export const account: NavigationAccount = {
+  name: 'Ada Lovelace',
+  description: 'ada@example.com',
+  items: [
+    { title: 'Profile', icon: 'person', value: 'profile' },
+    { title: 'Appearance', icon: 'dark_mode', value: 'appearance' },
+    { type: 'divider' },
+    { title: 'Sign out', icon: 'logout', value: 'sign-out' },
+  ],
+}
