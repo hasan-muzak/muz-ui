@@ -29,6 +29,7 @@ const _props = withDefaults(defineProps<HistogramProps>(), {
   timeZone: 'UTC',
   color: 'primary',
   yAxis: true,
+  axisFill: true,
   controls: true,
   tooltip: true,
   emptyText: 'No events',
@@ -76,7 +77,7 @@ const { locale } = useMuzContext()
 const { animationDisabled, motionAttr } = useMotionSetting(props)
 const recipe = useThemeRecipe({ material: histogramMaterial, normal: histogramNormal })
 const chartRecipe = useThemeRecipe({ material: chartMaterial, normal: chartNormal })
-const ui = computed(() => recipe.value({ readonly: !!props.readonly, loading: !!props.loading }))
+const ui = computed(() => recipe.value({ readonly: !!props.readonly, loading: !!props.loading, axisFill: props.axisFill }))
 /** What it shares with the charts: the legend and the tooltip. */
 const chartUi = computed(() => chartRecipe.value({ type: 'bar' }))
 

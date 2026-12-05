@@ -83,6 +83,8 @@ export interface HistogramProps {
   color?: AccentFamily
   /** Show the counts beside the bars. @default true */
   yAxis?: boolean
+  /** Fill the band of the time axis below the bars. Its line stays. @default true */
+  axisFill?: boolean
   /** Names of the series and how often they are there. Pressing one hides it. @default shown for more than one series */
   legend?: boolean
   /** Show the buttons above the bars. Turn them off to have them in the header of a card, with `MHistogramControls`. @default true */

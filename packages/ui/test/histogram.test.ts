@@ -155,6 +155,12 @@ describe('mHistogram', () => {
     await handle(wrapper, 'Start').trigger('keydown', { key: 'PageUp' })
     expect(label('End').classes()).not.toContain('opacity-0')
   })
+  it('can leave the band of the axis without a fill', () => {
+    const strip = (wrapper: Wrapper) => wrapper.get('[aria-hidden=true].border-t-2')
+    expect(strip(create()).classes()).toContain('bg-tone/10')
+    expect(strip(create({ axisFill: false })).classes()).toContain('bg-transparent')
+    expect(strip(create({ axisFill: false, readonly: true })).classes()).not.toContain('bg-on-surface/5')
+  })
   it('keeps the start before the end', async () => {
     const wrapper = create()
     for (let index = 0; index < 9; index++)

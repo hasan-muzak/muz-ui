@@ -48,5 +48,9 @@ export const histogramNormal = tv({
     loading: {
       true: { track: 'opacity-50' },
     },
+    // After readonly, whose fill it takes away too.
+    axisFill: {
+      false: { strip: 'bg-transparent', rest: 'bg-transparent' },
+    },
   },
 })
