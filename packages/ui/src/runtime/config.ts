@@ -4,6 +4,7 @@ import type { AccordionItemProps, AccordionProps } from './components/accordion/
 import type { AlertProps } from './components/alert/alert'
 import type { AvatarGroupProps, AvatarProps } from './components/avatar/avatar'
 import type { BadgeProps } from './components/badge/badge'
+import type { BarListProps } from './components/bar-list/bar-list'
 import type { BreadcrumbProps } from './components/breadcrumb/breadcrumb'
 import type { ButtonProps } from './components/button/button'
 import type { CalendarProps } from './components/calendar/calendar'
@@ -89,6 +90,7 @@ export interface ComponentDefaults {
   MAvatar?: Partial<AvatarProps>
   MAvatarGroup?: Partial<AvatarGroupProps>
   MBadge?: Partial<BadgeProps>
+  MBarList?: Partial<BarListProps>
   MBarChart?: Partial<BarChartProps>
   MBreadcrumb?: Partial<BreadcrumbProps>
   MButton?: Partial<ButtonProps>

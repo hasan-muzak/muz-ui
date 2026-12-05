@@ -1,0 +1,146 @@
+<script setup lang="ts">
+import type { BarListItem, BarListProps } from './bar-list'
+import { computed, getCurrentInstance, inject, resolveDynamicComponent } from 'vue'
+import { useDefaults } from '../../composables/useDefaults'
+import { useMotionSetting } from '../../composables/useMotionSetting'
+import { useMuzContext } from '../../composables/useMuz'
+import { useThemeRecipe } from '../../composables/useThemeRecipe'
+import { metricText } from '../../utils/metric'
+import { TONE_CLASS } from '../../utils/tone'
+import { CARD } from '../card/context'
+import MIcon from '../icon/Icon.vue'
+import MRipple from '../ripple/Ripple.vue'
+import MSkeleton from '../skeleton/Skeleton.vue'
+import { barListMaterial } from './bar-list.material'
+import { barListNormal } from './bar-list.normal'
+
+const _props = withDefaults(defineProps<BarListProps>(), {
+  color: 'primary',
+  loadingRows: 3,
+  emptyText: 'No data',
+  disableAnimation: undefined,
+})
+const emit = defineEmits<{
+  /** A row was pressed. With a listener every row is a button. */
+  select: [item: BarListItem, event: MouseEvent]
+}>()
+defineSlots<{
+  /** Replaces the label of a row. */
+  label?: (props: { item: BarListItem, index: number }) => unknown
+  /** Replaces the value of a row. Receives it written as `text`. */
+  value?: (props: { item: BarListItem, index: number, text: string }) => unknown
+  /** Replaces `emptyText`. */
+  empty?: () => unknown
+}>()
+
+const props = useDefaults(_props, 'MBarList')
+const { motionAttr } = useMotionSetting(props)
+const { locale } = useMuzContext()
+const card = inject(CARD, undefined)
+const recipe = useThemeRecipe({ material: barListMaterial, normal: barListNormal })
+const ui = computed(() => recipe.value({ size: props.size ?? card?.size.value ?? 'md' }))
+const part = (name: keyof NonNullable<BarListProps['ui']>): string | undefined => props.ui?.[name]
+
+const instance = getCurrentInstance()
+const RouterLink = resolveDynamicComponent('RouterLink')
+const write = computed(() => metricText(props.format, locale.value))
+
+const rows = computed(() => {
+  const items = props.items ?? []
+  const whole = props.total ?? Math.max(0, ...items.map(item => item.value))
+  const isPressable = !!instance?.vnode.props?.onSelect
+  return items.map((item, index) => {
+    // A share is never below nothing or past the end, also when `total` is smaller than a value.
+    const share = whole > 0
+      ? Math.min(1, Math.max(0, item.value / whole))
+      : 0
+    const link = item.to !== undefined
+      ? typeof RouterLink === 'string'
+        ? {
+            is: 'a',
+            attrs: {
+              href: String(item.to),
+            },
+          }
+        : {
+            is: RouterLink,
+            attrs: { to: item.to },
+          }
+      : item.href !== undefined
+        ? {
+            is: 'a',
+            attrs: { href: item.href },
+          }
+        : undefined
+    return {
+      item,
+      index,
+      key: item.key ?? item.label,
+      share,
+      text: write.value(item.value),
+      is: link?.is ?? (isPressable
+        ? 'button'
+        : 'div'),
+      attrs: link?.attrs ?? (isPressable
+        ? { type: 'button' }
+        : {}),
+      pressable: !!link || isPressable,
+    }
+  })
+})
+
+const SKELETON_WIDTHS = [
+  'w-[70%]',
+  'w-[50%]',
+  'w-[60%]',
+  'w-[40%]',
+]
+const isSkeleton = computed(() => props.loading && !rows.value.length)
+
+function onClick(event: MouseEvent, item: BarListItem): void {
+  emit('select', item, event)
+}
+</script>
+
+<template>
+  <ul
+    role="list"
+    :class="ui.root({ class: [part('root'), props.class] })"
+    :aria-busy="props.loading ? 'true' : undefined"
+    :data-mz-motion="motionAttr"
+  >
+    <template v-if="isSkeleton">
+      <li v-for="line in props.loadingRows" :key="line" :class="ui.row({ class: part('row') })">
+        <MSkeleton :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: [SKELETON_WIDTHS[(line - 1) % SKELETON_WIDTHS.length], part('skeleton')] })" />
+        <span :class="ui.track({ class: part('track') })" />
+        <MSkeleton :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: ['w-6 justify-self-end', part('skeleton')] })" />
+      </li>
+    </template>
+    <li v-else-if="!rows.length" :class="ui.empty({ class: part('empty') })">
+      <slot name="empty">
+        {{ props.emptyText }}
+      </slot>
+    </li>
+    <li v-for="row in rows" v-else :key="row.key" class="col-span-full grid grid-cols-subgrid">
+      <component
+        :is="row.is"
+        v-bind="row.attrs"
+        :class="ui.row({ class: part('row') })"
+        :data-pressable="row.pressable ? '' : undefined"
+        @click="row.is === 'div' ? undefined : onClick($event, row.item)"
+      >
+        <MRipple v-if="row.pressable" :disable-animation="props.disableAnimation" />
+        <span :class="ui.label({ class: part('label') })">
+          <MIcon v-if="row.item.icon" :name="row.item.icon" :class="ui.icon({ class: part('icon') })" />
+          <slot name="label" :item="row.item" :index="row.index">{{ row.item.label }}</slot>
+        </span>
+        <span aria-hidden="true" :class="ui.track({ class: part('track') })">
+          <span :class="ui.bar({ class: [TONE_CLASS[row.item.color ?? props.color], part('bar')] })" :style="{ width: `${row.share * 100}%` }" />
+        </span>
+        <bdi :class="ui.value({ class: part('value') })">
+          <slot name="value" :item="row.item" :index="row.index" :text="row.text">{{ row.text }}</slot>
+        </bdi>
+      </component>
+    </li>
+  </ul>
+</template>

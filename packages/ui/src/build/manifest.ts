@@ -14,6 +14,7 @@ export const COMPONENTS = [
   'AvatarGroup',
   'Badge',
   'BarChart',
+  'BarList',
   'Breadcrumb',
   'Button',
   'Calendar',

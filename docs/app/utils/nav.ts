@@ -179,6 +179,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'bar_chart',
       },
       {
+        title: 'Bar list',
+        to: '/components/bar-list',
+        description: 'How many of each, with a bar for its share: the top statistics of a dashboard.',
+        icon: 'format_list_numbered',
+      },
+      {
         title: 'Chart card',
         to: '/components/chart-card',
         description: 'The large chart of a dashboard, on a card with its totals.',

@@ -860,6 +860,22 @@ on the look (limits, dropping, pasting, sending, previews, the form) and is shar
   - Lines are `linear` here: a dashboard has many values that go up and down, and a curve
     makes waves of them.
   - The Normal theme draws the grid broken, as Cloudflare does.
+  - `layout="layered"` puts the title, `info` and actions on the tray of `MCard`, as an
+    analytics page with filters above. `total` begins the legend with the sum of all values
+    of all series: an entry that is not a button, as it hides nothing.
+  - A title that chooses what is shown is a control in the `title` slot: `MSelect` with
+    `variant="text"` and `w-fit`, or an `MMenu` with a button, which can have submenus.
+    There is no title select of its own: any control fits, and the chart then needs `label`.
+- **`MBarList`** (`components/bar-list/`) is how many of each: a name, a bar for its share and
+  the number, as the top statistics of an analytics page. A list and not a card, as it fits
+  in a popover or a panel too; in a card it takes the card's size.
+  - The bars are one column of a grid with subgrid rows, so they begin and end in one line
+    whatever the names are. `total` makes them shares of a whole the list shows a part of;
+    without it the largest fills its bar.
+  - Numbers are short as in `MMetric`. A row is a button only with `@select`, a link with
+    `to` or `href`. Skeletons only while loading without rows.
+- **`info`** is a prop of `MCard`: an icon after the title with a tooltip. `MMetric` and
+  `MChartCard` hand theirs on, so it looks the same on every card of a dashboard.
 - **`MMetric`** (`components/metric/`) is an `MCard` made for one number: its title as a
   label, the value short (`1.01K`), the change from `previous` coloured by `better`, a
   limit with `max`, and a chart along the bottom from `trend`.
