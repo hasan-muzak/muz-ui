@@ -249,6 +249,7 @@ const plotPlace = computed(() => ({
           :class="ui.heatTick({ class: ['col-start-1 self-center pe-1.5 text-end', part('yAxis')] })"
           :style="{ gridRow: row + 1 }"
           :data-active="activeRow === row ? '' : undefined"
+          :data-text="yText(row)"
         >{{ yText(row) }}</span>
       </template>
 
@@ -285,6 +286,7 @@ const plotPlace = computed(() => ({
           :class="ui.heatTick({ class: ['justify-self-center pt-1', part('xAxis')] })"
           :style="{ gridRow: rowCount + 1, gridColumn: (props.yAxis ? 2 : 1) + column }"
           :data-active="activeColumn === column ? '' : undefined"
+          :data-text="column % every(grid.columns.length) === 0 ? xText(column) : ''"
         >{{ column % every(grid.columns.length) === 0 ? xText(column) : '' }}</span>
       </template>
 

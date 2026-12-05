@@ -36,7 +36,8 @@ export const CHART_PARTS = {
   heatPlot: 'grid grid-cols-subgrid grid-rows-subgrid',
   // From a faint grey, so that 0 is a tile and a missing value, fainter still, is not.
   tile: 'relative grid min-w-0 place-items-center overflow-hidden rounded-xs text-[0.6875rem]/4 tabular-nums outline-hidden forced-color-adjust-none [print-color-adjust:exact] [--mz-heat-base:color-mix(in_oklab,var(--mz-color-on-surface)_7%,var(--mz-heat-bg))] not-data-heat:bg-on-surface/3 data-heat:bg-[color-mix(in_oklab,var(--mz-tone)_calc(var(--mz-heat)*100%),var(--mz-heat-base))] data-strong:text-on-tone data-active:outline-2 data-active:-outline-offset-2 data-active:outline-solid data-active:outline-on-surface',
-  heatTick: 'min-w-0 text-[0.6875rem]/4 whitespace-nowrap text-on-surface-variant tabular-nums transition-colors motion-100 data-active:font-medium data-active:text-on-surface',
+  // A hidden bold copy keeps it as wide as when it is marked, so the tiles do not move.
+  heatTick: 'grid min-w-0 text-[0.6875rem]/4 whitespace-nowrap text-on-surface-variant tabular-nums transition-colors motion-100 after:invisible after:h-0 after:overflow-hidden after:font-medium after:content-[attr(data-text)] data-active:font-medium data-active:text-on-surface',
   heatLegend: 'flex items-center justify-end gap-1 pt-3 text-[0.6875rem]/4 text-on-surface-variant tabular-nums',
   emptyLabel: 'relative rounded-pill border border-outline-variant bg-surface px-2.5 py-1 text-xs/4 text-on-surface-variant',
   ghost: 'absolute inset-0 size-full fill-on-surface/3 stroke-outline-variant [vector-effect:non-scaling-stroke]',
