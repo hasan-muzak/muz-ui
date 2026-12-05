@@ -4,8 +4,9 @@ import { tv } from '../../utils/tv'
 export const calendarMaterial = tv({
   slots: {
     root: 'flex w-fit max-w-full flex-col rounded-lg p-3 text-on-surface select-none sm:flex-row',
-    shortcuts: 'flex gap-1 overflow-x-auto pb-2 sm:w-32 sm:flex-col sm:overflow-x-visible sm:pe-3 sm:pb-0',
-    shortcut: 'shrink-0',
+    // Over the padding of the root, so its line goes from edge to edge. On a phone it is a row above.
+    shortcuts: '-mx-3 -mt-3 mb-3 flex gap-1 overflow-x-auto max-sm:[contain:inline-size] border-b border-outline-variant p-2 sm:-my-3 sm:-ms-3 sm:me-3 sm:w-32 sm:flex-col sm:overflow-x-visible sm:border-e sm:border-b-0',
+    shortcut: 'shrink-0 sm:justify-start',
     main: 'min-w-0',
     months: 'flex flex-col gap-4 sm:flex-row',
     // On a phone one month at a time.

@@ -645,7 +645,7 @@ defineExpose({
         v-for="shortcut in props.shortcuts"
         :key="shortcut.label"
         size="sm"
-        variant="tonal"
+        variant="text"
         :color="props.color"
         :disabled="props.disabled || props.readonly"
         :class="ui.shortcut({ class: props.ui?.shortcut })"
