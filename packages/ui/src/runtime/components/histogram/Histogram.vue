@@ -118,12 +118,20 @@ const span = computed(() => given.value[1] - given.value[0])
 
 /** Not on the server, whose clock is another one. */
 const now = ref<number>()
-const pace = computed(() => Math.max(250, Math.min(1000, span.value / 240)))
+/**
+ * Live, the view steps a whole second at a time, without sliding: a slide that never stops
+ * looks restless. The clock is read four times a second, so a step comes on time, and the
+ * same second again changes nothing.
+ */
+const unit = computed(() => props.minSpan < 1000
+  ? 1
+  : 1000)
 function tick(): void {
   const time = Date.now()
-  now.value = isWall.value
+  const wall = isWall.value
     ? time + offsetOf(time, props.timeZone)
     : time
+  now.value = Math.floor(wall / unit.value) * unit.value
 }
 const view = computed<[number, number]>(() => live.value && now.value !== undefined
   ? [now.value - span.value, now.value]
@@ -235,11 +243,9 @@ watch(view, (to, from) => {
 }, { flush: 'sync' })
 const trackStyle = computed(() => ({
   transform: `translateX(${-(view.value[0] - origin.value) / span.value * 100}%)`,
-  transition: animationDisabled.value
+  transition: animationDisabled.value || live.value
     ? undefined
-    : live.value
-      ? `transform ${pace.value}ms linear`
-      : 'transform calc(300ms * var(--mz-motion-scale)) var(--mz-ease-standard)',
+    : 'transform calc(300ms * var(--mz-motion-scale)) var(--mz-ease-standard)',
 }))
 function barStyle({ start, total }: Bin): Record<string, string> {
   const width = interval.value / span.value * 100
@@ -444,7 +450,7 @@ const tooltipScope = computed<ChartTooltipScope | undefined>(() => scope.value &
 /* ── Going through time ── */
 
 // It stands still while someone reads a bar or drags, and catches up after that.
-const clock = useIntervalFn(tick, pace, { immediate: false })
+const clock = useIntervalFn(tick, 250, { immediate: false })
 onMounted(() => {
   watch([live, isHere, pending], () => {
     clock.pause()
@@ -476,10 +482,7 @@ function goLive(length: number): void {
 function go(from: number, to: number): void {
   const { min, max } = limits.value
   // Nobody asks for a part of a second, unless it is about less than one.
-  const unit = props.minSpan < 1000
-    ? 1
-    : 1000
-  const round = (time: number): number => Math.round(time / unit) * unit
+  const round = (time: number): number => Math.round(time / unit.value) * unit.value
   const length = Math.min(Math.max(props.minSpan, round(to - from)), max - min)
   const first = round(to - from < length
     ? (from + to - length) / 2

@@ -803,6 +803,8 @@ on the look (limits, dropping, pasting, sending, previews, the form) and is shar
     round times of the zone. `histogramInterval(range)` says which, for a server that counts.
   - `live` moves a track, not the bars, so it is one transform for all of them. It waits
     while someone reads a bar. Zooming keeps it, as that only says how far to look back.
+    It steps a whole second at a time and does not slide: a slide that never stops looked
+    restless.
     The server never reads the clock.
   - Times are given back like they were given: a number, a `Date`, or text with or
     without a zone.
