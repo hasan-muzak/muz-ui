@@ -15,6 +15,7 @@ import type { DateFieldProps, DateRangeFieldProps } from './components/date-fiel
 import type { DialogProps } from './components/dialog/dialog'
 import type { DividerProps } from './components/divider/divider'
 import type { DrawerProps } from './components/drawer/drawer'
+import type { FileFieldProps } from './components/file-field/file-field'
 import type { FileIconProps } from './components/file-icon/file-icon'
 import type { FileUploadProps } from './components/file-upload/file-upload'
 import type { HighlightProps } from './components/highlight/highlight'
@@ -92,6 +93,7 @@ export interface ComponentDefaults {
   MDialog?: Partial<DialogProps>
   MDivider?: Partial<DividerProps>
   MFileIcon?: Partial<FileIconProps>
+  MFileField?: Partial<FileFieldProps>
   MFileUpload?: Partial<FileUploadProps>
   MDrawer?: Partial<DrawerProps>
   MIcon?: Partial<IconProps>

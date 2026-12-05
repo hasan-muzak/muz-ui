@@ -58,7 +58,8 @@ export interface FileUploadSlots {
   size?: string
 }
 
-export interface FileUploadProps {
+/** Which files are possible, and how they are sent. */
+export interface FileOptions {
   /** More than one file. `v-model` is then a list. */
   multiple?: boolean
   /** Types that are possible, as for a file input: `image/*`, `.pdf,.docx`. Dropped files are checked as well. */
@@ -69,6 +70,17 @@ export interface FileUploadProps {
   maxFiles?: number
   /** Sends a file as soon as it is chosen. Three at a time. Without it the files are yours to send. */
   upload?: UploadFunction
+  /** Below a file that could not be sent. A function receives what was thrown. @default 'Upload failed' */
+  failedMessage?: string | ((error: unknown) => string)
+  /** For files of another type. `{name}` is replaced. @default 'This type of file is not possible: {name}' */
+  typeMessage?: string
+  /** For files that are too large. `{name}` and `{max}` are replaced. @default 'Larger than {max}: {name}' */
+  sizeMessage?: string
+  /** For files over `maxFiles`. `{name}` and `{max}` are replaced. @default 'No room for {name}. The limit is {max}.' */
+  countMessage?: string
+}
+
+export interface FileUploadProps extends FileOptions {
   /** `area` is a large box, `row` a low one, `button` only a button. Files can be dropped on each. @default 'area' */
   variant?: FileUploadVariant
   /** Accent family, while files are over it. @default 'primary' */
@@ -109,14 +121,6 @@ export interface FileUploadProps {
   retryLabel?: string
   /** Below a file that waits for its turn. @default 'Waiting' */
   waitingLabel?: string
-  /** Below a file that could not be sent. A function receives what was thrown. @default 'Upload failed' */
-  failedMessage?: string | ((error: unknown) => string)
-  /** For files of another type. `{name}` is replaced. @default 'This type of file is not possible: {name}' */
-  typeMessage?: string
-  /** For files that are too large. `{name}` and `{max}` are replaced. @default 'Larger than {max}: {name}' */
-  sizeMessage?: string
-  /** For files over `maxFiles`. `{name}` and `{max}` are replaced. @default 'No room for {name}. The limit is {max}.' */
-  countMessage?: string
   /** Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode. */
   radius?: Radius
   /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */

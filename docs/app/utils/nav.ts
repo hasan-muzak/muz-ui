@@ -110,6 +110,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'right_panel_open',
   },
   {
+    title: 'File field',
+    to: '/components/file-field',
+    description: 'Files in a field as high as the others.',
+    icon: 'attach_file',
+  },
+  {
     title: 'File upload',
     to: '/components/file-upload',
     description: 'Choose files or drop them, and send them.',

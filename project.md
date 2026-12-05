@@ -701,6 +701,18 @@ sends the files.
   leaves the page to show the file.
 - `MFileIcon` is exported, for lists of files in an app.
 
+**File field (built)** is the same native input in a field as high as the others, for a
+file among other questions. `internal/useFiles.ts` has everything that does not depend
+on the look (limits, dropping, pasting, sending, previews, the form) and is shared with
+`MFileUpload`.
+
+- `multiple` shows tags, as in a select. Text with a count is `:tags="false"`.
+- A name is cut before its last letters and its extension, which tell files apart.
+- A refused file does colour the field: there is only one line for messages. It goes
+  with the next choice, and the native validity does not change.
+- The progress of all files is one circle, and one button sends all that failed again.
+  Whoever needs that per file uses `MFileUpload`.
+
 - Regle owns validation state. `useRegle` and its helpers are auto-imported in
   both Nuxt and Vite; individual rules are imported from `@regle/rules`.
 - `<MField>` will take a Regle field (`r$.email`) and derive label state, error
@@ -893,7 +905,7 @@ The CSS file is the same three imports as above.
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
 | **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload and Progress (**done**), IconButton, FAB, Card | Next |
-| **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields (**done**), Field and Form with Regle | |
+| **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Empty state, sortable lists (VueUse `useSortable`) | |

@@ -26,6 +26,7 @@ export const COMPONENTS = [
   'Dialog',
   'Divider',
   'Drawer',
+  'FileField',
   'FileIcon',
   'FileUpload',
   'Highlight',

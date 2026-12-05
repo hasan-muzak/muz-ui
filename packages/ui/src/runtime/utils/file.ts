@@ -61,6 +61,20 @@ export function isAccepted(file: { name: string, type?: string }, accept: string
   })
 }
 
+/** `Quarterly report 2026.pdf` → `Quarterly report 20` and `26.pdf`. When there is too little room, the first part gives way. Short names stay whole. */
+export function splitName(name: string): [start: string, end: string] {
+  const extension = extensionOf(name)
+  const chars = [...name]
+  // As long as it is short, an extension of twenty letters is none.
+  const end = Math.min(extension.length, 8) + 3
+  return chars.length > Math.max(16, end + 4)
+    ? [
+        chars.slice(0, -end).join(''),
+        chars.slice(-end).join(''),
+      ]
+    : [name, '']
+}
+
 const UNITS = [
   'byte',
   'kilobyte',
