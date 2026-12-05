@@ -12,6 +12,9 @@ export const listMaterial = tv({
     root: 'flex w-full min-w-0 flex-col text-start text-on-surface transition-[width] motion-200 ease-standard',
     group: 'flex min-w-0 flex-col not-first:mt-2',
     groupLabel: 'truncate text-muted',
+    // A heading that folds: the whole line is its button, the arrow after the text.
+    groupToggle: 'flex w-full cursor-pointer items-center gap-0.5 rounded-xs text-start outline-none focus-ring [--mz-focus-ring-offset:-2px] hover:text-on-surface-variant',
+    groupArrow: 'shrink-0 [--mz-icon-size:1.125rem] transition-[rotate] motion-200 ease-standard group-data-[state=closed]/fold:-rotate-90 rtl:group-data-[state=closed]/fold:rotate-90',
     groupItems: 'flex min-w-0 flex-col',
     item: 'min-w-0',
     row: [

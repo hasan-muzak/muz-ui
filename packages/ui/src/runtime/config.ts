@@ -30,6 +30,7 @@ import type { KbdProps } from './components/kbd/kbd'
 import type { ListGroupProps, ListItemProps, ListProps } from './components/list/list'
 import type { MenuProps } from './components/menu/menu'
 import type { MetricProps } from './components/metric/metric'
+import type { NavigationRailProps } from './components/navigation-rail/navigation-rail'
 import type { NumberFieldProps } from './components/number-field/number-field'
 import type { OtpFieldProps } from './components/otp-field/otp-field'
 import type { PaginationProps } from './components/pagination/pagination'
@@ -39,6 +40,7 @@ import type { ProgressCircleProps } from './components/progress-circle/progress-
 import type { RadioGroupProps, RadioProps } from './components/radio/radio'
 import type { RippleProps } from './components/ripple/ripple'
 import type { AutocompleteProps, ComboboxProps, SelectProps } from './components/select/select'
+import type { SidebarProps } from './components/sidebar/sidebar'
 import type { SkeletonProps } from './components/skeleton/skeleton'
 import type { SliderProps } from './components/slider/slider'
 import type { SnackbarQueue } from './components/snackbar/queue'
@@ -125,6 +127,7 @@ export interface ComponentDefaults {
   MListItem?: Partial<ListItemProps>
   MMenu?: Partial<MenuProps>
   MMetric?: Partial<MetricProps>
+  MNavigationRail?: Partial<NavigationRailProps>
   MAreaChart?: Partial<AreaChartProps>
   MAutocomplete?: Partial<AutocompleteProps>
   MClock?: Partial<ClockProps>
@@ -132,6 +135,7 @@ export interface ComponentDefaults {
   MHeatmapChart?: Partial<HeatmapChartProps>
   MHighlight?: Partial<HighlightProps>
   MSelect?: Partial<SelectProps>
+  MSidebar?: Partial<SidebarProps>
   MNumberField?: Partial<NumberFieldProps>
   MOtpField?: Partial<OtpFieldProps>
   MPagination?: Partial<PaginationProps>

@@ -371,10 +371,22 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'arrow_forward_ios',
       },
       {
+        title: 'Navigation rail',
+        to: '/components/navigation-rail',
+        description: 'The few main places of an app, as icons with a name, down the side.',
+        icon: 'view_sidebar',
+      },
+      {
         title: 'Pagination',
         to: '/components/pagination',
         description: 'Pages of a long list, with their size.',
         icon: 'last_page',
+      },
+      {
+        title: 'Sidebar',
+        to: '/components/sidebar',
+        description: 'The navigation of an app, ready to use: sections in a rail, rows beside it, folds to its icons.',
+        icon: 'side_navigation',
       },
       {
         title: 'Stepper',

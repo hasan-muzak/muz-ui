@@ -38,6 +38,13 @@
       <DocsSection title="Groups" :level="3">
         <DocsDemo name="list/Groups" />
       </DocsSection>
+
+      <DocsSection title="Folding groups" :level="3">
+        <p>
+          <code>collapsible</code> makes the heading a button that folds the rows of the group, with <code>v-model:open</code>. As data: <code>{ type: 'group', collapsible: true, open: false }</code>. A group with the current page starts open. In a rail the heading stays a line.
+        </p>
+        <DocsDemo name="list/FoldingGroups" />
+      </DocsSection>
     </DocsSection>
 
     <DocsSection title="Links">

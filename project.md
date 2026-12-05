@@ -587,6 +587,30 @@ one row, `MListItem`, and what is around it decides what it is:
   left to right. Anything on Reka with arrow keys to the side needs it.
 - `useLink` turns `to` and `href` into an element, for tabs and list rows.
 
+**Navigation rail and sidebar.** `MNavigationRail` is Material's rail; `MSidebar` is a
+whole navigation, ready to use, made of it, `MList`, `MTabs` and `MMenu`.
+
+- The rail is 80dp: the current place in a pill behind a filled icon, its name below. The
+  state layer is on the pill but reacts to the whole place, which is the target; so is the
+  focus ring. A place with `items` opens them in a menu (`v-model:selected`). A place is a
+  function and not a template, so what the menu puts on its trigger reaches the element.
+- `sections` are parts of an app with rows of their own, `items` one list. Sections are in
+  the rail beside the rows; the rows are an `MList` with pills (Material's drawer), so groups,
+  rows that fold out and counts are the list's. Tabs above the rows were tried and removed:
+  four of them do not fit a drawer and looked cramped (the user's call).
+- Folded: with a rail the drawer goes and the rail stays, its sections open their rows in a
+  menu; without a rail the list becomes `MList rail`. The toggle is at the top, as Material's menu button. A row chosen anywhere,
+  also in such a menu, shows its section.
+- It does not decide what the app around it looks like: `plain` sits on what it is on (a page
+  in a box beside it), `bordered` has a line at its end, `filled` a colour of its own. Every
+  project has another layout, so that is the layouts' work (5.12).
+- `fontSize` sets the text of the rows and `railFontSize` the names in the rail (12 by the
+  spec), as a number in px written in `rem`. The rows' size is a variable read by their button.
+- A group of `MList` folds with `collapsible` (and `v-model:open`): its heading is the
+  button, with Reka's Collapsible and the same animation as a row with items. A group with the
+  current row starts open. In a rail and a menu it does not fold.
+- Not yet: kept between visits, and a modal drawer on phones. Both belong to the layouts.
+
 **Snackbars.** `useSnackbar()` gives the app's queue, `<MSnackbarHost />` in the
 root component shows it, and `MSnackbar` is the bar alone.
 
@@ -936,7 +960,7 @@ on the look (limits, dropping, pasting, sending, previews, the form) and is shar
 Two levels:
 
 - **Primitives**: `MApp` (root), `MAppBar`, `MNavigationDrawer`,
-  `MNavigationRail`, `MMain`, `MPage`, `MPageHeader`, `MContainer`.
+  `MNavigationRail` (**done**), `MSidebar` (**done**, the drawer with sections), `MMain`, `MPage`, `MPageHeader`, `MContainer`.
   CSS grid with named areas; dimensions are tokens
   (`--mz-layout-drawer-width` …).
 - **Ready-made layouts** composed from them: `MDashboardLayout` (drawer + top
@@ -1103,7 +1127,7 @@ The CSS file is the same three imports as above.
 | **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload, Progress, Kbd, Timeline and Card (**done**), IconButton, FAB | Next |
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
-| **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
+| **4. Layout** | Navigation rail and sidebar (**done**), layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state, sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |

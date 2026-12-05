@@ -17,6 +17,8 @@ export interface ListSlots {
 export interface ListGroupSlots {
   root?: string
   label?: string
+  /** The arrow of a `collapsible` heading. */
+  arrow?: string
   /** The list of its items. */
   items?: string
 }
@@ -111,6 +113,8 @@ export interface ListItemData extends ListItemProps {
 export interface ListGroupData extends Omit<ListGroupProps, 'items'> {
   type: 'group'
   items: ListEntry[]
+  /** With `collapsible`: whether its rows are shown at first. @default true */
+  open?: boolean
 }
 export interface ListDividerData {
   type: 'divider'
@@ -121,6 +125,8 @@ export type ListEntry = ListItemData | ListGroupData | ListDividerData
 export interface ListGroupProps {
   /** Heading. Use the `label` slot for markup. */
   label?: string
+  /** The heading folds its rows in and out, with `v-model:open`. Not in a menu or a rail. */
+  collapsible?: boolean
   /** The rows, when they come from data. Otherwise put them in the default slot. */
   items?: ListEntry[]
   /** Any number can be selected, and `v-model` is a list. */

@@ -1,0 +1,76 @@
+import type { AccentFamily } from '../../color/roles'
+import type { Radius } from '../../utils/radius'
+import type { ClassValue } from '../../utils/tv'
+import type { ListEntry, ListValue } from '../list/list'
+
+/** How it stands apart from the page: not at all, by a line, or by its own colour. */
+export type SidebarVariant = 'plain' | 'bordered' | 'filled'
+
+/** Named parts of a sidebar that accept extra classes through the `ui` prop. */
+export interface SidebarSlots {
+  root?: string
+  /** The rail of the sections. */
+  rail?: string
+  /** All but the rail: header, rows and footer. */
+  panel?: string
+  header?: string
+  /** The button that folds it in and out. */
+  toggle?: string
+  /** The name of the section, above its rows, beside a rail. */
+  title?: string
+  /** What scrolls: the rows. */
+  body?: string
+  /** The list of rows. */
+  list?: string
+  footer?: string
+}
+
+/** A part of the app with its own rows, such as Measure or Protect. */
+export interface SidebarSection {
+  /** In the rail, below its icon. Short: one word fits. */
+  label: string
+  /** Material Symbols icon name. */
+  icon: string
+  /** What it stands for in `v-model:section`. The label when not set. */
+  value?: ListValue
+  /** Its rows, groups and dividers, as in `MList`. */
+  items: ListEntry[]
+  /** A count on the icon, or `true` for a dot. */
+  badge?: string | number | boolean
+  disabled?: boolean
+}
+
+export interface SidebarProps {
+  /** The rows, when there are no sections: rows, groups and dividers, as in `MList`. */
+  items?: ListEntry[]
+  /** Parts of the app, each with its rows. Chosen in a rail beside them. */
+  sections?: SidebarSection[]
+  /** `plain` is part of what it is on, `bordered` has a line at its end, `filled` its own colour. @default 'plain' */
+  variant?: SidebarVariant
+  /** Can be folded to its icons. @default true */
+  collapsible?: boolean
+  /** Of the rows when it is open: a number or any CSS length. @default '16rem' */
+  width?: number | string
+  /** Of the rows: `md` is 32px with 12px text, `lg` 44px with 14px. @default 'lg' */
+  size?: 'md' | 'lg'
+  /** Of the text of the rows: a number (`15` is `0.9375rem`) or any CSS length. Follows `size` when not set. */
+  fontSize?: number | string
+  /** Of the names in the rail: a number or any CSS length. @default 12 */
+  railFontSize?: number | string
+  /** Accent family of what is selected. @default 'secondary' */
+  color?: AccentFamily
+  /** Corners of the rows. Pills in Material, as in the spec. */
+  itemRadius?: Radius
+  /** Name for screen readers. @default 'Main' */
+  label?: string
+  /** Of the button that folds it in. @default 'Collapse sidebar' */
+  collapseLabel?: string
+  /** Of the button that folds it out. @default 'Expand sidebar' */
+  expandLabel?: string
+  /** Turn animations off (or back on with `false`). Inherits from the provider. */
+  disableAnimation?: boolean
+  /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */
+  class?: ClassValue
+  /** Extra classes per part. */
+  ui?: SidebarSlots
+}

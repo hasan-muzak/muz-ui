@@ -1,10 +1,13 @@
 <script setup lang="ts" generic="T extends ListValue | ListValue[]">
 import type { ListGroupProps, ListValue } from './list'
-import { computed, provide, useId } from 'vue'
+import { createReusableTemplate } from '@vueuse/core'
+import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger } from 'reka-ui'
+import { computed, inject, provide, useId } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
-import { LIST, provideSelection, useList } from './context'
+import MIcon from '../icon/Icon.vue'
+import { containsActive, LIST, LIST_SELECTION, provideSelection, useList } from './context'
 import { listMaterial } from './list.material'
 import { listNormal } from './list.normal'
 import ListEntries from './ListEntries'
@@ -18,6 +21,8 @@ defineSlots<{
 }>()
 /** Value of the selected item, or a list of values with `multiple`. */
 const model = defineModel<T>()
+/** With `collapsible`: its rows are shown. Works without `v-model:open` too. */
+const open = defineModel<boolean>('open', { default: true })
 
 const props = useDefaults(_props, 'MListGroup')
 const list = useList('MListGroup')
@@ -28,7 +33,15 @@ provide(LIST, {
   ...list,
   still: computed(() => props.disableAnimation ?? list.still.value),
 })
+const outer = inject(LIST_SELECTION, undefined)
 provideSelection(model, () => props.multiple)
+
+const [DefineRows, Rows] = createReusableTemplate()
+/** In a rail the heading is a line, and in a menu there is nothing to fold. */
+const folds = computed(() => !!props.collapsible && isList && !list.rail.value)
+// The current page is not hidden at first.
+if (props.collapsible && !open.value && containsActive(props.items, outer))
+  open.value = true
 
 const recipe = useThemeRecipe({ material: listMaterial, normal: listNormal })
 const ui = computed(() => recipe.value({
@@ -40,21 +53,38 @@ const ui = computed(() => recipe.value({
 </script>
 
 <template>
-  <component :is="isList ? 'li' : 'div'" :class="ui.group({ class: [props.ui?.root, props.class] })" :data-mz-motion="motionAttr">
-    <div v-if="$slots.label || props.label" :id="id" :class="ui.groupLabel({ class: props.ui?.label })">
+  <component
+    :is="folds ? CollapsibleRoot : isList ? 'li' : 'div'"
+    v-bind="folds ? { 'as': 'li', 'unmountOnHide': false, 'open': open, 'onUpdate:open': (value: boolean) => { open = value } } : {}"
+    :class="ui.group({ class: [folds && 'group/fold', props.ui?.root, props.class] })"
+    :data-mz-motion="motionAttr"
+  >
+    <CollapsibleTrigger v-if="folds && ($slots.label || props.label)" :id="id" :class="ui.groupLabel({ class: [ui.groupToggle(), props.ui?.label] })">
+      <slot name="label">
+        {{ props.label }}
+      </slot>
+      <MIcon name="arrow_drop_down" :class="ui.groupArrow({ class: props.ui?.arrow })" />
+    </CollapsibleTrigger>
+    <div v-else-if="$slots.label || props.label" :id="id" :class="ui.groupLabel({ class: props.ui?.label })">
       <slot name="label">
         {{ props.label }}
       </slot>
     </div>
-    <component
-      :is="isList ? 'ul' : 'div'"
-      :role="isList ? 'list' : 'group'"
-      :aria-labelledby="$slots.label || props.label ? id : undefined"
-      :class="ui.groupItems({ class: props.ui?.items })"
-    >
-      <slot>
-        <ListEntries :items="props.items" />
-      </slot>
-    </component>
+    <DefineRows>
+      <component
+        :is="isList ? 'ul' : 'div'"
+        :role="isList ? 'list' : 'group'"
+        :aria-labelledby="$slots.label || props.label ? id : undefined"
+        :class="ui.groupItems({ class: props.ui?.items })"
+      >
+        <slot>
+          <ListEntries :items="props.items" />
+        </slot>
+      </component>
+    </DefineRows>
+    <CollapsibleContent v-if="folds" :class="ui.panel({ animated: !list.still.value })">
+      <Rows />
+    </CollapsibleContent>
+    <Rows v-else />
   </component>
 </template>

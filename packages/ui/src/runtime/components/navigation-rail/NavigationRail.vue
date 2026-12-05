@@ -1,0 +1,196 @@
+<script setup lang="ts">
+import type { FunctionalComponent, VNode } from 'vue'
+import type { ListValue } from '../list/list'
+import type { NavigationRailItem, NavigationRailProps } from './navigation-rail'
+import { computed, h, resolveDynamicComponent } from 'vue'
+import { useDefaults } from '../../composables/useDefaults'
+import { useMotionSetting } from '../../composables/useMotionSetting'
+import { useThemeRecipe } from '../../composables/useThemeRecipe'
+import { toLength } from '../../utils/length'
+import { TONE_CLASS } from '../../utils/tone'
+import MBadge from '../badge/Badge.vue'
+import MIcon from '../icon/Icon.vue'
+import MMenu from '../menu/Menu.vue'
+import { navigationRailMaterial } from './navigation-rail.material'
+import { navigationRailNormal } from './navigation-rail.normal'
+
+const _props = withDefaults(defineProps<NavigationRailProps>(), {
+  color: 'secondary',
+  align: 'start',
+  disableAnimation: undefined,
+})
+const emit = defineEmits<{
+  /** A destination was chosen. */
+  select: [item: NavigationRailItem]
+}>()
+const slots = defineSlots<{
+  /** Above the destinations, such as a menu button, a logo or a FAB. */
+  header?: () => unknown
+  /** At the bottom, such as settings or who is signed in. */
+  footer?: () => unknown
+  /** Replaces the icon of a destination. Receives `item` and `active`. */
+  icon?: (props: { item: NavigationRailItem, active: boolean }) => unknown
+}>()
+/** Value of the current destination. */
+const model = defineModel<ListValue>()
+/** Value of the row chosen in the menu of a destination with `items`. */
+const selected = defineModel<ListValue>('selected')
+
+const props = useDefaults(_props, 'MNavigationRail')
+const { animationDisabled, motionAttr } = useMotionSetting(props)
+const recipe = useThemeRecipe({ material: navigationRailMaterial, normal: navigationRailNormal })
+const ui = computed(() => recipe.value({ align: props.align }))
+const part = (name: keyof NonNullable<NavigationRailProps['ui']>) => props.ui?.[name]
+
+const isActive = (item: NavigationRailItem): boolean => !!item.active || (item.value !== undefined && model.value === item.value)
+
+const RouterLink = resolveDynamicComponent('RouterLink')
+/** The element of a destination: a router link, a link, or a button. Without a router a `to` is an address. */
+function tagOf(item: NavigationRailItem): string | object {
+  if (item.disabled) {
+    return item.to !== undefined || item.href !== undefined
+      ? 'a'
+      : 'button'
+  }
+  if (item.to !== undefined) {
+    return typeof RouterLink === 'string'
+      ? 'a'
+      : RouterLink as object
+  }
+  return item.href === undefined
+    ? 'button'
+    : 'a'
+}
+function attrsOf(item: NavigationRailItem): Record<string, unknown> {
+  const active = isActive(item)
+  const { label: _label, icon: _icon, value: _value, active: _active, badge: _badge, items: _items, disabled, href, to, ...rest } = item
+  return {
+    ...rest,
+    ...(disabled
+      ? {
+          'aria-disabled': 'true',
+          'data-disabled': '',
+          ...(href === undefined && to === undefined
+            ? { disabled: true, type: 'button' }
+            : {}),
+        }
+      : to !== undefined
+        ? (typeof RouterLink === 'string'
+            ? {
+                href: String(to),
+              }
+            : { to })
+        : href === undefined
+          ? { type: 'button' }
+          : { href }),
+    // A router link sets its own; a button in a rail is a page all the same.
+    ...(active
+      ? { 'aria-current': 'page', 'data-active': '' }
+      : {}),
+  }
+}
+function choose(item: NavigationRailItem): void {
+  if (item.disabled || item.items?.length)
+    return
+  if (item.value !== undefined)
+    model.value = item.value
+  emit('select', item)
+}
+function badgeLabel(badge: NavigationRailItem['badge']): string | undefined {
+  return typeof badge === 'boolean'
+    ? undefined
+    : String(badge)
+}
+
+/**
+ * One destination, alone or as the trigger of its menu. A function and not a template, so
+ * what the menu puts on its trigger falls through to the element.
+ */
+const Destination: FunctionalComponent<{ item: NavigationRailItem }> = ({ item }) => {
+  const active = isActive(item)
+  const tag = tagOf(item)
+  const children = () => [
+    h('span', {
+      'data-mz-indicator': '',
+      'class': ui.value.indicator({
+        class: part('indicator'),
+      }),
+    }, [
+      (slots.icon?.({ item, active }) as VNode[] | undefined) ?? h(MIcon, {
+        name: item.icon,
+        fill: active,
+        class: ui.value.icon({
+          class: part('icon'),
+        }),
+      }),
+      item.badge !== undefined && item.badge !== false && h(MBadge, {
+        dot: item.badge === true,
+        label: badgeLabel(item.badge),
+        color: 'error',
+        size: 'sm',
+        class: ui.value.badge({
+          class: part('badge'),
+        }),
+      }),
+    ]),
+    h('span', {
+      class: ui.value.label({
+        class: part('label'),
+      }),
+      style: props.fontSize === undefined
+        ? undefined
+        : {
+            fontSize: toLength(props.fontSize),
+          },
+    }, item.label),
+  ]
+  const own = {
+    ...attrsOf(item),
+    class: ui.value.item({
+      class: part('item'),
+    }),
+    onClick: () => choose(item),
+  }
+  // A router link takes its content as a slot, an element as children.
+  return typeof tag === 'string'
+    ? h(tag as string, own, children())
+    : h(tag, own, { default: children })
+}
+Destination.props = ['item']
+</script>
+
+<template>
+  <nav
+    :class="ui.root({ class: [TONE_CLASS[props.color], part('root'), props.class] })"
+    :aria-label="props.label"
+    :data-mz-motion="motionAttr"
+  >
+    <div v-if="$slots.header" :class="ui.header({ class: part('header') })">
+      <slot name="header" />
+    </div>
+    <ul :class="ui.items({ class: part('items') })">
+      <li v-for="(item, index) in props.items" :key="item.value === undefined ? index : String(item.value)" class="flex w-full justify-center">
+        <!-- Its rows are a menu beside it, as in a list that is a rail. -->
+        <MMenu
+          v-if="item.items?.length && !item.disabled"
+          :items="item.items"
+          side="right"
+          align="start"
+          :offset="4"
+          :color="props.color"
+          :disable-animation="animationDisabled"
+          :model-value="selected"
+          @update:model-value="selected = $event"
+        >
+          <template #trigger>
+            <Destination :item="item" />
+          </template>
+        </MMenu>
+        <Destination v-else :item="item" />
+      </li>
+    </ul>
+    <div v-if="$slots.footer" :class="ui.footer({ class: part('footer') })">
+      <slot name="footer" />
+    </div>
+  </nav>
+</template>
