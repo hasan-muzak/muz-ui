@@ -311,6 +311,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'list_alt',
       },
       {
+        title: 'Filters',
+        to: '/components/filters',
+        description: 'Narrow a list down: a panel of every filter, and a tag for each that is set.',
+        icon: 'filter_list',
+      },
+      {
         title: 'Code block',
         to: '/components/code-block',
         description: 'Highlighted code that follows the theme.',

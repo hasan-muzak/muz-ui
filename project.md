@@ -1150,6 +1150,31 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
   copies too. The tooltip says `label`, and stays open with `copiedLabel` after a press,
   which would otherwise close it; a separate `role="status"` says it to a screen reader,
   because a changed name on a focused button is not read again.
+- `MFilters` (**done**) narrows a list. Stripe, Linear, Shopify Polaris and Carbon were
+  compared; what they share became the rules here:
+  - One button, `Filters` with how many are set, opens a popover dialog with a section per
+    filter, each with its own Reset, and Reset all and Apply at the bottom. Each filter
+    that is set is a tag `Label: value` (input chip): pressing it opens that filter alone,
+    anchored to the tag; its `×` removes it at once; Clear all removes them all. A tag says
+    a list as its first two and `+N`, and its `title` has all of it.
+  - `mode: 'apply'` (default) works on a copy taken when the popover opens: nothing changes
+    until Apply, and closing forgets it, because a server query per click is expensive and
+    a half-made choice should not move the table. `instant` writes every change, for lists
+    that filter in the browser. Removing a tag is at once in both.
+  - `pinned` filters are also a dashed `+ Label` tag while not set, as Stripe's, so the
+    usual ones are one press away.
+  - Types are `select`, `multiselect`, `daterange`, `numberrange`, `boolean`, `text` and
+    `custom` (the `#filter-<key>` slot, which also replaces any built-in control). Up to
+    eight options are radios or checkboxes in sight; more are an `MAutocomplete` to search.
+    An option's `count` shows beside it and `0` cannot be chosen.
+  - A filter is set when it is not empty and not at its `default`; Reset goes back to the
+    default, so "Sort: Newest" never shows as a filter. The model holds only filters that
+    are set, plain data, so `filtersToQuery` / `filtersFromQuery` put it in the URL (a list
+    as the key again, a range as `a..b`) and a filtered list can be shared and reloaded.
+  - `results` goes to a `role="status"` region; the empty table's `empty-actions` is where a
+    "Clear filters" button goes. After the last tag is removed, focus moves to the trigger.
+  - Not in version 1: a query builder (and/or groups), saved views, and a bottom sheet on a
+    phone instead of the popover.
 - Still to come: a side panel beside the content, and ready-made layouts for
   sign-in and settings, when a project needs them.
 
@@ -1317,7 +1342,7 @@ The CSS file is the same three imports as above.
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle (**done**) | **Done** |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command center (**done**) | |
 | **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header (**done**), ready-made layouts (5.12) | |
-| **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state (**done**), sortable lists (VueUse `useSortable`) | |
+| **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state (**done**), Filters (**done**), Description list (**done**), sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |
 | **8. Hardening** | Automatic icon-name detection for subsetting, docs sidebar and search, visual regression tests, CI, first SaaS migration | |

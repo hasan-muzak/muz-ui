@@ -44,6 +44,7 @@ export const COMPONENTS = [
   'FileField',
   'FileIcon',
   'FileUpload',
+  'Filters',
   'Form',
   'FormField',
   'HeatmapChart',

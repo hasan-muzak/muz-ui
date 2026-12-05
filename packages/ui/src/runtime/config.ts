@@ -29,6 +29,7 @@ import type { EmptyStateProps } from './components/empty-state/empty-state'
 import type { FileFieldProps } from './components/file-field/file-field'
 import type { FileIconProps } from './components/file-icon/file-icon'
 import type { FileUploadProps } from './components/file-upload/file-upload'
+import type { FiltersProps } from './components/filters/filters'
 import type { FormFieldProps, FormProps } from './components/form/form'
 import type { HighlightProps } from './components/highlight/highlight'
 import type { HistogramControlsProps, HistogramProps } from './components/histogram/histogram'
@@ -156,6 +157,7 @@ export interface ComponentDefaults {
   MCopyButton?: Partial<CopyButtonProps>
   MDescriptionList?: Partial<DescriptionListProps>
   MEmptyState?: Partial<EmptyStateProps>
+  MFilters?: Partial<FiltersProps>
   MPageHeader?: Partial<PageHeaderProps>
   MPagination?: Partial<PaginationProps>
   MPopover?: Partial<PopoverProps>

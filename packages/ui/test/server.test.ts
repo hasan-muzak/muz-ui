@@ -7,6 +7,18 @@ import * as runtime from '../src/runtime'
 
 /** The other tests have a DOM even when they render on the "server". Here there is none, as in production. */
 const PROPS: Record<string, object> = {
+  Filters: {
+    filters: [
+      {
+        key: 's',
+        label: 'S',
+        type: 'select',
+        options: ['a'],
+        pinned: true,
+      },
+    ],
+    modelValue: { s: 'a' },
+  },
   Highlight: { text: 'x' },
   Icon: { name: 'home' },
   AccordionItem: { value: 'a' },

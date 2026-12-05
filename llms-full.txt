@@ -2860,6 +2860,45 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 Parts for `ui`: `root`, `list`, `item`, `label`, `value`, `text`, `empty`, `copy`.
 
+### Filters
+
+Narrow a list down: a panel of every filter, and a tag for each one that is set.
+
+#### MFilters
+
+```ts
+import { MFilters } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/filters/Filters.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `filters` (required) | `FilterDefinition[]` |  | What can be filtered by, in the order of the panel. |
+| `mode` | `'apply' \| 'instant'` | `'apply'` | `apply` changes the values once Apply is pressed; closing the panel without it forgets what was chosen. `instant` changes them at once. Removing a tag is at once in both. |
+| `results` | `number` |  | How many results there are now. A screen reader hears it when it changes. |
+| `label` | `string` | `'Filters'` | Text of the trigger, and title of the panel. |
+| `applyLabel` | `string` | `'Apply'` |  |
+| `resetLabel` | `string` | `'Reset'` | Of a section. |
+| `resetAllLabel` | `string` | `'Reset all'` | Of the panel. |
+| `clearAllLabel` | `string` | `'Clear all'` | After the tags. |
+| `removeLabel` | `string` | `'Remove filter'` | What a tag's remove button does, read before the filter. |
+| `yesLabel` | `string` | `'Yes'` | The value of a `boolean` that is on, in its tag. |
+| `rangeLabels` | `[string, string]` | `['Minimum', 'Maximum']` | The labels of the two fields of a `numberrange`. |
+| `resultsText` | `((count: number) => string)` |  | What a screen reader hears of `results`. |
+| `collapsible` | `boolean` |  | The panel's sections open and close, as an accordion. Those that are set start open. |
+| `hideChips` | `boolean` |  | Leave out the tags of the filters that are set, such as to show them elsewhere. |
+| `disabled` | `boolean` |  |  |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `FiltersSlots` |  | Extra classes per part. |
+| `modelValue` | `FilterValues` | `{}` | The values of the filters that are set, by key. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `update:modelValue` | `[value: FilterValues]` |  |
+
+Parts for `ui`: `root`, `trigger`, `count`, `chip`, `add`, `clear`, `sections`, `section`, `sectionHeader`, `sectionTitle`, `toggle`, `sectionCount`, `sectionDescription`, `reset`, `editor`.
+
 ### Code block
 
 Syntax-highlighted code whose colours follow the theme and colour scheme.

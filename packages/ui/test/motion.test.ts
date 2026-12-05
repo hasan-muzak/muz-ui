@@ -131,8 +131,8 @@ describe('component source', () => {
   })
 
   it('gives every component the prop', () => {
-    // A section moves with its card, and a chart card with its card and its chart. Nothing in a divider, a form, a key or marked text moves. A picker's and a chart's is in what they share.
-    for (const file of files.filter(file => file.endsWith('.vue') && !/(?:CardSection|ChartCard|Divider|FileIcon|Form|FormField|Highlight|Kbd)\.vue$/.test(file)))
+    // A section moves with its card, and a chart card with its card and its chart. Nothing in a divider, a form, a key or marked text moves. A picker's and a chart's is in what they share. A filter's control is given the setting by `MFilters`.
+    for (const file of files.filter(file => file.endsWith('.vue') && !/(?:CardSection|ChartCard|Divider|FileIcon|FilterEditor|Form|FormField|Highlight|Kbd)\.vue$/.test(file)))
       expect(readFileSync(join(root, file), 'utf8'), file).toMatch(/useMotionSetting\(|<(?:Picker|DateInput|Chart)\n/)
   })
 })
