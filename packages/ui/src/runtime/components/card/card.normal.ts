@@ -164,42 +164,42 @@ export const cardNormal = tv({
     {
       variant: 'outlined',
       layout: 'plain',
-      class: { root: 'border-outline-variant bg-surface shadow-elevation-1' },
+      class: { root: 'border-outline-variant bg-surface shadow-elevation-1 [--mz-card-bg:var(--mz-color-surface)]' },
     },
     {
       variant: 'elevated',
       layout: 'plain',
-      class: { root: 'border-outline-variant bg-surface-bright shadow-elevation-3' },
+      class: { root: 'border-outline-variant bg-surface-bright shadow-elevation-3 [--mz-card-bg:var(--mz-color-surface-bright)]' },
     },
     {
       variant: 'filled',
       layout: 'plain',
-      class: { root: 'border-transparent bg-surface-container shadow-none' },
+      class: { root: 'border-transparent bg-surface-container shadow-none [--mz-card-bg:var(--mz-color-surface-container)]' },
     },
     {
       variant: 'tonal',
       layout: 'plain',
-      class: { root: 'border-tone/20 bg-tone-tint shadow-none' },
+      class: { root: 'border-tone/20 bg-tone-tint shadow-none [--mz-card-bg:color-mix(in_srgb,var(--mz-tone)_var(--mz-tint-opacity),var(--mz-color-surface))]' },
     },
     {
       variant: 'outlined',
       layout: ['layered', 'outside'],
-      class: { panel: 'border-outline-variant bg-surface shadow-elevation-1' },
+      class: { panel: 'border-outline-variant bg-surface shadow-elevation-1 [--mz-card-bg:var(--mz-color-surface)]' },
     },
     {
       variant: 'elevated',
       layout: ['layered', 'outside'],
-      class: { panel: 'border-outline-variant bg-surface-bright shadow-elevation-3' },
+      class: { panel: 'border-outline-variant bg-surface-bright shadow-elevation-3 [--mz-card-bg:var(--mz-color-surface-bright)]' },
     },
     {
       variant: 'filled',
       layout: ['layered', 'outside'],
-      class: { panel: 'border-transparent bg-surface-container shadow-none' },
+      class: { panel: 'border-transparent bg-surface-container shadow-none [--mz-card-bg:var(--mz-color-surface-container)]' },
     },
     {
       variant: 'tonal',
       layout: ['layered', 'outside'],
-      class: { panel: 'border-tone/20 bg-tone-tint shadow-none' },
+      class: { panel: 'border-tone/20 bg-tone-tint shadow-none [--mz-card-bg:color-mix(in_srgb,var(--mz-tone)_var(--mz-tint-opacity),var(--mz-color-surface))]' },
     },
     {
       layout: ['layered', 'outside'],
@@ -343,9 +343,9 @@ export const cardGroupNormal = tv({
     {
       joined: true,
       variant: ['outlined', 'tonal'],
-      class: 'border-outline-variant bg-surface shadow-elevation-1',
+      class: 'border-outline-variant bg-surface shadow-elevation-1 [--mz-card-bg:var(--mz-color-surface)]',
     },
-    { joined: true, variant: 'elevated', class: 'border-outline-variant bg-surface-bright shadow-elevation-3' },
-    { joined: true, variant: 'filled', class: 'border-transparent bg-surface-container shadow-none' },
+    { joined: true, variant: 'elevated', class: 'border-outline-variant bg-surface-bright shadow-elevation-3 [--mz-card-bg:var(--mz-color-surface-bright)]' },
+    { joined: true, variant: 'filled', class: 'border-transparent bg-surface-container shadow-none [--mz-card-bg:var(--mz-color-surface-container)]' },
   ],
 })
