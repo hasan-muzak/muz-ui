@@ -29,6 +29,7 @@ export const COMPONENTS = [
   'Clock',
   'CohortTable',
   'Combobox',
+  'CommandCenter',
   'DateField',
   'DateRangeField',
   'Dialog',

@@ -1,0 +1,548 @@
+<script setup lang="ts">
+import type { CommandEntry } from '../../utils/command'
+import type { DialogCloseEvent } from '../dialog/dialog'
+import type { CommandCenterProps, CommandGroup, CommandItem, CommandValue } from './command-center'
+import { createReusableTemplate, useEventListener } from '@vueuse/core'
+import { computed, nextTick, ref, resolveDynamicComponent, useId, useTemplateRef, watch } from 'vue'
+import { useDefaults } from '../../composables/useDefaults'
+import { useMotionSetting } from '../../composables/useMotionSetting'
+import { useThemeRecipe } from '../../composables/useThemeRecipe'
+import { commandCounts, commandSections, filterOf, pageGroups } from '../../utils/command'
+import { toLength } from '../../utils/length'
+import { TONE_CLASS } from '../../utils/tone'
+import { partAvatarProps } from '../avatar/avatar'
+import MAvatar from '../avatar/Avatar.vue'
+import MBadge from '../badge/Badge.vue'
+import MButton from '../button/Button.vue'
+import MChipGroup from '../chip/ChipGroup.vue'
+import MDialog from '../dialog/Dialog.vue'
+import MHighlight from '../highlight/Highlight.vue'
+import MIcon from '../icon/Icon.vue'
+import MKbd from '../kbd/Kbd.vue'
+import { listMaterial } from '../list/list.material'
+import { listNormal } from '../list/list.normal'
+import MProgressBar from '../progress-bar/ProgressBar.vue'
+import MRipple from '../ripple/Ripple.vue'
+import { commandCenterMaterial } from './command-center.material'
+import { commandCenterNormal } from './command-center.normal'
+
+defineOptions({ inheritAttrs: false })
+
+const _props = withDefaults(defineProps<CommandCenterProps>(), {
+  shortcut: 'mod+k',
+  size: 'lg',
+  height: '24rem',
+  color: 'primary',
+  placeholder: 'Search or jump to',
+  label: 'Command center',
+  emptyText: 'No results',
+  emptyDescription: 'Try other words, or fewer of them.',
+  allLabel: 'All',
+  moreLabel: 'See all {count}',
+  backLabel: 'Back',
+  clearLabel: 'Clear',
+  hints: true,
+  navigateLabel: 'Navigate',
+  selectLabel: 'Select',
+  closeLabel: 'Close',
+  disableAnimation: undefined,
+})
+const emit = defineEmits<{
+  /** Something was chosen. Not one that opens a page. */
+  select: [item: CommandItem]
+}>()
+defineSlots<{
+  /** A button that opens it. It stays where it is written. */
+  trigger?: () => unknown
+  /** Above the results, such as cards of recent meetings. Receives `search`. */
+  before?: (props: { search: string }) => unknown
+  /** Replaces what is in a row. Receives `item`, `active` and `search`. */
+  item?: (props: { item: CommandItem, active: boolean, search: string }) => unknown
+  /** Replaces the text without results. Receives `search`. */
+  empty?: (props: { search: string }) => unknown
+  /** At the end of the bottom line, such as a link to help. */
+  footer?: () => unknown
+}>()
+/** It is shown. Works without `v-model:open` too, with the `trigger` slot or the shortcut. */
+const open = defineModel<boolean>('open', { default: false })
+/** What is typed. */
+const search = defineModel<string>('search', { default: '' })
+/** The group chosen among the filters, by its `value` or `label`. `null` for all. */
+const scope = defineModel<CommandValue | null>('scope', { default: null })
+
+const props = useDefaults(_props, 'MCommandCenter')
+const { animationDisabled, motionAttr } = useMotionSetting(props)
+const recipe = useThemeRecipe({ material: commandCenterMaterial, normal: commandCenterNormal })
+const listRecipe = useThemeRecipe({ material: listMaterial, normal: listNormal })
+const wentBack = ref(false)
+const ui = computed(() => recipe.value({ inline: !!props.inline, columns: !!props.columns, size: props.size }))
+const list = computed(() => listRecipe.value({ kind: 'menu', variant: 'inset', size: 'lg' }))
+const part = (name: keyof NonNullable<CommandCenterProps['ui']>) => props.ui?.[name]
+const id = useId()
+
+// ── Pages ─────────────────────────────────────────────────────────────────────────────────
+
+interface Page { label?: string, groups: CommandGroup[], placeholder?: string }
+/** The pages opened, the last on top. The first page is the groups themselves. */
+const pages = ref<Page[]>([])
+const page = computed(() => pages.value.at(-1))
+const groups = computed<CommandGroup[]>(() => page.value?.groups ?? [
+  ...props.groups ?? [],
+  ...props.items?.length
+    ? [
+        { items: props.items },
+      ]
+    : [],
+])
+
+const input = useTemplateRef<HTMLInputElement>('input')
+function focusInput(): void {
+  nextTick(() => input.value?.focus())
+}
+function openPage(next: Page): void {
+  wentBack.value = false
+  pages.value = [...pages.value, next]
+  search.value = ''
+  focusInput()
+}
+function back(): void {
+  wentBack.value = true
+  pages.value = pages.value.slice(0, -1)
+  search.value = ''
+  focusInput()
+}
+
+// ── Results ───────────────────────────────────────────────────────────────────────────────
+
+/** Filters are for the groups of the first page; a page of an item has its own. */
+const filtering = computed(() => !!props.filters && !page.value)
+// A value no group is likely to have: the chips cannot hold `null`.
+const ALL = 'mz-all'
+const filterGroups = computed(() => filtering.value
+  ? groups.value.filter(group => !group.idle && filterOf(group) !== undefined)
+  : [])
+const counts = computed(() => search.value.trim() && !props.ignoreFilter
+  ? commandCounts(filterGroups.value, search.value)
+  : undefined)
+const filterOptions = computed<{ value: CommandValue, label: string, icon?: string }[]>(() => [
+  { value: ALL, label: props.allLabel },
+  ...filterGroups.value.map(group => ({
+    value: filterOf(group)!,
+    label: group.label ?? String(group.value),
+    icon: group.icon,
+  })),
+])
+const chosenScope = computed<CommandValue>({
+  get: () => filtering.value && scope.value !== null
+    ? scope.value
+    : ALL,
+  set: (value) => {
+    scope.value = value === ALL
+      ? null
+      : value
+  },
+})
+function countOf(value: CommandValue): number | undefined {
+  return value === ALL
+    ? undefined
+    : counts.value?.get(value)
+}
+
+const sections = computed(() => {
+  let index = 0
+  return commandSections(groups.value, {
+    search: search.value,
+    scope: filtering.value ? scope.value : null,
+    ignoreFilter: props.ignoreFilter,
+  }).map(section => ({
+    ...section,
+    rows: section.entries.map(entry => ({ entry, index: index++ })),
+  }))
+})
+const entries = computed(() => sections.value.flatMap(section => section.entries))
+const typed = computed(() => search.value.trim() !== '')
+const query = computed(() => props.ignoreFilter ? '' : search.value)
+const isDisabled = (entry: CommandEntry | undefined): boolean => !entry || (entry.type === 'item' && !!entry.item.disabled)
+
+// ── Highlight ─────────────────────────────────────────────────────────────────────────────
+
+/** The row that Enter chooses. Focus stays in the search, which points at it. */
+const active = ref(0)
+const optionId = (index: number): string => `${id}-${index}`
+const results = useTemplateRef<HTMLElement>('results')
+watch(entries, (now) => {
+  const first = now.findIndex(entry => !isDisabled(entry))
+  active.value = Math.max(first, 0)
+  results.value?.scrollTo({ top: 0 })
+})
+function move(by: number): void {
+  const count = entries.value.length
+  if (!count)
+    return
+  let next = active.value
+  for (let step = 0; step < count; step++) {
+    next = (next + by + count) % count
+    if (!isDisabled(entries.value[next]))
+      break
+  }
+  active.value = next
+  nextTick(() => results.value?.querySelector(`#${CSS.escape(optionId(next))}`)?.scrollIntoView({ block: 'nearest' }))
+}
+function hover(index: number): void {
+  if (!isDisabled(entries.value[index]))
+    active.value = index
+}
+
+// ── Choosing ──────────────────────────────────────────────────────────────────────────────
+
+const hasPage = (item: CommandItem): boolean => !!item.items?.length || !!item.groups?.length
+const isLink = (item: CommandItem): boolean => !item.disabled && !hasPage(item) && (item.to !== undefined || item.href !== undefined)
+function choose(entry: CommandEntry | undefined): void {
+  if (!entry || isDisabled(entry))
+    return
+  if (entry.type === 'more') {
+    openPage({
+      label: entry.group.label,
+      groups: [
+        { ...entry.group, label: undefined, max: undefined },
+      ],
+    })
+    return
+  }
+  const { item } = entry
+  if (hasPage(item)) {
+    openPage({
+      label: item.label,
+      groups: pageGroups(item),
+      placeholder: item.placeholder,
+    })
+    return
+  }
+  item.onSelect?.()
+  emit('select', item)
+  if (!item.keepOpen && !props.inline)
+    open.value = false
+}
+function onKeydown(event: KeyboardEvent): void {
+  if (event.isComposing)
+    return
+  switch (event.key) {
+    case 'ArrowDown':
+    case 'ArrowUp':
+      event.preventDefault()
+      move(event.key === 'ArrowDown'
+        ? 1
+        : -1)
+      break
+    case 'Enter': {
+      event.preventDefault()
+      const entry = entries.value[active.value]
+      // A link follows itself, through the router too.
+      if (entry?.type === 'item' && isLink(entry.item))
+        results.value?.querySelector<HTMLElement>(`#${CSS.escape(optionId(active.value))}`)?.click()
+      else
+        choose(entry)
+      break
+    }
+    case 'Backspace':
+      if (!search.value && pages.value.length) {
+        event.preventDefault()
+        back()
+      }
+      break
+    case 'Escape':
+      // In a dialog the dialog hears it first; on the page it goes back, then clears.
+      if (props.inline && (pages.value.length || search.value)) {
+        event.preventDefault()
+        pages.value.length
+          ? back()
+          : (search.value = '')
+      }
+      break
+  }
+}
+/** Escape goes back from a page before it closes. */
+function onDialogClose(event: DialogCloseEvent): void {
+  if (event.detail.reason === 'escape' && pages.value.length) {
+    event.preventDefault()
+    back()
+  }
+}
+// Each time it opens it starts again.
+watch(open, (isOpen) => {
+  if (isOpen) {
+    pages.value = []
+    search.value = ''
+  }
+})
+
+const RouterLink = resolveDynamicComponent('RouterLink')
+function tagOf(item: CommandItem): string | object {
+  if (!isLink(item))
+    return 'div'
+  return item.to !== undefined && typeof RouterLink !== 'string'
+    ? RouterLink as object
+    : 'a'
+}
+function linkOf(item: CommandItem): Record<string, unknown> {
+  if (!isLink(item))
+    return {}
+  return item.to !== undefined && typeof RouterLink !== 'string'
+    ? { to: item.to }
+    : { href: item.href ?? String(item.to) }
+}
+
+// ── Shortcut ──────────────────────────────────────────────────────────────────────────────
+
+function matches(event: KeyboardEvent, keys: string): boolean {
+  const parts = keys.toLowerCase().split('+')
+  const key = parts.at(-1)
+  const mod = parts.includes('mod')
+  return event.key.toLowerCase() === key
+    && (mod
+      ? event.metaKey || event.ctrlKey
+      : event.metaKey === parts.includes('meta') && event.ctrlKey === parts.includes('ctrl'))
+    && event.shiftKey === parts.includes('shift')
+    && event.altKey === parts.includes('alt')
+}
+useEventListener('keydown', (event: KeyboardEvent) => {
+  if (props.inline || !props.shortcut || event.repeat || !matches(event, props.shortcut))
+    return
+  event.preventDefault()
+  open.value = !open.value
+})
+
+const placeholderText = computed(() => page.value
+  ? (page.value.placeholder ?? props.placeholder)
+  : props.placeholder)
+const moreText = (count: number): string => props.moreLabel.replace('{count}', String(count))
+const [DefineBox, Box] = createReusableTemplate()
+const [DefineLeading, Leading] = createReusableTemplate<{ item: CommandItem }>()
+</script>
+
+<template>
+  <DefineLeading v-slot="{ item }">
+    <MAvatar v-if="item.avatar" v-bind="partAvatarProps(item.avatar, item.label)" :class="list.avatar()" />
+    <span v-else-if="item.icon && item.color" :class="ui.circle({ class: TONE_CLASS[item.color] })">
+      <MIcon :name="item.icon" />
+    </span>
+    <MIcon v-else-if="item.icon" :name="item.icon" :class="list.icon()" />
+  </DefineLeading>
+
+  <DefineBox>
+    <section
+      :class="ui.root({ class: [TONE_CLASS[props.color], part('root'), props.inline && props.class] })"
+      :style="{ '--mz-command-height': toLength(props.height) }"
+      :aria-label="props.inline ? props.label : undefined"
+      :data-mz-motion="props.inline ? motionAttr : undefined"
+      v-bind="props.inline ? $attrs : {}"
+    >
+      <!-- The search line. -->
+      <div :class="ui.header({ class: part('header') })">
+        <input
+          ref="input"
+          type="search"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="true"
+          :aria-controls="`${id}-list`"
+          :aria-activedescendant="entries.length ? optionId(active) : undefined"
+          :aria-label="page ? `${props.label}: ${page.label}` : props.label"
+          :placeholder="placeholderText"
+          :value="search"
+          autocomplete="off"
+          spellcheck="false"
+          enterkeyhint="go"
+          :class="ui.input({ class: part('input') })"
+          @input="search = ($event.target as HTMLInputElement).value"
+          @keydown="onKeydown"
+        >
+        <!-- Before the input on the screen, after it for focus, which goes to the search first. -->
+        <div class="order-first flex min-w-0 shrink-0 items-center">
+          <MButton v-if="page" variant="text" icon="arrow_back" :aria-label="props.backLabel" class="rtl:[&_[data-mz-icon]]:-scale-x-100" @click="back" />
+          <template v-else>
+            <MButton v-if="!props.inline" variant="text" icon="arrow_back" :aria-label="props.closeLabel" class="sm:hidden rtl:[&_[data-mz-icon]]:-scale-x-100" @click="open = false" />
+            <span :class="ui.lead({ class: !props.inline && 'max-sm:hidden' })" aria-hidden="true"><MIcon name="search" /></span>
+          </template>
+          <span v-if="page?.label" :class="ui.crumb()">
+            <span class="truncate">{{ page.label }}</span>
+            <MIcon name="chevron_right" class="rtl:-scale-x-100" />
+          </span>
+        </div>
+        <div :class="ui.trail()">
+          <MButton v-if="search" variant="text" size="sm" icon="close" :aria-label="props.clearLabel" @click="search = ''; focusInput()" />
+        </div>
+        <MProgressBar v-if="props.loading" label="Loading" :class="ui.progress()" />
+      </div>
+
+      <!-- Filters above the results. Beside them on a wide screen with `side`. -->
+      <div v-if="filtering && filterGroups.length" :class="ui.chips({ class: [part('filters'), props.filters === 'side' && 'sm:hidden'] })">
+        <MChipGroup v-model="chosenScope" :options="filterOptions" layout="scroll" size="sm" :color="props.color" :aria-label="props.label">
+          <template #optionTrailing="{ option }">
+            <MBadge v-if="countOf(option.value as CommandValue) !== undefined" size="sm" color="neutral" :label="String(countOf(option.value as CommandValue))" />
+          </template>
+        </MChipGroup>
+      </div>
+
+      <div :class="ui.body()">
+        <div v-if="filtering && props.filters === 'side' && filterGroups.length" :class="ui.side({ class: part('filters') })" role="group" :aria-label="props.label">
+          <button
+            v-for="option in filterOptions"
+            :key="String(option.value)"
+            type="button"
+            :class="ui.sideItem()"
+            :aria-pressed="chosenScope === option.value"
+            :data-active="chosenScope === option.value ? '' : undefined"
+            @click="chosenScope = option.value"
+          >
+            <MIcon :name="option.icon ?? 'apps'" />
+            <span class="truncate">{{ option.label }}</span>
+            <span v-if="countOf(option.value) !== undefined" :class="ui.sideCount()">{{ countOf(option.value) }}</span>
+          </button>
+        </div>
+
+        <div
+          ref="results"
+          :class="ui.results({ class: part('results') })"
+          @mousedown="($event.target as HTMLElement).closest('[role=option]') && $event.preventDefault()"
+        >
+          <slot v-if="!page" name="before" :search="search" />
+          <div
+            :id="`${id}-list`"
+            :key="pages.length"
+            role="listbox"
+            :aria-label="page?.label ?? props.label"
+            :aria-busy="props.loading ? 'true' : undefined"
+            :class="ui.sections({ class: !animationDisabled && pages.length + Number(wentBack) > 0 && ['animate-slide-in', wentBack ? '[--mz-slide-x:-1.5rem] rtl:[--mz-slide-x:1.5rem]' : '[--mz-slide-x:1.5rem] rtl:[--mz-slide-x:-1.5rem]'] })"
+          >
+            <div
+              v-for="section in sections"
+              :key="section.key"
+              role="group"
+              :aria-labelledby="section.label ? `${id}-g${section.key}` : undefined"
+              :data-tiles="section.layout === 'tiles' ? '' : undefined"
+              :class="ui.group({ class: part('group') })"
+            >
+              <div v-if="section.label" :id="`${id}-g${section.key}`" role="presentation" :class="ui.groupLabel({ class: part('groupLabel') })">
+                {{ section.label }}
+              </div>
+
+              <!-- Side by side, as quick actions. -->
+              <div v-if="section.layout === 'tiles'" role="presentation" :class="ui.tiles()">
+                <template v-for="{ entry, index } in section.rows" :key="entry.key">
+                  <component
+                    :is="tagOf(entry.item)"
+                    v-if="entry.type === 'item'"
+                    v-bind="linkOf(entry.item)"
+                    :id="optionId(index)"
+                    role="option"
+                    :aria-selected="active === index"
+                    :aria-disabled="entry.item.disabled ? 'true' : undefined"
+                    :data-highlighted="active === index ? '' : undefined"
+                    :data-disabled="entry.item.disabled ? '' : undefined"
+                    :class="ui.tile({ class: [TONE_CLASS[entry.item.color && entry.item.color !== 'neutral' ? entry.item.color : props.color], part('tile')] })"
+                    @pointermove="hover(index)"
+                    @click="choose(entry)"
+                  >
+                    <MRipple v-if="!entry.item.disabled" :disable-animation="animationDisabled" />
+                    <MAvatar v-if="entry.item.avatar" v-bind="partAvatarProps(entry.item.avatar, entry.item.label)" size="lg" />
+                    <span v-else :class="ui.tileIcon()"><MIcon :name="entry.item.icon ?? 'bolt'" /></span>
+                    <span :class="ui.tileLabel()">{{ entry.item.label }}</span>
+                    <span v-if="entry.item.description" :class="ui.tileDescription()">{{ entry.item.description }}</span>
+                  </component>
+                </template>
+              </div>
+
+              <!-- One under the other, as the rows of a menu. -->
+              <template v-else>
+                <div
+                  v-for="{ entry, index } in section.rows"
+                  :key="entry.key"
+                  role="presentation"
+                  :data-disabled="entry.type === 'item' && entry.item.disabled ? '' : undefined"
+                  :class="list.row({ class: part('item') })"
+                >
+                  <component
+                    :is="entry.type === 'item' ? tagOf(entry.item) : 'div'"
+                    v-bind="entry.type === 'item' ? linkOf(entry.item) : {}"
+                    :id="optionId(index)"
+                    role="option"
+                    :aria-selected="active === index"
+                    :aria-disabled="isDisabled(entry) ? 'true' : undefined"
+                    :data-highlighted="active === index ? '' : undefined"
+                    :data-disabled="isDisabled(entry) ? '' : undefined"
+                    :class="list.action()"
+                    @pointermove="hover(index)"
+                    @click="choose(entry)"
+                  >
+                    <MRipple v-if="!isDisabled(entry)" :disable-animation="animationDisabled" />
+                    <template v-if="entry.type === 'more'">
+                      <span :class="list.leading()"><MIcon name="unfold_more" :class="list.icon({ class: ui.more() })" /></span>
+                      <span :class="list.text()"><span :class="list.title({ class: ui.more() })">{{ moreText(entry.count) }}</span></span>
+                    </template>
+                    <slot v-else name="item" :item="entry.item" :active="active === index" :search="search">
+                      <span v-if="entry.item.avatar || entry.item.icon" :class="list.leading()">
+                        <Leading :item="entry.item" />
+                      </span>
+                      <span :class="list.text()">
+                        <span :class="list.title()">
+                          <span v-if="entry.path.length" :class="ui.path()">{{ entry.path.join(' › ') }} › </span>
+                          <MHighlight :text="entry.item.label" :query="query" />
+                        </span>
+                        <span v-if="entry.item.description" :class="list.description()"><MHighlight :text="entry.item.description" :query="query" /></span>
+                      </span>
+                      <span v-if="entry.item.badge !== undefined || entry.item.shortcut || hasPage(entry.item)" :class="list.trailing()">
+                        <MBadge v-if="entry.item.badge !== undefined" size="sm" color="neutral" :label="String(entry.item.badge)" />
+                        <MKbd v-if="entry.item.shortcut" :keys="entry.item.shortcut" size="sm" />
+                        <MIcon v-if="hasPage(entry.item)" name="chevron_right" class="rtl:-scale-x-100" />
+                      </span>
+                    </slot>
+                  </component>
+                </div>
+              </template>
+            </div>
+          </div>
+
+          <div v-if="!entries.length && !props.loading" role="status" :class="ui.empty({ class: part('empty') })">
+            <slot name="empty" :search="search">
+              <MIcon name="search_off" :class="ui.emptyIcon()" />
+              <span :class="ui.emptyTitle()">{{ props.emptyText }}</span>
+              <span v-if="typed" :class="ui.emptyDescription()">{{ props.emptyDescription }}</span>
+            </slot>
+          </div>
+        </div>
+      </div>
+
+      <!-- Keys mean nothing on a touch screen, so without a footer of its own the line goes too. -->
+      <div v-if="props.hints || $slots.footer" :class="ui.footer({ class: [!$slots.footer && 'pointer-coarse:hidden', part('footer')] })">
+        <template v-if="props.hints">
+          <span :class="ui.hint()"><MKbd keys="up" size="sm" /><MKbd keys="down" size="sm" />{{ props.navigateLabel }}</span>
+          <span :class="ui.hint()"><MKbd keys="enter" size="sm" />{{ props.selectLabel }}</span>
+          <span v-if="!props.inline || page" :class="ui.hint()"><MKbd keys="escape" size="sm" />{{ page ? props.backLabel : props.closeLabel }}</span>
+        </template>
+        <span v-if="$slots.footer" :class="ui.footerEnd()"><slot name="footer" /></span>
+      </div>
+    </section>
+  </DefineBox>
+
+  <Box v-if="props.inline" />
+  <MDialog
+    v-else
+    v-model:open="open"
+    :title="props.label"
+    :size="props.size"
+    position="top"
+    fullscreen="mobile"
+    :closable="false"
+    :disable-animation="animationDisabled"
+    :class="props.class"
+    :ui="{ header: 'sr-only', body: 'flex flex-col overflow-hidden p-0 first:pt-0 last:pb-0' }"
+    v-bind="$attrs"
+    @close="onDialogClose"
+  >
+    <template v-if="$slots.trigger" #trigger>
+      <slot name="trigger" />
+    </template>
+    <Box />
+  </MDialog>
+</template>

@@ -413,6 +413,12 @@ export const PAGE_GROUPS: NavGroup[] = [
     icon: 'stacks',
     pages: [
       {
+        title: 'Command center',
+        to: '/components/command-center',
+        description: 'Search and jump anywhere from one box: groups, filters, pages of their own, and a shortcut to open it.',
+        icon: 'manage_search',
+      },
+      {
         title: 'Dialog',
         to: '/components/dialog',
         description: 'A question or short task on top of the page.',

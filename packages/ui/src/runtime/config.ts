@@ -16,6 +16,7 @@ import type { ChipGroupProps, ChipProps } from './components/chip/chip'
 import type { ClockProps } from './components/clock/clock'
 import type { CodeBlockProps } from './components/code-block/code-block'
 import type { CohortTableProps } from './components/cohort-table/cohort-table'
+import type { CommandCenterProps } from './components/command-center/command-center'
 import type { DateFieldProps, DateRangeFieldProps } from './components/date-field/date-field'
 import type { DialogProps } from './components/dialog/dialog'
 import type { DividerProps } from './components/divider/divider'
@@ -134,6 +135,7 @@ export interface ComponentDefaults {
   MAutocomplete?: Partial<AutocompleteProps>
   MClock?: Partial<ClockProps>
   MCombobox?: Partial<ComboboxProps>
+  MCommandCenter?: Partial<CommandCenterProps>
   MHeatmapChart?: Partial<HeatmapChartProps>
   MHighlight?: Partial<HighlightProps>
   MSelect?: Partial<SelectProps>

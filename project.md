@@ -587,6 +587,25 @@ one row, `MListItem`, and what is around it decides what it is:
   left to right. Anything on Reka with arrow keys to the side needs it.
 - `useLink` turns `to` and `href` into an element, for tabs and list rows.
 
+**Command center.** `MCommandCenter` opens with ⌘K or Ctrl+K and searches everything the
+app can do or go to. Material has no command palette, so it is Material's search view: a
+search line over a divider, results below, docked near the top of the screen and full screen
+on a phone. The AlignUI pages showed what such a box holds (filters, groups with "see all",
+pages, quick actions, columns, a list beside), not how it looks (the user's call).
+
+- The rows are our menus' rows (`list` recipe, `kind: 'menu'`), so a highlighted row, a
+  badge, a shortcut and a disabled row look as they do in a select. Focus stays in the search,
+  a combobox pointing at the highlighted option (`aria-activedescendant`), as in our pickers.
+- Searching uses `createRank` from the pickers. What is inside a page is found from the start,
+  after its path (`Billing › Tax IDs`), a little after what is on the first page.
+- A row with `items` or `groups` opens a page in the box, as an opened notification does:
+  a button back, Backspace in an empty search and Escape go back before Escape closes.
+- A group with `max` ends with a row that opens all of it: a row and not a button in the
+  heading, so it is reached with the arrows and the listbox holds only options.
+- Filters are filter chips with counts, or the drawer's pills beside the results; on a phone
+  always chips. `idle` groups (recent, quick actions) leave once something is typed.
+- `inline` is the box alone, which the docs use so the demos can be tried in place.
+
 **Notifications.** `MNotifications` is a bell with the count of unread ones that opens a
 box, or the box alone with `inline` (a drawer, a page, a card). The AlignUI pages were
 references for what such a box holds, not for how it looks (the user's call).
@@ -1152,7 +1171,7 @@ The CSS file is the same three imports as above.
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
 | **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload, Progress, Kbd, Timeline and Card (**done**), IconButton, FAB | Next |
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle | |
-| **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
+| **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command center (**done**) | |
 | **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state, sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
