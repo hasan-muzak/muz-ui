@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ButtonProps } from './button'
-import { computed } from 'vue'
+import { computed, useSlots } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
@@ -31,6 +31,7 @@ defineSlots<{
 const props = useDefaults(_props, 'MButton')
 const { animationDisabled, motionAttr } = useMotionSetting(props)
 
+const slots = useSlots()
 const recipe = useThemeRecipe({ material: buttonMaterial, normal: buttonNormal })
 
 const tag = computed(() => props.as ?? (props.href ? 'a' : 'button'))
@@ -40,6 +41,7 @@ const inactive = computed(() => props.disabled || props.loading)
 const ui = computed(() => recipe.value({
   variant: props.variant,
   size: props.size,
+  iconOnly: !props.block && !slots.default && !slots.leading && !slots.trailing && !(props.icon && props.trailingIcon),
   block: props.block,
   loading: props.loading,
 }))

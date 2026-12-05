@@ -27,6 +27,10 @@ export const buttonMaterial = tv({
       md: { root: 'h-8 gap-2 px-4 text-xs [--mz-icon-size:1.125rem]' },
       lg: { root: 'h-10 gap-2 px-6 text-sm [--mz-icon-size:1.25rem]' },
     },
+    /** An icon and no label. */
+    iconOnly: {
+      true: { root: 'aspect-square px-0' },
+    },
     block: {
       true: { root: 'flex w-full' },
     },
@@ -34,6 +38,14 @@ export const buttonMaterial = tv({
       true: { root: 'pointer-events-none' },
     },
   },
+  compoundVariants: [
+    // At the end of a card's header the icon lines up with the edge, and not the button around it.
+    {
+      iconOnly: true,
+      variant: 'text',
+      class: { root: 'last:me-(--mz-button-bleed,0px)' },
+    },
+  ],
   defaultVariants: {
     variant: 'filled',
     size: 'md',
