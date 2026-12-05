@@ -16,7 +16,7 @@ import { barListNormal } from './bar-list.normal'
 
 const _props = withDefaults(defineProps<BarListProps>(), {
   color: 'primary',
-  loadingRows: 3,
+  placeholderRows: 3,
   emptyText: 'No data',
   disableAnimation: undefined,
 })
@@ -95,6 +95,13 @@ const SKELETON_WIDTHS = [
   'w-[60%]',
   'w-[40%]',
 ]
+/** Of the made-up bars: falling, as a real list does. */
+const GHOST_SHARES = [
+  'w-[80%]',
+  'w-[45%]',
+  'w-[25%]',
+  'w-[12%]',
+]
 const isSkeleton = computed(() => props.loading && !rows.value.length)
 
 function onClick(event: MouseEvent, item: BarListItem): void {
@@ -110,16 +117,30 @@ function onClick(event: MouseEvent, item: BarListItem): void {
     :data-mz-motion="motionAttr"
   >
     <template v-if="isSkeleton">
-      <li v-for="line in props.loadingRows" :key="line" :class="ui.row({ class: part('row') })">
+      <li v-for="line in props.placeholderRows" :key="line" :class="ui.row({ class: part('row') })">
         <MSkeleton :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: [SKELETON_WIDTHS[(line - 1) % SKELETON_WIDTHS.length], part('skeleton')] })" />
         <span :class="ui.track({ class: part('track') })" />
         <MSkeleton :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: ['w-6 justify-self-end', part('skeleton')] })" />
       </li>
     </template>
     <li v-else-if="!rows.length" :class="ui.empty({ class: part('empty') })">
-      <slot name="empty">
-        {{ props.emptyText }}
-      </slot>
+      <div v-for="line in props.placeholderRows" :key="line" aria-hidden="true" :class="ui.row({ class: part('row') })">
+        <!-- A line of text high, as a real row. -->
+        <span class="flex h-[1lh] items-center">
+          <span :class="ui.ghost({ class: SKELETON_WIDTHS[(line - 1) % SKELETON_WIDTHS.length] })" />
+        </span>
+        <span :class="ui.track({ class: part('track') })">
+          <span :class="ui.ghost({ class: ['h-full', GHOST_SHARES[(line - 1) % GHOST_SHARES.length]] })" />
+        </span>
+        <span :class="ui.ghost({ class: 'w-6 justify-self-end' })" />
+      </div>
+      <div :class="ui.emptyLabel()">
+        <span :class="ui.emptyText({ class: part('emptyText') })">
+          <slot name="empty">
+            {{ props.emptyText }}
+          </slot>
+        </span>
+      </div>
     </li>
     <li v-for="row in rows" v-else :key="row.key" class="col-span-full grid grid-cols-subgrid">
       <component

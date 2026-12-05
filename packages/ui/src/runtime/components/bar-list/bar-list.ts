@@ -33,7 +33,10 @@ export interface BarListSlots {
   track?: string
   bar?: string
   value?: string
+  /** Made-up rows with `emptyText` over them. */
   empty?: string
+  /** The text over them. */
+  emptyText?: string
   skeleton?: string
 }
 
@@ -50,8 +53,8 @@ export interface BarListProps {
   size?: BarListSize
   /** Rows are on their way. Without rows there are skeletons. */
   loading?: boolean
-  /** Skeletons while it loads without rows. @default 3 */
-  loadingRows?: number
+  /** Rows that stand in while it loads, and behind `emptyText` without any, so a card is as tall as those beside it. @default 3 */
+  placeholderRows?: number
   /** Shown without rows. @default 'No data' */
   emptyText?: string
   /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */

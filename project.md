@@ -874,6 +874,8 @@ on the look (limits, dropping, pasting, sending, previews, the form) and is shar
     without it the largest fills its bar.
   - Numbers are short as in `MMetric`. A row is a button only with `@select`, a link with
     `to` or `href`. Skeletons only while loading without rows.
+  - Without rows, made-up faint rows with `emptyText` over them, as charts do: a dashboard
+    keeps its cards in line, and an empty card does not look broken.
 - **`info`** is a prop of `MCard`: an icon after the title with a tooltip. `MMetric` and
   `MChartCard` hand theirs on, so it looks the same on every card of a dashboard.
 - **`MMetric`** (`components/metric/`) is an `MCard` made for one number: its title as a

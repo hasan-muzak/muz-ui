@@ -40,7 +40,7 @@ const items = [
 
     <DocsSection title="Loading and empty">
       <p>
-        While <code>loading</code> without rows, skeletons stand in for them. Rows that are there stay.
+        While <code>loading</code> without rows, skeletons stand in for them. Rows that are there stay. Without rows, made-up ones are behind <code>emptyText</code>, as a chart without values draws a made-up line. Both are <code>placeholderRows</code> high, so the card is as tall as those beside it.
       </p>
       <DocsDemo name="bar-list/States" />
     </DocsSection>

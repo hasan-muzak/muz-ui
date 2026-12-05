@@ -17,7 +17,11 @@ export const barListNormal = tv({
     track: 'h-1.5 overflow-hidden rounded-pill bg-surface-container-highest',
     bar: 'block h-full rounded-pill bg-tone transition-[width] motion-300 ease-standard',
     value: 'text-end tabular-nums',
-    empty: 'col-span-full py-2 text-center text-on-surface-variant',
+    // Made-up rows keep the height of a list with three, and the text is over them, as a chart without values does.
+    empty: 'relative col-span-full grid grid-cols-subgrid',
+    ghost: 'block h-1.5 rounded-pill bg-on-surface/6',
+    emptyLabel: 'absolute inset-0 grid place-items-center',
+    emptyText: 'rounded-pill border border-outline-variant bg-(--mz-card-bg,var(--mz-color-surface)) px-2.5 py-1 text-xs/4 text-on-surface-variant',
     skeleton: 'h-[1lh] py-[0.3em]',
   },
   variants: {

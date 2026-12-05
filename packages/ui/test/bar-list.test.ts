@@ -52,10 +52,12 @@ describe('mBarList', () => {
     expect(link.get('a').attributes('data-pressable')).toBe('')
   })
   it('has skeletons while loading without rows, and says when there are none', () => {
-    const loading = create({ items: [], loading: true, loadingRows: 4 })
+    const loading = create({ items: [], loading: true, placeholderRows: 4 })
     expect(loading.findAll('li')).toHaveLength(4)
     expect(loading.attributes('aria-busy')).toBe('true')
-    expect(create({ items: null, emptyText: 'Nothing' }).text()).toBe('Nothing')
+    const empty = create({ items: null, emptyText: 'Nothing', placeholderRows: 2 })
+    expect(empty.text()).toBe('Nothing')
+    expect(empty.findAll('[aria-hidden=true]')).toHaveLength(2)
   })
   it('takes the size of its card', () => {
     const wrapper = mount(MCard, {
