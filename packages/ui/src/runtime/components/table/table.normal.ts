@@ -29,7 +29,7 @@ export const tableNormal = tv({
       '[&>tr]:stacked:before:me-1 [&>tr]:stacked:before:text-on-surface-variant [&>tr]:stacked:before:content-[attr(data-mz-sort-label)]',
     ],
     th: [
-      'sticky top-0 z-2 border-b border-outline-variant bg-(--mz-table-bg) px-3 text-start align-middle font-medium whitespace-nowrap text-on-surface-variant',
+      'sticky top-0 z-2 border-b border-outline-variant bg-(--mz-table-bg) px-3 text-start align-middle font-normal whitespace-nowrap text-on-surface-variant',
       'first:ps-(--mz-table-inset) last:pe-(--mz-table-inset)',
       'stacked:static stacked:h-auto stacked:border-0 stacked:bg-transparent stacked:p-0 stacked:first:ps-0 stacked:last:pe-0',
     ],
