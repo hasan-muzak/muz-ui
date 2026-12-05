@@ -7,7 +7,7 @@ const columns = [
 </script>
 
 <template>
-  <div class="grid w-full gap-4 md:grid-cols-2">
+  <div class="grid w-full gap-4">
     <MCard title="Loading" flush>
       <MTable :rows="null" :columns="columns" loading :page-size="4" label="Members" />
     </MCard>

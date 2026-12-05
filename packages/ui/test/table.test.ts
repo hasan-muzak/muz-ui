@@ -416,6 +416,20 @@ describe('mTable', () => {
       empty: () => 'Nobody yet',
     }).text()).toContain('Nobody yet')
   })
+  it('puts a skeleton where its column\'s text would be', () => {
+    const wrapper = create({
+      rows: null,
+      loading: true,
+      pageSize: 1,
+      columns: [
+        { key: 'name', label: 'Name' },
+        { key: 'requests', label: 'Requests', align: 'end' },
+      ],
+    })
+    const cells = wrapper.get('tbody tr').findAll('td')
+    expect(cells[0]!.find('.ms-auto').exists()).toBe(false)
+    expect(cells[1]!.find('.ms-auto').exists()).toBe(true)
+  })
   it('takes markup for headers and cells', () => {
     const wrapper = create({}, {
       'header-name': ({ column: entry }: { column: { label: string } }) => `${entry.label}!`,

@@ -205,6 +205,8 @@ const alignOf = computed(() => {
   return result
 })
 const ALIGN_CLASS: Record<TableAlign, string> = { start: 'text-start', center: 'text-center', end: 'text-end' }
+/** Where a skeleton's bar goes in its cell, as the text would. */
+const SKELETON_SHIFT: Record<TableAlign, string> = { start: '', center: 'mx-auto', end: 'ms-auto' }
 
 const numbers = computed(() => new Intl.NumberFormat(context.locale.value))
 const dates = computed(() => new Intl.DateTimeFormat(context.locale.value, { dateStyle: 'medium' }))
@@ -987,7 +989,8 @@ defineExpose({
               <template v-for="(cell, column) in cells" :key="cell.id">
                 <td v-if="cell.kind === 'data'" :class="ui.td({ class: [ALIGN_CLASS[alignOf[cell.id] ?? 'start'], cell.column!.hideInCard && 'stacked:hidden', pinClass(cell, false), part('td')] })" :style="cellStyle(cell)">
                   <span aria-hidden="true" :class="ui.cardLabel({ class: part('cardLabel') })">{{ cell.column!.label }}</span>
-                  <MSkeleton :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: ['stacked:justify-self-end', SKELETON_WIDTHS[(line + column) % SKELETON_WIDTHS.length], 'max-w-32', part('skeleton')] })" />
+                  <!-- A bar is a block, which the cell's text alignment does not move. -->
+                  <MSkeleton :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: ['stacked:justify-self-end', SKELETON_SHIFT[alignOf[cell.id] ?? 'start'], SKELETON_WIDTHS[(line + column) % SKELETON_WIDTHS.length], 'max-w-32', part('skeleton')] })" />
                 </td>
                 <td v-else :class="ui.td({ class: [cell.kind !== 'filler' && ui.control(), cell.kind === 'filler' ? 'p-0 stacked:hidden' : 'stacked:hidden', pinClass(cell, false), part('td')] })" :style="cellStyle(cell)" />
               </template>
