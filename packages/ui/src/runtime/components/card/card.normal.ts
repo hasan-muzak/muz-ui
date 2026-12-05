@@ -275,10 +275,12 @@ export const cardNormal = tv({
       class: { header: 'rounded-[inherit]' },
     },
 
-    // The line at the end of each lies under the next one, or outside of what the group shows.
+    // The line at the end of each lies on the next one, or outside of what the group shows. A
+    // shadow and not a border: it begins where the cell ends, which is where the group cuts off,
+    // so no zoom rounds a sliver of it back in. Forced colours have no shadows.
     {
       joined: true,
-      class: { root: '-me-px -mb-px rounded-none border-0 border-e border-b border-outline-variant bg-transparent shadow-none' },
+      class: { root: 'rounded-none border-0 bg-transparent shadow-[1px_0_0_0_var(--mz-color-outline-variant),0_1px_0_0_var(--mz-color-outline-variant)] forced-colors:-me-px forced-colors:-mb-px forced-colors:border-e forced-colors:border-b' },
     },
     {
       joined: true,

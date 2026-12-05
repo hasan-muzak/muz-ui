@@ -487,9 +487,11 @@ panel, focus goes to the new panel.
   in it does not. Attributes and listeners meant for a button go to it.
 - A collapsible header is the same thing once more. The accordion stays for several that
   belong together.
-- `MCardGroup` is a grid without breakpoints: as many cards as fit, at most `columns`. Its
-  settings reach its own cards and not the cards in those. `joined` draws the lines as the end
-  and bottom border of each card, pulled out by one pixel and clipped by the group.
+- `MCardGroup` is a grid: as many cards as fit, at most `columns`, or as many as `columns`
+  says per screen width. Its settings reach its own cards and not the cards in those. `joined`
+  draws the lines as a one pixel shadow past the end and the bottom of each card, which the
+  group cuts off at its edge. Borders pulled out by a pixel were rounded back in at some zooms,
+  as a sliver beside the group's own line. Forced colours have no shadows and use the borders.
 - `MButton` with an icon and no label is square.
 
 - An event is a subgrid of its list. Circles and times share a column, however wide.
