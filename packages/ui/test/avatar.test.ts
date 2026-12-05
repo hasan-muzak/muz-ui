@@ -33,6 +33,8 @@ describe('a name', () => {
 
   it('has a colour', () => {
     expect(colorOf('Ada')).toBe(colorOf(' ada '))
+    // Its hash is larger than half of what fits in 32 bits.
+    expect(colorOf('Elif Kaya')).toBeTypeOf('string')
     const names = Array.from({ length: 600 }, (_, index) => `Person ${index}`)
     const counts = new Map<string, number>()
     for (const name of names)

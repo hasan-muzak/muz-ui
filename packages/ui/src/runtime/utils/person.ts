@@ -34,5 +34,6 @@ export function colorOf(name: string): AccentFamily {
   for (const char of name.normalize('NFC').trim().toLowerCase())
     hash = (Math.imul(hash, 31) + char.codePointAt(0)!) >>> 0
   // The low bits of names that differ in one letter are alike.
-  return COLORS[(hash ^ (hash >>> 15)) % COLORS.length]!
+  // `^` can make it negative.
+  return COLORS[((hash ^ (hash >>> 15)) >>> 0) % COLORS.length]!
 }
