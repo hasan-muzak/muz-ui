@@ -8,7 +8,7 @@ export const dateFieldNormal = tv({
   slots: {
     split: 'flex flex-col items-start gap-4 sm:flex-row *:min-w-0 *:grow *:basis-0 max-sm:*:w-full',
     /** The numbers are in this order in every direction of writing. */
-    input: 'tabular-nums rtl:text-right data-pattern:text-muted',
+    input: 'tabular-nums rtl:text-right data-pattern:text-on-surface-variant',
     dash: 'relative mt-(--mz-field-top,0px) shrink-0 text-on-surface-variant opacity-[calc(1-var(--mz-rest,0))] group-data-disabled/field:text-on-surface/38',
     popover: 'max-w-[min(var(--reka-popover-content-available-width),60rem)]',
     parts: 'flex w-fit max-w-full min-w-full flex-col items-center sm:flex-row sm:items-stretch',

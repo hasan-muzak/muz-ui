@@ -67,6 +67,9 @@ export const fieldMaterial = tv({
         ],
       },
       filled: {
+        // `text-muted` is for the page, and this is darker.
+        input: 'placeholder:text-on-surface-variant',
+        placeholder: 'text-on-surface-variant',
         container: 'rounded-t-xs bg-surface-container-highest group-not-data-disabled/field:hover:bg-[color-mix(in_srgb,var(--mz-color-on-surface)_8%,var(--mz-color-surface-container-highest))] group-data-disabled/field:bg-on-surface/4',
         outline: [
           'border-b border-outline/50 group-hover/box:border-outline group-data-invalid/field:border-tone',

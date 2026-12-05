@@ -59,6 +59,9 @@ export const fieldNormal = tv({
         ],
       },
       filled: {
+        // `text-muted` is for the page, and this is darker.
+        input: 'placeholder:text-on-surface-variant',
+        placeholder: 'text-on-surface-variant',
         container: 'bg-surface-container-high group-not-data-disabled/field:hover:bg-surface-container-highest',
         outline: [
           'border border-transparent group-data-invalid/field:border-tone',
