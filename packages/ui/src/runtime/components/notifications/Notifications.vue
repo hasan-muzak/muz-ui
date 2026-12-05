@@ -236,10 +236,9 @@ const [DefineLeading, Leading] = createReusableTemplate<{ item: NotificationItem
         <MTabs
           v-if="props.tabs"
           v-model="tab"
-          variant="secondary"
-          size="sm"
           :color="props.color"
           :disable-animation="animationDisabled"
+          :ui="{ list: ui.tabList(), actions: ui.tabActions() }"
           :class="ui.tabs({ class: part('tabs') })"
         >
           <MTab value="all" :label="props.allLabel" />

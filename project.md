@@ -594,7 +594,8 @@ references for what such a box holds, not for how it looks (the user's call).
 - A notification is a three-line Material list item: an icon in a tonal circle or an avatar,
   where it comes from and when above a title and two lines. Unread is a dot and a medium title,
   so it is not colour alone; the dot has a hidden word for screen readers.
-- `All` and `Unread` are secondary tabs, with the button to mark all as read beside them;
+- `All` and `Unread` are our primary tabs, as everywhere (secondary ones looked like another
+  component, the user's eye), their line from edge to edge, the button to mark all as read beside them;
   without tabs that button is in the header. The bell's badge sits beside the button and not
   in it, so the button stays the popover's trigger.
 - One opens in the box, as a page of a top app bar: a button back, where it comes from as

@@ -15,7 +15,10 @@ export const notificationsMaterial = tv({
     back: '-ms-2 rtl:[&_[data-mz-icon]]:-scale-x-100',
     title: 'min-w-0 grow truncate text-base/6 font-medium',
     actions: 'flex shrink-0 items-center gap-1',
-    tabs: 'shrink-0 px-2',
+    // Its line runs from edge to edge, as a divider of the box; the tabs line up with the title.
+    tabs: 'shrink-0',
+    tabList: 'ps-1',
+    tabActions: 'pe-2',
     body: 'relative min-h-0 grow overflow-y-auto overscroll-contain [scrollbar-width:thin]',
     list: 'm-0 flex list-none flex-col p-0',
     item: [
