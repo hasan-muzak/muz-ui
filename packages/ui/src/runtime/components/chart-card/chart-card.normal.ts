@@ -8,7 +8,6 @@ import { tv } from '../../utils/tv'
 export const chartCardNormal = tv({
   slots: {
     root: '',
-    info: 'relative ms-1 inline-flex size-4 cursor-help items-center justify-center rounded-pill align-[-0.1875rem] text-on-surface-variant outline-none focus-ring hover:text-on-surface [--mz-icon-size:0.875rem]',
     chart: '',
   },
 })

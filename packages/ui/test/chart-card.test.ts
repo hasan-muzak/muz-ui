@@ -85,4 +85,16 @@ describe('mChartCard', () => {
     expect(wrapper.find('h3').element.parentElement!.parentElement!.textContent).toContain('Group by')
     expect(wrapper.find('[role=progressbar]').exists()).toBe(true)
   })
+  it('begins the legend with the sum of all series, and has a tray when layered', () => {
+    const wrapper = create({
+      series: ['ok', 'error'],
+      total: true,
+      layout: 'layered',
+      info: 'How it is counted',
+    })
+    const first = wrapper.find('ul[role=list] > li')
+    expect(first.text()).toBe('Total 1.63K')
+    expect(first.find('button').exists()).toBe(false)
+    expect(wrapper.get('h3 button').attributes('aria-label')).toBe('About this')
+  })
 })

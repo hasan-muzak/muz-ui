@@ -11,8 +11,6 @@ import MCard from '../card/Card.vue'
 import MAreaChart from '../chart/AreaChart.vue'
 import MBarChart from '../chart/BarChart.vue'
 import MLineChart from '../chart/LineChart.vue'
-import MIcon from '../icon/Icon.vue'
-import MTooltip from '../tooltip/Tooltip.vue'
 import { chartCardMaterial } from './chart-card.material'
 import { chartCardNormal } from './chart-card.normal'
 
@@ -106,6 +104,18 @@ const series = computed<ChartSeries[]>(() => {
   })
 })
 
+/** All values of all series together, for `total`. */
+const total = computed(() => {
+  if (!props.total || !props.data?.length)
+    return undefined
+  let sum = 0
+  for (const entry of series.value) {
+    for (const row of props.data)
+      sum += readValue(row[entry.key]) ?? 0
+  }
+  return write.value(sum)
+})
+
 const chartIs = computed(() => ({ area: MAreaChart, line: MLineChart, bar: MBarChart })[props.chart])
 /** What only one kind of chart knows. The others would put it on their root as an attribute. */
 const own = computed(() => props.chart === 'bar'
@@ -136,6 +146,7 @@ const part = (name: keyof NonNullable<ChartCardProps['ui']>): string | undefined
     title-variant="label"
     :description="props.description"
     :variant="props.variant"
+    :layout="props.layout"
     :size="props.size"
     :radius="props.radius"
     :elevation="props.elevation"
@@ -143,6 +154,9 @@ const part = (name: keyof NonNullable<ChartCardProps['ui']>): string | undefined
     :icon="props.icon"
     :loading="props.loading"
     :heading-level="props.headingLevel"
+    :info="props.info"
+    :info-label="props.infoLabel"
+    :ui="{ info: part('info') }"
     :disable-animation="props.disableAnimation"
     :class="ui.root({ class: [part('root'), props.class] })"
   >
@@ -150,11 +164,6 @@ const part = (name: keyof NonNullable<ChartCardProps['ui']>): string | undefined
       <slot name="title">
         {{ props.title }}
       </slot>
-      <MTooltip v-if="props.info" :text="props.info">
-        <button type="button" :class="ui.info({ class: part('info') })" :aria-label="props.infoLabel">
-          <MIcon name="info" />
-        </button>
-      </MTooltip>
     </template>
     <template v-if="$slots.actions" #actions>
       <slot name="actions" />
@@ -181,6 +190,7 @@ const part = (name: keyof NonNullable<ChartCardProps['ui']>): string | undefined
       :y-axis="props.yAxis"
       :grid="props.grid"
       :legend="props.legend"
+      :legend-total="total"
       :tooltip="props.tooltip"
       :references="props.references"
       :loading="props.loading"

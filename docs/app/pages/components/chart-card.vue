@@ -27,6 +27,20 @@ const data = Array.from({ length: 24 }, (_, hour) => ({
       <DocsDemo name="chart-card/Dashboard" />
     </DocsSection>
 
+    <DocsSection title="Layered">
+      <p>
+        <code>layout="layered"</code> puts the title, its <code>info</code> and the actions on a tray around the chart, as in an analytics page that has filters above. <code>total</code> begins the legend with the sum of all series, here all requests.
+      </p>
+      <DocsDemo name="chart-card/Layered" />
+    </DocsSection>
+
+    <DocsSection title="Choosing in the title">
+      <p>
+        The <code>title</code> slot takes a control in place of the text, when the card shows one of several things. An <code>MSelect</code> with <code>variant="text"</code> looks like the title until it is pointed at; an <code>MMenu</code> can also have submenus. Give the chart a <code>label</code>, as the title is no longer its name.
+      </p>
+      <DocsDemo name="chart-card/TitleChoice" />
+    </DocsSection>
+
     <DocsSection title="Totals">
       <p>
         The legend shows the <code>sum</code> of each series, also of only one. <code>summary</code> can be <code>average</code>, <code>min</code>, <code>max</code>, <code>last</code>, a function or <code>false</code>. It is written with <code>format</code>, as the axis is.

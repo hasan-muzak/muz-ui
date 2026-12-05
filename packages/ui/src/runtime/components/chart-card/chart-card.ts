@@ -17,8 +17,8 @@ export interface ChartCardSlots {
 }
 
 export interface ChartCardProps extends
-  Omit<CardLookProps, 'layout' | 'titleVariant' | 'color'>,
-  Omit<AreaChartProps, 'sparkline' | 'cursor' | 'curve' | 'legend' | 'height' | 'class' | 'ui'>,
+  Omit<CardLookProps, 'titleVariant' | 'color'>,
+  Omit<AreaChartProps, 'sparkline' | 'cursor' | 'curve' | 'legend' | 'legendTotal' | 'height' | 'class' | 'ui'>,
   Pick<BarChartProps, 'orientation' | 'barWidth' | 'showValues'> {
   /** What is shown, such as `Requests over time`. Also the chart's name for screen readers, when there is no `label`. */
   title?: string
@@ -34,6 +34,8 @@ export interface ChartCardProps extends
   curve?: ChartCurve
   /** What the legend shows beside each name: of all values in `data`, or a function of them. A series with its own `value` keeps it. `false` shows names only. @default 'sum' */
   summary?: ChartCardSummary | false | ((values: number[], key: string) => number)
+  /** The legend begins with the sum of all values of all series, such as all requests of a stack. Written with `format`. */
+  total?: boolean
   /** Where the names are. Unlike a chart alone, also for one series: its total is there. @default 'top' */
   legend?: ChartLegend
   /** Of the chart, with its legend and axes: a number or any CSS length. @default 280 */

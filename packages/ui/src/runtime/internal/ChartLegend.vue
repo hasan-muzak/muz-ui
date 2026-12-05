@@ -19,6 +19,8 @@ const props = defineProps<{
   rows?: boolean
   still: boolean
   itemClass?: string
+  /** Before the names, such as the sum of all of them. */
+  total?: { name: string, value: string }
 }>()
 const hidden = defineModel<string[]>('hidden', { required: true })
 const picked = defineModel<string | undefined>('picked', { required: true })
@@ -41,6 +43,10 @@ function toggle(key: string): void {
 
 <template>
   <ul role="list">
+    <li v-if="props.total" :class="props.ui.legendTotal()">
+      {{ props.total.name }}
+      <bdi :class="props.ui.legendValue()">{{ props.total.value }}</bdi>
+    </li>
     <li v-for="entry in props.entries" :key="entry.key" class="contents">
       <button
         type="button"

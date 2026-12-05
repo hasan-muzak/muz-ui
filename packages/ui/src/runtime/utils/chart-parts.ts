@@ -4,6 +4,8 @@ export const CHART_PARTS = {
   legend: 'm-0 flex shrink-0 list-none flex-wrap gap-x-1 gap-y-0.5 p-0',
   legendItem: 'relative -ms-1.5 me-1.5 inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-xs px-1.5 py-0.5 text-on-surface-variant focus-ring transition-[color,opacity] motion-150 select-none hover:text-on-surface aria-[pressed=false]:opacity-50',
   legendValue: 'font-medium text-on-surface tabular-nums',
+  /** The sum before the names. Not a button: it hides nothing. */
+  legendTotal: '-ms-1.5 me-1.5 inline-flex items-center gap-1.5 px-1.5 py-0.5 text-on-surface-variant',
   legendShare: 'text-end text-on-surface-variant tabular-nums',
   /** One below the other, beside a donut. Over the edge, so that the text lines up and not the hover. */
   legendRow: '-mx-1.5 max-w-none justify-between gap-2 py-1',

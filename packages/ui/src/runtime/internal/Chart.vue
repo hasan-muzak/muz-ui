@@ -465,6 +465,7 @@ const ghost = ghostLine(id)
       :ui="ui"
       :still="animationDisabled"
       :item-class="part('legendItem')"
+      :total="props.legendTotal ? { name: props.totalLabel ?? 'Total', value: props.legendTotal } : undefined"
       :class="ui.legend({ class: [legend === 'bottom' ? 'order-last pt-3' : 'pb-3', part('legend')] })"
     />
 

@@ -113,6 +113,8 @@ export interface ChartProps {
   grid?: boolean
   /** Names of the series. Pressing one hides it. @default shown for more than one series */
   legend?: ChartLegend
+  /** First in the legend, named `totalLabel`, such as the sum of all series. */
+  legendTotal?: string
   /** Show the values while pointing at the chart. @default true */
   tooltip?: boolean
   /** Lines at a value or a row. */
