@@ -1,5 +1,6 @@
 import type { CalendarDate, DateDuration } from '@internationalized/date'
 import { endOfMonth, getDayOfWeek, getLocalTimeZone, parseDate, toCalendarDate, today } from '@internationalized/date'
+import { readTime, secondsOf } from './time'
 
 /**
  * Dates are text, as an API and a native date input have them: `2026-12-05`, a month
@@ -71,6 +72,22 @@ export function countBetween([start, end]: DateRange, unit: DateUnit): number {
       : to.year - from.year)
 }
 
+/** `2h 30m`, also past midnight. */
+export function durationText(start: string, end: string, locale: string): string {
+  const [from, to] = [
+    readTime(start),
+    readTime(end),
+  ]
+  if (!from || !to)
+    return ''
+  const minutes = Math.round((secondsOf(to) - secondsOf(from)) / 60 + 1440) % 1440
+  const write = (value: number, unit: 'hour' | 'minute'): string => new Intl.NumberFormat(locale, { style: 'unit', unit, unitDisplay: 'narrow' }).format(value)
+  return plainSpaces([
+    minutes >= 60 && write(Math.floor(minutes / 60), 'hour'),
+    (minutes % 60 || !minutes) && write(minutes % 60, 'minute'),
+  ].filter(Boolean).join(' '))
+}
+
 /* ── For apps ── */
 
 /** Today where the visitor is, as `2026-12-05`. On the server, where the server is: use it in events and effects, not while rendering. */
@@ -104,24 +121,38 @@ export function endOfDate(date: string, unit: 'week' | 'month' | 'year', firstDa
       : day.set({ month: 12, day: 31 })).toString()
 }
 
+const formatterOf = (locale: string, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat => new Intl.DateTimeFormat(locale, { calendar: 'gregory', ...options, timeZone: 'UTC' })
 /** A date for people. Never a day off, whatever the time zone: the text has none. */
 export function formatDay(date: CalendarDate, locale: string, options: Intl.DateTimeFormatOptions): string {
-  return plainSpaces(new Intl.DateTimeFormat(locale, { calendar: 'gregory', ...options, timeZone: 'UTC' }).format(toCalendarDate(date).toDate('UTC')))
+  return plainSpaces(formatterOf(locale, options).format(toCalendarDate(date).toDate('UTC')))
 }
-/** `formatDate('2026-12-05', 'tr')` is `5 Ara 2026`. Other looks with the options of `Intl.DateTimeFormat`. Empty for no date. */
+function momentOf(text: string | null | undefined): Date | undefined {
+  const day = readDate(text)
+  const time = readTime(text)
+  return day && new Date(day.toDate('UTC').getTime() + (time
+    ? secondsOf(time) * 1000
+    : 0))
+}
+/** `formatDate('2026-12-05', 'tr')` is `5 Ara 2026`. Other looks with the options of `Intl.DateTimeFormat`, also of the time in it. Empty for no date. */
 export function formatDate(date: string | null | undefined, locale: string, options: Intl.DateTimeFormatOptions = { dateStyle: 'medium' }): string {
-  const day = readDate(date)
-  return day
-    ? formatDay(day, locale, options)
+  const moment = momentOf(date)
+  return moment
+    ? plainSpaces(formatterOf(locale, options).format(moment))
     : ''
 }
 /** Two dates without what they share: `Apr 17 – 21, 2026`. */
 export function formatDateRange(range: DateRange | null | undefined, locale: string, options: Intl.DateTimeFormatOptions = { dateStyle: 'medium' }): string {
   const [start, end] = [
-    readDate(range?.[0]),
-    readDate(range?.[1]),
+    momentOf(range?.[0]),
+    momentOf(range?.[1]),
   ]
   return start && end
-    ? plainSpaces(new Intl.DateTimeFormat(locale, { calendar: 'gregory', ...options, timeZone: 'UTC' }).formatRange(start.toDate('UTC'), end.toDate('UTC')))
+    ? plainSpaces(formatterOf(locale, options).formatRange(start, end))
+    : ''
+}
+/** `formatTime('14:30', 'en')` is `2:30 PM`. Empty for no time. */
+export function formatTime(time: string | null | undefined, locale: string, options: Intl.DateTimeFormatOptions = { timeStyle: 'short' }): string {
+  return readTime(time)
+    ? formatDate(`2026-01-01T${time}`, locale, options)
     : ''
 }

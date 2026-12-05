@@ -49,6 +49,9 @@ export type {
 export type { ClockOptions, ClockProps, ClockSize, ClockSlots, ClockVariant } from './components/clock/clock'
 export { default as MClock } from './components/clock/Clock.vue'
 export { default as MCombobox } from './components/combobox/Combobox.vue'
+export type { DateFieldProps, DateFieldSlots, DateFooter, DateInputProps, DateMessages, DateRangeFieldProps, DateTimeOptions, RangeInputProps } from './components/date-field/date-field'
+export { default as MDateField } from './components/date-field/DateField.vue'
+export { default as MDateRangeField } from './components/date-field/DateRangeField.vue'
 export type {
   DialogCloseEvent,
   DialogCloseReason,
@@ -174,6 +177,9 @@ export type { TextFieldProps, TextFieldType } from './components/text-field/text
 export { default as MTextField } from './components/text-field/TextField.vue'
 export type { TextareaProps, TextareaResize } from './components/textarea/textarea'
 export { default as MTextarea } from './components/textarea/Textarea.vue'
+export type { TimeFieldProps, TimeRangeFieldProps } from './components/time-field/time-field'
+export { default as MTimeField } from './components/time-field/TimeField.vue'
+export { default as MTimeRangeField } from './components/time-field/TimeRangeField.vue'
 export type {
   TooltipAlign,
   TooltipProps,
@@ -204,7 +210,7 @@ export type {
 export { createMuz } from './plugin'
 export type { Muz, MuzPluginOptions } from './plugin'
 
-export { addToDate, endOfDate, formatDate, formatDateRange, startOfDate, todayDate } from './utils/date'
+export { addToDate, endOfDate, formatDate, formatDateRange, formatTime, startOfDate, todayDate } from './utils/date'
 export type { DateRange, DateUnit } from './utils/date'
 export type { TextMask } from './utils/mask'
 // Authoring helpers (for building your own components on the same system)

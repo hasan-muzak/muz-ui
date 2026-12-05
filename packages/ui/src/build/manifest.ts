@@ -21,6 +21,8 @@ export const COMPONENTS = [
   'ChipGroup',
   'Clock',
   'Combobox',
+  'DateField',
+  'DateRangeField',
   'Dialog',
   'Divider',
   'Drawer',
@@ -55,6 +57,8 @@ export const COMPONENTS = [
   'TagGroup',
   'TextField',
   'Textarea',
+  'TimeField',
+  'TimeRangeField',
   'Tooltip',
 ] as const
 

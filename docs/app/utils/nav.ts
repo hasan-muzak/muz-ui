@@ -80,6 +80,18 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'edit_note',
   },
   {
+    title: 'Date field',
+    to: '/components/date-field',
+    description: 'A date that can be typed or chosen, with a time when needed.',
+    icon: 'calendar_today',
+  },
+  {
+    title: 'Date range field',
+    to: '/components/date-range-field',
+    description: 'A first and a last day, in one field or two.',
+    icon: 'date_range',
+  },
+  {
     title: 'Dialog',
     to: '/components/dialog',
     description: 'A question or short task on top of the page.',
@@ -228,6 +240,18 @@ export const COMPONENT_PAGES: NavItem[] = [
     to: '/components/textarea',
     description: 'More than one line of text. It grows with what is in it.',
     icon: 'notes',
+  },
+  {
+    title: 'Time field',
+    to: '/components/time-field',
+    description: 'A time that can be typed or chosen.',
+    icon: 'schedule',
+  },
+  {
+    title: 'Time range field',
+    to: '/components/time-range-field',
+    description: 'From one time to another, also past midnight.',
+    icon: 'timelapse',
   },
   {
     title: 'Tooltip',

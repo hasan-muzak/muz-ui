@@ -11,6 +11,7 @@ import type { CheckboxGroupProps, CheckboxProps } from './components/checkbox/ch
 import type { ChipGroupProps, ChipProps } from './components/chip/chip'
 import type { ClockProps } from './components/clock/clock'
 import type { CodeBlockProps } from './components/code-block/code-block'
+import type { DateFieldProps, DateRangeFieldProps } from './components/date-field/date-field'
 import type { DialogProps } from './components/dialog/dialog'
 import type { DividerProps } from './components/divider/divider'
 import type { DrawerProps } from './components/drawer/drawer'
@@ -38,6 +39,7 @@ import type { TabPanelProps, TabProps, TabsProps } from './components/tabs/tabs'
 import type { TagGroupProps, TagProps } from './components/tag/tag'
 import type { TextFieldProps } from './components/text-field/text-field'
 import type { TextareaProps } from './components/textarea/textarea'
+import type { TimeFieldProps, TimeRangeFieldProps } from './components/time-field/time-field'
 import type { TooltipProps } from './components/tooltip/tooltip'
 
 /** The visual language. Each theme supplies tokens and one recipe per component. */
@@ -85,6 +87,8 @@ export interface ComponentDefaults {
   MChip?: Partial<ChipProps>
   MChipGroup?: Partial<ChipGroupProps>
   MCodeBlock?: Partial<CodeBlockProps>
+  MDateField?: Partial<DateFieldProps>
+  MDateRangeField?: Partial<DateRangeFieldProps>
   MDialog?: Partial<DialogProps>
   MDivider?: Partial<DividerProps>
   MFileIcon?: Partial<FileIconProps>
@@ -121,6 +125,8 @@ export interface ComponentDefaults {
   MTagGroup?: Partial<TagGroupProps>
   MTextField?: Partial<TextFieldProps>
   MTextarea?: Partial<TextareaProps>
+  MTimeField?: Partial<TimeFieldProps>
+  MTimeRangeField?: Partial<TimeRangeFieldProps>
   MTooltip?: Partial<TooltipProps>
 }
 

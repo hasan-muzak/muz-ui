@@ -584,6 +584,18 @@ hydration. How it fits together:
   and `select` know nothing of it. Its footer can be replaced in parts or as a whole.
 - `MClock` is columns, or a dial that is one `slider` for a screen reader. Whatever is
   pressed, the result is a time that can be chosen: the nearest one in that hour.
+- The four **date and time fields** are one engine: `internal/DateInput.vue` has the model,
+  the rules and the panel, and `useDateInput` one native text input of which always one
+  part is selected. The parts are what is true, and the model is read from them: `null`
+  while something is missing. Nothing typed stays in the element, so it can hold nothing
+  but a date. One input and not a row of spinbuttons, because phones, password managers
+  and paste know what to do with it.
+- In between there is only wall time, text without a zone. `timeZone` converts at the edge.
+- What cannot be chosen can be typed, and then `setCustomValidity` and a message say so,
+  once the field is left. A panel that has a time waits for Apply, since a time is chosen
+  in several presses.
+- A range of times has both clocks beside each other. A switch between them hid the half
+  that matters for the other.
 - A checkbox, radio or switch without a description has an ordinary label, one size
   smaller than with one, where it is the title of two lines.
 - **Chips** that can be selected use the same `useChoice` and `useChoiceGroup`,
@@ -881,7 +893,7 @@ The CSS file is the same three imports as above.
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
 | **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload and Progress (**done**), IconButton, FAB, Card | Next |
-| **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField and Slider (**done**), date and time pickers, Field and Form with Regle | |
+| **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields (**done**), Field and Form with Regle | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Empty state, sortable lists (VueUse `useSortable`) | |

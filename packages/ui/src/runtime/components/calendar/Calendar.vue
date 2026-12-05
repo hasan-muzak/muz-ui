@@ -619,6 +619,14 @@ defineExpose({
   focus,
   /** Forgets the first end of a range that has no second one yet. */
   cancel,
+  /** Takes the first end of a range as chosen, so that the next press is the second one. */
+  begin(date: string) {
+    const day = readDate(date)
+    if (props.selection !== 'range' || !day)
+      return
+    anchor.value = writeDate(day, unit.value)
+    pointed.value = undefined
+  },
 })
 </script>
 
