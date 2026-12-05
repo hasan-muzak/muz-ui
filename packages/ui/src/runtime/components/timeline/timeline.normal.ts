@@ -54,7 +54,8 @@ export const timelineItemNormal = tv({
   slots: {
     root: [
       'relative grid min-w-0',
-      '[--mz-timeline-lead:0px] [--mz-timeline-pad:0px] [--mz-timeline-space:var(--mz-timeline-gap)] last:[--mz-timeline-space:0px]',
+      '[--mz-timeline-lead:0px] not-first:[--mz-timeline-lead:var(--mz-line-inset)] [--mz-timeline-pad:0px] [--mz-timeline-space:max(0px,var(--mz-timeline-gap)-var(--mz-line-inset))] last:[--mz-timeline-space:0px]',
+      // The space above a circle is taken from that below the event before.
       // The middle of the circle, from where the event begins.
       '[--mz-timeline-middle:calc(var(--mz-timeline-lead)+var(--mz-timeline-pad)+max(1lh,var(--mz-dot-room))/2)]',
       '[--mz-line-before-show:visible] first:[--mz-line-before-show:hidden] [--mz-line-show:visible] last:[--mz-line-show:hidden]',
