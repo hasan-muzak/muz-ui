@@ -197,6 +197,12 @@ describe('mSidebar', () => {
     expect(wrapper.get('button[aria-label="Account: Ada Lovelace"]').text()).not.toContain('ada@example.com')
   })
 
+  it('marks the current row as a navigation drawer does', () => {
+    const wrapper = sidebar({ sections: undefined, items: sections[0]!.items, modelValue: 'overview' })
+    const current = wrapper.get('[data-active]')
+    expect(current.classes()).toEqual(expect.arrayContaining(['current:bg-tone-container', 'current:text-on-tone-container', 'text-on-surface-variant']))
+  })
+
   it('stays open when it cannot fold', () => {
     const wrapper = sidebar({ collapsible: false, collapsed: true })
     expect(wrapper.find('button[aria-label$="sidebar"]').exists()).toBe(false)

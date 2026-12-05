@@ -150,6 +150,8 @@ export interface ListProps extends ListLookProps, SurfaceProps {
   divided?: boolean
   /** A line down the side of the items inside an item. */
   guides?: boolean
+  /** Rows of a navigation drawer, as Material's: their text quiet until pointed at, the current one in its indicator with the strongest text. */
+  navigation?: boolean
   /** Corner size of the list, from the theme's shape scale. Always square in `sharp` mode. */
   radius?: Radius
   /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */

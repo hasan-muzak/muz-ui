@@ -9,6 +9,7 @@ export interface ListContext {
   still: ComputedRef<boolean>
   rail: ComputedRef<boolean>
   guides: ComputedRef<boolean>
+  navigation: ComputedRef<boolean>
   /** Values of the items that show what is inside them, when the list was given them. */
   opened?: Ref<ListValue[] | undefined>
   /** Of a menu: how its submenus look, and what a choice does to it. */

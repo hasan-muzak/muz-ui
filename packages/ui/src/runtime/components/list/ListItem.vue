@@ -205,6 +205,7 @@ const ui = computed(() => recipe.value({
   rail: inRail.value,
   colored: !!props.color,
   guides: list.guides.value,
+  navigation: list.navigation.value,
 }))
 
 // ── What is around it ───────────────────────────────────────────────────────

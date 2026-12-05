@@ -119,6 +119,7 @@ provide(LIST, {
   still: animationDisabled,
   rail: computed(() => false),
   guides: computed(() => false),
+  navigation: computed(() => false),
   menu: {
     root: computed(() => submenu.value.root({ class: panel.value })),
     viewport: computed(() => submenu.value.viewport({ class: props.ui?.viewport })),

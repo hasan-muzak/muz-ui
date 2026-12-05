@@ -214,6 +214,7 @@ function toggle() {
           :size="props.size"
           :color="props.color"
           :item-radius="itemRadius"
+          navigation
           :disable-animation="animationDisabled"
           :class="ui.list({ class: part('list') })"
           :style="{ '--mz-sidebar-font': toLength(props.fontSize), '--mz-sidebar-icon': toLength(props.iconSize) }"

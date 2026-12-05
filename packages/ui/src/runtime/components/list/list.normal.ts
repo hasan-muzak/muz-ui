@@ -103,6 +103,17 @@ export const listNormal = tv({
     colored: {
       true: { row: 'text-tone', icon: 'text-inherit' },
     },
+    // Material's navigation drawer: quiet rows, the current one on its indicator in the strongest text.
+    navigation: {
+      true: {
+        row: [
+          'text-on-surface-variant hover:text-on-surface',
+          'current:bg-tone-container current:text-on-tone-container',
+          '[&:has(+[hidden]_:is([data-active],[aria-current=page]))]:text-on-surface',
+        ],
+        icon: 'group-hover/row:text-inherit',
+      },
+    },
     // The rows start to the right of the line, with their text where it is without one.
     guides: {
       true: {

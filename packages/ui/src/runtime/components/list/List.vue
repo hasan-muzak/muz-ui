@@ -54,6 +54,7 @@ provide(LIST, {
   still: animationDisabled,
   rail,
   guides: computed(() => !!props.guides),
+  navigation: computed(() => !!props.navigation),
   opened: 'opened' in (getCurrentInstance()!.vnode.props ?? {})
     ? opened
     : undefined,
