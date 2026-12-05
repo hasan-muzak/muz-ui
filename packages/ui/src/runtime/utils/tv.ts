@@ -115,6 +115,7 @@ export const twMergeConfig = {
         },
       ],
       'focus-ring': ['focus-ring'],
+      'text-trim-cap': ['text-trim-cap'],
       'icon-symbols': ['icon-symbols'],
     },
     // Both are the shadow of the same thing, so either replaces the other.

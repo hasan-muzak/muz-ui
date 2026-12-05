@@ -987,7 +987,7 @@ defineExpose({
                   size="sm"
                   :aria-label="props.selectAllLabel"
                   :disable-animation="props.disableAnimation"
-                  class="inline-flex"
+                  class="flex"
                   @update:model-value="toggleAll"
                 />
                 <span v-else class="sr-only">{{ props.selectLabel }}</span>
@@ -1109,7 +1109,7 @@ defineExpose({
                   size="sm"
                   :aria-label="props.selectLabel"
                   :disable-animation="props.disableAnimation"
-                  class="inline-flex"
+                  class="flex"
                   @update:model-value="toggleSelect(entry.row, entry.key, !!$event)"
                 />
               </td>

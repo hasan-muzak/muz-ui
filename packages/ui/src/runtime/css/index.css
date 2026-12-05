@@ -718,6 +718,16 @@
   filter: var(--mz-elevation-drop-5);
 }
 
+/*
+ * Text as tall as its capitals, for a number in a small circle or pill: the font has more room
+ * above its capitals than below its baseline, so text centred by its line sits high. Trimmed,
+ * what is centred is what is seen. Put it on the text's own element inside the flex box; where
+ * `text-box` is not known, nothing changes.
+ */
+@utility text-trim-cap {
+  text-box: trim-both cap alphabetic;
+}
+
 /* Keyboard focus indicator. Width, offset and colour come from the theme. */
 @utility focus-ring {
   outline: var(--mz-focus-ring-width) solid transparent;

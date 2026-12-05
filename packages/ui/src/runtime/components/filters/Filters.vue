@@ -192,7 +192,7 @@ const announcement = computed(() => {
           data-mz-filters-trigger
         >
           {{ props.label }}
-          <span v-if="count" aria-hidden="true" :class="ui.count({ class: part('count') })">{{ count }}</span>
+          <span v-if="count" aria-hidden="true" :class="ui.count({ class: part('count') })"><span class="text-trim-cap">{{ count }}</span></span>
         </MButton>
       </template>
 
@@ -214,12 +214,12 @@ const announcement = computed(() => {
                 @click="toggle(definition.key)"
               >
                 <span class="min-w-0 truncate">{{ definition.label }}</span>
-                <span v-if="chosen(definition)" :class="ui.sectionCount({ class: part('sectionCount') })">{{ chosen(definition) }}</span>
+                <span v-if="chosen(definition)" :class="ui.sectionCount({ class: part('sectionCount') })"><span class="text-trim-cap">{{ chosen(definition) }}</span></span>
                 <MIcon :name="isOpen(definition.key) ? 'expand_less' : 'expand_more'" class="ms-auto" />
               </button>
               <template v-else>
                 <span class="min-w-0 truncate">{{ definition.label }}</span>
-                <span v-if="chosen(definition)" :class="ui.sectionCount({ class: part('sectionCount') })">{{ chosen(definition) }}</span>
+                <span v-if="chosen(definition)" :class="ui.sectionCount({ class: part('sectionCount') })"><span class="text-trim-cap">{{ chosen(definition) }}</span></span>
               </template>
             </h3>
             <MButton

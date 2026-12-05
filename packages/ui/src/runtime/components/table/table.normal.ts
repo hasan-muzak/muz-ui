@@ -73,7 +73,7 @@ export const tableNormal = tv({
     results: 'text-xs text-on-surface-variant tabular-nums',
     toolbarEnd: 'ms-auto flex flex-wrap items-center gap-1',
     bulk: 'flex min-h-10 min-w-0 flex-wrap items-center gap-x-2 gap-y-1 rounded-md bg-tone-tint py-1 ps-3 pe-1 text-on-surface',
-    bulkCount: 'text-xs font-semibold text-tone tabular-nums',
+    bulkCount: 'text-xs text-on-surface-variant tabular-nums',
     // In a card the actions go below, so the bar is two lines as the toolbar is.
     bulkActions: 'flex flex-wrap items-center gap-1 stacked:order-last stacked:basis-full',
     bulkClear: 'ms-auto',

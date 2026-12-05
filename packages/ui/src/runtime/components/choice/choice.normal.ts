@@ -149,7 +149,8 @@ export const choiceNormal = tv({
     },
     // Only the control: a larger target than the box.
     bare: {
-      true: { input: '-top-2 -left-2 size-[calc(100%+1rem)]' },
+      // Nothing to line up with: the box is the middle of what it is in.
+      true: { control: 'mt-0', input: '-top-2 -left-2 size-[calc(100%+1rem)]' },
     },
   },
   compoundVariants: [

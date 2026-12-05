@@ -1166,7 +1166,15 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
     every key; with `server` it sets `v-model:all-selected`, because the table has no keys of
     rows it never loaded, and the slot's `all` tells the action to mean every match.
     Unselecting a row clears it. Clear selection moves focus to the select-all checkbox, as
-    the bar that had it is gone. The count is said through a live region.
+    the bar that had it is gone. The count is said through a live region, and is quiet
+    (`on-surface-variant`) so the actions stand out.
+  - A checkbox without a label (`bare`) has no top margin: that margin lines the box up with
+    the first line of its label, and without one it put the box 1px below the middle of a
+    cell. A number in a small circle (the count of `MFilters`) is in an inner element with
+    `text-trim-cap`, `text-box: trim-both cap alphabetic`: the font has more room above its
+    digits than below, so centred by its line it sat 0.5px high. Measured in the browser:
+    the ink went from 7.5 to 8.0 of a 16px circle. Not on `MBadge`, whose text is truncated
+    and may have descenders.
 - `MFilters` (**done**) narrows a list. Stripe, Linear, Shopify Polaris and Carbon were
   compared; what they share became the rules here:
   - One button, `Filters` with how many are set, opens a popover dialog with a section per
