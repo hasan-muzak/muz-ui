@@ -15,6 +15,7 @@ import type { CheckboxGroupProps, CheckboxProps } from './components/checkbox/ch
 import type { ChipGroupProps, ChipProps } from './components/chip/chip'
 import type { ClockProps } from './components/clock/clock'
 import type { CodeBlockProps } from './components/code-block/code-block'
+import type { CohortTableProps } from './components/cohort-table/cohort-table'
 import type { DateFieldProps, DateRangeFieldProps } from './components/date-field/date-field'
 import type { DialogProps } from './components/dialog/dialog'
 import type { DividerProps } from './components/divider/divider'
@@ -102,6 +103,7 @@ export interface ComponentDefaults {
   MCheckbox?: Partial<CheckboxProps>
   MCheckboxGroup?: Partial<CheckboxGroupProps>
   MChip?: Partial<ChipProps>
+  MCohortTable?: Partial<CohortTableProps>
   MChipGroup?: Partial<ChipGroupProps>
   MCodeBlock?: Partial<CodeBlockProps>
   MDateField?: Partial<DateFieldProps>

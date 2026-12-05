@@ -27,6 +27,7 @@ export const COMPONENTS = [
   'Chip',
   'ChipGroup',
   'Clock',
+  'CohortTable',
   'Combobox',
   'DateField',
   'DateRangeField',

@@ -62,6 +62,8 @@ export type {
 } from './components/choice/choice'
 export type { ClockOptions, ClockProps, ClockSize, ClockSlots, ClockVariant } from './components/clock/clock'
 export { default as MClock } from './components/clock/Clock.vue'
+export type { CohortCell, CohortFormat, CohortPeriod, CohortRelative, CohortRow, CohortScale, CohortTableProps, CohortTableSize, CohortTableSlots } from './components/cohort-table/cohort-table'
+export { default as MCohortTable } from './components/cohort-table/CohortTable.vue'
 export { default as MCombobox } from './components/combobox/Combobox.vue'
 export type { DateFieldProps, DateFieldSlots, DateFooter, DateInputProps, DateMessages, DateRangeFieldProps, DateTimeOptions, RangeInputProps } from './components/date-field/date-field'
 export { default as MDateField } from './components/date-field/DateField.vue'
@@ -239,6 +241,7 @@ export type {
 
 export { createMuz } from './plugin'
 export type { Muz, MuzPluginOptions } from './plugin'
+export { cohortHeat, cohortMeans, cohortShown } from './utils/cohort'
 export { addToDate, endOfDate, formatDate, formatDateRange, formatTime, startOfDate, todayDate } from './utils/date'
 
 export type { DateRange, DateUnit } from './utils/date'

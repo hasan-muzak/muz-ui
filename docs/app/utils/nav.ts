@@ -191,6 +191,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'query_stats',
       },
       {
+        title: 'Cohort table',
+        to: '/components/cohort-table',
+        description: 'How groups that started together go on: retention, revenue and more by period.',
+        icon: 'grid_on',
+      },
+      {
         title: 'Donut chart',
         to: '/components/donut-chart',
         description: 'Parts of a whole, and how large each is.',

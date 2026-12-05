@@ -876,6 +876,24 @@ on the look (limits, dropping, pasting, sending, previews, the form) and is shar
     `to` or `href`. Skeletons only while loading without rows.
   - Without rows, made-up faint rows with `emptyText` over them, as charts do: a dashboard
     keeps its cards in line, and an empty card does not look broken.
+- **`MCohortTable`** (`components/cohort-table/`) is how groups that started together go on:
+  cohorts in rows, periods in columns, each value a tile coloured from low to high.
+  - Data is `{ label, size, values }`: one value per period, fewer for a young cohort, so the
+    table ends in a triangle. `relative` shows counts as a share of `size` or of the first
+    value; without it values are shown as given (revenue, a share worked out elsewhere).
+  - The maths is in `utils/cohort.ts`, without the DOM. The mean of a period is weighted by
+    size when every cohort has one. Heat is rounded to four places: server and browser
+    differed in the last digits, which broke hydration.
+  - `scale="period"` compares one column, as later periods are always lower and would all be
+    pale against the first. The colour is the accent mixed into the card's own background, and
+    the text turns light from 60% on.
+  - Header and means are one sticky `thead`; names and sizes are sticky at the start, with a
+    shadow once something is under them. Tiles are apart by clear borders and not by spacing,
+    so nothing shows through gaps while scrolling.
+  - Pointing at a value (or focus) marks the tile, its row name, its column header and the
+    empty cells of the column through `<col>`, so only those re-render. The values are a grid
+    with one stop of Tab; a shorter row keeps the arrow in its last value.
+  - Not a card: it goes in a `flush` card and takes its size, as `MTable` does.
 - **`info`** is a prop of `MCard`: an icon after the title with a tooltip. `MMetric` and
   `MChartCard` hand theirs on, so it looks the same on every card of a dashboard.
 - **`MMetric`** (`components/metric/`) is an `MCard` made for one number: its title as a
@@ -1072,7 +1090,7 @@ The CSS file is the same three imports as above.
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
-| **5. Data** | Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state, sortable lists (VueUse `useSortable`) | |
+| **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state, sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | Line, area, bar, donut and radar chart, histogram, metric, chart card (done); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |
 | **8. Hardening** | Automatic icon-name detection for subsetting, docs sidebar and search, visual regression tests, CI, first SaaS migration | |
