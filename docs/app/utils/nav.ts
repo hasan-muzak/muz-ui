@@ -203,6 +203,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'donut_large',
       },
       {
+        title: 'Heatmap chart',
+        to: '/components/heatmap-chart',
+        description: 'A value for two things at once, such as the hour and the day, as tiles from faint to full.',
+        icon: 'blur_on',
+      },
+      {
         title: 'Histogram',
         to: '/components/histogram',
         description: 'Events over time, such as logs, and the range to look at.',

@@ -20,6 +20,7 @@ export const chartNormal = tv({
       area: { swatch: 'size-2 rounded-[2px] bg-current shape-sharp:rounded-none' },
       bar: { swatch: 'size-2 rounded-[2px] bg-current shape-sharp:rounded-none' },
       donut: { swatch: 'size-2 rounded-[2px] bg-current shape-sharp:rounded-none' },
+      heatmap: { swatch: 'size-2 rounded-[2px] bg-current shape-sharp:rounded-none' },
       radar: { swatch: 'size-2 rounded-[2px] bg-current shape-sharp:rounded-none', line: 'fill-none' },
     },
     horizontal: {

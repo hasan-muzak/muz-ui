@@ -894,6 +894,20 @@ on the look (limits, dropping, pasting, sending, previews, the form) and is shar
     empty cells of the column through `<col>`, so only those re-render. The values are a grid
     with one stop of Tab; a shorter row keeps the arrow in its last value.
   - Not a card: it goes in a `flush` card and takes its size, as `MTable` does.
+- **`MHeatmapChart`** (`components/chart/HeatmapChart.vue`) is a value for two things at once,
+  such as the hour and the day, as tiles. It is a chart and not a table: rows of `data` with an
+  `x`, a `y` and a value, the chart recipe, `ChartTooltip` and `useChartPointer`.
+  - Grid and scale are in `utils/heatmap.ts`, without the DOM. Rows with the same `x` and `y`
+    add up, so raw events can be given. `xValues`/`yValues` give every column and row, also
+    those without data. A missing value is fainter than a 0, as 0 is something measured.
+  - A tile is the accent mixed into a faint grey of the card's background, as in
+    `MCohortTable`. With `center` both sides go as far and the other side is `colorBelow`
+    (diverging); `steps` makes a few colours that can be found in the legend. Heat is rounded
+    to four places, for hydration.
+  - `useChartPointer` got `columns`: the plot is still one `slider`, walked as a grid.
+  - Tiles are square and at most 4rem, and the chart is as wide as they are, so a few columns
+    are not giant squares. `cellHeight` gives rows a height and lets tiles fill the width.
+  - It is always left to right: hours and days read that way in every language.
 - **`info`** is a prop of `MCard`: an icon after the title with a tooltip. `MMetric` and
   `MChartCard` hand theirs on, so it looks the same on every card of a dashboard.
 - **`MMetric`** (`components/metric/`) is an `MCard` made for one number: its title as a
@@ -1091,7 +1105,7 @@ The CSS file is the same three imports as above.
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state, sortable lists (VueUse `useSortable`) | |
-| **6. Charts and code** | Line, area, bar, donut and radar chart, histogram, metric, chart card (done); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
+| **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |
 | **8. Hardening** | Automatic icon-name detection for subsetting, docs sidebar and search, visual regression tests, CI, first SaaS migration | |
 

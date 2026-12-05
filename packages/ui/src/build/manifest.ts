@@ -38,6 +38,7 @@ export const COMPONENTS = [
   'FileField',
   'FileIcon',
   'FileUpload',
+  'HeatmapChart',
   'Highlight',
   'Histogram',
   'HistogramControls',

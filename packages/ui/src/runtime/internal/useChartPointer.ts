@@ -29,6 +29,8 @@ export function useChartPointer(options: {
   isVertical?: () => boolean
   /** In a circle the first comes after the last, and the keys begin at the first. */
   isRound?: boolean
+  /** Things in rows of this many, as tiles: up and down go a row, and the keys begin at the first. */
+  columns?: () => number
 }) {
   const { plot, active, count, enabled, isRound } = options
   /** Someone points at this chart. The tooltip is only here. */
@@ -37,9 +39,33 @@ export function useChartPointer(options: {
   const current = computed(() => active.value !== null && active.value >= 0 && active.value < count() && enabled()
     ? active.value
     : undefined)
-  const start = (): number => isRound
+  const start = (): number => isRound || options.columns
     ? 0
     : count() - 1
+
+  /** In rows of tiles: a row up or down, the ends of a row, the first or last row. Past an edge it stays. */
+  function inGrid(key: string, from: number, last: number, columns: number): number | undefined {
+    const column = from % columns
+    const next = ({
+      ArrowLeft: column > 0
+        ? from - 1
+        : from,
+      ArrowRight: column < columns - 1
+        ? from + 1
+        : from,
+      ArrowUp: from - columns,
+      ArrowDown: from + columns,
+      Home: from - column,
+      End: from - column + columns - 1,
+      PageUp: column,
+      PageDown: last - last % columns + column,
+    } as Record<string, number>)[key]
+    if (next === undefined)
+      return undefined
+    return next < 0 || next > last
+      ? from
+      : next
+  }
 
   function leave(): void {
     if (!isHere.value)
@@ -74,16 +100,19 @@ export function useChartPointer(options: {
     const down = options.isVertical?.() || isRound
       ? 1
       : -1
-    const next = ({
-      ArrowLeft: from - 1,
-      ArrowRight: from + 1,
-      ArrowUp: from - down,
-      ArrowDown: from + down,
-      PageUp: from + page,
-      PageDown: from - page,
-      Home: 0,
-      End: last,
-    } as Record<string, number>)[event.key]
+    const columns = options.columns?.()
+    const next = columns
+      ? inGrid(event.key, from, last, columns)
+      : ({
+          ArrowLeft: from - 1,
+          ArrowRight: from + 1,
+          ArrowUp: from - down,
+          ArrowDown: from + down,
+          PageUp: from + page,
+          PageDown: from - page,
+          Home: 0,
+          End: last,
+        } as Record<string, number>)[event.key]
     if (event.key === 'Escape' && isHere.value) {
       event.stopPropagation()
       leave()

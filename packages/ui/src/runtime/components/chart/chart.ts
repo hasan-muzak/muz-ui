@@ -273,3 +273,88 @@ export interface RadarChartProps extends Pick<ChartProps, 'data' | 'label' | 'fo
 
 /** What the engine behind the three is given. */
 export type ChartSettings = ChartProps & Partial<Omit<LineChartProps, keyof ChartProps | 'cursor'> & Omit<AreaChartProps, keyof LineChartProps> & Omit<BarChartProps, keyof ChartProps>>
+
+/** Named parts of a heatmap that accept extra classes through the `ui` prop. */
+export interface HeatmapChartSlots {
+  root?: string
+  /** The tiles together. */
+  plot?: string
+  tile?: string
+  xAxis?: string
+  yAxis?: string
+  legend?: string
+  empty?: string
+  tooltip?: string
+}
+
+/** A tile with where it is, as `@select` and the tooltip receive it. */
+export interface HeatmapPoint {
+  /** Of the tile, row by row from the top start. */
+  index: number
+  x: string | number | Date
+  y: string | number | Date
+  value: number | null
+  /** The first row of `data` in it. */
+  row?: ChartRow
+}
+
+export interface HeatmapChartProps {
+  /** Rows of data, each with a column, a row and a value. Rows with the same two add up. Can be missing while they are on their way. */
+  data: ChartRow[] | null | undefined
+  /** Field with the column, such as the hour. */
+  x: string
+  /** Field with the row, such as the day of the week. */
+  y: string
+  /** Field with the value. @default 'value' */
+  value?: string
+  /** What the value is, in the tooltip and for screen readers, such as `Requests`. @default value */
+  name?: string
+  /** Every column in order, also those without data, such as all hours. In the order they are first seen when not set. */
+  xValues?: (string | number | Date)[]
+  /** Every row in order, also those without data. */
+  yValues?: (string | number | Date)[]
+  /** How a column is written. */
+  xFormat?: (value: any, place: 'axis' | 'tooltip') => string
+  /** How a row is written. */
+  yFormat?: (value: any, place: 'axis' | 'tooltip') => string
+  /** How values are written: options for `Intl.NumberFormat`, or a function. */
+  format?: ChartFormat
+  /** Of the tiles, from faint to full. @default 'primary' */
+  color?: LabelColor
+  /** A value in the middle, such as no change. Above it is `color`, below it `colorBelow`, and it is grey. */
+  center?: number
+  /** Of the tiles below `center`. @default 'error' */
+  colorBelow?: LabelColor
+  /** Where the colours begin. The smallest value, or 0 when none is below it. */
+  min?: number
+  /** Where the colours end. The largest value. */
+  max?: number
+  /** Colours in this many steps, in place of a smooth scale: easier to tell apart. */
+  steps?: number
+  /** Of a row: a number or any CSS length. Square tiles when not set. */
+  cellHeight?: number | string
+  /** The value in each tile, for a few large ones. */
+  showValues?: boolean
+  /** Show the names of the columns. @default true */
+  xAxis?: boolean
+  /** Show the names of the rows. @default true */
+  yAxis?: boolean
+  /** Most names below: with more columns, every few has one. Rows are all named; `yFormat` can leave some out. @default 12 */
+  ticks?: number
+  /** The scale from low to high below. @default true */
+  legend?: boolean
+  /** Show the value while pointing at a tile. @default true */
+  tooltip?: boolean
+  /** Name for screen readers, such as `Requests by hour and day`. */
+  label?: string
+  /** New values are on their way. What is there stays. */
+  loading?: boolean
+  /** Shown without values. @default 'No data' */
+  emptyText?: string
+  /** Turn animations off (or back on with `false`). Inherits from the provider. */
+  disableAnimation?: boolean
+  /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */
+  class?: ClassValue
+  /** Extra classes per part. */
+  ui?: HeatmapChartSlots
+}
