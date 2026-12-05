@@ -56,6 +56,12 @@ export const COMPONENT_PAGES: NavItem[] = [
     icon: 'calendar_month',
   },
   {
+    title: 'Card',
+    to: '/components/card',
+    description: 'A box for anything, from a number to a whole table.',
+    icon: 'dashboard',
+  },
+  {
     title: 'Checkbox',
     to: '/components/checkbox',
     description: 'Options that are on or off, alone or in a group.',

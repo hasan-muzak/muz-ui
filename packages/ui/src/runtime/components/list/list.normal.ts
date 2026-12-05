@@ -63,27 +63,28 @@ export const listNormal = tv({
         items: 'gap-0.5 pt-0.5 [--mz-list-top:0.125rem]',
         row: 'rounded-sm',
       },
-      flush: { root: 'py-2' },
+      // A card without space around its content says how far from the edge text is.
+      flush: { root: 'py-(--mz-list-block,0.5rem)' },
     },
     size: {
       sm: {
-        action: 'min-h-7 gap-(--mz-list-gap) py-1 pe-(--mz-list-padding) ps-[calc(var(--mz-list-padding)+var(--mz-list-level,0)*(var(--mz-icon-size)+var(--mz-list-gap)))] text-xs/4 [--mz-avatar-size:1.25rem] [--mz-icon-size:1rem] [--mz-list-gap:0.5rem] [--mz-list-padding:0.5rem]',
+        action: 'min-h-7 gap-(--mz-list-gap) py-1 pe-(--mz-list-padding) ps-[calc(var(--mz-list-padding)+var(--mz-list-level,0)*(var(--mz-icon-size)+var(--mz-list-gap)))] text-xs/4 [--mz-avatar-size:1.25rem] [--mz-icon-size:1rem] [--mz-list-gap:0.5rem] [--mz-list-padding:var(--mz-list-inset,0.5rem)]',
         description: 'text-[0.6875rem]/4',
-        groupLabel: 'px-2 py-1 text-[0.6875rem]/4',
-        items: '[--mz-list-gap:0.5rem] [--mz-list-icon:1rem] [--mz-list-padding:0.5rem]',
+        groupLabel: 'px-[var(--mz-list-inset,0.5rem)] py-1 text-[0.6875rem]/4',
+        items: '[--mz-list-gap:0.5rem] [--mz-list-icon:1rem] [--mz-list-padding:var(--mz-list-inset,0.5rem)]',
       },
       md: {
-        action: 'min-h-8 gap-(--mz-list-gap) py-1.5 pe-(--mz-list-padding) ps-[calc(var(--mz-list-padding)+var(--mz-list-level,0)*(var(--mz-icon-size)+var(--mz-list-gap)))] text-xs/4 [--mz-avatar-size:1.5rem] [--mz-icon-size:1.125rem] [--mz-list-gap:0.625rem] [--mz-list-padding:0.625rem]',
+        action: 'min-h-8 gap-(--mz-list-gap) py-1.5 pe-(--mz-list-padding) ps-[calc(var(--mz-list-padding)+var(--mz-list-level,0)*(var(--mz-icon-size)+var(--mz-list-gap)))] text-xs/4 [--mz-avatar-size:1.5rem] [--mz-icon-size:1.125rem] [--mz-list-gap:0.625rem] [--mz-list-padding:var(--mz-list-inset,0.625rem)]',
         description: 'text-[0.6875rem]/4',
-        groupLabel: 'px-2.5 py-1.5 text-[0.6875rem]/4',
-        items: '[--mz-list-gap:0.625rem] [--mz-list-icon:1.125rem] [--mz-list-padding:0.625rem]',
+        groupLabel: 'px-[var(--mz-list-inset,0.625rem)] py-1.5 text-[0.6875rem]/4',
+        items: '[--mz-list-gap:0.625rem] [--mz-list-icon:1.125rem] [--mz-list-padding:var(--mz-list-inset,0.625rem)]',
       },
       lg: {
-        action: 'min-h-11 gap-(--mz-list-gap) py-2 pe-(--mz-list-padding) ps-[calc(var(--mz-list-padding)+var(--mz-list-level,0)*(var(--mz-icon-size)+var(--mz-list-gap)))] text-sm/5 [--mz-avatar-size:2.25rem] [--mz-icon-size:1.25rem] [--mz-list-gap:0.75rem] [--mz-list-padding:0.75rem]',
+        action: 'min-h-11 gap-(--mz-list-gap) py-2 pe-(--mz-list-padding) ps-[calc(var(--mz-list-padding)+var(--mz-list-level,0)*(var(--mz-icon-size)+var(--mz-list-gap)))] text-sm/5 [--mz-avatar-size:2.25rem] [--mz-icon-size:1.25rem] [--mz-list-gap:0.75rem] [--mz-list-padding:var(--mz-list-inset,0.75rem)]',
         description: 'text-xs/4',
         trailing: 'text-xs/4',
-        groupLabel: 'px-3 py-2 text-xs/4',
-        items: '[--mz-list-gap:0.75rem] [--mz-list-icon:1.25rem] [--mz-list-padding:0.75rem]',
+        groupLabel: 'px-[var(--mz-list-inset,0.75rem)] py-2 text-xs/4',
+        items: '[--mz-list-gap:0.75rem] [--mz-list-icon:1.25rem] [--mz-list-padding:var(--mz-list-inset,0.75rem)]',
       },
     },
     // The icons stay where they are when the list becomes one.

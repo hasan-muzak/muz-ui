@@ -475,6 +475,24 @@ panel, focus goes to the new panel.
 **Timeline.** For what happened; what someone has to do is a stepper. `items` or
 `MTimelineItem`s, which know nothing of each other, so everything between two of them is CSS:
 
+**Card.** What tables, charts and metrics are put in, so it knows nothing about any of them.
+- Two questions are kept apart: `variant` is what the box looks like, `layout` where the
+  header and footer are (in the box, on a tray around it, or outside). Every mix works, as the
+  box is a class on either the root or the panel.
+- `title-variant="label"` is the quiet title of a metric. `media` goes to the edges, `flush`
+  takes the space away for a table or list, `MCardSection` draws the lines between parts. A
+  `flush` card tells a `flush` list its space (`--mz-list-inset`), so their text lines up.
+  A data table should read the same variable.
+- A card that can be pressed is not itself a button: that may not hold other buttons. A button
+  or link lies behind the content, the content lets the pointer through, and what can be used
+  in it does not. Attributes and listeners meant for a button go to it.
+- A collapsible header is the same thing once more. The accordion stays for several that
+  belong together.
+- `MCardGroup` is a grid without breakpoints: as many cards as fit, at most `columns`. Its
+  settings reach its own cards and not the cards in those. `joined` draws the lines as the end
+  and bottom border of each card, pulled out by one pixel and clipped by the group.
+- `MButton` with an icon and no label is square.
+
 - An event is a subgrid of its list. Circles and times share a column, however wide.
 - The line above a circle belongs to the event before. It takes its look from there
   through a sibling selector (`data-mz-line`, `data-mz-dashed`).
@@ -923,7 +941,7 @@ The CSS file is the same three imports as above.
 |---|---|---|
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
-| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload, Progress, Kbd and Timeline (**done**), IconButton, FAB, Card | Next |
+| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload, Progress, Kbd, Timeline and Card (**done**), IconButton, FAB | Next |
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |

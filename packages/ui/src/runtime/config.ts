@@ -7,6 +7,7 @@ import type { BadgeProps } from './components/badge/badge'
 import type { BreadcrumbProps } from './components/breadcrumb/breadcrumb'
 import type { ButtonProps } from './components/button/button'
 import type { CalendarProps } from './components/calendar/calendar'
+import type { CardGroupProps, CardProps, CardSectionProps } from './components/card/card'
 import type { CheckboxGroupProps, CheckboxProps } from './components/checkbox/checkbox'
 import type { ChipGroupProps, ChipProps } from './components/chip/chip'
 import type { ClockProps } from './components/clock/clock'
@@ -85,6 +86,9 @@ export interface ComponentDefaults {
   MBreadcrumb?: Partial<BreadcrumbProps>
   MButton?: Partial<ButtonProps>
   MCalendar?: Partial<CalendarProps>
+  MCard?: Partial<CardProps>
+  MCardGroup?: Partial<CardGroupProps>
+  MCardSection?: Partial<CardSectionProps>
   MCheckbox?: Partial<CheckboxProps>
   MCheckboxGroup?: Partial<CheckboxGroupProps>
   MChip?: Partial<ChipProps>
