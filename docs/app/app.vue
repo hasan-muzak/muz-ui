@@ -23,7 +23,7 @@ watch(() => route.path, () => {
     </header>
     <div class="xl:grid xl:grid-cols-[13rem_minmax(0,1fr)]">
       <aside class="hidden border-r border-outline-variant xl:block">
-        <DocsNav class="sticky top-14 max-h-[calc(100dvh-3.5rem)] overflow-y-auto p-3" />
+        <DocsNav class="sticky top-14 max-h-[calc(100dvh-3.5rem)] overflow-y-auto p-1" />
       </aside>
       <NuxtPage />
     </div>

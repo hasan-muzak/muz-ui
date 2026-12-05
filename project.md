@@ -897,7 +897,7 @@ How the parts work:
   the whole site. Each example can also show Material and Normal side by side,
   or flip to the opposite colour scheme, without touching the rest of the page.
 - **Adding a page**: create `app/demos/<component>/*.vue`, a page in
-  `app/pages/components/`, and an entry in `app/utils/nav.ts`.
+  `app/pages/components/`, and an entry in its group in `app/utils/nav.ts`.
 
 Deliberately left for later: the sidebar and search (they will be built from
 the layout components in Phase 4), and Markdown content. Pages are Vue files

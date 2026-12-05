@@ -1,20 +1,24 @@
 <script setup lang="ts">
-const PAGES = [
-  ...COMPONENT_PAGES,
-  { title: 'Foundations', to: '/showcase' },
-]
+const route = useRoute()
+const groupOf = (path: string) => PAGE_GROUPS.find(({ pages }) => pages.some(({ to }) => to === path.replace(/\/$/, '')))?.title
+
+/** The group of the page is open, and what the reader opened stays open. */
+const opened = ref<string[]>([groupOf(route.path) ?? []].flat())
+watch(() => route.path, (path) => {
+  const group = groupOf(path)
+  if (group && !opened.value.includes(group))
+    opened.value = [...opened.value, group]
+})
+const items = PAGE_GROUPS.map(({ title, icon, pages }) => ({
+  title,
+  icon,
+  value: title,
+  items: pages.map(page => ({ title: page.title, to: page.to })),
+}))
 </script>
 
 <template>
-  <nav aria-label="Components" class="flex flex-col gap-0.5 text-xs">
-    <NuxtLink
-      v-for="page in PAGES"
-      :key="page.to"
-      :to="page.to"
-      class="rounded-pill px-3 py-1.5 text-on-surface-variant outline-primary hover:bg-on-surface/8 hover:text-on-surface focus-visible:outline-2"
-      active-class="bg-secondary-container text-on-secondary-container hover:bg-secondary-container"
-    >
-      {{ page.title }}
-    </NuxtLink>
+  <nav aria-label="Components">
+    <MList v-model:opened="opened" guides size="sm" :items="items" />
   </nav>
 </template>
