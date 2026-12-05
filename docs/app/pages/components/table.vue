@@ -48,6 +48,16 @@ const columns = [
       <DocsDemo name="table/Pages" />
     </DocsSection>
 
+    <DocsSection title="Toolbar and bulk actions">
+      <p>
+        The toolbar above the table holds the <code>#toolbar</code> slot, for <code>MFilters</code>, and <code>#toolbar-actions</code> at its end. <code>searchable</code> adds a search field that looks in the text of every column that is shown, as it is shown; a column with <code>searchable: false</code> is left out, and <code>v-model:search</code> holds the words. With <code>server</code> the table only gives the words, for the server to look for. <code>column-picker</code> adds a Columns menu, with <code>v-model:hidden-columns</code>; a column with <code>hideable: false</code> stays.
+      </p>
+      <p>
+        Once rows are selected, the toolbar is the <code>#bulk-actions</code> slot, how many are selected and Clear selection, at the same height, so no row moves under the pointer. When the whole page is selected, Select all selects those of the other pages as well; with <code>server</code> it sets <code>v-model:all-selected</code>, since the table has no keys of rows it never loaded, and the slot's <code>all</code> says the action is for every row that matches.
+      </p>
+      <DocsDemo name="table/Toolbar" />
+    </DocsSection>
+
     <DocsSection title="From a server">
       <p>
         With <code>server</code> the rows are the page that is shown, sorted by the server. The table only changes <code>v-model:sort</code>, <code>v-model:page</code> and <code>v-model:page-size</code>, and <code>total</code> says how many there are. Watch them and load, or give them to <code>useFetch</code> as its query, which loads again by itself. <code>loading</code> keeps the rows and shows a bar; without rows, the cells are skeletons. While it loads, sorting and other pages wait, so clicks do not send one request after another; <code>:lock-while-loading="false"</code> lets them through.

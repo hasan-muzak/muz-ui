@@ -10,14 +10,17 @@ import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { toLength } from '../../utils/length'
 import { pageCount } from '../../utils/pagination'
 import { cellValue, moveColumn, nextSort, orderColumns, rowKeyOf, sortRows } from '../../utils/table'
+import MButton from '../button/Button.vue'
 import { CARD } from '../card/context'
 import MCheckbox from '../checkbox/Checkbox.vue'
 import MEmptyState from '../empty-state/EmptyState.vue'
 import MIcon from '../icon/Icon.vue'
+import MMenu from '../menu/Menu.vue'
 import MPagination from '../pagination/Pagination.vue'
 import MProgressBar from '../progress-bar/ProgressBar.vue'
 import MRipple from '../ripple/Ripple.vue'
 import MSkeleton from '../skeleton/Skeleton.vue'
+import MTextField from '../text-field/TextField.vue'
 import MTooltip from '../tooltip/Tooltip.vue'
 import { tableMaterial } from './table.material'
 import { tableNormal } from './table.normal'
@@ -34,6 +37,9 @@ const _props = withDefaults(defineProps<TableProps<T>>(), {
   moveLabel: 'Move',
   resizeLabel: 'Resize',
   infoLabel: 'About this',
+  searchPlaceholder: 'Search',
+  columnsLabel: 'Columns',
+  clearSelectionLabel: 'Clear selection',
   disableAnimation: undefined,
 })
 const emit = defineEmits<{
@@ -53,6 +59,15 @@ defineSlots<{
   'empty-actions'?: () => unknown
   /** At the start of the footer, such as what to do with the selected rows. */
   'footer'?: (props: { selected: TableKey[], total: number, page: number, pages: number }) => unknown
+  /** The start of the toolbar above the table, such as `MFilters`. Without it the toolbar says how many rows there are. */
+  'toolbar'?: (props: { total: number }) => unknown
+  /** The end of the toolbar, such as Export or New. */
+  'toolbar-actions'?: () => unknown
+  /**
+   * What to do with the selected rows. Once rows are selected the toolbar is these, how many,
+   * and Clear selection. `all` is `allSelected`: every row that matches, also those not loaded.
+   */
+  'bulk-actions'?: (props: { selected: TableKey[], all: boolean, count: number, clear: () => void }) => unknown
 }>()
 const slots = useSlots()
 // Columns it is sorted by, the first one first.
@@ -73,6 +88,12 @@ const expanded = defineModel<TableKey[]>('expanded', {
 })
 // Keys of the columns in the order someone dragged them to.
 const order = defineModel<string[] | undefined>('order')
+// Every row that matches is selected, also those of other pages.
+const allSelected = defineModel<boolean>('allSelected', { default: false })
+// What the search of the toolbar looks for.
+const search = defineModel<string>('search', { default: '' })
+// Keys of the columns that are hidden.
+const hiddenColumns = defineModel<string[] | undefined>('hiddenColumns')
 // Widths in pixels that someone gave columns, by key.
 const widths = defineModel<Record<string, number>>('widths', {
   default: () => ({}),
@@ -89,8 +110,30 @@ const part = (name: keyof NonNullable<TableProps['ui']>): string | undefined => 
 
 // ── Rows ──────────────────────────────────────────────────────────────────────────────────
 
-const all = computed<T[]>(() => props.rows ?? [])
-const columns = computed(() => (props.columns ?? []).filter(column => !column.hidden))
+function isHidden(column: TableColumn<T>): boolean {
+  return hiddenColumns.value
+    ? hiddenColumns.value.includes(column.key)
+    : !!column.hidden
+}
+const columns = computed(() => (props.columns ?? []).filter(column => !isHidden(column)))
+/** The text of a cell, as it is shown, for the search. */
+function cellText(row: T, column: TableColumn<T>): string {
+  const value = cellValue(row, column)
+  return column.format
+    ? column.format(value, row)
+    : value === null || value === undefined
+      ? ''
+      : String(value)
+}
+/** Rows the search finds, in the columns that are shown. The server finds its own. */
+const all = computed<T[]>(() => {
+  const rows = props.rows ?? []
+  const query = search.value.trim().toLocaleLowerCase(context.locale.value)
+  if (props.server || !query)
+    return rows
+  const searched = columns.value.filter(column => column.searchable !== false)
+  return rows.filter(row => searched.some(column => cellText(row, column).toLocaleLowerCase(context.locale.value).includes(query)))
+})
 function isSortable(column: TableColumn<T>): boolean {
   return column.sortable === undefined
     ? !!props.sortable
@@ -117,6 +160,12 @@ const entries = computed(() => paged.value.map((row, index) => ({
   index,
   key: keyOf(row, index),
 })))
+
+// What is found starts on the first page.
+watch(search, () => {
+  if (pageSize.value)
+    page.value = 1
+})
 
 // A page that is gone after the rows changed is the last one that is there.
 watch(pages, (count) => {
@@ -234,6 +283,7 @@ function textOf(row: T, column: TableColumn<T>): string {
 // ── Widths ────────────────────────────────────────────────────────────────────────────────
 
 const root = useTemplateRef<HTMLElement>('root')
+const bulk = useTemplateRef<HTMLElement>('bulk')
 const scroller = useTemplateRef<HTMLElement>('scroller')
 const tableEl = useTemplateRef<HTMLElement>('table')
 const headers = new Map<string, HTMLElement>()
@@ -435,6 +485,51 @@ const allState = computed(() => {
       ? true
       : 'some' as const
 })
+/** Selected rows, as the toolbar counts them: all that match with `allSelected`. */
+const selectedCount = computed(() => allSelected.value
+  ? total.value
+  : selected.value.length)
+/** Every row that can be selected, of every page. Known without `server` only. */
+const allSelectable = computed(() => sorted.value
+  .map((row, index) => ({
+    row,
+    key: keyOf(row, index),
+  }))
+  .filter(entry => canSelect(entry.row))
+  .map(entry => entry.key))
+/** Once the page is selected, the rest can be: those of other pages, or with `server` every one that matches. */
+const canSelectEvery = computed(() => isMultiple.value && !allSelected.value && allState.value === true && (props.server
+  ? total.value > selected.value.length
+  : allSelectable.value.some(key => !selectedSet.value.has(key))))
+const everyCount = computed(() => props.server
+  ? total.value
+  : allSelectable.value.length)
+function selectEvery(): void {
+  if (props.server) {
+    allSelected.value = true
+    return
+  }
+  selected.value = [
+    ...new Set([
+      ...selected.value,
+      ...allSelectable.value,
+    ]),
+  ]
+}
+function clearSelection(): void {
+  const hadFocus = !!bulk.value?.contains(document.activeElement)
+  allSelected.value = false
+  selected.value = []
+  // The bar that had focus is gone: the checkbox of all rows takes it.
+  if (hadFocus)
+    nextTick(() => root.value?.querySelector<HTMLElement>('thead input[type="checkbox"]')?.focus())
+}
+// A row that is no longer selected means not all of them are.
+watch(() => selected.value.length, (count, before) => {
+  if (allSelected.value && (count < before || count === 0))
+    allSelected.value = false
+})
+
 /** All of the page, or none of it. Those on other pages stay as they are. */
 function toggleAll(): void {
   const keys = new Set(pageSelectable.value)
@@ -754,6 +849,47 @@ const paginationSize = computed(() => size.value === 'lg'
   : 'sm' as const)
 const hasFooter = computed(() => !!pageSize.value || !!slots.footer)
 
+// ── Toolbar ───────────────────────────────────────────────────────────────────────────────
+
+const hasToolbar = computed(() => !!(slots.toolbar || slots['toolbar-actions'] || slots['bulk-actions'] || props.searchable || props.columnPicker))
+/** Rows are selected and there is something to do with them: the toolbar is that now. */
+const isBulk = computed(() => !!slots['bulk-actions'] && selectedCount.value > 0)
+const formatCount = (count: number): string => count.toLocaleString(context.locale.value)
+const resultsLabel = computed(() => props.resultsText
+  ? props.resultsText(total.value)
+  : `${formatCount(total.value)} ${total.value === 1
+    ? 'result'
+    : 'results'}`)
+/** Every row that matches is selected: by `allSelected`, or one by one without `server`. */
+const isEvery = computed(() => allSelected.value || (!props.server && allSelectable.value.length > 1 && allSelectable.value.every(key => selectedSet.value.has(key))))
+const selectedLabel = computed(() => props.selectedText
+  ? props.selectedText(selectedCount.value, isEvery.value)
+  : isEvery.value
+    ? `All ${formatCount(selectedCount.value)} selected`
+    : `${formatCount(selectedCount.value)} selected`)
+const selectEveryLabel = computed(() => props.selectAllText
+  ? props.selectAllText(everyCount.value)
+  : `Select all ${formatCount(everyCount.value)}`)
+/** Said once rows are selected, and again when their number changes. */
+const selectionAnnouncement = computed(() => isBulk.value
+  ? selectedLabel.value
+  : '')
+
+/** The Columns menu: every column, checked while it is shown. */
+const columnItems = computed(() => (props.columns ?? []).map(column => ({
+  value: column.key,
+  title: column.label ?? column.key,
+  disabled: column.hideable === false,
+})))
+const shownColumns = computed({
+  get: () => columns.value.map(column => column.key),
+  set: (keys: string[]) => {
+    hiddenColumns.value = (props.columns ?? [])
+      .filter(column => column.hideable !== false && !keys.includes(column.key))
+      .map(column => column.key)
+  },
+})
+
 defineExpose({
   /** Scrolls a row into view, also one that is not in the page because it is virtual. */
   scrollToRow(key: TableKey): void {
@@ -777,6 +913,61 @@ defineExpose({
     :data-scrolled-end="scrolled.end || undefined"
     :data-mz-motion="motionAttr"
   >
+    <div v-if="hasToolbar" :class="ui.toolbar({ class: part('toolbar') })">
+      <div
+        v-if="isBulk"
+        ref="bulk"
+        :class="ui.bulk({ class: [!animationDisabled && 'animate-fade-in', part('bulk')] })"
+      >
+        <span :class="ui.bulkCount({ class: part('bulkCount') })">{{ selectedLabel }}</span>
+        <MButton v-if="canSelectEvery" variant="text" size="sm" :disable-animation="props.disableAnimation" @click="selectEvery">
+          {{ selectEveryLabel }}
+        </MButton>
+        <div :class="ui.bulkActions()">
+          <slot name="bulk-actions" :selected="selected" :all="allSelected" :count="selectedCount" :clear="clearSelection" />
+        </div>
+        <MButton variant="text" size="sm" :disable-animation="props.disableAnimation" :class="ui.bulkClear()" @click="clearSelection">
+          {{ props.clearSelectionLabel }}
+        </MButton>
+      </div>
+      <div v-else :class="ui.tools()">
+        <MTextField
+          v-if="props.searchable"
+          v-model="search"
+          type="search"
+          icon="search"
+          size="sm"
+          clearable
+          :placeholder="props.searchPlaceholder"
+          :aria-label="props.searchPlaceholder"
+          :disable-animation="props.disableAnimation"
+          :class="ui.search({ class: part('search') })"
+        />
+        <slot name="toolbar" :total="total">
+          <span :class="ui.results()">{{ resultsLabel }}</span>
+        </slot>
+        <div :class="ui.toolbarEnd()">
+          <MMenu
+            v-if="props.columnPicker"
+            v-model="shownColumns"
+            :items="columnItems"
+            multiple
+            :close-on-select="false"
+            align="end"
+            :disable-animation="props.disableAnimation"
+          >
+            <template #trigger>
+              <MButton variant="text" size="sm" icon="view_column" :disable-animation="props.disableAnimation">
+                {{ props.columnsLabel }}
+              </MButton>
+            </template>
+          </MMenu>
+          <slot name="toolbar-actions" />
+        </div>
+      </div>
+    </div>
+    <span v-if="slots['bulk-actions']" class="sr-only" aria-live="polite">{{ selectionAnnouncement }}</span>
+
     <div ref="scroller" :class="ui.scroller({ class: part('scroller') })" :style="{ maxHeight: toLength(props.maxHeight) }" @scroll.passive="onScroll">
       <table ref="table" :aria-label="props.label" :aria-busy="props.loading || undefined" :class="ui.table({ class: part('table') })" :style="tableStyle">
         <thead ref="thead" :class="ui.thead({ class: [!hasSortable && !isMultiple && 'stacked:hidden', part('thead')] })">

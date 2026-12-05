@@ -67,6 +67,17 @@ export const tableMaterial = tv({
     progress: 'absolute inset-x-0 z-3 -translate-y-1/2',
     footer: 'flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 border-t border-outline-variant px-(--mz-table-inset) text-on-surface-variant',
     dropLine: 'pointer-events-none absolute top-0 z-4 w-0.5 -translate-x-1/2 rounded-pill bg-primary',
+    // Above the table. The bar of the selected rows takes its place at the same height, so no row moves under the pointer.
+    toolbar: 'px-(--mz-table-inset) py-2',
+    tools: 'flex min-h-10 min-w-0 flex-wrap items-center gap-2',
+    search: 'max-w-80 min-w-40 flex-1 basis-48',
+    results: 'text-xs text-on-surface-variant tabular-nums',
+    toolbarEnd: 'ms-auto flex flex-wrap items-center gap-1',
+    bulk: 'flex min-h-10 min-w-0 flex-wrap items-center gap-x-2 gap-y-1 rounded-md bg-tone-tint py-1 ps-3 pe-1 text-on-surface',
+    bulkCount: 'text-xs font-medium text-tone tabular-nums',
+    // In a card the actions go below, so the bar is two lines as the toolbar is.
+    bulkActions: 'flex flex-wrap items-center gap-1 stacked:order-last stacked:basis-full',
+    bulkClear: 'ms-auto',
     resizer: [
       // Inside its header: the next one would cover what is past the edge.
       'absolute inset-y-0 end-0 z-1 w-2 cursor-col-resize touch-none outline-none select-none',

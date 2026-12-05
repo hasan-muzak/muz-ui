@@ -1150,6 +1150,23 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
   copies too. The tooltip says `label`, and stays open with `copiedLabel` after a press,
   which would otherwise close it; a separate `role="status"` says it to a screen reader,
   because a changed name on a focused button is not read again.
+- `MTable`'s toolbar and bulk actions (**done**) are slots and props of the table, not a
+  component beside it, because they need its selection, its total and its columns:
+  - `#toolbar` (for `MFilters`; without it, how many results) and `#toolbar-actions` at the
+    end. `searchable` adds a search field that looks in the shown text of the shown columns
+    (`format` included), except `searchable: false`; with `server` it only gives the words.
+    `column-picker` is an `MMenu` of checkboxes with `v-model:hidden-columns`; `hideable:
+    false` keeps a column.
+  - Once rows are selected, the toolbar becomes the bar of `#bulk-actions`, the count and Clear
+    selection (Carbon's and Polaris's pattern, not Linear's floating bar, which covers the
+    last rows and the pagination). It takes the toolbar's place at the same height, so the
+    row under the pointer does not move; in a card the actions go to a second line so it
+    stays two lines as the toolbar does.
+  - When the page is selected, "Select all N" offers the rest (Gmail). Without `server` it adds
+    every key; with `server` it sets `v-model:all-selected`, because the table has no keys of
+    rows it never loaded, and the slot's `all` tells the action to mean every match.
+    Unselecting a row clears it. Clear selection moves focus to the select-all checkbox, as
+    the bar that had it is gone. The count is said through a live region.
 - `MFilters` (**done**) narrows a list. Stripe, Linear, Shopify Polaris and Carbon were
   compared; what they share became the rules here:
   - One button, `Filters` with how many are set, opens a popover dialog with a section per
@@ -1343,7 +1360,7 @@ The CSS file is the same three imports as above.
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle (**done**) | **Done** |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command center (**done**) | |
 | **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header (**done**), ready-made layouts (5.12) | |
-| **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state (**done**), Filters (**done**), Description list (**done**), sortable lists (VueUse `useSortable`) | |
+| **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state (**done**), Filters (**done**), table toolbar and bulk actions (**done**), Description list (**done**), sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |
 | **8. Hardening** | Automatic icon-name detection for subsetting, docs sidebar and search, visual regression tests, CI, first SaaS migration | |

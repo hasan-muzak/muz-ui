@@ -458,3 +458,109 @@ describe('mTable', () => {
     expect(create({ stack: false }).classes()).not.toContain('@container/mz-table')
   })
 })
+
+describe('toolbar of mTable', () => {
+  const mountTable = (props: Record<string, unknown> = {}, slots: Record<string, unknown> = {}) => mount(MTable, {
+    props: {
+      rows,
+      columns,
+      label: 'People',
+      ...props,
+    } as any,
+    slots: slots as any,
+    ...withMuz(),
+  })
+
+  it('searches the text of the columns that are shown, and starts again on the first page', async () => {
+    const wrapper = mountTable({ searchable: true, pageSize: 2, page: 2 })
+    expect(wrapper.get('input[type="search"]').attributes('aria-label')).toBe('Search')
+    expect(wrapper.text()).toContain('5 results')
+    await wrapper.get('input[type="search"]').setValue('core')
+    expect(wrapper.emitted('update:search')!.at(-1)).toEqual(['core'])
+    expect(wrapper.emitted('update:page')!.at(-1)).toEqual([1])
+    await wrapper.setProps({ search: 'core', page: 1 } as any)
+    expect(wrapper.text()).toContain('2 results')
+    expect(wrapper.findAll('tbody tr')).toHaveLength(2)
+    // A column that is not searched, and one that is hidden, are not looked in.
+    await wrapper.setProps({ search: '1200' } as any)
+    expect(wrapper.findAll('tbody tr')).toHaveLength(1)
+    await wrapper.setProps({
+      columns: [
+        ...columns.slice(0, 2),
+        { key: 'requests', label: 'Requests', searchable: false },
+      ],
+    } as any)
+    expect(wrapper.text()).toContain('0 results')
+    // The server looks for itself.
+    await wrapper.setProps({ server: true } as any)
+    expect(wrapper.findAll('tbody tr').length).toBeGreaterThan(1)
+  })
+
+  it('hides columns, but not one that must stay', async () => {
+    const wrapper = mountTable({
+      hiddenColumns: ['team'],
+    })
+    expect(wrapper.findAll('thead th').map(th => th.text())).toEqual(['Name', 'Requests'])
+    await wrapper.setProps({
+      hiddenColumns: undefined,
+      columns: [
+        { key: 'name', label: 'Name', hideable: false },
+        { key: 'team', label: 'Team', hidden: true },
+      ],
+    } as any)
+    expect(wrapper.findAll('thead th').map(th => th.text())).toEqual(['Name'])
+  })
+
+  it('is the bar of the selected rows while some are, and selects those of other pages', async () => {
+    const wrapper = mountTable({ selectable: true, pageSize: 2, selected: [] }, {
+      'toolbar-actions': () => h('button', 'New'),
+      'bulk-actions': ({ count, clear }: { count: number, clear: () => void }) => h('button', { onClick: clear }, `Delete ${count}`),
+    })
+    expect(wrapper.text()).toContain('New')
+    await wrapper.setProps({
+      selected: [1],
+    } as any)
+    expect(wrapper.text()).not.toContain('New')
+    expect(wrapper.text()).toContain('1 selected')
+    expect(wrapper.text()).toContain('Delete 1')
+    expect(wrapper.text()).not.toContain('Select all')
+    // The page is selected: the rest can be.
+    await wrapper.setProps({
+      selected: [1, 2],
+    } as any)
+    const every = wrapper.findAll('button').find(button => button.text() === 'Select all 5')!
+    await every.trigger('click')
+    expect(wrapper.emitted('update:selected')!.at(-1)).toEqual([
+      [1, 2, 3, 4, 5],
+    ])
+    await wrapper.setProps({
+      selected: [1, 2, 3, 4, 5],
+    } as any)
+    expect(wrapper.text()).toContain('All 5 selected')
+    await wrapper.findAll('button').find(button => button.text() === 'Clear selection')!.trigger('click')
+    expect(wrapper.emitted('update:selected')!.at(-1)).toEqual([[]])
+  })
+
+  it('selects every row of a server with a flag, since it has no keys of them', async () => {
+    const wrapper = mountTable({
+      selectable: true,
+      server: true,
+      total: 1280,
+      pageSize: 2,
+      rows: rows.slice(0, 2),
+      selected: [1, 2],
+    }, {
+      'bulk-actions': ({ all }: { all: boolean }) => h('span', all ? 'every row' : 'some rows'),
+    })
+    await wrapper.findAll('button').find(button => button.text() === 'Select all 1,280')!.trigger('click')
+    expect(wrapper.emitted('update:allSelected')!.at(-1)).toEqual([true])
+    await wrapper.setProps({ allSelected: true } as any)
+    expect(wrapper.text()).toContain('All 1,280 selected')
+    expect(wrapper.text()).toContain('every row')
+    // One row less is not all of them.
+    await wrapper.setProps({
+      selected: [1],
+    } as any)
+    expect(wrapper.emitted('update:allSelected')!.at(-1)).toEqual([false])
+  })
+})

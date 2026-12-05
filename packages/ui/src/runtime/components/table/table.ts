@@ -52,6 +52,10 @@ export interface TableColumn<T extends TableRow = TableRow> {
   reorderable?: boolean
   /** Its edge cannot be dragged. */
   resizable?: boolean
+  /** The search of the toolbar looks in it. `false` for a column of numbers or of icons. @default true */
+  searchable?: boolean
+  /** `false`: it cannot be hidden in the Columns menu. @default true */
+  hideable?: boolean
   /** Extra classes for its cells. */
   class?: string
   /** Extra classes for its header. */
@@ -93,6 +97,14 @@ export interface TableSlots {
   dropLine?: string
   /** The edge of a header that changes its width. */
   resizer?: string
+  /** The bar above the table: search, filters and actions, or what to do with the selected rows. */
+  toolbar?: string
+  /** The search field of the toolbar. */
+  search?: string
+  /** The toolbar while rows are selected. */
+  bulk?: string
+  /** How many are selected, in it. */
+  bulkCount?: string
 }
 
 export interface TableProps<T extends TableRow = TableRow> {
@@ -134,6 +146,32 @@ export interface TableProps<T extends TableRow = TableRow> {
   lockWhileLoading?: boolean
   /** A checkbox in each row. Use `v-model:selected`. */
   selectable?: boolean | TableSelectable
+  /**
+   * Every row that matches is selected, also those of other pages, which with `server` the table
+   * has no keys of. Offered once the whole page is selected. Use `v-model:all-selected`.
+   * @default false
+   */
+  allSelected?: boolean
+  /** What the search of the toolbar looks for. Use `v-model:search`. Without `server` the table finds the rows itself. @default '' */
+  search?: string
+  /** A search field in the toolbar. It looks in the text of every column that is shown, unless the column says `searchable: false`. */
+  searchable?: boolean
+  /** @default 'Search' */
+  searchPlaceholder?: string
+  /** A Columns menu in the toolbar, to hide and show columns. Use `v-model:hidden-columns`. */
+  columnPicker?: boolean
+  /** Keys of the columns that are hidden. Not set, those that say `hidden` are. Use `v-model:hidden-columns`. */
+  hiddenColumns?: string[]
+  /** Name of the Columns menu. @default 'Columns' */
+  columnsLabel?: string
+  /** What the toolbar says of the rows while nothing else is in it. @default `${count} results` */
+  resultsText?: (count: number) => string
+  /** How many rows are selected, in the toolbar. `all` with `allSelected`. @default `${count} selected`, `All ${count} selected` */
+  selectedText?: (count: number, all: boolean) => string
+  /** The button that selects every row that matches. @default `Select all ${count}` */
+  selectAllText?: (count: number) => string
+  /** @default 'Clear selection' */
+  clearSelectionLabel?: string
   /** Which rows can be selected. @default all */
   rowSelectable?: (row: T) => boolean
   /** Which rows have something to expand, with the `expanded` slot. @default all */
