@@ -58,7 +58,7 @@ export const alertMaterial = tv({
         inner: 'gap-2.5 px-3 py-2',
         icon: 'h-7 [--mz-icon-size:1.25rem]',
         content: 'py-1',
-        title: 'text-sm/5',
+        title: 'text-xs/5',
         description: 'text-xs/4',
         close: 'size-7 [--mz-icon-size:1.125rem]',
       },

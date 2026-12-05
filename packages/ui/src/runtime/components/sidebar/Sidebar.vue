@@ -20,7 +20,7 @@ const _props = withDefaults(defineProps<SidebarProps>(), {
   variant: 'plain',
   collapsible: true,
   width: '16rem',
-  size: 'lg',
+  size: 'md',
   color: 'secondary',
   label: 'Main',
   collapseLabel: 'Collapse sidebar',

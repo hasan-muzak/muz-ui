@@ -10,7 +10,7 @@ export const drawerNormal = tv({
     overlay: 'fixed inset-0 z-50 bg-overlay backdrop-blur-overlay',
     // The variables hold the distance it is being dragged.
     root: [
-      'fixed z-50 flex flex-col rounded-lg border border-outline-variant bg-surface-bright shadow-elevation-4 text-start text-sm/5 text-on-surface outline-hidden',
+      'fixed z-50 flex flex-col rounded-lg border border-outline-variant bg-surface-bright shadow-elevation-4 text-start text-xs/4 text-on-surface outline-hidden',
       'transform-[translate3d(var(--drawer-swipe-movement-x,0px),var(--drawer-swipe-movement-y,0px),0)]',
       'transition-transform motion-200 ease-standard data-swiping:transition-none data-swiping:select-none',
     ],

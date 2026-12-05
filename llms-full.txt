@@ -3581,7 +3581,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `account` | `NavigationAccount` |  | Who is signed in, at the very bottom: an avatar in the rail, or a row with the name without one. Its `items` are a menu. |
 | `collapsible` | `boolean` | `true` | Can be folded to its icons. |
 | `width` | `string \| number` | `'16rem'` | Of the rows when it is open: a number or any CSS length. |
-| `size` | `'md' \| 'lg'` | `'lg'` | Of the rows: `md` is 32px with 12px text, `lg` 44px with 14px. |
+| `size` | `'md' \| 'lg'` | `'md'` | Of the rows: `md` is 32px with 12px text, `lg` 44px with 14px. |
 | `fontSize` | `string \| number` |  | Of the text of the rows: a number (`15` is `0.9375rem`) or any CSS length. Follows `size` when not set. |
 | `railFontSize` | `string \| number` | `12` | Of the names in the rail: a number or any CSS length. |
 | `iconSize` | `string \| number` |  | Of the icons of the rows: a number or any CSS length. Follows `size` when not set. |

@@ -8,7 +8,7 @@ export const MODAL_PARTS_MATERIAL = {
   header: 'flex shrink-0 border-b border-transparent px-6 pt-6 pb-3 transition-colors motion-150 last:pb-6 data-divided:border-outline-variant',
   icon: 'flex shrink-0 text-tone [--mz-icon-size:1.5rem]',
   text: 'min-w-0 wrap-break-word',
-  title: 'text-xl/7',
+  title: 'text-sm/5 font-medium',
   description: ['text-on-surface-variant not-first:mt-3', ...RICH_TEXT],
   body: 'min-h-0 grow overflow-y-auto overscroll-contain px-6 py-1 wrap-break-word first:pt-6 last:pb-6',
   actions: 'mt-auto flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-transparent px-6 pt-5 pb-6 transition-colors motion-150 first:pt-6 data-divided:border-outline-variant',
@@ -25,7 +25,7 @@ export const dialogMaterial = tv({
   slots: {
     overlay: 'fixed inset-0 z-50 bg-overlay backdrop-blur-overlay',
     // Centred with auto margins, which leaves `translate` and `scale` to the animation.
-    root: 'fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-3rem)] w-[calc(100%-2rem)] flex-col rounded-xl bg-surface-bright shadow-elevation-3 text-start text-sm/5 text-on-surface outline-hidden',
+    root: 'fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-3rem)] w-[calc(100%-2rem)] flex-col rounded-xl bg-surface-bright shadow-elevation-3 text-start text-xs/4 text-on-surface outline-hidden',
     ...MODAL_PARTS_MATERIAL,
   },
   variants: {

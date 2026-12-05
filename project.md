@@ -264,6 +264,17 @@ surface instead.
 
 Things to know:
 
+- **Type scale (the user's rule).** At a component's default size (`md`) everything is 12px
+  (`text-xs`): rows, labels, fields, buttons, body text. Secondary text (descriptions, group
+  labels, counts, key hints) is 11px (`text-[0.6875rem]`). One step up, 14px (`text-sm`,
+  medium), is only for the title of a container: a card, dialog, drawer, the notifications
+  panel, the app bar, and for a search field. Larger sizes come with `size="lg"`, and figures
+  (a metric's value, a clock) are display type. Components that defaulted to `lg` (the
+  sidebar, the command center's rows) are `md` now; the user found 14px and 16px text
+  inconsistent with the fields and buttons.
+- **An avatar in a menu row is as wide as an icon**: it keeps its size and reaches into the
+  gaps (`-mx`), so the text of every row starts in one place. The same for the tonal circle
+  of a coloured command.
 - **Tailwind's radius scale is re-pointed at the shape tokens.** `rounded-md`
   in app code means "the theme's medium corner" and becomes square in `sharp`
   mode. This is deliberate, so app code follows the shape setting too.

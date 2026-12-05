@@ -177,6 +177,8 @@ describe('mSidebar', () => {
     const wrapper = sidebar({ sections: undefined, items: sections[0]!.items, collapsed: true })
     expect(wrapper.find('nav').exists()).toBe(false)
     expect(wrapper.get('aside > div').attributes('inert')).toBeUndefined()
+    expect(wrapper.get('aside > div').attributes('style')).toContain('width: 3.375rem')
+    await wrapper.setProps({ size: 'lg' })
     expect(wrapper.get('aside > div').attributes('style')).toContain('width: 3.75rem')
   })
 

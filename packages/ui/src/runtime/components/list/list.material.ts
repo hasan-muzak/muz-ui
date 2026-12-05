@@ -58,6 +58,8 @@ export const listMaterial = tv({
         ],
         action: 'not-has-[>[data-mz-ripple=sweep]]:[--mz-state-hover:0] not-data-highlighted:[--mz-state-hover:0]',
         arrow: 'rtl:rotate-180',
+        // As wide as an icon, so the text of every row starts in one place; it reaches into the gaps.
+        avatar: '-mx-[calc((var(--mz-avatar-size)-var(--mz-icon-size))/2)]',
       },
     },
     variant: {

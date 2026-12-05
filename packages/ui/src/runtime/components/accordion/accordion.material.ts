@@ -48,7 +48,7 @@ export const accordionMaterial = tv({
       },
       md: {
         trigger: 'min-h-11 gap-3 px-4 py-2.5 [--mz-icon-size:1.25rem]',
-        title: 'text-sm/5',
+        title: 'text-xs/5',
         description: 'text-xs/4',
         body: 'ps-[calc(1rem+var(--mz-leads)*2rem)] pe-4 pt-0.5 pb-4 text-xs/5',
       },

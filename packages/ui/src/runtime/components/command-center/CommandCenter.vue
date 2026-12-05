@@ -77,7 +77,8 @@ const recipe = useThemeRecipe({ material: commandCenterMaterial, normal: command
 const listRecipe = useThemeRecipe({ material: listMaterial, normal: listNormal })
 const wentBack = ref(false)
 const ui = computed(() => recipe.value({ inline: !!props.inline, columns: !!props.columns, size: props.size }))
-const list = computed(() => listRecipe.value({ kind: 'menu', variant: 'inset', size: 'lg' }))
+// Its rows are a menu's, at the size of every other control.
+const list = computed(() => listRecipe.value({ kind: 'menu', variant: 'inset', size: 'md' }))
 const part = (name: keyof NonNullable<CommandCenterProps['ui']>) => props.ui?.[name]
 const id = useId()
 
