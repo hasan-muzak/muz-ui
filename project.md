@@ -605,6 +605,9 @@ pages, quick actions, columns, a list beside), not how it looks (the user's call
 - Filters are filter chips with counts, or the drawer's pills beside the results; on a phone
   always chips. `idle` groups (recent, quick actions) leave once something is typed.
 - `inline` is the box alone, which the docs use so the demos can be tried in place.
+- `loading` is a 2px line on the field's bottom edge, as Material's search, with no text of its
+  own (`loadingLabel` is for screen readers). With nothing to show yet, it holds the place of the
+  results with that label, so the box does not shrink to a strip and nothing says there are none.
 
 **Notifications.** `MNotifications` is a bell with the count of unread ones that opens a
 box, or the box alone with `inline` (a drawer, a page, a card). The AlignUI pages were

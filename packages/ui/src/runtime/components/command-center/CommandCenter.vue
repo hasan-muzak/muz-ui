@@ -41,6 +41,7 @@ const _props = withDefaults(defineProps<CommandCenterProps>(), {
   moreLabel: 'See all {count}',
   backLabel: 'Back',
   clearLabel: 'Clear',
+  loadingLabel: 'Loading',
   hints: true,
   navigateLabel: 'Navigate',
   selectLabel: 'Select',
@@ -372,7 +373,8 @@ const [DefineLeading, Leading] = createReusableTemplate<{ item: CommandItem }>()
         <div :class="ui.trail()">
           <MButton v-if="search" variant="text" size="sm" icon="close" :aria-label="props.clearLabel" @click="search = ''; focusInput()" />
         </div>
-        <MProgressBar v-if="props.loading" label="Loading" :class="ui.progress()" />
+        <!-- A line on the field's edge, as Material's search: no text, read by screen readers. -->
+        <MProgressBar v-if="props.loading" :aria-label="props.loadingLabel" size="xs" radius="none" :disable-animation="animationDisabled" :class="ui.progress()" />
       </div>
 
       <!-- Filters above the results. Beside them on a wide screen with `side`. -->
@@ -503,7 +505,12 @@ const [DefineLeading, Leading] = createReusableTemplate<{ item: CommandItem }>()
             </div>
           </div>
 
-          <div v-if="!entries.length && !props.loading" role="status" :class="ui.empty({ class: part('empty') })">
+          <!-- Still looking, it holds the place of the results, so nothing jumps and nothing says there are none. -->
+          <div v-if="!entries.length && props.loading" role="status" :class="ui.empty({ class: part('empty') })">
+            <MIcon name="manage_search" :class="ui.emptyIcon()" />
+            <span :class="ui.emptyTitle()">{{ props.loadingLabel }}</span>
+          </div>
+          <div v-else-if="!entries.length" role="status" :class="ui.empty({ class: part('empty') })">
             <slot name="empty" :search="search">
               <MIcon name="search_off" :class="ui.emptyIcon()" />
               <span :class="ui.emptyTitle()">{{ props.emptyText }}</span>

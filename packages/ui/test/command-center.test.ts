@@ -175,6 +175,23 @@ describe('mCommandCenter', () => {
     expect(wrapper.get('[role=status]').text()).toContain('No results')
   })
 
+  it('says it is looking while loading, with a bar on the field that shows no text', async () => {
+    const wrapper = box({
+      groups: [],
+      ignoreFilter: true,
+      search: 'inv',
+      loading: true,
+      loadingLabel: 'Searching',
+    })
+    const bar = wrapper.get('[role=progressbar]')
+    expect(bar.attributes('aria-label')).toBe('Searching')
+    expect(bar.text()).toBe('')
+    expect(wrapper.get('[role=status]').text()).toBe('manage_searchSearching')
+    await wrapper.setProps({ loading: false })
+    expect(wrapper.find('[role=progressbar]').exists()).toBe(false)
+    expect(wrapper.get('[role=status]').text()).toContain('No results')
+  })
+
   it('opens and closes with the shortcut outside inline', async () => {
     const wrapper = box({ inline: false })
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }))

@@ -121,6 +121,8 @@ export interface CommandCenterProps {
   backLabel?: string
   /** @default 'Clear' */
   clearLabel?: string
+  /** What a screen reader hears while `loading`. @default 'Loading' */
+  loadingLabel?: string
   /** Keys at the bottom that say how to move, choose and leave. @default true */
   hints?: boolean
   /** @default 'Navigate' */
