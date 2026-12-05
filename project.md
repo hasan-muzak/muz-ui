@@ -795,6 +795,20 @@ on the look (limits, dropping, pasting, sending, previews, the form) and is shar
   the names need at the sides. Its scale is of all series, also the hidden ones, because
   without an axis nobody would see that it has changed. Sines are rounded: their last
   digits are not the same in Node and in the browser.
+- **`MHistogram`** (`components/histogram/`) is for logs and other events in real time. It
+  is not a bar chart with more props: its axis is continuous time, and what it changes is a
+  range. Everything goes through `v-model:range`: the handles, a drag across the bars,
+  zooming and moving. A drag is only a new range when it is done, as each one is a request.
+  - It counts by itself, single events (`by`) as well as counts in any steps. Bars take
+    round times of the zone. `histogramInterval(range)` says which, for a server that counts.
+  - `live` moves a track, not the bars, so it is one transform for all of them. It waits
+    while someone reads a bar. Zooming keeps it, as that only says how far to look back.
+    The server never reads the clock.
+  - Times are given back like they were given: a number, a `Date`, or text with or
+    without a zone.
+  - `MHistogramControls` with `:for` puts the buttons in the header of a card. A card knows
+    nothing about a histogram, and the other way round.
+  - Time goes from left to right, also in a page that does not.
 - `@muz/ui/code` (**built**): `MCodeBlock` with filename and copy button.
   Highlighting is synchronous, so server and client render the same markup
   with no flash of plain text. Token colours are custom properties
@@ -977,7 +991,7 @@ The CSS file is the same three imports as above.
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination, Empty state, sortable lists (VueUse `useSortable`) | |
-| **6. Charts and code** | Line, area, bar, donut and radar chart (done); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
+| **6. Charts and code** | Line, area, bar, donut and radar chart, histogram (done); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |
 | **8. Hardening** | Automatic icon-name detection for subsetting, docs sidebar and search, visual regression tests, CI, first SaaS migration | |
 

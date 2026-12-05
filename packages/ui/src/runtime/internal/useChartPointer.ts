@@ -111,6 +111,7 @@ export function useChartPointer(options: {
     isHere,
     pointer,
     current,
+    leave,
     /** For the plot: `v-bind`. */
     attributes: computed(() => enabled()
       ? {

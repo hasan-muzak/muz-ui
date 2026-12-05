@@ -189,7 +189,7 @@ export interface Rows {
 
 const isMoment = (value: unknown): boolean => value instanceof Date || (typeof value === 'string' && ISO.test(value))
 
-function offsetOf(time: number, zone: string): number {
+export function offsetOf(time: number, zone: string): number {
   if (zone === 'UTC' || !Number.isFinite(time))
     return 0
   try {

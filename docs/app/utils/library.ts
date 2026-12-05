@@ -1,5 +1,5 @@
 import type { Component } from 'vue'
-import { MAccordion, MAccordionItem, MAlert, MAreaChart, MAutocomplete, MAvatar, MAvatarGroup, MBadge, MBarChart, MBreadcrumb, MButton, MCalendar, MCard, MCardGroup, MCardSection, MCheckbox, MCheckboxGroup, MChip, MChipGroup, MClock, MCombobox, MDateField, MDateRangeField, MDialog, MDivider, MDonutChart, MDrawer, MFileField, MFileIcon, MFileUpload, MHighlight, MIcon, MKbd, MLineChart, MList, MListGroup, MListItem, MMenu, MNumberField, MOtpField, MPopover, MProgressBar, MProgressCircle, MProvider, MRadarChart, MRadio, MRadioGroup, MRipple, MSelect, MSkeleton, MSlider, MSnackbar, MSnackbarHost, MStepper, MSwitch, MTab, MTabPanel, MTabs, MTag, MTagGroup, MTextarea, MTextField, MTimeField, MTimeline, MTimelineItem, MTimeRangeField, MTooltip } from '@muz/ui'
+import { MAccordion, MAccordionItem, MAlert, MAreaChart, MAutocomplete, MAvatar, MAvatarGroup, MBadge, MBarChart, MBreadcrumb, MButton, MCalendar, MCard, MCardGroup, MCardSection, MCheckbox, MCheckboxGroup, MChip, MChipGroup, MClock, MCombobox, MDateField, MDateRangeField, MDialog, MDivider, MDonutChart, MDrawer, MFileField, MFileIcon, MFileUpload, MHighlight, MHistogram, MHistogramControls, MIcon, MKbd, MLineChart, MList, MListGroup, MListItem, MMenu, MNumberField, MOtpField, MPopover, MProgressBar, MProgressCircle, MProvider, MRadarChart, MRadio, MRadioGroup, MRipple, MSelect, MSkeleton, MSlider, MSnackbar, MSnackbarHost, MStepper, MSwitch, MTab, MTabPanel, MTabs, MTag, MTagGroup, MTextarea, MTextField, MTimeField, MTimeline, MTimelineItem, MTimeRangeField, MTooltip } from '@muz/ui'
 import { MCodeBlock } from '@muz/ui/code'
 
 /** Every library component by tag name: what edited demos and the playground can render. */
@@ -36,6 +36,8 @@ export const library: Record<string, Component> = {
   MFileIcon,
   MFileUpload,
   MHighlight,
+  MHistogram,
+  MHistogramControls,
   MIcon,
   MKbd,
   MLineChart,

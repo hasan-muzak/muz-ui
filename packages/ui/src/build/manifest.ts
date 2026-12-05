@@ -36,6 +36,8 @@ export const COMPONENTS = [
   'FileIcon',
   'FileUpload',
   'Highlight',
+  'Histogram',
+  'HistogramControls',
   'Icon',
   'Kbd',
   'LineChart',

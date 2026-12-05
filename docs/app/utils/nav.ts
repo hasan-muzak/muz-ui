@@ -185,6 +185,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'donut_large',
       },
       {
+        title: 'Histogram',
+        to: '/components/histogram',
+        description: 'Events over time, such as logs, and the range to look at.',
+        icon: 'equalizer',
+      },
+      {
         title: 'Line chart',
         to: '/components/line-chart',
         description: 'How something changes over time.',

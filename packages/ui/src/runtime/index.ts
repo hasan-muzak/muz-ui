@@ -91,6 +91,9 @@ export type { FileOptions, FileUploadProps, FileUploadSize, FileUploadSlots, Fil
 export { default as MFileUpload } from './components/file-upload/FileUpload.vue'
 export type { HighlightProps, HighlightSlots } from './components/highlight/highlight'
 export { default as MHighlight } from './components/highlight/Highlight.vue'
+export type { HistogramApi, HistogramBar, HistogramControlsProps, HistogramProps, HistogramRange, HistogramSeries, HistogramSlots, HistogramTime, HistogramTooltipScope } from './components/histogram/histogram'
+export { default as MHistogram } from './components/histogram/Histogram.vue'
+export { default as MHistogramControls } from './components/histogram/HistogramControls.vue'
 export type { IconProps } from './components/icon/icon'
 export { default as MIcon } from './components/icon/Icon.vue'
 export type { KbdProps, KbdSize, KbdSlots, KbdVariant } from './components/kbd/kbd'
@@ -205,7 +208,6 @@ export type {
   TooltipVariant,
 } from './components/tooltip/tooltip'
 export { default as MTooltip } from './components/tooltip/Tooltip.vue'
-
 // Composables
 export { useColorScheme, useDefaults, useMotionSetting, useMuzConfig, useMuzContext, useSnackbar, useThemeRecipe } from './composables'
 
@@ -224,11 +226,13 @@ export type {
   ThemeName,
   TokenOverrides,
 } from './config'
+
 export { createMuz } from './plugin'
 export type { Muz, MuzPluginOptions } from './plugin'
-
 export { addToDate, endOfDate, formatDate, formatDateRange, formatTime, startOfDate, todayDate } from './utils/date'
+
 export type { DateRange, DateUnit } from './utils/date'
+export { histogramInterval } from './utils/histogram'
 export type { KeyName, KeyPlatform } from './utils/keys'
 export type { TextMask } from './utils/mask'
 // Authoring helpers (for building your own components on the same system)

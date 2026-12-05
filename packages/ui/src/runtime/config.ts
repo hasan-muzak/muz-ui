@@ -21,6 +21,7 @@ import type { FileFieldProps } from './components/file-field/file-field'
 import type { FileIconProps } from './components/file-icon/file-icon'
 import type { FileUploadProps } from './components/file-upload/file-upload'
 import type { HighlightProps } from './components/highlight/highlight'
+import type { HistogramControlsProps, HistogramProps } from './components/histogram/histogram'
 import type { IconProps } from './components/icon/icon'
 import type { KbdProps } from './components/kbd/kbd'
 import type { ListGroupProps, ListItemProps, ListProps } from './components/list/list'
@@ -105,6 +106,8 @@ export interface ComponentDefaults {
   MFileUpload?: Partial<FileUploadProps>
   MDonutChart?: Partial<DonutChartProps>
   MDrawer?: Partial<DrawerProps>
+  MHistogram?: Partial<HistogramProps>
+  MHistogramControls?: Partial<HistogramControlsProps>
   MIcon?: Partial<IconProps>
   MKbd?: Partial<KbdProps>
   MLineChart?: Partial<LineChartProps>
