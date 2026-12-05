@@ -119,6 +119,20 @@ describe('mClock', () => {
     expect(value()).toBe('13:30')
   })
 
+  it('leaves the columns where they are', async () => {
+    const { wrapper, column, press } = clock({ modelValue: '09:30', hour12: false })
+    column(0).element.scrollTop = 7
+    await press(1, '45')
+    expect([
+      wrapper.props('modelValue'),
+      column(0).element.scrollTop,
+    ]).toEqual(['09:45', 7])
+    // From outside it goes there.
+    await wrapper.setProps({ modelValue: '10:15' })
+    await settle()
+    expect(column(0).element.scrollTop).not.toBe(7)
+  })
+
   it('has seconds', async () => {
     const { press, value } = clock({ modelValue: '09:30:10', seconds: true, hour12: false })
     await press(2, '45')

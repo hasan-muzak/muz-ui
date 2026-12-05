@@ -31,8 +31,8 @@ export interface ClockOptions {
   step?: number
   /** Seconds as well. */
   seconds?: boolean
-  /** Says of a time, such as `14:30`, that it cannot be chosen. */
-  disabledTimes?: (time: string) => boolean
+  /** Says of a time, such as `14:30`, that it cannot be chosen. In a field with a date it gets that too. */
+  disabledTimes?: (time: string, date?: string) => boolean
 }
 
 export interface ClockProps extends ClockOptions, SurfaceProps {

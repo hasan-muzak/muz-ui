@@ -85,13 +85,17 @@ function wantedWith(unit: TimeUnit, value: number): Clock {
   return wanted
 }
 const isDisabled = (unit: TimeUnit, value: number): boolean => !!props.disabled || !nearest(wantedWith(unit, value), unit)
+/** What was chosen here. The columns then stay as they are: whoever pressed is still looking at them. */
+let ownChoice: string | undefined
 function set(unit: TimeUnit, value: number): void {
   const time = canChange.value && nearest(wantedWith(unit, value), unit)
   if (!time)
     return
   const text = writeTime(time, props.seconds)
-  if (text !== model.value)
-    model.value = text
+  if (text === model.value)
+    return
+  ownChoice = text
+  model.value = text
 }
 
 const period = computed(() => clock.value && Number(clock.value.hour >= 12))
@@ -182,16 +186,36 @@ function choose(column: Column, option: Option): void {
 
 const root = useTemplateRef<HTMLElement>('root')
 const lists = useTemplateRef<HTMLElement[]>('lists')
-/** The chosen ones to the top. Not with `scrollIntoView`, which moves the page as well. */
+/** Not with `scrollIntoView`, which moves the page as well. */
+function scrollTo(list: HTMLElement, option: HTMLElement, how: 'center' | 'nearest'): void {
+  const top = option.offsetTop - 4
+  const bottom = option.offsetTop + option.offsetHeight + 4
+  if (how === 'center')
+    list.scrollTop = option.offsetTop - (list.clientHeight - option.offsetHeight) / 2
+  else if (top < list.scrollTop)
+    list.scrollTop = top
+  else if (bottom > list.scrollTop + list.clientHeight)
+    list.scrollTop = bottom - list.clientHeight
+}
+/** The chosen ones to the middle. */
 function reveal(): void {
   for (const list of lists.value ?? []) {
-    const option = list.querySelector<HTMLElement>('[aria-selected="true"]') ?? (list.querySelector<HTMLElement>('[role="option"]:not([aria-disabled])'))
-    if (option && !list.matches(':hover') && !list.contains(document.activeElement))
-      list.scrollTop = option.offsetTop - 4
+    const option = list.querySelector<HTMLElement>('[aria-selected="true"]') ?? list.querySelector<HTMLElement>('[role="option"]:not([aria-disabled])')
+    if (option)
+      scrollTo(list, option, 'center')
   }
 }
 onMounted(reveal)
-watch(model, () => nextTick(reveal))
+watch(model, (value) => {
+  if (value !== ownChoice)
+    nextTick(reveal)
+  ownChoice = undefined
+})
+function onOptionClick(event: MouseEvent, column: Column, option: Option): void {
+  // A press would focus it too, and scroll to an option that is only half there.
+  (event.currentTarget as HTMLElement).focus({ preventScroll: true })
+  choose(column, option)
+}
 
 function onOptionKeydown(event: KeyboardEvent, column: Column, index: number): void {
   const { options } = column
@@ -229,7 +253,7 @@ function onOptionKeydown(event: KeyboardEvent, column: Column, index: number): v
     const option = list.children[next] as HTMLElement | undefined
     option?.focus({ preventScroll: true })
     if (option)
-      list.scrollTop = option.offsetTop - 4
+      scrollTo(list, option, 'nearest')
   })
 }
 
@@ -468,18 +492,18 @@ defineExpose({
       role="listbox"
       :aria-label="unitName(locale, column.unit)"
       :aria-readonly="props.readonly ? 'true' : undefined"
-      :data-short="column.unit === 'dayPeriod' ? '' : undefined"
       :class="ui.column({ class: props.ui?.column })"
     >
       <div
         v-for="(option, index) in column.options"
-        :key="option.value"
+        :key="index"
         role="option"
         :tabindex="isStop(column, option) ? 0 : -1"
         :aria-selected="option.isSelected"
         :aria-disabled="option.isDisabled ? 'true' : undefined"
         :class="ui.option({ class: [radius, props.ui?.option] })"
-        @click="choose(column, option)"
+        @mousedown.prevent
+        @click="onOptionClick($event, column, option)"
         @keydown="onOptionKeydown($event, column, index)"
       >
         {{ option.label }}
