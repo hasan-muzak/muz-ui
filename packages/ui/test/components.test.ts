@@ -382,9 +382,9 @@ describe('colour scheme during hydration', () => {
 describe('mCodeBlock', () => {
   const code = '<MButton variant="tonal">Save</MButton>'
 
-  it('highlights with token custom properties and escapes the source', () => {
+  it('highlights with the colours of both schemes as custom properties and escapes the source', () => {
     const html = highlight(code, 'vue')
-    expect(html).toContain('var(--mz-code-token-')
+    expect(html).toContain('--shiki-dark:')
     expect(html).not.toContain('<MButton')
     expect(html).toContain('MButton')
   })
@@ -401,7 +401,7 @@ describe('mCodeBlock', () => {
       'bash',
     ])
       expect(highlight('<a href="x">y</a> { "a": 1 }', lang), lang).toContain('class="line"')
-    expect(highlight(code, 'vue-html')).toContain('var(--mz-code-token-')
+    expect(highlight(code, 'vue-html')).toContain('--shiki-dark:')
   })
 
   it('falls back to escaped plain text for an unknown language', () => {
@@ -432,7 +432,7 @@ describe('mCodeBlock', () => {
     server.use(createMuz())
     const container = document.createElement('div')
     container.innerHTML = await renderToString(server)
-    expect(container.innerHTML).toContain('var(--mz-code-token-')
+    expect(container.innerHTML).toContain('--shiki-dark:')
     document.body.appendChild(container)
     const warnings: unknown[][] = []
     const client = createSSRApp(App)

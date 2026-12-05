@@ -296,22 +296,12 @@
   }
 
   /*
-   * Syntax colours for code blocks, derived from the colour roles so they
-   * follow every theme, scheme and brand colour. Declared on each theme scope
-   * (not only :root) so a nested provider's colours apply too.
+   * Syntax colours of code blocks: Shiki writes VS Code's Light+ and Dark+ colour of each
+   * token, and the scheme picks one. The background is the block's own.
    */
-  [data-mz-theme] {
-    --mz-code-background: transparent;
-    --mz-code-foreground: var(--mz-color-on-surface);
-    --mz-code-token-keyword: var(--mz-color-tertiary);
-    --mz-code-token-string: var(--mz-color-success);
-    --mz-code-token-string-expression: var(--mz-color-primary);
-    --mz-code-token-function: var(--mz-color-info);
-    --mz-code-token-constant: var(--mz-color-warning);
-    --mz-code-token-parameter: var(--mz-color-on-surface);
-    --mz-code-token-punctuation: var(--mz-color-on-surface-variant);
-    --mz-code-token-comment: var(--mz-color-on-surface-variant);
-    --mz-code-token-link: var(--mz-color-primary);
+  .shiki,
+  .shiki span {
+    color: light-dark(var(--shiki-light, currentColor), var(--shiki-dark, currentColor));
   }
 
   [data-mz-motion="none"] {

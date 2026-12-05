@@ -1,5 +1,5 @@
 import type { HighlighterCore, LanguageRegistration } from 'shiki/core'
-import { createCssVariablesTheme, createHighlighterCoreSync } from 'shiki/core'
+import { createHighlighterCoreSync } from 'shiki/core'
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript'
 import css from 'shiki/langs/css.mjs'
 import html from 'shiki/langs/html.mjs'
@@ -9,18 +9,16 @@ import shellscript from 'shiki/langs/shellscript.mjs'
 import typescript from 'shiki/langs/typescript.mjs'
 import vueHtml from 'shiki/langs/vue-html.mjs'
 import vue from 'shiki/langs/vue.mjs'
+import darkPlus from 'shiki/themes/dark-plus.mjs'
+import lightPlus from 'shiki/themes/light-plus.mjs'
 
 /**
- * Token colours are custom properties (`--mz-code-*`, set in css/index.css
- * from the colour roles), so one highlighting pass serves both themes and both
- * schemes, and switching needs no re-render.
+ * VS Code's Light+ and Dark+, the user's choice: one pass writes both colours of every token
+ * as custom properties, and css/index.css picks one with `light-dark()`, so a scheme changes
+ * without a re-render and the server's markup is the browser's. Dark+ is made for a neutral
+ * grey, as our palette is. The block's background stays ours.
  */
-const THEME = 'muz'
-const theme = createCssVariablesTheme({
-  name: THEME,
-  variablePrefix: '--mz-code-',
-  fontStyle: true,
-})
+const THEMES = { light: lightPlus, dark: darkPlus }
 
 let instance: HighlighterCore | undefined
 
@@ -31,7 +29,7 @@ let instance: HighlighterCore | undefined
  */
 function highlighter(): HighlighterCore {
   instance ??= createHighlighterCoreSync({
-    themes: [theme],
+    themes: [THEMES.light, THEMES.dark],
     langs: [
       vue,
       vueHtml,
@@ -61,6 +59,10 @@ export function highlight(code: string, lang = 'vue'): string {
   const shiki = highlighter()
   const known = shiki.getLoadedLanguages().includes(lang)
   if (!known)
-    return `<pre class="shiki ${THEME}" tabindex="0"><code>${escapeHtml(code)}</code></pre>`
-  return shiki.codeToHtml(code, { lang, theme: THEME })
+    return `<pre class="shiki" tabindex="0"><code>${escapeHtml(code)}</code></pre>`
+  return shiki.codeToHtml(code, {
+    lang,
+    themes: { light: THEMES.light.name!, dark: THEMES.dark.name! },
+    defaultColor: false,
+  })
 }

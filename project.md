@@ -1026,9 +1026,12 @@ on the look (limits, dropping, pasting, sending, previews, the form) and is shar
     Skeletons stand still by default everywhere: a page with many of them flickered.
 - `@muz/ui/code` (**built**): `MCodeBlock` with filename and copy button.
   Highlighting is synchronous, so server and client render the same markup
-  with no flash of plain text. Token colours are custom properties
-  (`--mz-code-*`) derived from the colour roles, so one highlighting pass
-  serves both themes and both schemes. Built-in grammars: `vue`, `vue-html`
+  with no flash of plain text. Token colours are **VS Code's Light+ and Dark+** (changed:
+  they were nine `--mz-code-*` variables from the colour roles, too coarse, and with the
+  grey palette nearly colourless). Shiki writes both colours of each token as
+  `--shiki-light`/`--shiki-dark` and `light-dark()` picks one, so one pass still serves both
+  schemes. Dark+ is made for a neutral grey, which One Dark's blue-grey is not. The
+  background is the block's own role. Built-in grammars: `vue`, `vue-html`
   (template fragments), `html`, `css`, `js`, `ts`, `json`, `bash`; more through
   `registerLanguages()`. Still to add: inline `MCode`, line highlighting.
 
