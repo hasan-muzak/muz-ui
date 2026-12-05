@@ -791,6 +791,9 @@ on the look (limits, dropping, pasting, sending, previews, the form) and is shar
   a portal, as cards cut off what sticks out. `v-model:active` is the row, so charts can
   point together and a card can show the value itself. The plot is a `slider` for screen
   readers: arrow keys go from row to row and the values are its text.
+- **Bars are placed in whole pixels of the screen** once the plot is measured, always as many
+  apart. Edges at fractions of a pixel are each rounded on their own, and the gaps of a dense
+  bar sparkline were one and two pixels wide in turn. The bars differ by a pixel instead.
 - **The grid is at 5%**, like the guides of a nested list. The line at zero is at 15%.
 - Thickness is in pixels (`lineWidth`, or `width` of a series): it is a line. Dots and
   dashes grow with it.

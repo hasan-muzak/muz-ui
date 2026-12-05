@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ChartSettings, ChartTooltipItem, ChartTooltipScope } from '../components/chart/chart'
 import type { Scale, Span } from '../utils/chart'
-import { useElementSize } from '@vueuse/core'
+import { useDevicePixelRatio, useElementSize } from '@vueuse/core'
 import { computed, ref, useAttrs, useId, useTemplateRef } from 'vue'
 import { chartMaterial } from '../components/chart/chart.material'
 import { chartNormal } from '../components/chart/chart.normal'
@@ -112,6 +112,30 @@ const title = computed(() => props.xFormat
 
 const plot = useTemplateRef<HTMLElement>('plot')
 const size = useElementSize(plot, undefined, { box: 'border-box' })
+const { pixelRatio } = useDevicePixelRatio()
+
+/**
+ * Where the bars of a row are. Once the plot is measured, in whole pixels of the screen and
+ * always as many of them apart: edges at fractions of a pixel are each rounded on their own,
+ * and the gaps of a sparkline were one and two pixels wide in turn. The bars differ by a pixel
+ * instead, which the eye does not see. Shares of the width on the server and until then.
+ */
+function bandStyle(row: number, count: number): Record<string, string> {
+  if (isHorizontal.value)
+    return { top: `${row * 100 / count}%`, height: `${100 / count}%`, padding: '0' }
+  const ratio = pixelRatio.value || 1
+  const band = size.width.value * ratio / count
+  if (!band)
+    return { left: `${row * 100 / count}%`, width: `${100 / count}%`, padding: `0 ${9 / count}%` }
+  const gap = Math.max(1, Math.round(band * 0.18))
+  const start = Math.round(row * band)
+  const end = Math.round((row + 1) * band)
+  return {
+    left: `${start / ratio}px`,
+    width: `${(end - start) / ratio}px`,
+    padding: `0 ${Math.ceil(gap / 2) / ratio}px 0 ${Math.floor(gap / 2) / ratio}px`,
+  }
+}
 /** Until it is measured, and on the server. */
 const width = computed(() => size.width.value || 600)
 const labels = computed(() => rowLabels(rows.value, {
@@ -510,9 +534,7 @@ const ghost = ghostLine(id)
               :key="row"
               :class="ui.band()"
               :style="{
-                [isHorizontal ? 'top' : 'left']: `${row * 100 / bars.length}%`,
-                [isHorizontal ? 'height' : 'width']: `${100 / bars.length}%`,
-                padding: isHorizontal ? '0' : `0 ${9 / bars.length}%`,
+                ...bandStyle(row, bars.length),
                 gap: columns.length > 1 ? 'min(2px, 8%)' : undefined,
               }"
             >
