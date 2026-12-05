@@ -44,7 +44,7 @@ export const commandCenterNormal = tv({
   },
   variants: {
     inline: {
-      true: { root: 'rounded-md border border-outline-variant bg-surface' },
+      true: { root: 'rounded-md border border-outline-variant bg-surface-bright' },
       // Full screen on a phone: the results take what is left.
       false: { root: 'max-sm:h-full', results: 'max-sm:max-h-none' },
     },

@@ -137,6 +137,7 @@
   --color-on-info: var(--mz-color-on-info);
   --color-info-container: var(--mz-color-info-container);
   --color-on-info-container: var(--mz-color-on-info-container);
+  --color-background: var(--mz-color-background);
   --color-surface: var(--mz-color-surface);
   --color-surface-dim: var(--mz-color-surface-dim);
   --color-surface-bright: var(--mz-color-surface-bright);
@@ -280,12 +281,11 @@
     --mz-overlay-blur: 8px;
 
     /*
-     * Material puts panes on a window of their own colour. No pair of surface roles stays
-     * in the same order in both schemes, so these choose per scheme: white on a tinted
-     * window in light, a step lighter than the window in dark.
+     * A layout's window, where its navigation is, and the pane of its content. The window is
+     * white in light and the darkest in dark; the pane is the page, under the cards.
      */
-    --mz-app: light-dark(var(--mz-color-surface-container), var(--mz-color-surface-container-lowest));
-    --mz-pane: light-dark(var(--mz-color-surface-container-lowest), var(--mz-color-surface-container-low));
+    --mz-app: var(--mz-color-surface-container-lowest);
+    --mz-pane: var(--mz-color-background);
 
     /* Multiplies every library duration. 0 turns animation off, 2 is half speed. */
     --mz-motion-scale: 1;
@@ -356,7 +356,7 @@
   }
 
   body {
-    background-color: var(--mz-color-surface);
+    background-color: var(--mz-color-background);
     color: var(--mz-color-on-surface);
   }
 }

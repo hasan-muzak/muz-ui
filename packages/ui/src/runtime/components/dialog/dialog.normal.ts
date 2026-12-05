@@ -23,7 +23,7 @@ export const dialogNormal = tv({
   slots: {
     overlay: 'fixed inset-0 z-50 bg-overlay backdrop-blur-overlay',
     // Centred with auto margins, which leaves `translate` and `scale` to the animation.
-    root: 'fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-3rem)] w-[calc(100%-2rem)] flex-col rounded-lg border border-outline-variant bg-surface shadow-elevation-4 text-start text-sm/5 text-on-surface outline-hidden',
+    root: 'fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-3rem)] w-[calc(100%-2rem)] flex-col rounded-lg border border-outline-variant bg-surface-bright shadow-elevation-4 text-start text-sm/5 text-on-surface outline-hidden',
     ...MODAL_PARTS_NORMAL,
   },
   variants: {

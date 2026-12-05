@@ -7,7 +7,7 @@ import { tv } from '../../utils/tv'
 export const chartMaterial = tv({
   slots: {
     ...CHART_PARTS,
-    tooltip: [CHART_PARTS.tooltip, 'rounded-md bg-surface-container px-3 py-2 shadow-elevation-2'],
+    tooltip: [CHART_PARTS.tooltip, 'rounded-md bg-surface-bright px-3 py-2 shadow-elevation-2'],
     bar: [CHART_PARTS.bar, '[--mz-bar-radius:var(--mz-shape-xs)]'],
     swatch: 'inline-block shrink-0 text-(--mz-series) forced-color-adjust-none',
   },

@@ -7,8 +7,8 @@ watch(() => route.path, () => {
 </script>
 
 <template>
-  <div class="min-h-dvh bg-surface text-on-surface">
-    <header class="sticky top-0 z-10 flex h-14 items-center gap-2 border-b border-outline-variant bg-surface/90 px-4 backdrop-blur">
+  <div class="min-h-dvh bg-background text-on-surface">
+    <header class="sticky top-0 z-10 flex h-14 items-center gap-2 border-b border-outline-variant bg-app/90 px-4 backdrop-blur">
       <MDrawer v-model:open="isMenuOpen" side="left" size="sm" title="@muz/ui">
         <template #trigger>
           <MButton class="xl:hidden" variant="text" color="secondary" icon="menu" aria-label="Menu" />
@@ -22,7 +22,7 @@ watch(() => route.path, () => {
       <DocsSettings class="hidden lg:flex" />
     </header>
     <div class="xl:grid xl:grid-cols-[13rem_minmax(0,1fr)]">
-      <aside class="hidden border-r border-outline-variant xl:block">
+      <aside class="hidden border-r border-outline-variant bg-app xl:block">
         <DocsNav class="sticky top-14 max-h-[calc(100dvh-3.5rem)] overflow-y-auto p-1" />
       </aside>
       <NuxtPage />

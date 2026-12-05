@@ -24,7 +24,7 @@ export const dateFieldNormal = tv({
     end: 'grow basis-0',
     clock: 'w-full grow rounded-none',
     // Always in reach, also where the rest has to scroll.
-    footer: 'sticky bottom-0 z-1 bg-surface border-t border-outline-variant px-3 py-2',
+    footer: 'sticky bottom-0 z-1 bg-surface-bright border-t border-outline-variant px-3 py-2',
   },
   variants: {
     range: {

@@ -4,7 +4,8 @@
  * layouts, charts and code blocks only ever reference roles, never raw colours.
  *
  * The set is the Material 3 role list plus three status families
- * (success / warning / info) that SaaS UIs need and M3 leaves to "custom colours".
+ * (success / warning / info) that SaaS UIs need and M3 leaves to "custom colours",
+ * and `background`, the page under the cards, which M3 no longer has.
  */
 export const ACCENT_FAMILIES = [
   'primary',
@@ -26,6 +27,8 @@ export type AccentRole<F extends string = AccentFamily>
     | `on-${F}-container`
 
 export const SURFACE_ROLES = [
+  /** The page, under cards and panes: a step darker than `surface` in both schemes. */
+  'background',
   'surface',
   'surface-dim',
   'surface-bright',

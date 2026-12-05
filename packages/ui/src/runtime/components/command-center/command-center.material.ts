@@ -50,7 +50,7 @@ export const commandCenterMaterial = tv({
   },
   variants: {
     inline: {
-      true: { root: 'rounded-xl border border-outline-variant bg-surface-container-high' },
+      true: { root: 'rounded-xl border border-outline-variant bg-surface-bright' },
       // Full screen on a phone: the results take what is left.
       false: { root: 'max-sm:h-full', results: 'max-sm:max-h-none' },
     },

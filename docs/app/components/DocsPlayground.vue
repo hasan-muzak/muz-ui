@@ -149,7 +149,7 @@ const field = 'h-7 w-full min-w-0 rounded-sm border border-outline-variant bg-su
     <h2 class="sr-only">
       Playground
     </h2>
-    <figure class="overflow-clip rounded-lg border border-outline-variant">
+    <figure class="overflow-clip rounded-lg border border-outline-variant bg-surface">
       <div class="grid lg:grid-cols-[minmax(0,1fr)_17rem]">
         <div class="flex min-w-0 flex-col">
           <DocsPreview pinned :compare="compare" :flip="flip" class="grow">

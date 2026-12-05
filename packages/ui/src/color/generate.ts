@@ -1,47 +1,21 @@
-import type { DynamicScheme } from '@material/material-color-utilities'
 import type { AccentFamily, ColorScheme, ColorTokenName, RoleColors } from '../runtime/color/roles'
 import type { ThemeName } from '../runtime/config'
-import {
-  argbFromHex,
-  Blend,
-  Hct,
-  hexFromArgb,
-  SchemeContent,
-  SchemeExpressive,
-  SchemeFidelity,
-  SchemeMonochrome,
-  SchemeNeutral,
-  SchemeTonalSpot,
-  SchemeVibrant,
-  TonalPalette,
-} from '@material/material-color-utilities'
+import { argbFromHex, Blend, Hct, hexFromArgb, TonalPalette } from '@material/material-color-utilities'
 import { COLOR_ROLES } from '../runtime/color/roles'
 
-export type MaterialVariant
-  = | 'tonal-spot'
-    | 'neutral'
-    | 'vibrant'
-    | 'expressive'
-    | 'fidelity'
-    | 'content'
-    | 'monochrome'
-
 export interface SchemeOptions {
-  /** Which theme's role mapping to use. */
+  /** Which theme's attribute the CSS is scoped to. Both themes share one palette. */
   theme?: ThemeName
-  /** Brand colour (hex). Everything else is derived from it. */
+  /** Brand colour (hex) for the primary family. Without one, primary is the text colour: near black in light, near white in dark. */
   seed?: string
-  /** Material only: how the seed is turned into palettes. */
-  variant?: MaterialVariant
-  /** Material only: -1 (reduced) … 0 (standard) … 1 (high contrast). */
-  contrast?: number
+  /** Source colour of the tertiary family. */
+  tertiary?: string
   /** Source colours for the status families. */
+  error?: string
   success?: string
   warning?: string
   info?: string
-  /** Normal only: error source colour (Material derives its own). */
-  error?: string
-  /** Shift status colours towards the seed hue. Off by default: it can turn amber reddish. */
+  /** Shift the status colours towards the seed hue. Off by default: it can turn amber reddish. */
   harmonize?: boolean
   /** Final per-role overrides, applied after generation. */
   overrides?: {
@@ -50,31 +24,82 @@ export interface SchemeOptions {
   }
 }
 
-export const DEFAULT_SEEDS: Record<ThemeName, string> = {
-  /** Material 3 baseline purple. */
-  material: '#6750a4',
-  /** Provisional until the Normal theme references are supplied. */
-  normal: '#1a66ff',
-}
-
-const DEFAULT_STATUS = {
+const DEFAULT_SOURCES = {
+  tertiary: '#6b4de3',
+  error: '#d93025',
   success: '#1e8e3e',
   warning: '#e37400',
   info: '#1a73e8',
-  error: '#d93025',
 }
 
-const MATERIAL_SCHEMES = {
-  'tonal-spot': SchemeTonalSpot,
-  'neutral': SchemeNeutral,
-  'vibrant': SchemeVibrant,
-  'expressive': SchemeExpressive,
-  'fidelity': SchemeFidelity,
-  'content': SchemeContent,
-  'monochrome': SchemeMonochrome,
-} satisfies Record<MaterialVariant, new (source: Hct, isDark: boolean, contrast: number) => DynamicScheme>
-
 const hex = (argb: number): string => hexFromArgb(argb)
+
+type NeutralRoles = Omit<RoleColors, `${'tertiary' | 'error' | 'success' | 'warning' | 'info'}${'' | '-container'}` | `on-${'tertiary' | 'error' | 'success' | 'warning' | 'info'}${'' | '-container'}`>
+
+/**
+ * The palette: greys without a hue. The page is a step darker than the cards on it in both
+ * schemes (#f5f5f5 under white, #121213 under #1a1a1b), and the window a sidebar sits on is
+ * white in light and the darkest in dark. Primary is the text colour, so a primary button is
+ * near black in light and near white in dark. Taken from a reference the user chose.
+ */
+const NEUTRAL: Record<'light' | 'dark', NeutralRoles> = {
+  light: {
+    'background': '#f5f5f5',
+    'surface': '#ffffff',
+    'surface-dim': '#f5f5f5',
+    'surface-bright': '#ffffff',
+    'surface-container-lowest': '#ffffff',
+    'surface-container-low': '#ffffff',
+    'surface-container': '#f5f5f5',
+    'surface-container-high': '#f0f0f0',
+    'surface-container-highest': '#e9e9ea',
+    'on-surface': '#1f1f21',
+    'on-surface-variant': '#5c5c5e',
+    'outline': '#80838a',
+    'outline-variant': '#e7e7e7',
+    'inverse-surface': '#1f1f21',
+    'inverse-on-surface': '#f5f5f5',
+    'inverse-primary': '#e3e4e6',
+    'scrim': '#000000',
+    'shadow': '#000000',
+    'primary': '#1f1f21',
+    'on-primary': '#ffffff',
+    'primary-container': '#e9e9ea',
+    'on-primary-container': '#1f1f21',
+    'secondary': '#5c5c5e',
+    'on-secondary': '#ffffff',
+    'secondary-container': '#e7e7e7',
+    'on-secondary-container': '#1a1a1a',
+  },
+  dark: {
+    'background': '#121213',
+    'surface': '#1a1a1b',
+    'surface-dim': '#121213',
+    'surface-bright': '#1f1f21',
+    'surface-container-lowest': '#09090a',
+    'surface-container-low': '#1e1e20',
+    'surface-container': '#232325',
+    'surface-container-high': '#28282a',
+    'surface-container-highest': '#2e2e31',
+    'on-surface': '#e3e4e6',
+    'on-surface-variant': '#959597',
+    'outline': '#6e6e72',
+    'outline-variant': '#272728',
+    'inverse-surface': '#e3e4e6',
+    'inverse-on-surface': '#1a1a1b',
+    'inverse-primary': '#1f1f21',
+    'scrim': '#000000',
+    'shadow': '#000000',
+    'primary': '#e3e4e6',
+    'on-primary': '#121213',
+    'primary-container': '#2e2e31',
+    'on-primary-container': '#e3e4e6',
+    'secondary': '#b4b4b7',
+    'on-secondary': '#121213',
+    'secondary-container': '#232325',
+    'on-secondary-container': '#f7f7f8',
+  },
+}
 
 /**
  * Most hues run out of sRGB at tone 90 and land near chroma 15, but green can
@@ -88,10 +113,11 @@ function accentFromPalette<F extends AccentFamily>(
   family: F,
   palette: TonalPalette,
   isDark: boolean,
+  lightTone = 40,
 ): Pick<RoleColors, F | `on-${F}` | `${F}-container` | `on-${F}-container`> {
   const tones = isDark
     ? [80, 20, 30, 90]
-    : [40, 100, 90, 10]
+    : [lightTone, 100, 90, 10]
   const [color, on, rawContainer, onContainer] = tones.map(tone => hex(palette.tone(tone))) as [string, string, string, string]
   const container = isDark
     ? rawContainer
@@ -104,127 +130,53 @@ function accentFromPalette<F extends AccentFamily>(
   } as Pick<RoleColors, F | `on-${F}` | `${F}-container` | `on-${F}-container`>
 }
 
-function statusPalette(source: string, seed: number, harmonize: boolean): TonalPalette {
+function sourcePalette(source: string, seed: number | undefined, harmonize: boolean): TonalPalette {
   const argb = argbFromHex(source)
-  const hct = Hct.fromInt(harmonize
+  const hct = Hct.fromInt(harmonize && seed !== undefined
     ? Blend.harmonize(argb, seed)
     : argb)
   return TonalPalette.fromHueAndChroma(hct.hue, Math.max(hct.chroma, 48))
 }
 
-function materialRoles(seed: number, isDark: boolean, options: SchemeOptions): RoleColors {
-  const Scheme = MATERIAL_SCHEMES[options.variant ?? 'tonal-spot']
-  const s = new Scheme(Hct.fromInt(seed), isDark, options.contrast ?? 0)
+function roles(options: SchemeOptions, isDark: boolean): RoleColors {
+  const seed = options.seed === undefined
+    ? undefined
+    : argbFromHex(options.seed)
   const harmonize = options.harmonize ?? false
+  const family = <F extends AccentFamily>(name: F & keyof typeof DEFAULT_SOURCES) =>
+    accentFromPalette(name, sourcePalette(options[name] ?? DEFAULT_SOURCES[name], seed, harmonize), isDark)
+
+  // A brand colour keeps its own tone in light when that is dark enough to carry white text.
+  let brand = {}
+  if (seed !== undefined) {
+    const source = Hct.fromInt(seed)
+    const palette = TonalPalette.fromHueAndChroma(source.hue, Math.max(source.chroma, 48))
+    brand = {
+      ...accentFromPalette('primary', palette, isDark, Math.min(Math.max(source.tone, 35), 50)),
+      'inverse-primary': hex(palette.tone(isDark ? 40 : 80)),
+    }
+  }
 
   return {
-    'primary': hex(s.primary),
-    'on-primary': hex(s.onPrimary),
-    'primary-container': hex(s.primaryContainer),
-    'on-primary-container': hex(s.onPrimaryContainer),
-    'secondary': hex(s.secondary),
-    'on-secondary': hex(s.onSecondary),
-    'secondary-container': hex(s.secondaryContainer),
-    'on-secondary-container': hex(s.onSecondaryContainer),
-    'tertiary': hex(s.tertiary),
-    'on-tertiary': hex(s.onTertiary),
-    'tertiary-container': hex(s.tertiaryContainer),
-    'on-tertiary-container': hex(s.onTertiaryContainer),
-    'error': hex(s.error),
-    'on-error': hex(s.onError),
-    'error-container': hex(s.errorContainer),
-    'on-error-container': hex(s.onErrorContainer),
-    ...accentFromPalette('success', statusPalette(options.success ?? DEFAULT_STATUS.success, seed, harmonize), isDark),
-    ...accentFromPalette('warning', statusPalette(options.warning ?? DEFAULT_STATUS.warning, seed, harmonize), isDark),
-    ...accentFromPalette('info', statusPalette(options.info ?? DEFAULT_STATUS.info, seed, harmonize), isDark),
-    'surface': hex(s.surface),
-    'surface-dim': hex(s.surfaceDim),
-    'surface-bright': hex(s.surfaceBright),
-    'surface-container-lowest': hex(s.surfaceContainerLowest),
-    'surface-container-low': hex(s.surfaceContainerLow),
-    'surface-container': hex(s.surfaceContainer),
-    'surface-container-high': hex(s.surfaceContainerHigh),
-    'surface-container-highest': hex(s.surfaceContainerHighest),
-    'on-surface': hex(s.onSurface),
-    'on-surface-variant': hex(s.onSurfaceVariant),
-    'outline': hex(s.outline),
-    'outline-variant': hex(s.outlineVariant),
-    'inverse-surface': hex(s.inverseSurface),
-    'inverse-on-surface': hex(s.inverseOnSurface),
-    'inverse-primary': hex(s.inversePrimary),
-    'scrim': hex(s.scrim),
-    'shadow': hex(s.shadow),
+    ...NEUTRAL[isDark ? 'dark' : 'light'],
+    ...brand,
+    ...family('tertiary'),
+    ...family('error'),
+    ...family('success'),
+    ...family('warning'),
+    ...family('info'),
   }
 }
 
-/**
- * Normal theme: a flat, neutral dashboard look. Greys carry almost no chroma,
- * surfaces are white (light) / near-black (dark), and the seed is used close
- * to its original tone so the brand colour stays recognisable.
- *
- * PROVISIONAL: the tone choices are placeholders until the reference
- * screenshots for this theme are supplied. Only this function needs to change.
- */
-function normalRoles(seed: number, isDark: boolean, options: SchemeOptions): RoleColors {
-  const source = Hct.fromInt(seed)
-  const harmonize = options.harmonize ?? false
-  const primary = TonalPalette.fromHueAndChroma(source.hue, Math.max(source.chroma, 48))
-  const neutral = TonalPalette.fromHueAndChroma(source.hue, 3)
-  const tertiary = TonalPalette.fromHueAndChroma((source.hue + 60) % 360, Math.max(source.chroma * 0.6, 32))
-  const n = (light: number, dark: number): string => hex(neutral.tone(isDark ? dark : light))
-
-  // Keep the brand tone in light mode when it is dark enough to carry white text.
-  const brandTone = Math.min(Math.max(source.tone, 35), 50)
-  const p = (light: number, dark: number): string => hex(primary.tone(isDark ? dark : light))
-
-  return {
-    'primary': p(brandTone, 75),
-    'on-primary': p(100, 10),
-    'primary-container': p(94, 22),
-    'on-primary-container': p(25, 90),
-    'secondary': n(35, 80),
-    'on-secondary': n(100, 15),
-    'secondary-container': n(93, 20),
-    'on-secondary-container': n(15, 90),
-    ...accentFromPalette('tertiary', tertiary, isDark),
-    ...accentFromPalette('error', statusPalette(options.error ?? DEFAULT_STATUS.error, seed, harmonize), isDark),
-    ...accentFromPalette('success', statusPalette(options.success ?? DEFAULT_STATUS.success, seed, harmonize), isDark),
-    ...accentFromPalette('warning', statusPalette(options.warning ?? DEFAULT_STATUS.warning, seed, harmonize), isDark),
-    ...accentFromPalette('info', statusPalette(options.info ?? DEFAULT_STATUS.info, seed, harmonize), isDark),
-    'surface': n(100, 7),
-    'surface-dim': n(94, 5),
-    'surface-bright': n(100, 16),
-    'surface-container-lowest': n(100, 4),
-    'surface-container-low': n(98, 9),
-    'surface-container': n(96, 11),
-    'surface-container-high': n(94, 14),
-    'surface-container-highest': n(91, 18),
-    'on-surface': n(12, 93),
-    'on-surface-variant': n(42, 68),
-    'outline': n(62, 45),
-    'outline-variant': n(88, 22),
-    'inverse-surface': n(15, 92),
-    'inverse-on-surface': n(96, 15),
-    'inverse-primary': p(80, 40),
-    'scrim': '#000000',
-    'shadow': '#000000',
-  }
-}
-
-/** Build a full light + dark colour scheme for a theme from a single seed colour. */
+/** A full light and dark colour scheme: the neutral palette, with a brand colour when given. */
 export function generateScheme(options: SchemeOptions = {}): ColorScheme {
-  const theme = options.theme ?? 'material'
-  const seed = argbFromHex(options.seed ?? DEFAULT_SEEDS[theme])
-  const build = theme === 'normal'
-    ? normalRoles
-    : materialRoles
   return {
     light: {
-      ...build(seed, false, options),
+      ...roles(options, false),
       ...options.overrides?.light,
     },
     dark: {
-      ...build(seed, true, options),
+      ...roles(options, true),
       ...options.overrides?.dark,
     },
   }

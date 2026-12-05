@@ -28,7 +28,7 @@ const { copy, copied } = useClipboard({ copiedDuring: 1500 })
 </script>
 
 <template>
-  <figure class="my-4 overflow-hidden rounded-lg border border-outline-variant">
+  <figure class="my-4 overflow-hidden rounded-lg border border-outline-variant bg-surface">
     <DocsPreview :compare="compare" :flip="flip">
       <DocsLive v-if="edited" :template="code" @error="error = $event" />
       <component :is="demo.component" v-else />

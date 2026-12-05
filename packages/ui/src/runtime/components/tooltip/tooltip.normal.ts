@@ -16,7 +16,7 @@ export const tooltipNormal = tv({
         arrow: 'fill-inverse-surface',
       },
       surface: {
-        root: 'rounded-md border border-outline-variant bg-surface px-3 py-2 text-xs/5 text-on-surface-variant shadow-elevation-3',
+        root: 'rounded-md border border-outline-variant bg-surface-bright px-3 py-2 text-xs/5 text-on-surface-variant shadow-elevation-3',
         arrow: 'fill-surface stroke-outline-variant',
       },
     },

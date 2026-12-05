@@ -16,10 +16,42 @@ describe('generateScheme', () => {
     }
   })
 
-  it('derives a different scheme from a different seed', () => {
+  it('is grey without a brand colour, with primary the colour of the text', () => {
+    // HCT gives even pure white a chroma near 3; a grey with a visible hue is past 6.
+    const { light, dark } = generateScheme()
+    for (const role of [
+      'background',
+      'surface',
+      'surface-container',
+      'outline-variant',
+      'on-surface-variant',
+      'primary',
+      'secondary-container',
+    ] as const) {
+      expect(Hct.fromInt(argbFromHex(light[role])).chroma, `light ${role}`).toBeLessThan(5)
+      expect(Hct.fromInt(argbFromHex(dark[role])).chroma, `dark ${role}`).toBeLessThan(5)
+    }
+    expect(light.primary).toBe(light['on-surface'])
+    expect(dark.primary).toBe(dark['on-surface'])
+  })
+
+  it('puts cards a step lighter than the page in both schemes, and the window apart', () => {
+    const tone = (hex: string) => Hct.fromInt(argbFromHex(hex)).tone
+    const { light, dark } = generateScheme()
+    expect(light.background).toBe('#f5f5f5')
+    expect(light.surface).toBe('#ffffff')
+    expect(tone(dark.surface)).toBeGreaterThan(tone(dark.background))
+    expect(tone(dark['surface-container-lowest'])).toBeLessThan(tone(dark.background))
+  })
+
+  it('takes primary from a brand colour and leaves the greys alone', () => {
+    const plain = generateScheme()
     const a = generateScheme({ seed: '#6750a4' })
     const b = generateScheme({ seed: '#00b96b' })
     expect(a.light.primary).not.toBe(b.light.primary)
+    expect(Hct.fromInt(argbFromHex(a.dark.primary)).chroma).toBeGreaterThan(20)
+    expect(a.light.surface).toBe(plain.light.surface)
+    expect(a.dark['secondary-container']).toBe(plain.dark['secondary-container'])
   })
 
   it('keeps light status containers equally soft', () => {

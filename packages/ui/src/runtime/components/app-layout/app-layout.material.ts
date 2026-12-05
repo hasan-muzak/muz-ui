@@ -21,13 +21,13 @@ export const appLayoutMaterial = tv({
   variants: {
     variant: {
       bordered: {
-        root: 'bg-surface',
-        navigation: 'border-e border-outline-variant',
+        root: 'bg-pane',
+        navigation: 'border-e border-outline-variant bg-app',
         header: 'border-b border-outline-variant',
         footer: 'border-t border-outline-variant',
       },
       inset: { root: 'bg-app', pane: 'overflow-hidden bg-pane' },
-      plain: { root: 'bg-surface' },
+      plain: { root: 'bg-pane', navigation: 'bg-app' },
     },
     breakpoint: {
       md: {},

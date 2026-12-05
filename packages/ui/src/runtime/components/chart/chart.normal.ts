@@ -8,7 +8,7 @@ import { tv } from '../../utils/tv'
 export const chartNormal = tv({
   slots: {
     ...CHART_PARTS,
-    tooltip: [CHART_PARTS.tooltip, 'rounded-md border border-outline-variant bg-surface px-2.5 py-2 shadow-elevation-3'],
+    tooltip: [CHART_PARTS.tooltip, 'rounded-md border border-outline-variant bg-surface-bright px-2.5 py-2 shadow-elevation-3'],
     bar: [CHART_PARTS.bar, '[--mz-bar-radius:var(--mz-shape-xs)]'],
     swatch: 'inline-block shrink-0 text-(--mz-series) forced-color-adjust-none',
     // Broken, as Cloudflare's, and so a bit darker to be seen as much.

@@ -23,7 +23,7 @@ export const snackbarMaterial = tv({
   variants: {
     variant: {
       inverse: { root: 'bg-inverse-surface text-inverse-on-surface' },
-      elevated: { root: 'bg-surface-container-high text-on-surface', icon: 'text-tone', close: 'text-on-surface-variant' },
+      elevated: { root: 'bg-surface-bright text-on-surface', icon: 'text-tone', close: 'text-on-surface-variant' },
       // The tint is see-through, and this lies on top of anything.
       tonal: { root: 'bg-surface bg-linear-to-r from-tone-tint to-tone-tint text-on-surface', icon: 'text-tone', close: 'text-on-surface-variant' },
       filled: { root: 'bg-tone text-on-tone' },

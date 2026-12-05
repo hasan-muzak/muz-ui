@@ -1,5 +1,5 @@
 /**
- * `@muz/ui/color` — build a colour scheme from a brand colour.
+ * `@muz/ui/color`: the colour scheme, with a brand colour when there is one.
  *
  * Used by the Nuxt module and Vite plugin at build time. Import it in app code
  * only when schemes must be generated in the browser (e.g. per-tenant branding);
@@ -21,10 +21,9 @@ export type {
 } from '../runtime/color/roles'
 export type { ThemeName } from '../runtime/config'
 export {
-  DEFAULT_SEEDS,
   generateScheme,
   generateSchemeCss,
   schemeToCss,
   schemeToTokens,
 } from './generate'
-export type { MaterialVariant, SchemeOptions } from './generate'
+export type { SchemeOptions } from './generate'

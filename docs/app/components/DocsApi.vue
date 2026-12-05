@@ -38,7 +38,7 @@ const td = 'border-b border-outline-variant px-3 py-2 align-top'
       <h3 class="mt-6 mb-2 text-title-md">
         Props
       </h3>
-      <div class="overflow-x-auto rounded-lg border border-outline-variant">
+      <div class="overflow-x-auto rounded-lg border border-outline-variant bg-surface">
         <table :class="table">
           <thead>
             <tr>
@@ -80,7 +80,7 @@ const td = 'border-b border-outline-variant px-3 py-2 align-top'
       <h3 class="mt-6 mb-2 text-title-md">
         Slots
       </h3>
-      <div class="overflow-x-auto rounded-lg border border-outline-variant">
+      <div class="overflow-x-auto rounded-lg border border-outline-variant bg-surface">
         <table :class="table">
           <thead>
             <tr>
@@ -110,7 +110,7 @@ const td = 'border-b border-outline-variant px-3 py-2 align-top'
       <h3 class="mt-6 mb-2 text-title-md">
         Events
       </h3>
-      <div class="overflow-x-auto rounded-lg border border-outline-variant">
+      <div class="overflow-x-auto rounded-lg border border-outline-variant bg-surface">
         <table :class="table">
           <thead>
             <tr>
