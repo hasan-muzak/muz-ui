@@ -30,7 +30,7 @@
 
     <DocsSection title="Metrics">
       <p>
-        With <code>title-variant="label"</code> the number is what one sees first. The <code>media</code> slot goes to the edges. <code>MCardGroup</code> puts as many cards beside each other as fit, and hands its settings to all of them.
+        <code>MMetric</code> is a card made for a number: see <NuxtLink to="/components/metric">Metric</NuxtLink>. <code>columns</code> of <code>MCardGroup</code> can say how many are beside each other from a width of the screen on.
       </p>
       <DocsDemo name="card/Metrics" />
     </DocsSection>

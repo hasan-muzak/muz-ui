@@ -27,6 +27,7 @@ const _props = withDefaults(defineProps<CardProps>(), {
   headingLevel: 3,
   as: 'div',
   bordered: undefined,
+  surface: undefined,
   disableAnimation: undefined,
 })
 defineSlots<{
@@ -97,6 +98,7 @@ const ui = computed(() => recipe.value({
   open: open.value,
   disabled: !!props.disabled,
   joined: joined.value,
+  surface: !!(props.surface ?? look.value.surface),
 }))
 
 /** For the box, which is the root or the panel. */

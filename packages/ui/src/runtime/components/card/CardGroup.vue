@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { CardGroupProps } from './card'
+import type { Breakpoint, CardGroupProps } from './card'
 import { computed, provide } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
@@ -13,11 +13,11 @@ import { cardGroupNormal } from './card.normal'
 import { CARD_GROUP } from './context'
 
 const _props = withDefaults(defineProps<CardGroupProps>(), {
-  variant: 'outlined',
   minWidth: 240,
   gap: 12,
   as: 'div',
   bordered: undefined,
+  surface: undefined,
   disableAnimation: undefined,
 })
 defineSlots<{
@@ -31,6 +31,7 @@ const recipe = useThemeRecipe({ material: cardGroupMaterial, normal: cardGroupNo
 
 provide(CARD_GROUP, {
   look: computed(() => ({
+    // Only when it is given, so a card can have its own default, such as a metric.
     variant: props.variant,
     layout: props.layout,
     titleVariant: props.titleVariant,
@@ -39,14 +40,41 @@ provide(CARD_GROUP, {
     radius: props.radius,
     elevation: props.elevation,
     bordered: props.bordered,
+    surface: props.surface,
   })),
   joined: computed(() => !!props.joined),
 })
+
+const BREAKPOINTS: Breakpoint[] = ['base', 'sm', 'md', 'lg', 'xl', '2xl']
+/**
+ * In CSS, not with `useBreakpoints`: the server does not know the screen, and the first
+ * render would have another number of columns than the one after it.
+ */
+const BY_SCREEN = [
+  'grid-cols-[repeat(var(--mz-columns),minmax(0,1fr))] [--mz-columns:var(--mz-columns-base)]',
+  'sm:[--mz-columns:var(--mz-columns-sm)] md:[--mz-columns:var(--mz-columns-md)] lg:[--mz-columns:var(--mz-columns-lg)]',
+  'xl:[--mz-columns:var(--mz-columns-xl)] 2xl:[--mz-columns:var(--mz-columns-2xl)]',
+]
 
 const style = computed(() => {
   const gap = props.joined
     ? '0px'
     : toLength(props.gap)
+  // Each width says how many, and one that is not given has as many as the one below it.
+  if (typeof props.columns === 'object') {
+    let count = 1
+    const columns = props.columns
+    return Object.fromEntries([
+      ['gap', gap],
+      ...BREAKPOINTS.map((name) => {
+        count = Math.max(1, Math.round(columns[name] ?? count))
+        return [
+          `--mz-columns-${name}`,
+          String(count),
+        ]
+      }),
+    ])
+  }
   const min = toLength(props.minWidth)
   // Wider than a share of the columns that are allowed means that no more of them fit.
   const width = props.columns
@@ -63,9 +91,11 @@ const style = computed(() => {
   <component
     :is="props.as"
     :role="props.as === 'ul' || props.as === 'ol' ? 'list' : undefined"
-    :class="recipe({ variant: props.variant,
+    :class="recipe({ variant: props.variant ?? 'outlined',
                      joined: !!props.joined,
+                     surface: !!props.surface,
                      class: [
+                       typeof props.columns === 'object' && BY_SCREEN,
                        ...(props.joined ? [props.radius && RADIUS_CLASS[props.radius], ...surfaceClass(props, { noLine: 'border-transparent' })] : []),
                        props.class,
                      ] })"

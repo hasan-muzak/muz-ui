@@ -9,6 +9,10 @@ export type CardTitleVariant = 'title' | 'label'
 export type CardSize = 'sm' | 'md' | 'lg'
 export type CardMediaPlacement = 'top' | 'bottom' | 'start' | 'end'
 export type CardHeadingLevel = 2 | 3 | 4 | 5 | 6
+/** A width of the screen, as in Tailwind: `sm` from 40rem, `md` 48rem, `lg` 64rem, `xl` 80rem and `2xl` 96rem. `base` is below all. */
+export type Breakpoint = 'base' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'
+/** How many cards are beside each other from a width of the screen on, such as `{ base: 1, sm: 2, lg: 4 }`. */
+export type CardGroupColumns = Partial<Record<Breakpoint, number>>
 
 /** Named parts of a card that accept extra classes through the `ui` prop. */
 export interface CardSlots {
@@ -48,6 +52,8 @@ export interface CardLookProps extends SurfaceProps {
   color?: LabelColor
   /** Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode. */
   radius?: Radius
+  /** A light, see-through background that fits on anything: the page, a dialog, another card. It replaces the variant's own background and shadow, and keeps its line. */
+  surface?: boolean
   /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
   disableAnimation?: boolean
 }
@@ -113,8 +119,8 @@ export interface CardSectionProps {
 export interface CardGroupProps extends CardLookProps {
   /** Narrowest a card gets before there are fewer beside each other: a number (`240` is `15rem`) or any CSS length. @default 240 */
   minWidth?: number | string
-  /** Cards beside each other at most. As many as fit when not set. */
-  columns?: number
+  /** Cards beside each other at most, as many as fit with `minWidth`. Or exactly how many from a width of the screen on: `{ base: 1, sm: 2, lg: 4 }`. */
+  columns?: number | CardGroupColumns
   /** Space between the cards: a number or any CSS length. @default 12 */
   gap?: number | string
   /** One box for all of them, with lines in between. */
