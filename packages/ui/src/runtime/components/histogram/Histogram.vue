@@ -304,6 +304,13 @@ const edges = computed(() => {
   }
 })
 
+/**
+ * The handle that is pointed at or has focus. Its time is only written then, and while the
+ * range changes: at rest the ends of the axis would be under it, and the range is shown by
+ * the handles themselves.
+ */
+const near = ref<'from' | 'to'>()
+const isWritten = (side: 'from' | 'to'): boolean => !!pending.value || near.value === side
 /** Where the labels of the handles are, in pixels. One of the axis would stick out of them. */
 const endLabels = computed(() => {
   const { from, to, isStartOutside, isEndOutside } = edges.value
@@ -311,13 +318,13 @@ const endLabels = computed(() => {
   const start = from / 100 * width.value
   const end = to / 100 * width.value
   return [
-    isStartOutside
+    isWritten('from') && (isStartOutside
       ? [start - room, start]
-      : [start, start + room],
-    isEndOutside
+      : [start, start + room]),
+    isWritten('to') && (isEndOutside
       ? [end, end + room]
-      : [end - room, end],
-  ] as [number, number][]
+      : [end - room, end]),
+  ].filter(label => !!label) as [number, number][]
 })
 const marks = computed(() => {
   // As wide as the widest text it can have, and some space.
@@ -887,11 +894,14 @@ defineExpose({
             @pointerup="finish"
             @pointercancel="pending = undefined"
             @keydown="onHandleKey(side, $event)"
-            @blur="finish"
+            @pointerenter="near = side"
+            @pointerleave="near = near === side ? undefined : near"
+            @focus="near = side"
+            @blur="near = undefined; finish()"
           >
             <span :class="ui.handleLine()" />
             <span :class="ui.handleKnob()" />
-            <span :class="ui.handleLabel({ class: [(side === 'from') === edges[side === 'from' ? 'isStartOutside' : 'isEndOutside'] ? 'right-1/2' : 'left-1/2', part('handleLabel')] })">
+            <span :class="ui.handleLabel({ class: [(side === 'from') === edges[side === 'from' ? 'isStartOutside' : 'isEndOutside'] ? 'right-1/2' : 'left-1/2', !isWritten(side) && 'pointer-events-none opacity-0', part('handleLabel')] })">
               {{ endText(pending?.[side] ?? view[side === 'from' ? 0 : 1]) }}
             </span>
           </div>

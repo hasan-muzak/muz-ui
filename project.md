@@ -806,6 +806,8 @@ on the look (limits, dropping, pasting, sending, previews, the form) and is shar
     It steps a whole second at a time and does not slide: a slide that never stops looked
     restless.
     The server never reads the clock.
+  - A handle writes its time only while it is pointed at, has focus or the range changes.
+    Always written, the two ends hid the ends of the axis.
   - Times are given back like they were given: a number, a `Date`, or text with or
     without a zone.
   - `MHistogramControls` with `:for` puts the buttons in the header of a card. A card knows

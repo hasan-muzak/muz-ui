@@ -145,6 +145,16 @@ describe('mHistogram', () => {
     await start.trigger('keydown', { key: 'Enter' })
     expect(lastRange(wrapper)).toEqual([START + 10 * MINUTE, START + HOUR])
   })
+  it('writes the time of a handle only when it is near it, so the axis stays visible', async () => {
+    const wrapper = create()
+    const label = (name: string) => handle(wrapper, name).findAll('span').at(-1)!
+    expect(label('Start').classes()).toContain('opacity-0')
+    await handle(wrapper, 'Start').trigger('focus')
+    expect(label('Start').classes()).not.toContain('opacity-0')
+    expect(label('End').classes()).toContain('opacity-0')
+    await handle(wrapper, 'Start').trigger('keydown', { key: 'PageUp' })
+    expect(label('End').classes()).not.toContain('opacity-0')
+  })
   it('keeps the start before the end', async () => {
     const wrapper = create()
     for (let index = 0; index < 9; index++)

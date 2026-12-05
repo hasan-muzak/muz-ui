@@ -30,7 +30,7 @@ export const histogramMaterial = tv({
     handle: 'group absolute top-0 bottom-0 z-1 w-4 -translate-x-1/2 cursor-ew-resize touch-none outline-none',
     handleLine: 'absolute top-0 bottom-6 left-1/2 border-s border-dashed border-tone',
     handleKnob: 'absolute bottom-6 left-1/2 size-3 -translate-x-1/2 translate-y-[7px] rounded-full bg-tone ring-tone/20 transition-shadow motion-100 group-hover:ring-4 group-focus-visible:ring-4 group-focus-visible:ring-tone/40 group-active:ring-6 forced-colors:border-2 forced-colors:border-[Highlight]',
-    handleLabel: 'absolute bottom-0.5 rounded-sm px-1.5 py-0.5 text-[0.6875rem]/4 font-medium whitespace-nowrap tabular-nums bg-tone text-on-tone',
+    handleLabel: 'absolute bottom-0.5 rounded-sm px-1.5 py-0.5 text-[0.6875rem]/4 font-medium whitespace-nowrap tabular-nums transition-opacity motion-150 bg-tone text-on-tone',
     brush: 'pointer-events-none absolute inset-y-0 bg-tone/10',
     marker: 'pointer-events-none absolute top-0 bottom-6 bg-on-surface/10 forced-colors:border-x',
     markerFlag: 'absolute top-0 left-1/2 flex h-5 items-center rounded-sm border px-1 border-outline-variant bg-surface-container-high',
