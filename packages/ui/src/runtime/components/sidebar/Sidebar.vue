@@ -55,6 +55,7 @@ const ui = computed(() => recipe.value({
   collapsed: isFolded.value,
   hidden: hasSections.value && isFolded.value,
   sized: props.fontSize !== undefined,
+  iconSized: props.iconSize !== undefined,
 }))
 
 // ── Sections ─────────────────────────────────────────────────────────────────────────────
@@ -132,6 +133,7 @@ function toggle() {
       :items="railItems"
       :color="props.color"
       :font-size="props.railFontSize"
+      :icon-size="props.railIconSize"
       :disable-animation="animationDisabled"
       :class="ui.rail({ class: part('rail') })"
       @update:model-value="section = $event"
@@ -187,7 +189,7 @@ function toggle() {
           :item-radius="itemRadius"
           :disable-animation="animationDisabled"
           :class="ui.list({ class: part('list') })"
-          :style="props.fontSize === undefined ? undefined : { '--mz-sidebar-font': toLength(props.fontSize) }"
+          :style="{ '--mz-sidebar-font': toLength(props.fontSize), '--mz-sidebar-icon': toLength(props.iconSize) }"
         />
       </div>
 

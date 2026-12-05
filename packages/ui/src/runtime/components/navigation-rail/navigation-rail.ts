@@ -47,6 +47,8 @@ export interface NavigationRailProps {
   color?: AccentFamily
   /** Of the labels: a number (`13` is `0.8125rem`) or any CSS length. @default 12 */
   fontSize?: number | string
+  /** Of the icons: a number or any CSS length. The pill grows with it. @default 24 */
+  iconSize?: number | string
   /** Where the destinations are: at the top, below the header, or in the middle. @default 'start' */
   align?: 'start' | 'center'
   /** Name for screen readers, such as `Main`. */

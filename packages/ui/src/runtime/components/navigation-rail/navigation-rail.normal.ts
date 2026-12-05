@@ -14,7 +14,7 @@ export const navigationRailNormal = tv({
       'data-disabled:pointer-events-none data-disabled:text-on-surface/38 forced-colors:data-disabled:text-[GrayText]',
     ],
     indicator: [
-      'relative flex h-8 w-12 items-center justify-center rounded-sm transition-[background-color,color] motion-200 ease-standard [--mz-icon-size:1.5rem]',
+      'relative flex h-[calc(var(--mz-icon-size)+0.5rem)] w-[calc(var(--mz-icon-size)+1.5rem)] items-center justify-center rounded-sm transition-[background-color,color] motion-200 ease-standard [--mz-icon-size:1.5rem]',
       'before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 before:transition-opacity before:motion-100',
       'group-hover/rail:before:opacity-hover group-active/rail:before:opacity-pressed',
       // The ring is around the pill, where the eye is, not the whole target.
@@ -23,7 +23,8 @@ export const navigationRailNormal = tv({
       'forced-colors:group-current/rail:bg-[Highlight] forced-colors:group-current/rail:text-[HighlightText] forced-colors:group-current/rail:forced-color-adjust-none',
     ],
     icon: 'relative',
-    label: 'max-w-full truncate text-xs/4 font-medium transition-colors motion-200 group-current/rail:text-on-surface group-data-disabled/rail:text-inherit',
+    // Regular, as the rows beside it; the spec's medium weight looked a size larger. The current one stands out.
+    label: 'max-w-full truncate text-xs/4 transition-colors motion-200 group-current/rail:font-medium group-current/rail:text-on-surface group-data-disabled/rail:text-inherit',
     badge: 'absolute start-[calc(50%+0.375rem)] top-0.5',
     footer: 'mt-auto flex shrink-0 flex-col items-center gap-2 pt-3',
   },

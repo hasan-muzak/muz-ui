@@ -604,8 +604,11 @@ whole navigation, ready to use, made of it, `MList`, `MTabs` and `MMenu`.
 - It does not decide what the app around it looks like: `plain` sits on what it is on (a page
   in a box beside it), `bordered` has a line at its end, `filled` a colour of its own. Every
   project has another layout, so that is the layouts' work (5.12).
-- `fontSize` sets the text of the rows and `railFontSize` the names in the rail (12 by the
-  spec), as a number in px written in `rem`. The rows' size is a variable read by their button.
+- `fontSize`/`iconSize` set the text and icons of the rows, `railFontSize`/`railIconSize` those
+  of the rail (12 and 24 by the spec; its pill grows with the icon), as numbers in px written
+  in `rem`. The rows' sizes are variables read by their button.
+- The names in the rail are regular, and medium only when current. The spec's medium weight
+  made 12px in the rail look larger than 12px in the rows beside it (the user's eye).
 - A group of `MList` folds with `collapsible` (and `v-model:open`): its heading is the
   button, with Reka's Collapsible and the same animation as a row with items. A group with the
   current row starts open. In a rail and a menu it does not fold.

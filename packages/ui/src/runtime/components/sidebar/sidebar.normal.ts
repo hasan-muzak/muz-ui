@@ -27,6 +27,9 @@ export const sidebarNormal = tv({
     sized: {
       true: { list: '[&_[data-mz-action]]:text-(length:--mz-sidebar-font) [&_[data-mz-action]]:leading-[1.4]' },
     },
+    iconSized: {
+      true: { list: '[&_[data-mz-action]]:[--mz-icon-size:var(--mz-sidebar-icon)]' },
+    },
     /** With a rail, folded is without the drawer. */
     hidden: {
       true: { panel: 'invisible w-0' },

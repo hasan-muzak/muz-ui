@@ -156,6 +156,12 @@ describe('mSidebar', () => {
     expect(wrapper.get('aside > div ul').element.closest('[style*="--mz-sidebar-font"]')!.getAttribute('style')).toContain('0.9375rem')
     expect(wrapper.get('nav li button > span:last-child').attributes('style')).toContain('font-size: 0.8125rem')
   })
+
+  it('sets the size of the icons of the rows and of the rail', () => {
+    const wrapper = sidebar({ iconSize: 20, railIconSize: 18 })
+    expect(wrapper.get('[style*="--mz-sidebar-icon"]').attributes('style')).toContain('--mz-sidebar-icon: 1.25rem')
+    expect(wrapper.get('nav li [data-mz-indicator]').attributes('style')).toContain('--mz-icon-size: 1.125rem')
+  })
 })
 
 describe('mListGroup collapsible', () => {

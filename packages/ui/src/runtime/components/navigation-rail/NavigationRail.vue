@@ -115,6 +115,11 @@ const Destination: FunctionalComponent<{ item: NavigationRailItem }> = ({ item }
       'class': ui.value.indicator({
         class: part('indicator'),
       }),
+      'style': props.iconSize === undefined
+        ? undefined
+        : {
+            '--mz-icon-size': toLength(props.iconSize),
+          },
     }, [
       (slots.icon?.({ item, active }) as VNode[] | undefined) ?? h(MIcon, {
         name: item.icon,

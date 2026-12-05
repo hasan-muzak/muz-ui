@@ -57,6 +57,10 @@ export interface SidebarProps {
   fontSize?: number | string
   /** Of the names in the rail: a number or any CSS length. @default 12 */
   railFontSize?: number | string
+  /** Of the icons of the rows: a number or any CSS length. Follows `size` when not set. */
+  iconSize?: number | string
+  /** Of the icons in the rail: a number or any CSS length. @default 24 */
+  railIconSize?: number | string
   /** Accent family of what is selected. @default 'secondary' */
   color?: AccentFamily
   /** Corners of the rows. Pills in Material, as in the spec. */

@@ -66,7 +66,7 @@ const sections = [
 
     <DocsSection title="Text size">
       <p>
-        <code>font-size</code> is the text of the rows and <code>rail-font-size</code> the names in the rail: a number is pixels at the usual root size, written in <code>rem</code>. Without them the rows follow <code>size</code> and the rail is 12, as in the spec.
+        <code>font-size</code> and <code>icon-size</code> are the text and the icons of the rows, <code>rail-font-size</code> and <code>rail-icon-size</code> those of the rail, whose pill grows with its icon. A number is pixels at the usual root size, written in <code>rem</code>. Without them the rows follow <code>size</code> and the rail is 12 and 24, as in the spec.
       </p>
       <DocsDemo name="sidebar/Text" />
     </DocsSection>
