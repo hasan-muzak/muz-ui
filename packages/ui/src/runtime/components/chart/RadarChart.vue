@@ -258,7 +258,7 @@ const GHOST = 'M50 0L97.55 34.55L79.39 90.45L20.61 90.45L2.45 34.55Z'
               :class="part('cursor')"
             />
           </template>
-          <g v-else :class="props.loading && 'animate-skeleton-pulse'">
+          <g v-else>
             <path :d="GHOST" class="fill-on-surface/3" :class="ui.web()" />
           </g>
         </svg>

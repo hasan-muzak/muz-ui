@@ -313,7 +313,7 @@ const ghost = computed(() => drawSlices([1], {
             :transform="`rotate(${props.half ? 180 : -90} 50 50)`"
           />
         </mask>
-        <path v-if="isEmpty" :d="ghost" transform="translate(50 50)" class="fill-on-surface/5" :class="props.loading && 'animate-skeleton-pulse'" />
+        <path v-if="isEmpty" :d="ghost" transform="translate(50 50)" class="fill-on-surface/5" />
         <g v-else :mask="animationDisabled ? undefined : `url(#${id}-mask)`">
           <g v-for="(slice, at) in slices" :key="slice.key" :class="ui.slice({ class: [loud === slice.key && 'scale-[1.03]', loud !== undefined && loud !== slice.key && 'opacity-40', part('slice')] })" :style="{ '--mz-series': slice.css }">
             <path v-if="drawn[at]!.d" :d="drawn[at]!.d" transform="translate(50 50)" />

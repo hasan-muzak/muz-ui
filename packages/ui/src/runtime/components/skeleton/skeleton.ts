@@ -9,7 +9,7 @@ export interface SkeletonProps {
   shape?: SkeletonShape
   /** Number of lines of `text`. The last one is shorter. @default 1 */
   lines?: number
-  /** `pulse` fades in and out, `wave` sends a light across. @default 'pulse' */
+  /** `pulse` fades in and out, `wave` sends a light across. Still by default: a page with a lot of them would flicker. @default 'none' */
   animation?: SkeletonAnimation
   /** With something in the slot: cover it, as large as it is. With `false` only the slot is there. @default true */
   loading?: boolean

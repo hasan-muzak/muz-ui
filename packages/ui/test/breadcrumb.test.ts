@@ -122,8 +122,9 @@ describe('mSkeleton', () => {
     expect(wrapper.html()).toBe('<button>Follow</button>')
   })
 
-  it('stands still when animations are off', () => {
-    expect(skeleton().html()).toContain('animate-skeleton-pulse')
+  it('stands still by default, and when animations are off', () => {
+    expect(skeleton().html()).not.toContain('animate-')
+    expect(skeleton({ animation: 'pulse' }).html()).toContain('animate-skeleton-pulse')
     expect(skeleton({ animation: 'wave' }).html()).toContain('animate-skeleton-wave')
     expect(skeleton({ animation: 'wave' }, {}, { disableAnimation: true }).html()).not.toContain('animate-')
     expect(skeleton({ disableAnimation: true }).html()).not.toContain('animate-')

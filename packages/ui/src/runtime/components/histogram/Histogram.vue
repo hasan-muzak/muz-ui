@@ -846,7 +846,7 @@ defineExpose({
               </div>
             </div>
             <template v-if="isEmpty && props.loading">
-              <span v-for="(high, index) in GHOST" :key="index" :class="ui.ghost({ class: 'animate-skeleton-pulse' })" :style="{ left: `${index * 5 + 0.5}%`, width: '4%', height: `${high}%` }" />
+              <span v-for="(high, index) in GHOST" :key="index" :class="ui.ghost()" :style="{ left: `${index * 5 + 0.5}%`, width: '4%', height: `${high}%` }" />
             </template>
           </div>
           <div v-if="isEmpty && !props.loading" :class="ui.empty()">

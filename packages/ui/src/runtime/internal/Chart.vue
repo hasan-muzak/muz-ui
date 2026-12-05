@@ -8,7 +8,7 @@ import { chartNormal } from '../components/chart/chart.normal'
 import { useMotionSetting } from '../composables/useMotionSetting'
 import { useMuzContext } from '../composables/useMuz'
 import { useThemeRecipe } from '../composables/useThemeRecipe'
-import { alone, chartColor, createScale, drawSeries, layOut, nearest, placeOf, readRows, readSeries, readValue, rowLabels, titleText, valueText } from '../utils/chart'
+import { alone, chartColor, createScale, drawSeries, ghostLine, layOut, nearest, placeOf, readRows, readSeries, readValue, rowLabels, titleText, valueText } from '../utils/chart'
 import { toLength } from '../utils/length'
 import ChartLegend from './ChartLegend.vue'
 import ChartTooltip from './ChartTooltip.vue'
@@ -421,7 +421,8 @@ const barRadius = computed(() => props.radius && {
     ? '0px'
     : `var(--mz-shape-${props.radius})`,
 })
-const GHOST = 'M0 70C12 62 18 40 30 46S48 78 60 62S78 22 100 30'
+/** Different in each chart, and the same on the server, as `useId` is. */
+const ghost = ghostLine(id)
 </script>
 
 <template>
@@ -583,9 +584,9 @@ const GHOST = 'M0 70C12 62 18 40 30 46S48 78 60 62S78 22 100 30'
         </template>
 
         <div v-else :class="ui.empty({ class: part('empty') })">
-          <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" :class="ui.ghost({ class: props.loading && 'animate-skeleton-pulse' })">
-            <path :d="`${GHOST}V100H0Z`" stroke="none" />
-            <path :d="GHOST" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+          <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" :class="ui.ghost()">
+            <path :d="`${ghost}V100H0Z`" stroke="none" />
+            <path :d="ghost" fill="none" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
           </svg>
           <slot v-if="!props.loading" name="empty">
             <span v-if="!props.sparkline" :class="ui.emptyLabel()">{{ props.emptyText ?? 'No data' }}</span>

@@ -536,3 +536,36 @@ export function alone(spans: Span[]): number[] {
     ? [index]
     : [])
 }
+
+/**
+ * A made-up line for a chart without values, in a box of 100 by 100. It looks like real
+ * traffic: it wanders, comes back and now and then jumps. Each `seed` has its own, so charts
+ * beside each other differ, and the server and the browser draw the same one: there is
+ * nothing but adding and multiplying, and the numbers are rounded.
+ */
+export function ghostLine(seed: string, points = 36): string {
+  // FNV-1a, then a small generator from it.
+  let state = 2166136261
+  for (let index = 0; index < seed.length; index++)
+    state = Math.imul(state ^ seed.charCodeAt(index), 16777619)
+  const next = (): number => {
+    state = (state + 0x6D2B79F5) | 0
+    let value = Math.imul(state ^ (state >>> 15), 1 | state)
+    value = (value + Math.imul(value ^ (value >>> 7), 61 | value)) ^ value
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296
+  }
+  let level = 0.3 + next() * 0.4
+  const path: string[] = []
+  for (let index = 0; index < points; index++) {
+    level += (next() - 0.5) * 0.22 + (0.45 - level) * 0.15
+    level = Math.min(0.85, Math.max(0.08, level))
+    const spike = next() < 0.08
+      ? 0.2 + next() * 0.3
+      : 0
+    const height = Math.min(0.95, level + spike)
+    const x = Math.round(index / (points - 1) * 1000) / 10
+    const y = Math.round((92 - height * 70) * 10) / 10
+    path.push(`${index ? 'L' : 'M'}${x} ${y}`)
+  }
+  return path.join('')
+}

@@ -13,7 +13,7 @@ defineOptions({ inheritAttrs: false })
 const _props = withDefaults(defineProps<SkeletonProps>(), {
   shape: 'text',
   lines: 1,
-  animation: 'pulse',
+  animation: 'none',
   loading: true,
   disableAnimation: undefined,
 })
