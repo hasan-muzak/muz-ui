@@ -14,6 +14,7 @@ import MIcon from '../icon/Icon.vue'
 import MProgressBar from '../progress-bar/ProgressBar.vue'
 import MProvider from '../provider/Provider.vue'
 import MRipple from '../ripple/Ripple.vue'
+import MTooltip from '../tooltip/Tooltip.vue'
 import { cardMaterial } from './card.material'
 import { cardNormal } from './card.normal'
 import { CARD, CARD_GROUP } from './context'
@@ -24,6 +25,7 @@ const _props = withDefaults(defineProps<CardProps>(), {
   mediaPlacement: 'top',
   mediaWidth: 160,
   loadingLabel: 'Loading',
+  infoLabel: 'About this',
   headingLevel: 3,
   as: 'div',
   bordered: undefined,
@@ -209,6 +211,11 @@ const defaults: ComponentDefaults = {
               <slot name="title">
                 {{ props.title }}
               </slot>
+              <MTooltip v-if="props.info" :text="props.info">
+                <button type="button" :class="ui.info({ class: props.ui?.info })" :aria-label="props.infoLabel">
+                  <MIcon name="info" />
+                </button>
+              </MTooltip>
             </component>
             <div v-if="$slots.description || props.description" :id="`${id}-description`" :class="ui.description({ class: props.ui?.description })">
               <slot name="description">

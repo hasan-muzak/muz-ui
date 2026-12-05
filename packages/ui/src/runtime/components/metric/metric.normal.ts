@@ -7,7 +7,6 @@ import { tv } from '../../utils/tv'
 export const metricNormal = tv({
   slots: {
     root: '',
-    info: 'relative ms-1 inline-flex size-4 cursor-help items-center justify-center rounded-pill align-[-0.1875rem] text-on-surface-variant outline-none focus-ring hover:text-on-surface [--mz-icon-size:0.875rem]',
     figure: 'flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1',
     value: 'min-w-0 font-medium tracking-tight text-on-surface',
     unit: 'ms-1 text-on-surface-variant',

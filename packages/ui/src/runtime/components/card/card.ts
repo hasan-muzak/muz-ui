@@ -21,6 +21,8 @@ export interface CardSlots {
   header?: string
   icon?: string
   title?: string
+  /** The button with the `info` icon. */
+  info?: string
   description?: string
   actions?: string
   /** Around the content. With `layered` and `outside` this is the box. */
@@ -89,6 +91,10 @@ export interface CardProps extends CardLookProps {
   href?: string
   /** It can not be pressed, and looks like it. */
   disabled?: boolean
+  /** Text of a tooltip on an icon after the title, to say what it means or how it is counted. */
+  info?: string
+  /** Name of the `info` button. @default 'About this' */
+  infoLabel?: string
   /** Level of the heading. Match it to the page's outline. @default 3 */
   headingLevel?: CardHeadingLevel
   /** Element to render, such as `article` or `li`. @default 'div' */

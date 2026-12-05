@@ -23,6 +23,8 @@ export const cardNormal = tv({
     icon: 'relative flex h-[1lh] shrink-0 items-center text-on-surface-variant',
     text: 'relative min-w-0 grow wrap-break-word',
     title: '',
+    /** The button with the `info` icon, after the title. */
+    info: 'relative ms-1 inline-flex size-4 cursor-help items-center justify-center rounded-pill align-[-0.1875rem] text-on-surface-variant outline-none focus-ring hover:text-on-surface [--mz-icon-size:0.875rem]',
     description: 'text-on-surface-variant',
     // As tall as a line of the title, whatever is in it.
     actions: 'relative my-[calc((1lh-1.75rem)/2)] flex min-h-7 shrink-0 items-center gap-1 [--mz-button-bleed:-0.375rem]',

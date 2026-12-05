@@ -132,6 +132,9 @@ const part = (name: keyof NonNullable<MetricProps['ui']>): string | undefined =>
     :to="props.to"
     :href="props.href"
     :heading-level="props.headingLevel"
+    :info="props.info"
+    :info-label="props.infoLabel"
+    :ui="{ info: part('info') }"
     :disable-animation="props.disableAnimation"
     :class="ui.root({ class: [part('root'), props.class] })"
   >
@@ -139,11 +142,6 @@ const part = (name: keyof NonNullable<MetricProps['ui']>): string | undefined =>
       <slot name="title">
         {{ props.title }}
       </slot>
-      <MTooltip v-if="props.info" :text="props.info">
-        <button type="button" :class="ui.info({ class: part('info') })" :aria-label="props.infoLabel">
-          <MIcon name="info" />
-        </button>
-      </MTooltip>
     </template>
     <template v-if="$slots.actions" #actions>
       <slot name="actions" />
