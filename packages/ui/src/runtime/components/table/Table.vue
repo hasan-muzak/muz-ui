@@ -1,0 +1,1055 @@
+<script setup lang="ts" generic="T extends TableRow">
+import type { TableAlign, TableColumn, TableFixed, TableKey, TableProps, TableRow, TableSort } from './table'
+import { useVirtualizer } from '@tanstack/vue-virtual'
+import { useResizeObserver } from '@vueuse/core'
+import { computed, getCurrentInstance, inject, nextTick, onMounted, ref, useSlots, useTemplateRef, watch } from 'vue'
+import { useDefaults } from '../../composables/useDefaults'
+import { useMotionSetting } from '../../composables/useMotionSetting'
+import { useMuzContext } from '../../composables/useMuz'
+import { useThemeRecipe } from '../../composables/useThemeRecipe'
+import { toLength } from '../../utils/length'
+import { pageCount } from '../../utils/pagination'
+import { cellValue, moveColumn, nextSort, orderColumns, rowKeyOf, sortRows } from '../../utils/table'
+import { CARD } from '../card/context'
+import MCheckbox from '../checkbox/Checkbox.vue'
+import MIcon from '../icon/Icon.vue'
+import MPagination from '../pagination/Pagination.vue'
+import MProgressBar from '../progress-bar/ProgressBar.vue'
+import MRipple from '../ripple/Ripple.vue'
+import MSkeleton from '../skeleton/Skeleton.vue'
+import MTooltip from '../tooltip/Tooltip.vue'
+import { tableMaterial } from './table.material'
+import { tableNormal } from './table.normal'
+
+const _props = withDefaults(defineProps<TableProps<T>>(), {
+  rowKey: 'id',
+  lockWhileLoading: true,
+  stack: 'lg',
+  emptyText: 'No data',
+  selectLabel: 'Select row',
+  selectAllLabel: 'Select all',
+  expandLabel: 'Expand row',
+  sortLabel: 'Sort by',
+  moveLabel: 'Move',
+  resizeLabel: 'Resize',
+  infoLabel: 'About this',
+  disableAnimation: undefined,
+})
+const emit = defineEmits<{
+  /** A row was clicked, or Enter was pressed on it. Not for clicks on a button, a link or a field in it. */
+  rowClick: [row: T, event: MouseEvent | KeyboardEvent]
+}>()
+defineSlots<{
+  /** Replaces the value of a column, such as `#cell-status`. */
+  [cell: `cell-${string}`]: ((props: { row: T, value: any, column: TableColumn<T>, index: number, selected: boolean, expanded: boolean }) => unknown) | undefined
+  /** Replaces the label of a column, such as `#header-status`. */
+  [header: `header-${string}`]: ((props: { column: TableColumn<T>, sort?: TableSort }) => unknown) | undefined
+  /** Below a row that is expanded. A button to expand is in each row once this is given. */
+  expanded?: (props: { row: T, index: number }) => unknown
+  /** Replaces `emptyText`. */
+  empty?: () => unknown
+  /** At the start of the footer, such as what to do with the selected rows. */
+  footer?: (props: { selected: TableKey[], total: number, page: number, pages: number }) => unknown
+}>()
+const slots = useSlots()
+// Columns it is sorted by, the first one first.
+const sort = defineModel<TableSort[]>('sort', {
+  default: () => [],
+})
+// The page that is shown, from 1.
+const page = defineModel<number>('page', { default: 1 })
+// Rows on a page.
+const pageSize = defineModel<number | undefined>('pageSize')
+// Keys of the selected rows.
+const selected = defineModel<TableKey[]>('selected', {
+  default: () => [],
+})
+// Keys of the expanded rows.
+const expanded = defineModel<TableKey[]>('expanded', {
+  default: () => [],
+})
+// Keys of the columns in the order someone dragged them to.
+const order = defineModel<string[] | undefined>('order')
+// Widths in pixels that someone gave columns, by key.
+const widths = defineModel<Record<string, number>>('widths', {
+  default: () => ({}),
+})
+
+const props = useDefaults(_props, 'MTable')
+const { motionAttr, animationDisabled } = useMotionSetting(props)
+const context = useMuzContext()
+const card = inject(CARD, undefined)
+const recipe = useThemeRecipe({ material: tableMaterial, normal: tableNormal })
+const size = computed(() => props.size ?? card?.size.value ?? 'md')
+const ui = computed(() => recipe.value({ size: size.value, stack: !!props.stack }))
+const part = (name: keyof NonNullable<TableProps['ui']>): string | undefined => props.ui?.[name]
+
+// ── Rows ──────────────────────────────────────────────────────────────────────────────────
+
+const all = computed<T[]>(() => props.rows ?? [])
+const columns = computed(() => (props.columns ?? []).filter(column => !column.hidden))
+function isSortable(column: TableColumn<T>): boolean {
+  return column.sortable === undefined
+    ? !!props.sortable
+    : column.sortable !== false
+}
+const sorted = computed(() => props.server
+  ? all.value
+  : sortRows(all.value, sort.value, columns.value, context.locale.value))
+const total = computed(() => props.server
+  ? props.total ?? all.value.length
+  : all.value.length)
+const pages = computed(() => pageSize.value
+  ? pageCount(total.value, pageSize.value)
+  : 1)
+const paged = computed(() => {
+  if (props.server || !pageSize.value)
+    return sorted.value
+  const start = (Math.min(page.value, pages.value) - 1) * pageSize.value
+  return sorted.value.slice(start, start + pageSize.value)
+})
+const keyOf = (row: T, index: number): TableKey => rowKeyOf(row, index, props.rowKey)
+const entries = computed(() => paged.value.map((row, index) => ({
+  row,
+  index,
+  key: keyOf(row, index),
+})))
+
+// A page that is gone after the rows changed is the last one that is there.
+watch(pages, (count) => {
+  if (pageSize.value && page.value > count && (!props.server || props.total !== undefined))
+    page.value = count
+})
+
+// ── Columns ───────────────────────────────────────────────────────────────────────────────
+
+/** See `freeze`. */
+const isFrozen = ref(false)
+const frozenWidths = ref<Record<string, number>>({})
+
+interface Cell {
+  /** A column's key, or `$select`, `$expand` and `$filler`. */
+  id: string
+  kind: 'select' | 'expand' | 'data' | 'filler'
+  column?: TableColumn<T>
+  fixed?: TableFixed
+  /** The last of those at the start, or the first of those at the end, which casts a shadow. */
+  edge?: boolean
+}
+
+const hasSelect = computed(() => !!props.selectable)
+const isMultiple = computed(() => props.selectable === true || props.selectable === 'multiple')
+const hasExpand = computed(() => !!slots.expanded)
+const ordered = computed(() => orderColumns(columns.value, order.value))
+
+/** Fixed columns first and last, with the space that is left over before those at the end. */
+const cells = computed<Cell[]>(() => {
+  const start = ordered.value.filter(column => column.fixed === 'start')
+  const end = ordered.value.filter(column => column.fixed === 'end')
+  const middle = ordered.value.filter(column => !column.fixed)
+  // The checkbox and the arrow stay with the columns at the start.
+  const controlFixed = start.length ? 'start' as const : undefined
+  const list: Cell[] = [
+    ...hasSelect.value
+      ? [
+          { id: '$select', kind: 'select' as const, fixed: controlFixed },
+        ]
+      : [],
+    ...hasExpand.value
+      ? [
+          { id: '$expand', kind: 'expand' as const, fixed: controlFixed },
+        ]
+      : [],
+    ...start.map(column => ({
+      id: column.key,
+      kind: 'data' as const,
+      column,
+      fixed: 'start' as const,
+    })),
+    ...middle.map(column => ({ id: column.key, kind: 'data' as const, column })),
+    ...isFrozen.value
+      ? [
+          { id: '$filler', kind: 'filler' as const },
+        ]
+      : [],
+    ...end.map(column => ({
+      id: column.key,
+      kind: 'data' as const,
+      column,
+      fixed: 'end' as const,
+    })),
+  ]
+  const lastStart = list.findLastIndex(cell => cell.fixed === 'start')
+  const firstEnd = list.findIndex(cell => cell.fixed === 'end')
+  return list.map((cell, index) => index === lastStart || index === firstEnd
+    ? { ...cell, edge: true }
+    : cell)
+})
+const dataCells = computed(() => cells.value.filter(cell => cell.kind === 'data'))
+const span = computed(() => cells.value.length)
+
+/** Numbers are at the end, so their places are below each other. */
+const alignOf = computed(() => {
+  const result: Record<string, TableAlign> = {}
+  for (const column of columns.value) {
+    if (column.align) {
+      result[column.key] = column.align
+      continue
+    }
+    const first = all.value.map(row => cellValue(row, column)).find(value => value !== null && value !== undefined && value !== '')
+    result[column.key] = typeof first === 'number'
+      ? 'end'
+      : 'start'
+  }
+  return result
+})
+const ALIGN_CLASS: Record<TableAlign, string> = { start: 'text-start', center: 'text-center', end: 'text-end' }
+
+const numbers = computed(() => new Intl.NumberFormat(context.locale.value))
+const dates = computed(() => new Intl.DateTimeFormat(context.locale.value, { dateStyle: 'medium' }))
+function textOf(row: T, column: TableColumn<T>): string {
+  const value = cellValue(row, column)
+  if (column.format)
+    return column.format(value, row)
+  if (value === null || value === undefined || value === '')
+    return '-'
+  if (typeof value === 'number') {
+    return Number.isFinite(value)
+      ? numbers.value.format(value)
+      : '-'
+  }
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime())
+      ? '-'
+      : dates.value.format(value)
+  }
+  return String(value)
+}
+
+// ── Widths ────────────────────────────────────────────────────────────────────────────────
+
+const root = useTemplateRef<HTMLElement>('root')
+const scroller = useTemplateRef<HTMLElement>('scroller')
+const tableEl = useTemplateRef<HTMLElement>('table')
+const headers = new Map<string, HTMLElement>()
+function headerRef(id: string, el: unknown): void {
+  if (el instanceof HTMLElement)
+    headers.set(id, el)
+  else
+    headers.delete(id)
+}
+/** Widths of the headers as the browser made them, for the offsets of fixed columns. */
+const measured = ref<Record<string, number>>({})
+function measure(): void {
+  const next: Record<string, number> = {}
+  for (const [id, el] of headers)
+    next[id] = el.getBoundingClientRect().width
+  measured.value = next
+}
+useResizeObserver(tableEl, measure)
+
+/**
+ * Dragged edges and virtual rows need columns that keep their width: the content of rows that
+ * come and go would change it. They begin as the browser lays out the first rows, and the space
+ * that is left over is an empty column, so a narrower column does not make the others wider.
+ */
+const wantsFrozen = computed(() => !!(props.resizable || props.virtual))
+/** A card has no columns to measure. */
+const isStacked = (): boolean => !!tableEl.value && getComputedStyle(tableEl.value).display === 'block'
+async function freeze(): Promise<void> {
+  if (!wantsFrozen.value) {
+    isFrozen.value = false
+    return
+  }
+  isFrozen.value = false
+  await nextTick()
+  if (!tableEl.value || isStacked())
+    return
+  measure()
+  frozenWidths.value = { ...measured.value }
+  isFrozen.value = true
+}
+watch([
+  wantsFrozen,
+  () => columns.value.map(column => column.key).join(' '),
+], freeze)
+// One that was a card when it was first laid out is measured once it is a table.
+useResizeObserver(root, () => {
+  if (wantsFrozen.value && !isFrozen.value && !isStacked())
+    freeze()
+})
+
+const CONTROL = 'var(--mz-table-control)'
+function declaredWidth(cell: Cell, index: number): string | undefined {
+  if (cell.kind === 'select' || cell.kind === 'expand') {
+    return index === 0
+      ? `calc(${CONTROL} + var(--mz-table-inset))`
+      : CONTROL
+  }
+  if (cell.kind !== 'data')
+    return undefined
+  const given = widths.value[cell.id]
+  return given === undefined
+    ? toLength(cell.column!.width)
+    : `${given}px`
+}
+function widthOf(cell: Cell, index: number): string | undefined {
+  if (cell.kind === 'filler')
+    return undefined
+  if (isFrozen.value && cell.kind === 'data')
+    return `${widths.value[cell.id] ?? frozenWidths.value[cell.id] ?? 120}px`
+  return declaredWidth(cell, index)
+}
+const tableStyle = computed(() => {
+  if (!isFrozen.value)
+    return undefined
+  const sum = cells.value.reduce((total, cell) => total + (cell.kind === 'data'
+    ? widths.value[cell.id] ?? frozenWidths.value[cell.id] ?? 120
+    : frozenWidths.value[cell.id] ?? 0), 0)
+  return { tableLayout: 'fixed' as const, width: `max(100%, ${sum}px)` }
+})
+
+/** How far a fixed column is from its side: the widths of those before it. Declared widths until they are measured, so the server has them. */
+const offsets = computed(() => {
+  const result: Record<string, string> = {}
+  const list = cells.value
+  for (const side of ['start', 'end'] as const) {
+    const before: string[] = []
+    const indices = list.map((_, index) => index)
+    for (const index of side === 'start'
+      ? indices
+      : indices.reverse()) {
+      const cell = list[index]!
+      if (cell.fixed !== side)
+        continue
+      result[cell.id] = before.length
+        ? `calc(${before.join(' + ')})`
+        : '0px'
+      const width = measured.value[cell.id]
+      before.push(width === undefined
+        ? declaredWidth(cell, index) ?? '0px'
+        : `${width}px`)
+    }
+  }
+  return result
+})
+function cellStyle(cell: Cell): Record<string, string> | undefined {
+  if (!cell.fixed)
+    return undefined
+  return cell.fixed === 'start'
+    ? { insetInlineStart: offsets.value[cell.id]! }
+    : { insetInlineEnd: offsets.value[cell.id]! }
+}
+function pinClass(cell: Cell, head: boolean): (string | false | undefined)[] {
+  if (!cell.fixed)
+    return []
+  return [
+    head ? 'z-3' : 'sticky z-1',
+    // A shadow on the side where rows scroll under it, once they do.
+    cell.edge && 'after:pointer-events-none after:absolute after:inset-y-0 after:w-3 after:from-scrim/8 after:to-transparent after:opacity-0 after:transition-opacity after:motion-150 stacked:after:hidden',
+    cell.edge && cell.fixed === 'start' && 'after:-end-3 after:bg-linear-to-r rtl:after:bg-linear-to-l group-data-scrolled-start/table:after:opacity-100',
+    cell.edge && cell.fixed === 'end' && 'after:-start-3 after:bg-linear-to-l rtl:after:bg-linear-to-r group-data-scrolled-end/table:after:opacity-100',
+  ]
+}
+
+const scrolled = ref({ start: false, end: false })
+function onScroll(): void {
+  const el = scroller.value
+  if (!el)
+    return
+  // Negative to the left in a page from right to left.
+  const from = Math.abs(el.scrollLeft)
+  scrolled.value = { start: from > 0.5, end: from + el.clientWidth < el.scrollWidth - 0.5 }
+}
+useResizeObserver(scroller, onScroll)
+
+/** The click that ends a drag does not sort. */
+let justDragged = false
+
+// ── Sorting ───────────────────────────────────────────────────────────────────────────────
+
+function sortOf(key: string): { entry: TableSort, place: number } | undefined {
+  const place = sort.value.findIndex(entry => entry.key === key)
+  return place < 0
+    ? undefined
+    : { entry: sort.value[place]!, place }
+}
+/** A server is still answering the last change. Controls keep focus, and changes wait. */
+const isLocked = computed(() => !!props.server && !!props.loading && props.lockWhileLoading)
+function setPage(value: number): void {
+  if (!isLocked.value)
+    page.value = value
+}
+function setPageSize(value: number): void {
+  if (!isLocked.value)
+    pageSize.value = value
+}
+function toggleSort(column: TableColumn<T>, event?: MouseEvent): void {
+  if (justDragged || isLocked.value)
+    return
+  sort.value = nextSort(sort.value, column.key, { multi: props.multiSort && !!event?.shiftKey, must: props.mustSort })
+  // Another order begins at the beginning.
+  if (page.value !== 1)
+    page.value = 1
+}
+function ariaSort(column: TableColumn<T>): 'ascending' | 'descending' | undefined {
+  const found = sortOf(column.key)
+  if (!found || found.place > 0)
+    return undefined
+  return found.entry.direction === 'asc'
+    ? 'ascending'
+    : 'descending'
+}
+const hasSortable = computed(() => columns.value.some(isSortable))
+
+// ── Selection and expansion ───────────────────────────────────────────────────────────────
+
+const selectedSet = computed(() => new Set(selected.value))
+const canSelect = (row: T): boolean => props.rowSelectable?.(row) ?? true
+const canExpand = (row: T): boolean => props.rowExpandable?.(row) ?? true
+function toggleSelect(row: T, key: TableKey, value = !selectedSet.value.has(key)): void {
+  if (!canSelect(row))
+    return
+  if (!isMultiple.value) {
+    selected.value = value
+      ? [key]
+      : []
+  }
+  else {
+    selected.value = value
+      ? [...selected.value, key]
+      : selected.value.filter(entry => entry !== key)
+  }
+}
+const pageSelectable = computed(() => entries.value.filter(entry => canSelect(entry.row)).map(entry => entry.key))
+const allState = computed(() => {
+  const count = pageSelectable.value.filter(key => selectedSet.value.has(key)).length
+  return count === 0
+    ? false
+    : count === pageSelectable.value.length
+      ? true
+      : 'some' as const
+})
+/** All of the page, or none of it. Those on other pages stay as they are. */
+function toggleAll(): void {
+  const keys = new Set(pageSelectable.value)
+  selected.value = allState.value === true
+    ? selected.value.filter(key => !keys.has(key))
+    : [
+        ...selected.value,
+        ...pageSelectable.value.filter(key => !selectedSet.value.has(key)),
+      ]
+}
+
+const expandedSet = computed(() => new Set(expanded.value))
+/** Rows that were open once keep their content, so it can fold away. */
+const opened = ref(new Set<TableKey>())
+watch(expanded, keys => keys.forEach(key => opened.value.add(key)), { immediate: true })
+function toggleExpand(row: T, key: TableKey, value = !expandedSet.value.has(key)): void {
+  if (!canExpand(row))
+    return
+  expanded.value = value
+    ? [...expanded.value, key]
+    : expanded.value.filter(entry => entry !== key)
+}
+
+// ── Virtual rows ──────────────────────────────────────────────────────────────────────────
+
+const mounted = ref(false)
+onMounted(() => {
+  mounted.value = true
+  onScroll()
+  freeze()
+})
+/** The server and the first render have the first rows, as they know no height. */
+const isVirtual = computed(() => !!props.virtual && mounted.value)
+const ESTIMATE = { sm: 33, md: 45, lg: 53 }
+const headerHeight = ref(0)
+const virtualizer = useVirtualizer<HTMLElement, HTMLElement>(computed(() => ({
+  count: isVirtual.value ? entries.value.length : 0,
+  getScrollElement: () => scroller.value,
+  estimateSize: () => ESTIMATE[size.value],
+  getItemKey: index => entries.value[index]?.key ?? index,
+  overscan: 6,
+  scrollMargin: headerHeight.value,
+})))
+const view = computed(() => {
+  if (!props.virtual)
+    return { entries: entries.value, before: 0, after: 0 }
+  if (!isVirtual.value) {
+    return {
+      entries: entries.value.slice(0, 30),
+      before: 0,
+      after: 0,
+    }
+  }
+  const items = virtualizer.value.getVirtualItems()
+  const totalSize = virtualizer.value.getTotalSize()
+  const first = items[0]
+  const last = items.at(-1)
+  return {
+    // Rows can be gone since they were measured.
+    entries: items.flatMap(item => entries.value[item.index] ?? []),
+    before: first
+      ? first.start - headerHeight.value
+      : 0,
+    after: last
+      ? Math.max(0, totalSize - (last.end - headerHeight.value))
+      : 0,
+  }
+})
+function measureRow(el: unknown): void {
+  if (isVirtual.value && el instanceof HTMLElement)
+    virtualizer.value.measureElement(el)
+}
+const thead = useTemplateRef<HTMLElement>('thead')
+useResizeObserver(thead, (list) => {
+  headerHeight.value = list[0]?.borderBoxSize?.[0]?.blockSize ?? thead.value?.offsetHeight ?? 0
+})
+
+// ── Rows that can be used ─────────────────────────────────────────────────────────────────
+
+const instance = getCurrentInstance()
+/** `@row-click` makes rows buttons. Without it a click selects, when that can be done. */
+const isClickable = computed(() => !!instance?.vnode.props?.onRowClick)
+const isInteractive = computed(() => isClickable.value || hasSelect.value || hasExpand.value)
+const INTERACTIVE = 'a, button, input, select, textarea, label, summary, [role=button], [role=checkbox], [role=link], [role=menuitem], [contenteditable]'
+
+function onRowClick(event: MouseEvent, row: T, key: TableKey): void {
+  const row$ = event.currentTarget as HTMLElement
+  const inner = (event.target as Element).closest(INTERACTIVE)
+  if (inner && row$.contains(inner))
+    return
+  // Text that was selected was not a click on the row.
+  if (window.getSelection()?.toString())
+    return
+  if (isClickable.value)
+    emit('rowClick', row, event)
+  else if (hasSelect.value)
+    toggleSelect(row, key)
+  else if (hasExpand.value)
+    toggleExpand(row, key)
+}
+
+/** One row is in the order of Tab, the arrows move between them. */
+const focusKey = ref<TableKey>()
+const tabKey = computed(() => entries.value.some(entry => entry.key === focusKey.value)
+  ? focusKey.value
+  : entries.value[0]?.key)
+async function focusRow(index: number): Promise<void> {
+  const count = entries.value.length
+  if (!count)
+    return
+  const target = Math.max(0, Math.min(count - 1, index))
+  focusKey.value = entries.value[target]!.key
+  if (isVirtual.value)
+    virtualizer.value.scrollToIndex(target, { align: 'auto' })
+  await nextTick()
+  tableEl.value?.querySelector<HTMLElement>(`tr[data-mz-row="${target}"]`)?.focus()
+}
+function onRowKeydown(event: KeyboardEvent, row: T, key: TableKey, index: number): void {
+  if (event.target !== event.currentTarget)
+    return
+  const rtl = getComputedStyle(event.currentTarget as Element).direction === 'rtl'
+  const page$ = Math.max(1, Math.floor((scroller.value?.clientHeight ?? 400) / 44))
+  const moves: Record<string, number> = {
+    ArrowDown: index + 1,
+    ArrowUp: index - 1,
+    PageDown: index + page$,
+    PageUp: index - page$,
+    Home: 0,
+    End: entries.value.length - 1,
+  }
+  if (event.key in moves) {
+    event.preventDefault()
+    focusRow(moves[event.key]!)
+  }
+  else if (event.key === 'Enter' && isClickable.value) {
+    event.preventDefault()
+    emit('rowClick', row, event)
+  }
+  else if (event.key === ' ' && hasSelect.value) {
+    event.preventDefault()
+    toggleSelect(row, key)
+  }
+  else if (hasExpand.value && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {
+    event.preventDefault()
+    toggleExpand(row, key, (event.key === 'ArrowRight') !== rtl)
+  }
+}
+
+// ── Moving columns ────────────────────────────────────────────────────────────────────────
+
+/** Keys of all columns, hidden ones too, in the order they are in now. */
+const allKeys = computed(() => orderColumns(props.columns ?? [], order.value).map(column => column.key))
+const canMove = (column: TableColumn<T>): boolean => !!props.reorderable && column.reorderable !== false
+/** Columns that a column can be moved among: those on the same side. */
+const groupOf = (column: TableColumn<T>): TableColumn<T>[] => dataCells.value.map(cell => cell.column!).filter(other => other.fixed === column.fixed)
+
+const announcement = ref('')
+function place(column: TableColumn<T>, to: number): void {
+  const group = groupOf(column).filter(other => other.key !== column.key)
+  const at = Math.max(0, Math.min(to, group.length))
+  const keys = allKeys.value.filter(key => key !== column.key)
+  // Before the column that is at that place now, or after the last of the group.
+  const index = at < group.length
+    ? keys.indexOf(group[at]!.key)
+    : keys.indexOf(group.at(-1)?.key ?? '') + 1
+  const next = moveColumn(allKeys.value, column.key, index)
+  if (next.join(' ') !== allKeys.value.join(' '))
+    order.value = next
+  announcement.value = `${column.label ?? column.key}: ${at + 1} / ${group.length + 1}`
+}
+function onMoveKeydown(event: KeyboardEvent, column: TableColumn<T>): void {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')
+    return
+  event.preventDefault()
+  const rtl = getComputedStyle(event.currentTarget as Element).direction === 'rtl'
+  const step = (event.key === 'ArrowRight') !== rtl
+    ? 1
+    : -1
+  const index = groupOf(column).findIndex(other => other.key === column.key)
+  place(column, index + step)
+  nextTick(() => headers.get(column.key)?.querySelector<HTMLElement>('[data-mz-move]')?.focus())
+}
+
+interface Drag { column: TableColumn<T>, x: number, y: number, startX: number, active: boolean, to: number, line?: number }
+const drag = ref<Drag>()
+function onHeaderPointerdown(event: PointerEvent, column: TableColumn<T>): void {
+  if (!canMove(column) || event.button !== 0 || (event.target as Element).closest('[data-mz-resizer]'))
+    return
+  drag.value = {
+    column,
+    x: event.clientX,
+    y: event.clientY,
+    startX: event.clientX,
+    active: false,
+    to: -1,
+  }
+  window.addEventListener('pointermove', onDragMove)
+  window.addEventListener('pointerup', onDragEnd, { once: true })
+  window.addEventListener('pointercancel', onDragEnd, { once: true })
+}
+function onDragMove(event: PointerEvent): void {
+  const state = drag.value
+  if (!state)
+    return
+  state.x = event.clientX
+  state.y = event.clientY
+  if (!state.active && Math.abs(event.clientX - state.startX) < 6)
+    return
+  state.active = true
+  const rtl = !!root.value && getComputedStyle(root.value).direction === 'rtl'
+  const group = groupOf(state.column)
+  const rects = group.map(column => headers.get(column.key)!.getBoundingClientRect())
+  // How many of the others are before the pointer.
+  const others = group.map((column, index) => ({ column, rect: rects[index]! })).filter(({ column }) => column.key !== state.column.key)
+  const to = others.filter(({ rect }) => rtl
+    ? event.clientX < rect.left + rect.width / 2
+    : event.clientX > rect.left + rect.width / 2).length
+  state.to = to
+  const base = root.value!.getBoundingClientRect()
+  const scrollerRect = scroller.value!.getBoundingClientRect()
+  const edge = to === 0
+    ? (rtl ? others[0]?.rect.right : others[0]?.rect.left)
+    : (rtl
+        ? others[to - 1]!.rect.left
+        : others[to - 1]!.rect.right)
+  state.line = edge === undefined
+    ? undefined
+    : Math.min(Math.max(edge, scrollerRect.left), scrollerRect.right) - base.left
+}
+function onDragEnd(): void {
+  window.removeEventListener('pointermove', onDragMove)
+  const state = drag.value
+  drag.value = undefined
+  if (!state?.active)
+    return
+  // The click that ends a drag does not sort.
+  justDragged = true
+  setTimeout(() => (justDragged = false))
+  if (state.to >= 0)
+    place(state.column, state.to)
+}
+const dropLineStyle = computed(() => drag.value?.active && drag.value.line !== undefined
+  ? { left: `${drag.value.line}px`, height: `${headerHeight.value || 40}px` }
+  : undefined)
+
+// ── Resizing columns ──────────────────────────────────────────────────────────────────────
+
+const canResize = (column: TableColumn<T>): boolean => !!props.resizable && column.resizable !== false
+const resizing = ref<string>()
+const clampWidth = (column: TableColumn<T>, width: number): number => Math.round(Math.min(column.maxWidth ?? Infinity, Math.max(column.minWidth ?? 48, width)))
+const currentWidth = (column: TableColumn<T>): number => widths.value[column.key] ?? measured.value[column.key] ?? 120
+function setWidth(column: TableColumn<T>, width: number): void {
+  widths.value = {
+    ...widths.value,
+    [column.key]: clampWidth(column, width),
+  }
+}
+function onResizeDown(event: PointerEvent, column: TableColumn<T>): void {
+  if (event.button !== 0)
+    return
+  event.preventDefault()
+  const el = event.currentTarget as HTMLElement
+  el.setPointerCapture?.(event.pointerId)
+  const rtl = getComputedStyle(el).direction === 'rtl'
+  const start = currentWidth(column)
+  const from = event.clientX
+  resizing.value = column.key
+  const move = (next: PointerEvent): void => setWidth(column, start + (next.clientX - from) * (rtl
+    ? -1
+    : 1))
+  const up = (): void => {
+    resizing.value = undefined
+    el.removeEventListener('pointermove', move)
+  }
+  el.addEventListener('pointermove', move)
+  el.addEventListener('pointerup', up, { once: true })
+  el.addEventListener('pointercancel', up, { once: true })
+}
+function onResizeKeydown(event: KeyboardEvent, column: TableColumn<T>): void {
+  const rtl = getComputedStyle(event.currentTarget as Element).direction === 'rtl'
+  const step = event.shiftKey ? 64 : 16
+  const by: Record<string, number> = {
+    ArrowRight: rtl
+      ? -step
+      : step,
+    ArrowLeft: rtl
+      ? step
+      : -step,
+  }
+  if (event.key in by) {
+    event.preventDefault()
+    setWidth(column, currentWidth(column) + by[event.key]!)
+  }
+}
+/** Back to the width of the content. */
+function resetWidth(column: TableColumn<T>): void {
+  const { [column.key]: _, ...rest } = widths.value
+  widths.value = rest
+  freeze()
+}
+
+// ── Loading ───────────────────────────────────────────────────────────────────────────────
+
+const isSkeleton = computed(() => !!props.loading && !entries.value.length)
+const skeletonRows = computed(() => Math.min(pageSize.value ?? 5, 10))
+/** A width for each cell of a skeleton, so they do not look like a grid of bricks. */
+const SKELETON_WIDTHS = [
+  'w-[70%]',
+  'w-[45%]',
+  'w-[60%]',
+  'w-[35%]',
+  'w-[55%]',
+]
+const isEmpty = computed(() => !props.loading && !entries.value.length)
+const paginationSize = computed(() => size.value === 'lg'
+  ? 'md' as const
+  : 'sm' as const)
+const hasFooter = computed(() => !!pageSize.value || !!slots.footer)
+
+defineExpose({
+  /** Scrolls a row into view, also one that is not in the page because it is virtual. */
+  scrollToRow(key: TableKey): void {
+    const index = entries.value.findIndex(entry => entry.key === key)
+    if (index < 0)
+      return
+    if (isVirtual.value)
+      virtualizer.value.scrollToIndex(index, { align: 'center' })
+    else
+      tableEl.value?.querySelector(`tr[data-mz-row="${index}"]`)?.scrollIntoView({ block: 'nearest' })
+  },
+})
+</script>
+
+<template>
+  <div
+    ref="root"
+    :class="ui.root({ class: [part('root'), props.class] })"
+    :data-mz-stack="props.stack || undefined"
+    :data-scrolled-start="scrolled.start || undefined"
+    :data-scrolled-end="scrolled.end || undefined"
+    :data-mz-motion="motionAttr"
+  >
+    <div ref="scroller" :class="ui.scroller({ class: part('scroller') })" :style="{ maxHeight: toLength(props.maxHeight) }" @scroll.passive="onScroll">
+      <table ref="table" :aria-label="props.label" :aria-busy="props.loading || undefined" :class="ui.table({ class: part('table') })" :style="tableStyle">
+        <thead ref="thead" :class="ui.thead({ class: [!hasSortable && !isMultiple && 'stacked:hidden', part('thead')] })">
+          <tr :data-mz-sort-label="hasSortable ? props.sortLabel : undefined">
+            <template v-for="(cell, index) in cells" :key="cell.id">
+              <th
+                v-if="cell.kind === 'select'"
+                :ref="el => headerRef(cell.id, el)"
+                :class="ui.th({ class: [ui.control({ class: part('control') }), pinClass(cell, true), isMultiple ? 'stacked:order-first' : 'stacked:hidden', part('th')] })"
+                :style="{ width: widthOf(cell, index), ...cellStyle(cell) }"
+              >
+                <MCheckbox
+                  v-if="isMultiple"
+                  :model-value="allState === true"
+                  :indeterminate="allState === 'some'"
+                  :disabled="!pageSelectable.length"
+                  size="sm"
+                  :aria-label="props.selectAllLabel"
+                  :disable-animation="props.disableAnimation"
+                  class="inline-flex"
+                  @update:model-value="toggleAll"
+                />
+                <span v-else class="sr-only">{{ props.selectLabel }}</span>
+              </th>
+              <th
+                v-else-if="cell.kind === 'expand'"
+                :ref="el => headerRef(cell.id, el)"
+                :class="ui.th({ class: [ui.control({ class: part('control') }), pinClass(cell, true), 'stacked:hidden', part('th')] })"
+                :style="{ width: widthOf(cell, index), ...cellStyle(cell) }"
+              >
+                <span class="sr-only">{{ props.expandLabel }}</span>
+              </th>
+              <th v-else-if="cell.kind === 'filler'" aria-hidden="true" :class="ui.th({ class: ['p-0 stacked:hidden', part('th')] })" />
+              <th
+                v-else
+                :ref="el => headerRef(cell.id, el)"
+                scope="col"
+                :aria-sort="ariaSort(cell.column!)"
+                :class="ui.th({
+                  class: [
+                    'group/th',
+                    ALIGN_CLASS[alignOf[cell.id] ?? 'start'],
+                    pinClass(cell, true),
+                    (!isSortable(cell.column!) || cell.column!.hideInCard) && 'stacked:hidden',
+                    canMove(cell.column!) && 'cursor-grab touch-pan-y select-none',
+                    drag?.active && drag.column.key === cell.id && 'opacity-40',
+                    cell.column!.headerClass,
+                    part('th'),
+                  ],
+                })"
+                :style="{ width: widthOf(cell, index), ...cellStyle(cell) }"
+                @pointerdown="onHeaderPointerdown($event, cell.column!)"
+              >
+                <span class="inline-flex max-w-full items-center gap-1 align-middle" :class="alignOf[cell.id] === 'end' && 'flex-row-reverse'">
+                  <button
+                    v-if="isSortable(cell.column!)"
+                    type="button"
+                    :data-sorted="sortOf(cell.id) ? sortOf(cell.id)!.entry.direction : undefined"
+                    :aria-disabled="isLocked || undefined"
+                    :class="ui.sort({ class: [alignOf[cell.id] === 'end' && 'flex-row-reverse', part('sort')] })"
+                    @click="toggleSort(cell.column!, $event)"
+                  >
+                    <span :class="isFrozen && 'min-w-0 truncate'"><slot :name="`header-${cell.id}`" :column="cell.column!" :sort="sortOf(cell.id)?.entry">{{ cell.column!.label }}</slot></span>
+                    <MIcon
+                      :name="sortOf(cell.id)?.entry.direction === 'desc' ? 'arrow_downward' : 'arrow_upward'"
+                      :class="ui.sortIcon({ class: [!sortOf(cell.id) && 'opacity-0 group-hover/sort:opacity-60 group-focus-visible/sort:opacity-60 stacked:hidden', part('sortIcon')] })"
+                    />
+                    <span v-if="sort.length > 1 && sortOf(cell.id)" class="text-[0.625rem] leading-none tabular-nums">{{ sortOf(cell.id)!.place + 1 }}</span>
+                  </button>
+                  <span v-else :class="isFrozen && 'min-w-0 truncate'"><slot :name="`header-${cell.id}`" :column="cell.column!">{{ cell.column!.label }}</slot></span>
+                  <MTooltip v-if="cell.column!.description" :text="cell.column!.description">
+                    <button type="button" class="inline-flex shrink-0 cursor-help rounded-pill text-on-surface-variant focus-ring stacked:hidden" :aria-label="`${props.infoLabel}: ${cell.column!.label ?? cell.id}`">
+                      <MIcon name="info" />
+                    </button>
+                  </MTooltip>
+                </span>
+                <button
+                  v-if="canMove(cell.column!)"
+                  type="button"
+                  data-mz-move
+                  class="absolute inset-y-0 start-0 flex w-3 cursor-grab items-center justify-center text-on-surface-variant opacity-0 outline-none group-hover/th:opacity-60 focus-visible:opacity-100 focus-visible:text-primary stacked:hidden [--mz-icon-size:0.875rem]"
+                  :aria-label="`${props.moveLabel} ${cell.column!.label ?? cell.id}`"
+                  @keydown="onMoveKeydown($event, cell.column!)"
+                >
+                  <MIcon name="drag_indicator" />
+                </button>
+                <div
+                  v-if="canResize(cell.column!)"
+                  data-mz-resizer
+                  role="separator"
+                  aria-orientation="vertical"
+                  tabindex="0"
+                  :aria-label="`${props.resizeLabel} ${cell.column!.label ?? cell.id}`"
+                  :aria-valuenow="Math.round(currentWidth(cell.column!))"
+                  :aria-valuemin="cell.column!.minWidth ?? 48"
+                  :aria-valuemax="cell.column!.maxWidth"
+                  :data-active="resizing === cell.id || undefined"
+                  :class="ui.resizer({ class: part('resizer') })"
+                  @pointerdown="onResizeDown($event, cell.column!)"
+                  @keydown="onResizeKeydown($event, cell.column!)"
+                  @dblclick="resetWidth(cell.column!)"
+                />
+              </th>
+            </template>
+          </tr>
+        </thead>
+
+        <tbody v-if="view.before" aria-hidden="true">
+          <tr><td :colspan="span" class="p-0" :style="{ height: `${view.before}px` }" /></tr>
+        </tbody>
+
+        <tbody
+          v-for="entry in view.entries"
+          :key="entry.key"
+          :ref="measureRow"
+          :data-index="entry.index"
+          :class="ui.body({ class: part('body') })"
+        >
+          <tr
+            :data-mz-row="entry.index"
+            :data-selected="selectedSet.has(entry.key) || undefined"
+            :data-odd="props.striped && entry.index % 2 === 1 || undefined"
+            :tabindex="isInteractive ? (entry.key === tabKey ? 0 : -1) : undefined"
+            :class="ui.tr({
+              class: [
+                (isClickable || hasSelect || hasExpand) && 'cursor-pointer',
+                part('tr'),
+              ],
+            })"
+            @click="onRowClick($event, entry.row, entry.key)"
+            @keydown="onRowKeydown($event, entry.row, entry.key, entry.index)"
+            @focus="focusKey = entry.key"
+          >
+            <template v-for="cell in cells" :key="cell.id">
+              <td v-if="cell.kind === 'select'" :class="ui.td({ class: [ui.control({ class: part('control') }), 'stacked:col-start-1 stacked:pe-3', pinClass(cell, false), part('td')] })" :style="cellStyle(cell)">
+                <MCheckbox
+                  :model-value="selectedSet.has(entry.key)"
+                  :disabled="!canSelect(entry.row)"
+                  size="sm"
+                  :aria-label="props.selectLabel"
+                  :disable-animation="props.disableAnimation"
+                  class="inline-flex"
+                  @update:model-value="toggleSelect(entry.row, entry.key, !!$event)"
+                />
+              </td>
+              <td v-else-if="cell.kind === 'expand'" :class="ui.td({ class: [ui.control({ class: part('control') }), 'stacked:col-start-3 stacked:ps-3', pinClass(cell, false), part('td')] })" :style="cellStyle(cell)">
+                <button
+                  v-if="canExpand(entry.row)"
+                  type="button"
+                  class="relative inline-flex size-7 cursor-pointer items-center justify-center rounded-pill text-on-surface-variant focus-ring"
+                  :aria-label="props.expandLabel"
+                  :aria-expanded="expandedSet.has(entry.key)"
+                  @click="toggleExpand(entry.row, entry.key)"
+                >
+                  <MRipple />
+                  <MIcon name="chevron_right" class="transition-[rotate] motion-200 ease-standard rtl:-scale-x-100" :class="expandedSet.has(entry.key) && 'rotate-90 rtl:-rotate-90'" />
+                </button>
+              </td>
+              <td v-else-if="cell.kind === 'filler'" aria-hidden="true" :class="ui.td({ class: ['p-0 stacked:hidden', part('td')] })" />
+              <td
+                v-else
+                :class="ui.td({
+                  class: [
+                    ALIGN_CLASS[alignOf[cell.id] ?? 'start'],
+                    !cell.column!.wrap && 'whitespace-nowrap',
+                    alignOf[cell.id] === 'end' && 'tabular-nums',
+                    cell.column!.hideInCard && 'stacked:hidden',
+                    pinClass(cell, false),
+                    drag?.active && drag.column.key === cell.id && 'opacity-40',
+                    cell.column!.class,
+                    part('td'),
+                  ],
+                })"
+                :style="cellStyle(cell)"
+              >
+                <span aria-hidden="true" :class="ui.cardLabel({ class: part('cardLabel') })">{{ cell.column!.label }}</span>
+                <div class="stacked:whitespace-normal stacked:overflow-visible" :class="[isFrozen && !cell.column!.wrap && 'truncate']">
+                  <slot
+                    :name="`cell-${cell.id}`"
+                    :row="entry.row"
+                    :value="cellValue(entry.row, cell.column!)"
+                    :column="cell.column!"
+                    :index="entry.index"
+                    :selected="selectedSet.has(entry.key)"
+                    :expanded="expandedSet.has(entry.key)"
+                  >
+                    <span :class="textOf(entry.row, cell.column!) === '-' && !cell.column!.format && 'text-on-surface-variant'">{{ textOf(entry.row, cell.column!) }}</span>
+                  </slot>
+                </div>
+              </td>
+            </template>
+          </tr>
+          <tr v-if="hasExpand && opened.has(entry.key)" class="stacked:block">
+            <td :colspan="span" :data-open="expandedSet.has(entry.key) || undefined" :class="ui.expanded({ class: part('expanded') })">
+              <div
+                class="grid transition-[grid-template-rows,visibility] motion-200 ease-standard"
+                :class="expandedSet.has(entry.key) ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'"
+              >
+                <div class="min-h-0 overflow-hidden">
+                  <div class="px-(--mz-table-inset) py-3 stacked:px-0">
+                    <slot name="expanded" :row="entry.row" :index="entry.index" />
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+
+        <template v-if="isSkeleton">
+          <tbody v-for="line in skeletonRows" :key="line" :class="ui.body({ class: part('body') })">
+            <tr :class="ui.tr({ class: part('tr') })">
+              <template v-for="(cell, column) in cells" :key="cell.id">
+                <td v-if="cell.kind === 'data'" :class="ui.td({ class: [ALIGN_CLASS[alignOf[cell.id] ?? 'start'], cell.column!.hideInCard && 'stacked:hidden', pinClass(cell, false), part('td')] })" :style="cellStyle(cell)">
+                  <span aria-hidden="true" :class="ui.cardLabel({ class: part('cardLabel') })">{{ cell.column!.label }}</span>
+                  <MSkeleton :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: ['stacked:justify-self-end', SKELETON_WIDTHS[(line + column) % SKELETON_WIDTHS.length], 'max-w-32', part('skeleton')] })" />
+                </td>
+                <td v-else :class="ui.td({ class: [cell.kind !== 'filler' && ui.control(), cell.kind === 'filler' ? 'p-0 stacked:hidden' : 'stacked:hidden', pinClass(cell, false), part('td')] })" :style="cellStyle(cell)" />
+              </template>
+            </tr>
+          </tbody>
+        </template>
+
+        <tbody v-if="isEmpty" class="stacked:block">
+          <tr class="stacked:block">
+            <td :colspan="span" :class="ui.empty({ class: part('empty') })">
+              <slot name="empty">
+                {{ props.emptyText }}
+              </slot>
+            </td>
+          </tr>
+        </tbody>
+
+        <tbody v-if="view.after" aria-hidden="true">
+          <tr><td :colspan="span" class="border-0 p-0" :style="{ height: `${view.after}px` }" /></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Below the header, also when that is not shown. -->
+    <MProgressBar
+      v-if="props.loading"
+      size="xs"
+      radius="none"
+      :disable-animation="props.disableAnimation"
+      :class="ui.progress({ class: part('progress') })"
+      :style="{ top: `${headerHeight}px` }"
+    />
+
+    <div v-if="hasFooter" :class="ui.footer({ class: part('footer') })">
+      <MPagination
+        v-if="pageSize"
+        :page="page"
+        :page-size="pageSize"
+        :total="total"
+        :page-sizes="props.pageSizes"
+        :info="!isSkeleton"
+        :size="paginationSize"
+        :disable-animation="props.disableAnimation"
+        :aria-disabled="isLocked || undefined"
+        class="w-full" :class="[isLocked && 'cursor-progress opacity-60']"
+        @update:page="setPage"
+        @update:page-size="setPageSize"
+      >
+        <slot name="footer" :selected="selected" :total="total" :page="page" :pages="pages" />
+      </MPagination>
+      <slot v-else name="footer" :selected="selected" :total="total" :page="page" :pages="pages" />
+    </div>
+
+    <div v-if="dropLineStyle" aria-hidden="true" :class="ui.dropLine({ class: part('dropLine') })" :style="dropLineStyle" />
+    <div
+      v-if="drag?.active"
+      aria-hidden="true"
+      class="pointer-events-none fixed z-50 rounded-sm bg-inverse-surface px-2 py-1 text-xs/4 text-inverse-on-surface shadow-elevation-2"
+      :class="!animationDisabled && 'animate-pop-in'"
+      :style="{ left: `${drag.x + 12}px`, top: `${drag.y + 12}px` }"
+    >
+      {{ drag.column.label ?? drag.column.key }}
+    </div>
+    <span class="sr-only" aria-live="polite">{{ announcement }}</span>
+  </div>
+</template>

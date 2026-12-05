@@ -32,9 +32,9 @@ defineSlots<{
   /** Replaces `info`. */
   info?: (props: { from: number, to: number, total: number, page: number, pages: number }) => unknown
 }>()
-/** The page that is shown, from 1. */
+// The page that is shown, from 1.
 const page = defineModel<number>('page', { default: 1 })
-/** How many things are on a page. */
+// How many things are on a page.
 const pageSize = defineModel<number>('pageSize', { default: 10 })
 
 const props = useDefaults(_props, 'MPagination')

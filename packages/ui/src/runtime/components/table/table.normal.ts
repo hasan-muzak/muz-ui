@@ -1,0 +1,106 @@
+import { tv } from '../../utils/tv'
+
+/**
+ * As on Cloudflare: quiet headers, lines between rows, and the same measures as Material.
+ *
+ * `--mz-table-bg` is under fixed cells, which have to cover what scrolls below them. A card
+ * says its own (`--mz-card-bg`). `--mz-row-bg` is that with the state of the row on it.
+ * `--mz-table-inset` is the space at the edges, which a `flush` card sets to its own.
+ *
+ * `stacked:` is a table narrower than its `stack`: every row is a card, see css/index.css.
+ */
+export const tableNormal = tv({
+  slots: {
+    root: [
+      'group/table relative flex min-w-0 flex-col text-on-surface tone-primary',
+      '[--mz-table-bg:var(--mz-card-bg,var(--mz-color-surface))] [--mz-table-inset:var(--mz-list-inset,1rem)]',
+    ],
+    scroller: 'relative min-w-0 overflow-auto overscroll-x-contain',
+    table: [
+      'w-full border-separate border-spacing-0 text-start',
+      // The last line is the edge of the card, or that of the footer.
+      '[&>tbody:last-child>tr:last-child>td]:border-b-0',
+      'stacked:block stacked:w-full!',
+    ],
+    thead: [
+      'stacked:sticky stacked:top-0 stacked:z-2 stacked:block stacked:bg-(--mz-table-bg)',
+      // The header of a card is a row of sort buttons.
+      '[&>tr]:stacked:flex [&>tr]:stacked:flex-wrap [&>tr]:stacked:items-center [&>tr]:stacked:gap-1 [&>tr]:stacked:border-b [&>tr]:stacked:border-outline-variant [&>tr]:stacked:px-(--mz-table-inset) [&>tr]:stacked:py-1.5',
+      '[&>tr]:stacked:before:me-1 [&>tr]:stacked:before:text-on-surface-variant [&>tr]:stacked:before:content-[attr(data-mz-sort-label)]',
+    ],
+    th: [
+      'sticky top-0 z-2 border-b border-outline-variant bg-(--mz-table-bg) px-3 text-start align-middle font-medium whitespace-nowrap text-on-surface-variant',
+      'first:ps-(--mz-table-inset) last:pe-(--mz-table-inset)',
+      'stacked:static stacked:h-auto stacked:border-0 stacked:bg-transparent stacked:p-0 stacked:first:ps-0 stacked:last:pe-0',
+    ],
+    sort: [
+      'group/sort relative -mx-1.5 inline-flex min-w-0 cursor-pointer items-center gap-1 rounded-xs px-1.5 py-0.5 font-[inherit] text-inherit focus-ring',
+      'hover:text-on-surface data-sorted:text-on-surface aria-disabled:cursor-progress aria-disabled:opacity-60',
+      'stacked:mx-0 stacked:rounded-pill stacked:border stacked:border-outline-variant stacked:px-2.5 stacked:data-sorted:border-tone stacked:data-sorted:bg-tone-tint stacked:data-sorted:text-tone',
+    ],
+    sortIcon: 'shrink-0 text-[length:var(--mz-icon-size)] transition-[opacity,rotate] motion-150 ease-standard',
+    body: [
+      'group/body',
+      'stacked:block stacked:border-b stacked:border-outline-variant stacked:bg-(--mz-row-bg) stacked:px-(--mz-table-inset) stacked:py-2 stacked:last:border-b-0',
+    ],
+    tr: [
+      '[--mz-row-bg:var(--mz-table-bg)]',
+      // Opaque, as fixed cells cover what scrolls below them.
+      'data-odd:[--mz-row-bg:color-mix(in_oklab,var(--mz-color-on-surface)_2.5%,var(--mz-table-bg))]',
+      'hover:[--mz-row-bg:color-mix(in_oklab,var(--mz-color-on-surface)_5%,var(--mz-table-bg))]',
+      'data-selected:[--mz-row-bg:color-mix(in_oklab,var(--mz-color-primary)_10%,var(--mz-table-bg))]',
+      'data-selected:hover:[--mz-row-bg:color-mix(in_oklab,var(--mz-color-primary)_14%,var(--mz-table-bg))]',
+      'focus-ring [--mz-focus-ring-offset:calc(var(--mz-focus-ring-width)*-1)]',
+      'stacked:grid stacked:grid-cols-[auto_minmax(0,1fr)_auto]',
+    ],
+    td: [
+      'border-b border-outline-variant bg-(--mz-row-bg) px-3 align-middle',
+      'first:ps-(--mz-table-inset) last:pe-(--mz-table-inset)',
+      'stacked:static stacked:col-start-2 stacked:grid stacked:h-auto stacked:py-1 stacked:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] stacked:items-center stacked:gap-3 stacked:border-0 stacked:bg-transparent stacked:px-0 stacked:text-end stacked:first:ps-0 stacked:last:pe-0',
+    ],
+    cardLabel: 'hidden text-start text-on-surface-variant stacked:block',
+    control: 'w-0 px-0 text-center stacked:row-start-1 stacked:block stacked:w-auto! stacked:px-0 stacked:pt-0',
+    expanded: 'border-b border-outline-variant bg-(--mz-table-bg) p-0 not-data-open:border-b-0 stacked:block stacked:border-0 stacked:bg-transparent',
+    empty: 'border-b-0 bg-(--mz-table-bg) px-(--mz-table-inset) py-10 text-center text-on-surface-variant stacked:block',
+    skeleton: '',
+    progress: 'absolute inset-x-0 z-3 -translate-y-1/2',
+    footer: 'flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 border-t border-outline-variant px-(--mz-table-inset) text-on-surface-variant',
+    dropLine: 'pointer-events-none absolute top-0 z-4 w-0.5 -translate-x-1/2 rounded-pill bg-primary',
+    resizer: [
+      // Inside its header: the next one would cover what is past the edge.
+      'absolute inset-y-0 end-0 z-1 w-2 cursor-col-resize touch-none outline-none select-none',
+      'after:absolute after:inset-y-2 after:end-0 after:w-0.5 after:rounded-pill after:bg-outline-variant after:opacity-0 after:transition-opacity after:motion-150',
+      'group-hover/th:after:opacity-100 hover:after:bg-primary focus-visible:after:bg-primary focus-visible:after:opacity-100 data-active:after:bg-primary data-active:after:opacity-100',
+      'stacked:hidden',
+    ],
+  },
+  variants: {
+    /** A container for `stacked:`. It is as wide as what it is in, and never as wide as its content. */
+    stack: {
+      true: { root: 'w-full @container/mz-table' },
+    },
+    size: {
+      sm: {
+        root: 'text-xs/4 [--mz-icon-size:0.875rem] [--mz-table-control:1.75rem]',
+        th: 'h-8 text-[0.6875rem]/4',
+        td: 'h-8 py-1',
+        footer: 'py-1.5',
+      },
+      md: {
+        root: 'text-xs/5 [--mz-icon-size:1rem] [--mz-table-control:2rem]',
+        th: 'h-10 text-xs/4',
+        td: 'h-11 py-2',
+        footer: 'py-2',
+      },
+      lg: {
+        root: 'text-sm/5 [--mz-icon-size:1.125rem] [--mz-table-control:2.25rem]',
+        th: 'h-12 text-xs/4',
+        td: 'h-13 py-3',
+        footer: 'py-2.5',
+      },
+    },
+  },
+  defaultVariants: {
+    size: 'md',
+  },
+})

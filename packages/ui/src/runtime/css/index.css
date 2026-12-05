@@ -61,6 +61,44 @@
  */
 @custom-variant current (&:where([data-active], [aria-selected="true"], [aria-current="page"], :has(> [aria-current="page"])));
 
+/*
+ * `stacked:` a table narrower than its `stack` width, whose rows are cards then. A container
+ * query, so the server already sends what fits: a breakpoint of the screen says nothing of a
+ * table in a narrow card. The root of `MTable` is the container and has the attribute.
+ */
+@custom-variant stacked {
+  @container mz-table (width < 24rem) {
+    &:where([data-mz-stack="sm"] *) {
+      @slot;
+    }
+  }
+  @container mz-table (width < 28rem) {
+    &:where([data-mz-stack="md"] *) {
+      @slot;
+    }
+  }
+  @container mz-table (width < 32rem) {
+    &:where([data-mz-stack="lg"] *) {
+      @slot;
+    }
+  }
+  @container mz-table (width < 36rem) {
+    &:where([data-mz-stack="xl"] *) {
+      @slot;
+    }
+  }
+  @container mz-table (width < 42rem) {
+    &:where([data-mz-stack="2xl"] *) {
+      @slot;
+    }
+  }
+  @container mz-table (width < 48rem) {
+    &:where([data-mz-stack="3xl"] *) {
+      @slot;
+    }
+  }
+}
+
 /* ── Tokens → Tailwind theme ──────────────────────────────────────────────── */
 
 /* Fonts are plain Tailwind theme variables so font tooling picks the families up. */

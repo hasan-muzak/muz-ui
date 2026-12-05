@@ -287,6 +287,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'list',
       },
       {
+        title: 'Table',
+        to: '/components/table',
+        description: 'Rows of data to sort, page, select and expand, as cards on small screens.',
+        icon: 'table',
+      },
+      {
         title: 'Tag',
         to: '/components/tag',
         description: 'Labels on things, which can be removed.',

@@ -176,6 +176,8 @@ export type { StepData, StepPanelScope, StepperMount, StepperOrientation, Steppe
 export { default as MStepper } from './components/stepper/Stepper.vue'
 export type { SwitchProps, SwitchTrack } from './components/switch/switch'
 export { default as MSwitch } from './components/switch/Switch.vue'
+export type { TableAlign, TableColumn, TableFixed, TableKey, TableProps, TableRow, TableSelectable, TableSize, TableSlots, TableSort, TableStack } from './components/table/table'
+export { default as MTable } from './components/table/Table.vue'
 export { default as MTab } from './components/tabs/Tab.vue'
 export { default as MTabPanel } from './components/tabs/TabPanel.vue'
 export type {
@@ -249,6 +251,7 @@ export { RADIUS_CLASS } from './utils/radius'
 export type { Radius } from './utils/radius'
 export { colorSchemeScript } from './utils/scheme-script'
 export type { Elevation, SurfaceProps } from './utils/surface'
+export { cellValue, compareValues, sortRows } from './utils/table'
 export { TONE_CLASS } from './utils/tone'
 export type { LabelColor } from './utils/tone'
 

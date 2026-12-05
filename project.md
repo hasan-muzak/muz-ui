@@ -472,6 +472,31 @@ select for `v-model:page-size`. Our own and not Reka's: which pages get a button
 - Buttons have no neutral colour, so those of other pages take the colour of the text. The current
   page is tonal in Material and in a box in Normal, as on Cloudflare.
 
+**Table.** `MTable` takes `rows` and `columns` and sorts, pages, selects and expands them in the
+browser, or with `server` only says what a server should send (`v-model:sort`, `page`,
+`page-size`, and `total`). Our own and not TanStack Table: what that does here (sort, slice, sets
+of keys) is a few lines each, what is hard (fixed cells, virtual rows, cards, dragging) it leaves
+to the app, and its API would show through ours.
+- A real `<table>` with a `<tbody>` per row and its expanded part: the virtualizer measures one
+  element, and below `stack` that element is the card. The space around virtual rows is a
+  `<tbody>` above and below.
+- Cards are a container query (`stacked:` in css/index.css), so the server sends what fits and the
+  width of the table counts, not that of the screen. The cost: with `stack` the table is as wide
+  as what it is in, never as wide as its content. `:stack="false"` gives that back.
+- Fixed columns are `position: sticky` with offsets from the widths before them: declared ones
+  until the headers are measured, so the server has them. Cells are opaque with
+  `--mz-row-bg`, mixed from `--mz-table-bg`, which a card sets to its own (`--mz-card-bg`).
+- `resizable` and `virtual` freeze the widths the browser gave the first rows and use a fixed
+  layout, with an empty column for what is left over, so a narrower column does not widen the others.
+- Moving a column: dragging its header, or the arrows on a handle that shows on hover. It moves
+  among the columns on its side. `v-model:order` and `v-model:widths` are plain data to keep.
+- Clicks on buttons, links and fields in a row are theirs. Without `@row-click` a click selects
+  or expands. Rows that can be used are one stop of Tab and the arrows move between them.
+- With `server`, sorting and paging wait while `loading` (`lockWhileLoading`), with
+  `aria-disabled` and not `disabled`, so focus stays where it is.
+- Without rows while loading, the cells of the real columns are skeletons: there they have the
+  size of the real ones. A value that is not there is `-`.
+
 **Stepper.** One component for both directions, driven by `steps`. A step counts as
 done once someone has been past it, and going back does not undo that; `complete`
 on the step decides otherwise. It is a list of buttons with `aria-current="step"`,
@@ -1029,7 +1054,7 @@ The CSS file is the same three imports as above.
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
 | **4. Layout** | Layout primitives and ready-made layouts (5.12) | |
-| **5. Data** | Table (TanStack Table), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state, sortable lists (VueUse `useSortable`) | |
+| **5. Data** | Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state, sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | Line, area, bar, donut and radar chart, histogram, metric, chart card (done); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |
 | **8. Hardening** | Automatic icon-name detection for subsetting, docs sidebar and search, visual regression tests, CI, first SaaS migration | |

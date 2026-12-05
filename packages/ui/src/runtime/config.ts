@@ -43,6 +43,7 @@ import type { SnackbarQueue } from './components/snackbar/queue'
 import type { SnackbarHostProps, SnackbarProps } from './components/snackbar/snackbar'
 import type { StepperProps } from './components/stepper/stepper'
 import type { SwitchProps } from './components/switch/switch'
+import type { TableProps } from './components/table/table'
 import type { TabPanelProps, TabProps, TabsProps } from './components/tabs/tabs'
 import type { TagGroupProps, TagProps } from './components/tag/tag'
 import type { TextFieldProps } from './components/text-field/text-field'
@@ -144,6 +145,7 @@ export interface ComponentDefaults {
   MSwitch?: Partial<SwitchProps>
   MTab?: Partial<TabProps>
   MTabPanel?: Partial<TabPanelProps>
+  MTable?: Partial<TableProps>
   MTabs?: Partial<TabsProps>
   MTag?: Partial<TagProps>
   MTagGroup?: Partial<TagGroupProps>

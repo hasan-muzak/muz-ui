@@ -67,6 +67,7 @@ export const COMPONENTS = [
   'Switch',
   'Tab',
   'TabPanel',
+  'Table',
   'Tabs',
   'Tag',
   'TagGroup',
