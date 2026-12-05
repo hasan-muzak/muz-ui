@@ -36,7 +36,6 @@ const _props = withDefaults(defineProps<MetricProps>(), {
   infoLabel: 'About this',
   headingLevel: 3,
   bordered: undefined,
-  surface: undefined,
   disableAnimation: undefined,
 })
 defineSlots<{
@@ -123,7 +122,6 @@ const part = (name: keyof NonNullable<MetricProps['ui']>): string | undefined =>
     title-variant="label"
     media-placement="bottom"
     :variant="props.variant"
-    :surface="props.surface ?? group?.look.value.surface ?? true"
     :size="props.size"
     :radius="props.radius"
     :elevation="props.elevation"

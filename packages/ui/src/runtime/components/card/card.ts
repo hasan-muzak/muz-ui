@@ -52,8 +52,6 @@ export interface CardLookProps extends SurfaceProps {
   color?: LabelColor
   /** Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode. */
   radius?: Radius
-  /** A light, see-through background that fits on anything: the page, a dialog, another card. It replaces the variant's own background and shadow, and keeps its line. */
-  surface?: boolean
   /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
   disableAnimation?: boolean
 }

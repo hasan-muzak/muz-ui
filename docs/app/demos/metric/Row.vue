@@ -64,7 +64,7 @@ const metrics: MetricProps[] = [
 </script>
 
 <template>
-  <MCardGroup joined surface :columns="{ base: 1, sm: 2, lg: 4 }" class="w-full">
+  <MCardGroup joined :columns="{ base: 1, sm: 2, lg: 4 }" class="w-full">
     <MMetric v-for="metric in metrics" :key="metric.title" v-bind="metric" />
   </MCardGroup>
 </template>

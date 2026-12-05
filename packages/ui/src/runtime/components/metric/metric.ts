@@ -32,10 +32,7 @@ export interface MetricSlots {
   empty?: string
 }
 
-/** The box is that of `MCard`, with a `surface` by default. */
 export interface MetricProps extends Omit<CardLookProps, 'layout' | 'titleVariant' | 'color'> {
-  /** A light, see-through background that fits on anything. In a `joined` group the group has it. @default true */
-  surface?: boolean
   /** What is counted, such as `Total requests`. Use the `title` slot for markup. */
   title?: string
   /** A number is written with `format`, text as it is. Without one there is a `-`. */

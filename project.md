@@ -819,9 +819,7 @@ on the look (limits, dropping, pasting, sending, previews, the form) and is shar
     `joined` in one box with lines that follow the columns. Its `columns` takes
     `{ base, sm, md, lg, xl, 2xl }`, in CSS through custom properties and not with
     `useBreakpoints`, so the server renders the same columns as the browser.
-  - It has a `surface` unless it or its group says otherwise: the see-through background
-    of fields, now also a prop of `MCard` and `MCardGroup`. It keeps the variant's line.
-    In a `joined` group the group has it.
+  - Its box is that of `MCard`: `variant="tonal"` with `bordered` is the quiet filled look.
   - The chart is the shape only: no tooltip, no cursor, not focusable. The number is above it.
   - Nothing is `-` (never a dash of another length). A chart without values draws a made-up
     line, its own in each chart from `useId`, so the server draws the same one.

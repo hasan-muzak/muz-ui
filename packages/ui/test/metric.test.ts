@@ -71,27 +71,6 @@ describe('mMetric', () => {
     expect(create({ value: 0, trend: [] }).text()).toContain('No data')
     expect(create({ value: 3 }).find('figure').exists()).toBe(false)
   })
-  it('has a surface, unless it or its group says otherwise', () => {
-    expect(create().html()).toContain('bg-on-surface/4')
-    expect(create({ surface: false }).html()).not.toContain('bg-on-surface/4')
-    const grouped = mount(MCardGroup, {
-      props: { surface: false },
-      slots: {
-        default: () => h(MMetric, { title: 'Requests' }),
-      },
-      ...withMuz(),
-    })
-    expect(grouped.html()).not.toContain('bg-on-surface/4')
-    const joined = mount(MCardGroup, {
-      props: { joined: true, surface: true },
-      slots: {
-        default: () => h(MMetric, { title: 'Requests' }),
-      },
-      ...withMuz(),
-    })
-    // The group has it, not each of them.
-    expect(joined.html().match(/bg-on-surface\/4/g)).toHaveLength(1)
-  })
   it('loads with a skeleton in place of the numbers, or a bar above them', () => {
     const skeleton = create({
       value: 5,

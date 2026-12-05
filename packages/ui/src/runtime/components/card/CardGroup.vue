@@ -13,11 +13,11 @@ import { cardGroupNormal } from './card.normal'
 import { CARD_GROUP } from './context'
 
 const _props = withDefaults(defineProps<CardGroupProps>(), {
+  variant: 'outlined',
   minWidth: 240,
   gap: 12,
   as: 'div',
   bordered: undefined,
-  surface: undefined,
   disableAnimation: undefined,
 })
 defineSlots<{
@@ -31,7 +31,6 @@ const recipe = useThemeRecipe({ material: cardGroupMaterial, normal: cardGroupNo
 
 provide(CARD_GROUP, {
   look: computed(() => ({
-    // Only when it is given, so a card can have its own default, such as a metric.
     variant: props.variant,
     layout: props.layout,
     titleVariant: props.titleVariant,
@@ -40,7 +39,6 @@ provide(CARD_GROUP, {
     radius: props.radius,
     elevation: props.elevation,
     bordered: props.bordered,
-    surface: props.surface,
   })),
   joined: computed(() => !!props.joined),
 })
@@ -91,9 +89,8 @@ const style = computed(() => {
   <component
     :is="props.as"
     :role="props.as === 'ul' || props.as === 'ol' ? 'list' : undefined"
-    :class="recipe({ variant: props.variant ?? 'outlined',
+    :class="recipe({ variant: props.variant,
                      joined: !!props.joined,
-                     surface: !!props.surface,
                      class: [
                        typeof props.columns === 'object' && BY_SCREEN,
                        ...(props.joined ? [props.radius && RADIUS_CLASS[props.radius], ...surfaceClass(props, { noLine: 'border-transparent' })] : []),

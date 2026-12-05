@@ -130,10 +130,6 @@ export const cardMaterial = tv({
     /** In one box with others. */
     joined: {
       true: {},
-      false: {},
-    },
-    surface: {
-      true: {},
     },
   },
   compoundVariants: [
@@ -297,19 +293,6 @@ export const cardMaterial = tv({
       variant: 'tonal',
       class: { root: 'bg-tone-tint' },
     },
-
-    // See-through, so it fits on anything. It keeps the variant's line. Last, as it replaces the background.
-    {
-      surface: true,
-      joined: false,
-      layout: 'plain',
-      class: { root: 'bg-on-surface/4 shadow-none' },
-    },
-    {
-      surface: true,
-      layout: ['layered', 'outside'],
-      class: { panel: 'bg-on-surface/4 shadow-none' },
-    },
   ],
   defaultVariants: {
     variant: 'outlined',
@@ -356,9 +339,6 @@ export const cardGroupMaterial = tv({
     joined: {
       true: 'overflow-clip rounded-md border',
     },
-    surface: {
-      true: '',
-    },
   },
   compoundVariants: [
     {
@@ -368,6 +348,5 @@ export const cardGroupMaterial = tv({
     },
     { joined: true, variant: 'elevated', class: 'border-transparent bg-surface-container-low shadow-elevation-1' },
     { joined: true, variant: 'filled', class: 'border-transparent bg-surface-container-highest shadow-none' },
-    { joined: true, surface: true, class: 'bg-on-surface/4 shadow-none' },
   ],
 })
