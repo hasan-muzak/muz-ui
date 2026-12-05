@@ -27,7 +27,8 @@ export const cohortTableNormal = tv({
     cell: [
       'relative rounded-xs border border-transparent bg-clip-padding px-2 text-center whitespace-nowrap outline-hidden',
       'data-heat:bg-[color-mix(in_oklab,var(--mz-tone)_calc(8%+var(--mz-heat)*84%),var(--mz-cohort-bg))] data-strong:text-on-tone',
-      'data-active:outline-2 data-active:-outline-offset-1 data-active:outline-solid data-active:outline-on-surface',
+      // Inside the tile, so the header that stays at the top does not cover its upper edge.
+      'data-active:outline-2 data-active:-outline-offset-3 data-active:outline-solid data-active:outline-on-surface',
       'data-pressable:cursor-pointer',
     ],
     summary: 'bg-surface-container-highest font-medium text-on-surface',
