@@ -31,6 +31,7 @@ import type { ListGroupProps, ListItemProps, ListProps } from './components/list
 import type { MenuProps } from './components/menu/menu'
 import type { MetricProps } from './components/metric/metric'
 import type { NavigationRailProps } from './components/navigation-rail/navigation-rail'
+import type { NotificationsProps } from './components/notifications/notifications'
 import type { NumberFieldProps } from './components/number-field/number-field'
 import type { OtpFieldProps } from './components/otp-field/otp-field'
 import type { PaginationProps } from './components/pagination/pagination'
@@ -128,6 +129,7 @@ export interface ComponentDefaults {
   MMenu?: Partial<MenuProps>
   MMetric?: Partial<MetricProps>
   MNavigationRail?: Partial<NavigationRailProps>
+  MNotifications?: Partial<NotificationsProps>
   MAreaChart?: Partial<AreaChartProps>
   MAutocomplete?: Partial<AutocompleteProps>
   MClock?: Partial<ClockProps>

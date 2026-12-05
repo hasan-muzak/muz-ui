@@ -587,6 +587,24 @@ one row, `MListItem`, and what is around it decides what it is:
   left to right. Anything on Reka with arrow keys to the side needs it.
 - `useLink` turns `to` and `href` into an element, for tabs and list rows.
 
+**Notifications.** `MNotifications` is a bell with the count of unread ones that opens a
+box, or the box alone with `inline` (a drawer, a page, a card). The AlignUI pages were
+references for what such a box holds, not for how it looks (the user's call).
+
+- A notification is a three-line Material list item: an icon in a tonal circle or an avatar,
+  where it comes from and when above a title and two lines. Unread is a dot and a medium title,
+  so it is not colour alone; the dot has a hidden word for screen readers.
+- `All` and `Unread` are secondary tabs, with the button to mark all as read beside them;
+  without tabs that button is in the header. The bell's badge sits beside the button and not
+  in it, so the button stays the popover's trigger.
+- One opens in the box, as a page of a top app bar: a button back, where it comes from as
+  the title, the whole `body` and its `actions`. Focus goes to the button back, and back to
+  the row it came from. The way in slides from the end, the way back from the start.
+- Opening one reads it at once and sends `@read`; the app keeps it. The box remembers what it
+  read until the items say so too, so it never waits on a server.
+- "2 minutes ago" depends on the clock, so it is written after mounting, with its
+  `datetime`; `now` lets the server write it. It ticks once a minute (`relativeTime`).
+
 **Navigation rail and sidebar.** `MNavigationRail` is Material's rail; `MSidebar` is a
 whole navigation, ready to use, made of it, `MList`, `MTabs` and `MMenu`.
 
@@ -1134,7 +1152,7 @@ The CSS file is the same three imports as above.
 | **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload, Progress, Kbd, Timeline and Card (**done**), IconButton, FAB | Next |
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle | |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command palette | |
-| **4. Layout** | Navigation rail and sidebar (**done**), layout primitives and ready-made layouts (5.12) | |
+| **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), layout primitives and ready-made layouts (5.12) | |
 | **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state, sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |

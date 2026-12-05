@@ -51,6 +51,7 @@ export const COMPONENTS = [
   'Menu',
   'Metric',
   'NavigationRail',
+  'Notifications',
   'NumberField',
   'OtpField',
   'Pagination',

@@ -335,6 +335,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'error',
       },
       {
+        title: 'Notifications',
+        to: '/components/notifications',
+        description: 'What happened while you were away: a bell with a count, a list, and one opened with a way back.',
+        icon: 'notifications',
+      },
+      {
         title: 'Progress bar',
         to: '/components/progress-bar',
         description: 'How far something is, as a line.',
