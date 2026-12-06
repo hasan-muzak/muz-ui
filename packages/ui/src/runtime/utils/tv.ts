@@ -45,6 +45,7 @@ export const twMergeConfig = {
         'slide-out',
         'pop-in',
         'pop-out',
+        'rise-in',
         'snackbar-in',
         'snackbar-out',
         'spinner-turn',

@@ -1198,6 +1198,21 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
     page has to place by hand lacking, so the first version's "the page places it" is gone.
   - `:visible="false"` scales it to nothing and makes it `inert`, so it leaves the tab order
     too. `loading` puts the spinner in the icon's place, as on `MButton`.
+  - `scroll="fold"` or `"hide"` does what a page otherwise writes itself: on the way down the
+    label folds or the FAB hides, on the way up or at the top it comes back. A move of 4px or
+    less is not a direction. What scrolls is the nearest box with `overflow-y` auto or scroll
+    around the FAB (the content of `MAppLayout`), else the window; `scrollTarget` names
+    another and may arrive late, as a template ref does. It listens only after mounting, so
+    the server and the first client render match.
+- `MFabMenu` (**done**) is Material 3 Expressive's FAB menu: up to six actions as pills of the
+  FAB's colour in a column beside it, each with a shadow of level 2 because nothing is behind
+  them. They rise out of the FAB one after another (`animate-rise-in`, 30ms apart, the
+  nearest first). The FAB becomes their close button: filled, round, its label folded and its
+  icon turning into `close`. Reka's dropdown menu does the roles, arrow keys, Escape, the press
+  outside and focus going back, as `MMenu`, without its panel: the look has nothing in common
+  with a list menu. Not modal, so the page still scrolls; a FAB that hides or folds on scroll
+  closes it. The actions open away from the edge `position` puts the FAB at.
+- `MNavigationRail`'s header holds a FAB, `lowered` as the rail is already a surface.
 - `MCopyButton` (**done**) is the one copy button: `MCodeBlock` and the field demos use it.
   VueUse's `useClipboard` with `legacy`, so a page without HTTPS (an app on a local network)
   copies too. The tooltip says `label`, and stays open with `copiedLabel` after a press,

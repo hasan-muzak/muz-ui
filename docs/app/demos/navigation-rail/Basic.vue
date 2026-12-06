@@ -43,7 +43,7 @@ const account = {
     <MNavigationRail v-model="place" :items="items" :account="account" label="Main">
       <template #header>
         <MButton variant="text" icon="menu" aria-label="Menu" />
-        <MButton variant="tonal" color="tertiary" icon="edit" aria-label="Write" size="lg" />
+        <MFab icon="edit" aria-label="Write" color="tertiary" lowered />
       </template>
     </MNavigationRail>
     <div class="grow border-s border-outline-variant p-6 text-sm text-on-surface-variant">

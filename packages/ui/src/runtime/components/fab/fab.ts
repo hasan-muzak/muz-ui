@@ -5,6 +5,8 @@ import type { ClassValue } from '../../utils/tv'
 
 export type FabVariant = 'tonal' | 'filled' | 'surface'
 export type FabSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+/** What a FAB does while the page scrolls down. */
+export type FabScroll = 'fold' | 'hide'
 export type FabPosition = 'bottom-end' | 'bottom-start' | 'bottom' | 'top-end' | 'top-start' | 'top'
 
 /** Named parts of the FAB that accept extra classes through the `ui` prop. */
@@ -44,6 +46,13 @@ export interface FabProps {
   absolute?: boolean
   /** `false` shrinks it away, as while a page scrolls down; it cannot be reached then. @default true */
   visible?: boolean
+  /**
+   * What it does on its own while the page scrolls down: `fold` folds the label away, `hide`
+   * shrinks it away. Both come back when the page scrolls up or reaches the top.
+   */
+  scroll?: FabScroll
+  /** What scrolls, with `scroll`: an element or a selector. The nearest scrolling box around the FAB, or the window, when not set. */
+  scrollTarget?: string | HTMLElement
   /** Shows a spinner instead of the icon (a still hourglass when animations are off) and blocks interaction. */
   loading?: boolean
   disabled?: boolean
@@ -63,4 +72,81 @@ export interface FabProps {
   class?: ClassValue
   /** Extra classes per part. */
   ui?: FabSlots
+}
+
+/** One action of a FAB menu. */
+export interface FabMenuItem {
+  /** Its text; also its name for a screen reader. */
+  label: string
+  /** Material Symbols icon name. */
+  icon?: string
+  /** Makes it a link of the app, as on `MButton`. */
+  to?: string | object
+  /** Makes it an anchor. */
+  href?: string
+  disabled?: boolean
+  /** Called when it is chosen, before `select`. */
+  onSelect?: (event: Event) => void
+  /** Anything else is the app's own, and comes back with `select`. */
+  [key: string]: unknown
+}
+
+/**
+ * Why a FAB menu was asked to close:
+ * - `select`: an action was chosen.
+ * - `escape`: the Escape key.
+ * - `outside`: a press, or focus moving, outside it.
+ * - `trigger`: the FAB, which is its close button while it is open.
+ */
+export type FabMenuCloseReason = 'select' | 'escape' | 'outside' | 'trigger'
+
+/** Named parts of the FAB menu that accept extra classes through the `ui` prop. */
+export interface FabMenuSlots {
+  /** What holds the actions. */
+  list?: string
+  item?: string
+  itemIcon?: string
+  itemLabel?: string
+  /** The FAB that opens it. */
+  trigger?: string
+}
+
+export interface FabMenuProps {
+  /** The actions, up to six by Material's guidance. */
+  items?: FabMenuItem[]
+  /** Icon of the FAB while it is closed. @default 'add' */
+  icon?: string
+  /** Icon of the FAB while it is open, when it is the menu's close button. @default 'close' */
+  closeIcon?: string
+  /** Text beside the icon while it is closed. It folds away when the menu opens. Without it, give the FAB an `aria-label`. */
+  label?: string
+  /** Of the FAB and the actions. @default 'tonal' */
+  variant?: FabVariant
+  /** Accent family of the FAB and the actions. @default 'primary' */
+  color?: AccentFamily
+  /** Of the FAB; the actions follow it. @default 'md' */
+  size?: FabSize
+  /** Of the FAB. @default 3 */
+  elevation?: Elevation
+  /** Floats the FAB, as on `MFab`. The actions open away from the edge it is at. */
+  position?: FabPosition
+  /** With `position`: in the nearest positioned ancestor instead of the window. */
+  absolute?: boolean
+  /** `false` shrinks the FAB away, and closes the menu. @default true */
+  visible?: boolean
+  /** As on `MFab`. The menu closes when the FAB folds or hides. */
+  scroll?: FabScroll
+  /** As on `MFab`. */
+  scrollTarget?: string | HTMLElement
+  disabled?: boolean
+  /** Where the actions go: above (`top`) or below (`bottom`) the FAB. Follows `position` when not set. @default 'top' */
+  side?: 'top' | 'bottom'
+  /** How the actions line up with the FAB. Follows `position` when not set. @default 'end' */
+  align?: 'start' | 'center' | 'end'
+  /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
+  disableAnimation?: boolean
+  /** Extra classes for the list of actions. */
+  class?: ClassValue
+  /** Extra classes per part. */
+  ui?: FabMenuSlots
 }

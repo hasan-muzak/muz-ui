@@ -42,6 +42,7 @@ export const COMPONENTS = [
   'Drawer',
   'EmptyState',
   'Fab',
+  'FabMenu',
   'FileField',
   'FileIcon',
   'FileUpload',

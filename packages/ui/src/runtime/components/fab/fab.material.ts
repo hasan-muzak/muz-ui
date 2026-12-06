@@ -130,3 +130,50 @@ export const fabMaterial = tv({
     elevation: 3,
   },
 })
+
+/**
+ * Material 3 Expressive FAB menu: the actions are pills of the FAB's colour in a column beside
+ * it, each with a little shadow because nothing is behind them, and they come out one after
+ * another from the FAB. Text and icons are the library's dense ones.
+ */
+export const fabMenuMaterial = tv({
+  slots: {
+    list: 'z-40 flex flex-col gap-1 outline-hidden data-[state=closed]:animate-fade-out',
+    item: [
+      'relative inline-flex cursor-pointer items-center gap-2 rounded-pill font-medium whitespace-nowrap no-underline outline-none select-none',
+      'focus-ring shadow-elevation-2 transition-[background-color,box-shadow] motion-150 ease-standard hover:shadow-elevation-3',
+      'data-disabled:pointer-events-none data-disabled:opacity-38 data-disabled:shadow-none',
+      'animate-rise-in',
+    ],
+    itemIcon: 'relative shrink-0',
+    itemLabel: 'relative',
+  },
+  variants: {
+    variant: {
+      tonal: { item: 'bg-tone-container text-on-tone-container' },
+      filled: { item: 'bg-tone text-on-tone' },
+      surface: { item: 'bg-surface-container-high text-tone' },
+    },
+    size: {
+      sm: { item: 'h-8 px-3 text-xs [--mz-icon-size:1rem]' },
+      md: { item: 'h-10 px-4 text-xs [--mz-icon-size:1rem]' },
+      lg: { item: 'h-12 px-5 text-sm [--mz-icon-size:1.25rem]' },
+    },
+    /** Where the actions come from: up out of a FAB below them, down out of one above. */
+    side: {
+      top: { list: '[--mz-rise:0.75rem]' },
+      bottom: { list: '[--mz-rise:-0.75rem]' },
+    },
+    align: {
+      start: { list: 'items-start' },
+      center: { list: 'items-center' },
+      end: { list: 'items-end' },
+    },
+  },
+  defaultVariants: {
+    variant: 'tonal',
+    size: 'md',
+    side: 'top',
+    align: 'end',
+  },
+})

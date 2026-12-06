@@ -274,6 +274,8 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `position` | `'top' \| 'bottom' \| 'bottom-end' \| 'bottom-start' \| 'top-end' \| 'top-start'` |  | Floats it in a corner of the window, or at the middle of an edge, clear of a phone's notch and home bar. Without it the page places the FAB. |
 | `absolute` | `boolean` |  | With `position`: in the nearest positioned ancestor instead of the window. |
 | `visible` | `boolean` | `true` | `false` shrinks it away, as while a page scrolls down; it cannot be reached then. |
+| `scroll` | `'fold' \| 'hide'` |  | What it does on its own while the page scrolls down: `fold` folds the label away, `hide` shrinks it away. Both come back when the page scrolls up or reaches the top. |
+| `scrollTarget` | `string \| HTMLElement` |  | What scrolls, with `scroll`: an element or a selector. The nearest scrolling box around the FAB, or the window, when not set. |
 | `loading` | `boolean` |  | Shows a spinner instead of the icon (a still hourglass when animations are off) and blocks interaction. |
 | `disabled` | `boolean` |  |  |
 | `to` | `string \| object` |  | Makes it a link of the app: `NuxtLink` in Nuxt, `RouterLink` in a Vue app, an anchor without a router. |
@@ -290,7 +292,50 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `default` | The label, instead of `label`. |
 | `icon` | Replaces the icon. |
 
+| Event | Payload | Description |
+|---|---|---|
+| `scrolled` | `[away: boolean]` |  |
+
 Parts for `ui`: `root`, `icon`, `label`.
+
+#### MFabMenu
+
+```ts
+import { MFabMenu } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/fab/FabMenu.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `elevation` | `0 \| 1 \| 2 \| 3 \| 4 \| 5` | `3` | Of the FAB. |
+| `items` | `FabMenuItem[]` |  | The actions, up to six by Material's guidance. |
+| `icon` | `string` | `'add'` | Icon of the FAB while it is closed. |
+| `closeIcon` | `string` | `'close'` | Icon of the FAB while it is open, when it is the menu's close button. |
+| `label` | `string` |  | Text beside the icon while it is closed. It folds away when the menu opens. Without it, give the FAB an `aria-label`. |
+| `variant` | `'tonal' \| 'filled' \| 'surface'` | `'tonal'` | Of the FAB and the actions. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family of the FAB and the actions. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Of the FAB; the actions follow it. |
+| `position` | `'top' \| 'bottom' \| 'bottom-end' \| 'bottom-start' \| 'top-end' \| 'top-start'` |  | Floats the FAB, as on `MFab`. The actions open away from the edge it is at. |
+| `absolute` | `boolean` |  | With `position`: in the nearest positioned ancestor instead of the window. |
+| `visible` | `boolean` | `true` | `false` shrinks the FAB away, and closes the menu. |
+| `scroll` | `'fold' \| 'hide'` |  | As on `MFab`. The menu closes when the FAB folds or hides. |
+| `scrollTarget` | `string \| HTMLElement` |  | As on `MFab`. |
+| `disabled` | `boolean` |  |  |
+| `side` | `'top' \| 'bottom'` | `'top'` | Where the actions go: above (`top`) or below (`bottom`) the FAB. Follows `position` when not set. |
+| `align` | `'start' \| 'end' \| 'center'` | `'end'` | How the actions line up with the FAB. Follows `position` when not set. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `FabMenuSlots` |  | Extra classes per part. |
+| `open` | `boolean` | `false` | Whether the actions are shown. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `update:open` | `[value: boolean]` |  |
+| `close` | `[event: OverlayCloseEvent<FabMenuCloseReason>]` |  |
+| `closed` | `[]` |  |
+| `select` | `[item: FabMenuItem, event: Event]` |  |
+
+Parts for `ui`: `list`, `item`, `itemIcon`, `itemLabel`, `trigger`.
 
 ### Menu
 

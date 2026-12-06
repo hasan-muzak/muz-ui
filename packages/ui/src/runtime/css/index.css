@@ -713,6 +713,23 @@
   animation: mz-pop-in calc(150ms * var(--mz-motion-scale)) var(--mz-ease-standard-decelerate);
 }
 
+/*
+ * Comes up from below into place, after `--mz-delay` milliseconds: one item after another,
+ * such as the actions of a FAB menu. Unseen until its turn (`backwards`). `--mz-rise` is
+ * where it comes from; a negative one brings it down from above.
+ */
+@keyframes mz-rise-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--mz-rise, 0.75rem);
+    scale: 0.9;
+  }
+}
+@utility animate-rise-in {
+  animation: mz-rise-in calc(250ms * var(--mz-motion-scale)) var(--mz-ease-emphasized-decelerate) backwards;
+  animation-delay: calc(var(--mz-delay, 0) * 1ms * var(--mz-motion-scale));
+}
+
 @utility animate-pop-out {
   animation: mz-pop-out calc(200ms * var(--mz-motion-scale)) var(--mz-ease-standard-accelerate) forwards;
 }

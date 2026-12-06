@@ -26,9 +26,9 @@
       </p>
       <DocsDemo name="fab/Extended" />
 
-      <DocsSection title="Folding on scroll" :level="3">
+      <DocsSection title="On scroll" :level="3">
         <p>
-          <code>:extended="false"</code> folds the label away, so the FAB is its icon. The label stays its name for a screen reader. Here it folds while the list goes down and comes back when it goes up.
+          <code>scroll="fold"</code> folds the label away while the page goes down, and <code>scroll="hide"</code> shrinks the whole FAB away; both come back when it goes up or reaches the top. What scrolls is the nearest scrolling box around the FAB, such as the content of an <code>MAppLayout</code>, or the window; <code>scroll-target</code> names another. The label stays the FAB's name for a screen reader. To decide yourself, <code>:extended="false"</code> folds it and <code>:visible="false"</code> hides it.
         </p>
         <DocsDemo name="fab/Scroll" />
       </DocsSection>
@@ -62,6 +62,13 @@
       <DocsDemo name="fab/Visible" />
     </DocsSection>
 
+    <DocsSection title="Menu">
+      <p>
+        <code>MFabMenu</code> opens a few related actions beside the FAB, as in Material 3 Expressive, and the FAB becomes their close button. Up to six read well. The arrow keys move between them, Escape and a press outside close them, and focus goes back to the FAB. They open away from the edge the FAB floats at. An action can be a link with <code>to</code> or <code>href</code>; <code>select</code> says which was chosen.
+      </p>
+      <DocsDemo name="fab/Menu" />
+    </DocsSection>
+
     <DocsSection title="Links">
       <p>
         <code>to</code> makes it a link of the app, as on <code>MButton</code>.
@@ -70,5 +77,6 @@
     </DocsSection>
 
     <DocsApi component="MFab" />
+    <DocsApi component="MFabMenu" />
   </DocsPage>
 </template>

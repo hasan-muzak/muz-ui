@@ -128,3 +128,50 @@ export const fabNormal = tv({
     elevation: 3,
   },
 })
+
+/**
+ * Normal theme FAB menu: the actions as raised, rounded buttons in a column beside the FAB.
+ * PROVISIONAL styling until the reference screenshots for this theme arrive.
+ * The slots and variants are final and match the Material recipe.
+ */
+export const fabMenuNormal = tv({
+  slots: {
+    list: 'z-40 flex flex-col gap-1 outline-hidden data-[state=closed]:animate-fade-out',
+    item: [
+      'relative inline-flex cursor-pointer items-center gap-2 rounded-lg border font-medium whitespace-nowrap no-underline outline-none select-none',
+      'focus-ring shadow-elevation-2 transition-[background-color,box-shadow] motion-150 ease-standard hover:shadow-elevation-3',
+      'data-disabled:pointer-events-none data-disabled:opacity-38 data-disabled:shadow-none',
+      'animate-rise-in',
+    ],
+    itemIcon: 'relative shrink-0',
+    itemLabel: 'relative',
+  },
+  variants: {
+    variant: {
+      tonal: { item: 'border-tone/15 bg-tone-container text-on-tone-container hover:bg-tone-container/85' },
+      filled: { item: 'border-transparent bg-tone text-on-tone hover:bg-tone/90' },
+      surface: { item: 'border-outline-variant bg-surface text-on-surface hover:bg-surface-container-low' },
+    },
+    size: {
+      sm: { item: 'h-8 px-3 text-xs [--mz-icon-size:1rem]' },
+      md: { item: 'h-10 px-4 text-xs [--mz-icon-size:1rem]' },
+      lg: { item: 'h-12 px-5 text-sm [--mz-icon-size:1.25rem]' },
+    },
+    /** Where the actions come from: up out of a FAB below them, down out of one above. */
+    side: {
+      top: { list: '[--mz-rise:0.75rem]' },
+      bottom: { list: '[--mz-rise:-0.75rem]' },
+    },
+    align: {
+      start: { list: 'items-start' },
+      center: { list: 'items-center' },
+      end: { list: 'items-end' },
+    },
+  },
+  defaultVariants: {
+    variant: 'tonal',
+    size: 'md',
+    side: 'top',
+    align: 'end',
+  },
+})

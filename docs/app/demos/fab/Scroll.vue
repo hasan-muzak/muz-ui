@@ -1,19 +1,7 @@
 <script setup lang="ts">
-import { useScroll } from '@vueuse/core'
-import { ref, useTemplateRef, watch } from 'vue'
+import { useTemplateRef } from 'vue'
 
 const list = useTemplateRef<HTMLElement>('list')
-const { y, directions } = useScroll(list)
-/** Folds while the list goes down, and comes back when it goes up or reaches the top. */
-const extended = ref(true)
-watch(y, () => {
-  if (y.value < 8)
-    extended.value = true
-  else if (directions.bottom)
-    extended.value = false
-  else if (directions.top)
-    extended.value = true
-})
 
 const mails = Array.from({ length: 24 }, (_, index) => ({
   from: [
@@ -43,6 +31,8 @@ const mails = Array.from({ length: 24 }, (_, index) => ({
         </div>
       </li>
     </ul>
-    <MFab icon="edit" label="Compose" :extended="extended" class="absolute end-4 bottom-4" />
+    <!-- The list is beside the FABs, not around them, so it is named. In a page it is found. -->
+    <MFab icon="filter_list" size="sm" variant="surface" aria-label="Filter" scroll="hide" :scroll-target="list ?? undefined" position="bottom-start" absolute />
+    <MFab icon="edit" label="Compose" scroll="fold" :scroll-target="list ?? undefined" position="bottom-end" absolute />
   </div>
 </template>
