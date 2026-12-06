@@ -1,5 +1,7 @@
 import type { ComputedRef, InjectionKey } from 'vue'
-import { computed, inject } from 'vue'
+import type { AccentFamily } from '../color/roles'
+import type { LabelColor } from './tone'
+import { computed, inject, provide } from 'vue'
 
 /** How a landing page looks. One frame sets it for every block inside; a block's own `look` wins. */
 export type LandingLook = 'lined' | 'plain' | 'cards' | 'contrast' | 'soft'
@@ -10,4 +12,41 @@ export const LANDING_LOOK: InjectionKey<ComputedRef<LandingLook>> = Symbol('mz-l
 export function useLandingLook(own: () => LandingLook | undefined): ComputedRef<LandingLook> {
   const outer = inject(LANDING_LOOK, undefined)
   return computed(() => own() ?? outer?.value ?? 'lined')
+}
+
+/**
+ * The accent a frame or section was given, for the blocks inside. `undefined` when none was
+ * given anywhere around, so a block falls back to its look's own.
+ */
+export const LANDING_TONE: InjectionKey<ComputedRef<AccentFamily | undefined>> = Symbol('mz-landing-tone')
+
+/**
+ * The accent of a look when nobody chose one: `tertiary` in `soft`, whose tints of the
+ * near-black default `primary` would be grey, `primary` in the others. A page whose `primary`
+ * is a colour sets `color="primary"` on its frame.
+ */
+export function lookTone(look: LandingLook): AccentFamily {
+  return look === 'soft'
+    ? 'tertiary'
+    : 'primary'
+}
+
+/**
+ * The accent of a landing block: its own `color`, else the one given to the frame or section
+ * around it, else its look's (`lookTone`). So one `color` on the frame tints every block, and a
+ * block alone is never grey in `soft`.
+ */
+export function useLandingTone<C extends LabelColor>(
+  color: () => C | undefined,
+  look?: ComputedRef<LandingLook>,
+): ComputedRef<C | AccentFamily> {
+  const around = inject(LANDING_TONE, undefined)
+  const outerLook = inject(LANDING_LOOK, undefined)
+  return computed(() => color() ?? around?.value ?? lookTone(look?.value ?? outerLook?.value ?? 'lined'))
+}
+
+/** Gives the blocks inside a frame or section its `color`, or the one around it. */
+export function provideLandingTone(color: () => AccentFamily | undefined): void {
+  const around = inject(LANDING_TONE, undefined)
+  provide(LANDING_TONE, computed(() => color() ?? around?.value))
 }

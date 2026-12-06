@@ -7,7 +7,8 @@ import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useMuzContext } from '../../composables/useMuz'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
-import { useLandingTone } from '../landing-frame/landing-frame'
+import { useLandingTone } from '../../utils/landing'
+import { TONE_CLASS } from '../../utils/tone'
 import { createRenderer } from './gl'
 import { SHADER_PRESETS } from './presets'
 import { shaderMaterial } from './shader.material'
@@ -245,7 +246,7 @@ function recolor(): void {
 watch([
   theme,
   prefersDark,
-  () => props.color,
+  () => tone.value,
 ], () => requestAnimationFrame(recolor))
 const watched = {
   attributes: true,
@@ -265,7 +266,7 @@ useMutationObserver(() => mounted.value
 <template>
   <div
     ref="root"
-    :class="ui.root({ class: [tone, part('root'), props.class] })"
+    :class="ui.root({ class: [TONE_CLASS[tone], part('root'), props.class] })"
     :data-mz-motion="motionAttr"
   >
     <div

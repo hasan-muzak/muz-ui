@@ -40,7 +40,7 @@ export interface SectionHeaderProps {
   level?: 1 | 2 | 3 | 4 | 5 | 6
   /** How it looks. Takes the frame's or the section's, else `lined`. */
   look?: LandingLook
-  /** Accent family of the eyebrow. The frame's or section's, else `primary`. */
+  /** Accent family of the eyebrow. The frame's or section's, else the look's: `tertiary` in `soft`, `primary` in the others. */
   color?: AccentFamily
   /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
   disableAnimation?: boolean

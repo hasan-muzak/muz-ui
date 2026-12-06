@@ -6,7 +6,7 @@ import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import SubscribeForm from '../../internal/SubscribeForm.vue'
-import { useLandingLook } from '../../utils/landing'
+import { useLandingLook, useLandingTone } from '../../utils/landing'
 import { TONE_CLASS } from '../../utils/tone'
 import MButton from '../button/Button.vue'
 import MProvider from '../provider/Provider.vue'
@@ -18,7 +18,6 @@ defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<CtaProps>(), {
   layout: 'centered',
-  color: 'primary',
   level: 2,
   inputType: 'email',
   disableAnimation: undefined,
@@ -39,6 +38,8 @@ defineSlots<{
 const props = useDefaults(_props, 'MCta')
 const { motionAttr } = useMotionSetting(props)
 const look = useLandingLook(() => props.look)
+/** Its own colour, else the frame's or section's, else the look's. */
+const tone = useLandingTone(() => props.color, look)
 const recipe = useThemeRecipe({ material: ctaMaterial, normal: ctaNormal })
 const t = computed(() => ({
   ...CTA_MESSAGES,
@@ -59,8 +60,8 @@ const ui = computed(() => recipe.value({
   pattern: props.pattern ?? PATTERN[look.value],
 }))
 /** The soft look's buttons are of its colour. */
-const buttonColor = computed(() => look.value === 'soft' && props.color && props.color !== 'neutral'
-  ? props.color
+const buttonColor = computed(() => look.value === 'soft' && tone.value !== 'neutral'
+  ? tone.value
   : undefined)
 /** The look's buttons: pills when soft. */
 const radius = computed(() => look.value === 'soft'
@@ -83,7 +84,7 @@ function press(action: CtaAction, event: MouseEvent): void {
   <MProvider local :scheme="look === 'contrast' ? 'dark' : undefined">
     <section
       v-bind="$attrs"
-      :class="ui.root({ class: [TONE_CLASS[props.color ?? 'primary'], props.ui?.root, props.class] })"
+      :class="ui.root({ class: [TONE_CLASS[tone], props.ui?.root, props.class] })"
       :data-mz-motion="motionAttr"
       :data-look="look"
       :data-layout="props.layout"

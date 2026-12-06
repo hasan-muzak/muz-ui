@@ -48,7 +48,7 @@ export interface FaqProps {
    * questions the page itself answers, as their guidelines ask.
    */
   structuredData?: boolean
-  /** Accent family of the open item. @default 'primary' */
+  /** Accent family of the open item. The frame's or section's around it, else the look's: `tertiary` in `soft`, `primary` in the others. */
   color?: AccentFamily
   /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
   disableAnimation?: boolean

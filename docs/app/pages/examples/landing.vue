@@ -22,10 +22,6 @@ const looks: LandingLook[] = [
 const look = computed<LandingLook>(() => looks.includes(route.query.look as LandingLook)
   ? route.query.look as LandingLook
   : 'lined')
-/** The accent of this palette is near black; soft is a tint of it, so it gets a colour. */
-const color = computed(() => look.value === 'soft'
-  ? 'info'
-  : 'primary')
 const url = ref('https://example.com')
 const period = ref('year')
 
@@ -59,7 +55,7 @@ const bento: FeatureItem[] = [
 </script>
 
 <template>
-  <MLandingFrame :look="look" :color="color">
+  <MLandingFrame :look="look">
     <MSiteHeader :items="items" brand="Acme" logo="deployed_code">
       <template #actions>
         <MButton variant="text" size="sm" icon="arrow_back" to="/components/landing-frame">

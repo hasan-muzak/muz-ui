@@ -126,6 +126,7 @@ export const COMPOSABLES = [
   'useColorScheme',
   'useDefaults',
   'useLandingLook',
+  'useLandingTone',
   'useMotionSetting',
   'useMuzConfig',
   'useMuzContext',

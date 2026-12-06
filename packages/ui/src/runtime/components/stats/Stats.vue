@@ -6,7 +6,7 @@ import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import FrameMarks from '../../internal/FrameMarks.vue'
 import { clampTo, GRID_COLUMNS } from '../../internal/landing'
-import { useLandingLook } from '../../utils/landing'
+import { useLandingLook, useLandingTone } from '../../utils/landing'
 import { TONE_CLASS } from '../../utils/tone'
 import MIcon from '../icon/Icon.vue'
 import MProvider from '../provider/Provider.vue'
@@ -17,7 +17,6 @@ defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<StatsProps>(), {
   layout: 'row',
-  color: 'primary',
   level: 2,
   marks: true,
   disableAnimation: undefined,
@@ -34,6 +33,8 @@ defineSlots<{
 const props = useDefaults(_props, 'MStats')
 const { motionAttr } = useMotionSetting(props)
 const look = useLandingLook(() => props.look)
+/** Its own colour, else the frame's or section's, else the look's. */
+const tone = useLandingTone(() => props.color, look)
 const recipe = useThemeRecipe({ material: statsMaterial, normal: statsNormal })
 const slots = useSlots()
 const grid = useTemplateRef<HTMLElement>('grid')
@@ -55,7 +56,7 @@ const lined = computed(() => look.value === 'lined' || look.value === 'contrast'
   <MProvider local :scheme="look === 'contrast' ? 'dark' : undefined">
     <section
       v-bind="$attrs"
-      :class="ui.root({ class: [TONE_CLASS[props.color ?? 'primary'], props.ui?.root, props.class] })"
+      :class="ui.root({ class: [TONE_CLASS[tone], props.ui?.root, props.class] })"
       :data-mz-motion="motionAttr"
       :data-look="look"
     >

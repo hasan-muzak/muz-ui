@@ -1507,7 +1507,8 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
     the server. Inside it every part sets `text-on-surface`: with `light-dark()` tokens an
     inherited colour is computed outside the provider.
   - **Soft needs an accent.** Its tints are of the tone; with the default black primary they
-    are grey, so the docs show it with `color="tertiary"`.
+    were grey. The tone is now the frame's (`useLandingTone`, 5.12a), and `soft` falls back to
+    `tertiary` when no colour was chosen anywhere.
   - **Plans are data, prices are numbers.** A plan has one `price` (monthly, `discount` off
     per period) or one per period, `priceText` for "Custom", and `tiers` for a price by use.
     Prices are written by `Intl.NumberFormat` in the provider's `locale` (`formatToParts`,
@@ -1632,9 +1633,19 @@ nothing of theirs is copied.
     `lined`, none in `contrast`, `lg` in `cards`, full in `soft`); a button's own `radius` wins.
   - `cards` puts the page on `surface-container`, not `surface-container-low` as first asked:
     in this palette `low` is white in light, the same as the cards.
-  - A block without `color` takes the tone of the frame or section around it
-    (`useLandingTone`, `LANDING_TONE`), and `primary` only when it stands alone, so one
-    `color` on the frame tints a whole `soft` page.
+  - **One tone for the page.** `useLandingTone(() => props.color, look)` in `utils/landing.ts`
+    (exported, beside `useLandingLook`) gives every landing block, the site header included,
+    its own `color`, else the one given to the frame or section around it (`LANDING_TONE`,
+    provided by both through `provideLandingTone`), else the look's (`lookTone`). So one
+    `color` on the frame tints a whole `soft` page: before, every block set its own
+    `primary`, and in `soft` only the frame's parts were tinted. Each block sets the tone
+    class again on its root and passes the name to its buttons and accordions, so a dark band
+    or a nested provider never keeps a stale tone.
+  - **`soft` falls back to `tertiary`.** Its tints of the near-black default `primary` are grey
+    (the pricing, blocks and header work each hit it), so when no colour was chosen anywhere
+    `soft` takes `tertiary`, the palette's first colourful accent; the other looks take
+    `primary`. One rule for every block, alone or in a frame. A site whose `primary` is a
+    brand colour sets `color="primary"` on its frame, or once as a default of `MLandingFrame`.
 - **Every box that lines up with the rails is one box**: centred, `--mz-page-margin` from the
   window at least, `--mz-page-width` plus 2px wide, with a transparent 1px border where the
   rails are. The frame's rails, a section's rails and body, its background and its guides are
@@ -1752,7 +1763,7 @@ the CTA, the auth visual and any section.
     header inside an `MLanding…` frame matches it. `lined` sits on the frame's lines
     (`--mz-frame-line`) with marks at the corners and panels drawn as cells; `plain` has no
     lines; `cards` and `soft` float as a detached box with a soft shadow, `soft` tinted
-    glass with pill items and `tertiary` by default; `contrast` is a dark band, an
+    glass with pill items in the page's tone (`tertiary` without one, as every block); `contrast` is a dark band, an
     `MProvider scheme="dark"` around the bar and its panels (`scheme` changes it). The
     viewport's offset under the bar is per look.
   - **Layouts.** `center` (brand, items in the middle, actions), `start` (items after the

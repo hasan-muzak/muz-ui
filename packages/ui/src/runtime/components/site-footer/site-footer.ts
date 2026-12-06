@@ -105,7 +105,7 @@ export interface SiteFooterProps {
   look?: LandingLook
   /** @default 'columns' */
   layout?: SiteFooterLayout
-  /** Accent of the soft look and the newsletter button. @default 'primary' */
+  /** Accent of the soft look and the newsletter button. The frame's or section's around it, else the look's: `tertiary` in `soft`, `primary` in the others. */
   color?: LabelColor
   /** The product's name, beside its logo. */
   brand?: string

@@ -180,7 +180,7 @@ export interface PricingBaseProps {
   locale?: string
   /** How the block looks. Inherits from the landing frame around it, else `lined`. */
   look?: LandingLook
-  /** Accent family of what is highlighted. @default 'primary' */
+  /** Accent family of what is highlighted. The frame's or section's around it, else the look's: `tertiary` in `soft`, `primary` in the others. */
   color?: AccentFamily
   /** The scheme of the dark parts of the `contrast` look. @default 'dark' */
   contrastScheme?: ResolvedScheme

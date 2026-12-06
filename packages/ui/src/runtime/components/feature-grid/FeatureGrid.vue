@@ -7,7 +7,7 @@ import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import FrameMarks from '../../internal/FrameMarks.vue'
 import { clampTo, COL_SPAN, externalAttrs, GRID_COLUMNS, hasContent, ROW_SPAN } from '../../internal/landing'
 import { useLinkResolver } from '../../internal/useLink'
-import { useLandingLook } from '../../utils/landing'
+import { useLandingLook, useLandingTone } from '../../utils/landing'
 import { TONE_CLASS } from '../../utils/tone'
 import MIcon from '../icon/Icon.vue'
 import MProvider from '../provider/Provider.vue'
@@ -19,7 +19,6 @@ defineOptions({ inheritAttrs: false })
 const _props = withDefaults(defineProps<FeatureGridProps>(), {
   layout: 'grid',
   columns: 3,
-  color: 'primary',
   level: 2,
   marks: true,
   disableAnimation: undefined,
@@ -38,6 +37,8 @@ defineSlots<{
 const props = useDefaults(_props, 'MFeatureGrid')
 const { motionAttr } = useMotionSetting(props)
 const look = useLandingLook(() => props.look)
+/** Its own colour, else the frame's or section's, else the look's. */
+const tone = useLandingTone(() => props.color, look)
 const recipe = useThemeRecipe({ material: featureGridMaterial, normal: featureGridNormal })
 const slots = useSlots()
 const resolveLink = useLinkResolver()
@@ -83,7 +84,7 @@ function featuredScheme(item: FeatureItem): 'light' | 'dark' | undefined {
   <MProvider local :scheme="look === 'contrast' ? 'dark' : undefined">
     <section
       v-bind="$attrs"
-      :class="ui.root({ class: [TONE_CLASS[props.color ?? 'primary'], props.ui?.root, props.class] })"
+      :class="ui.root({ class: [TONE_CLASS[tone], props.ui?.root, props.class] })"
       :data-mz-motion="motionAttr"
       :data-look="look"
       :data-layout="props.layout"

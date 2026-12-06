@@ -92,7 +92,7 @@ export interface HeroProps {
   scrim?: HeroScrim
   /** A box around the media: a border, a shadow or a ring, by the look. @default true */
   mediaFrame?: boolean
-  /** Accent family of the announcement, the glow and the tinted parts. The frame's or section's, else `primary`. */
+  /** Accent family of the announcement, the glow and the tinted parts. The frame's or section's, else the look's: `tertiary` in `soft`, `primary` in the others. */
   color?: AccentFamily
   /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
   disableAnimation?: boolean

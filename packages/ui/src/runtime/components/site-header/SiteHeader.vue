@@ -9,7 +9,7 @@ import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { useDirection } from '../../internal/useDirection'
 import { useLinkResolver } from '../../internal/useLink'
-import { useLandingLook } from '../../utils/landing'
+import { useLandingLook, useLandingTone } from '../../utils/landing'
 import { TONE_CLASS } from '../../utils/tone'
 import MAccordion from '../accordion/Accordion.vue'
 import MAccordionItem from '../accordion/AccordionItem.vue'
@@ -77,6 +77,8 @@ const direction = useDirection()
 const resolve = useLinkResolver()
 
 const look = useLandingLook(() => props.look)
+/** Its own colour, else the frame's or section's, else the look's. */
+const tone = useLandingTone(() => props.color, look)
 const scheme = computed(() => props.scheme ?? (look.value === 'contrast'
   ? 'dark'
   : undefined))
@@ -252,7 +254,7 @@ function closeAnnouncement(): void {
 <template>
   <header
     ref="root"
-    :class="ui.root({ class: [TONE_CLASS[props.color ?? (look === 'soft' ? 'tertiary' : 'primary')], part('root'), props.class] })"
+    :class="ui.root({ class: [TONE_CLASS[tone], part('root'), props.class] })"
     :style="announcementHeight ? { '--mz-site-announcement': `${announcementHeight}px` } : undefined"
     :data-look="look"
     :data-layout="layout"

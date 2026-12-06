@@ -16,7 +16,7 @@ const looks: LandingLook[] = [
     <div v-for="look in looks" :key="look" class="flex flex-col gap-3">
       <code class="text-xs text-on-surface-variant">look="{{ look }}"</code>
       <div :class="look === 'cards' && 'rounded-xl bg-surface-container p-4'">
-        <MStats :look="look" color="tertiary" :items="figures" />
+        <MStats :look="look" :items="figures" />
       </div>
     </div>
   </div>

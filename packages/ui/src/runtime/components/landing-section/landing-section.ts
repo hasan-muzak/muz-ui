@@ -76,7 +76,7 @@ export interface LandingSectionProps {
   flush?: boolean
   /** A band in this colour scheme, with its own background, such as a dark band in a light page. */
   scheme?: ResolvedScheme
-  /** Accent family of `glow` and the tinted cells of `soft`. The frame's or section's, else `primary`. */
+  /** Accent family of `glow` and the tinted cells of `soft`. The frame's or section's, else the look's: `tertiary` in `soft`, `primary` in the others. */
   color?: AccentFamily
   /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
   disableAnimation?: boolean

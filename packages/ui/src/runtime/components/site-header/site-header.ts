@@ -157,7 +157,7 @@ export interface SiteHeaderProps {
   layout?: SiteHeaderLayout
   /** @default 'md' */
   size?: SiteHeaderSize
-  /** Accent family of the `soft` look's tint and of badges. `tertiary` in the `soft` look, else `primary`, when not set. */
+  /** Accent family of the `soft` look's tint and of badges. The frame's or section's around it, else the look's: `tertiary` in `soft`, `primary` in the others. */
   color?: AccentFamily
   /** The scheme of the bar and its menus, such as a dark bar on a light page. `contrast` is `dark` when not set. */
   scheme?: ResolvedScheme

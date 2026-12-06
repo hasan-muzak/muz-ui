@@ -48,7 +48,7 @@ export interface ShaderProps {
   poster?: string
   /** Follow the pointer into `u_mouse`, smoothed. */
   pointer?: boolean
-  /** Accent family of `u_tone`. The frame's or section's around it, else `primary`. */
+  /** Accent family of `u_tone`. The frame's or section's around it, else the look's: `tertiary` in `soft`, `primary` in the others. */
   color?: AccentFamily
   /** Turn animations off (or back on with `false`): one still frame is drawn. Inherits from the provider; reduced motion does the same. */
   disableAnimation?: boolean

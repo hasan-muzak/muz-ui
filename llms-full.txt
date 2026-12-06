@@ -75,6 +75,7 @@ The CSS file is the same three imports as above.
 - `useColorScheme`
 - `useDefaults`
 - `useLandingLook`
+- `useLandingTone`
 - `useMotionSetting`
 - `useMuzConfig`
 - `useMuzContext`
@@ -4625,7 +4626,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `lines` | `'full' \| 'page'` | `'full'` | How far the lines between sections go. Sections take it unless they have their own. |
 | `rails` | `boolean` |  | The two vertical lines at the page's edges. On in `lined` and `contrast`. |
 | `guides` | `number` |  | Thin column lines inside every section, as many columns as this, with marks where they cross a section's lines. |
-| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family of the page, which `soft` tints its surfaces and glows with. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent of the page: every block inside without a `color` of its own takes it. Without one, `tertiary` in `soft` (its tints of the near-black `primary` would be grey) and `primary` in the other looks. |
 | `as` | `string` | `'div'` | Element to render. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `ui` | `LandingFrameSlots` |  | Extra classes per part. |
@@ -4665,7 +4666,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `bare` | `boolean` |  | Only the content: no lines, no marks, no card. For a header or a band that draws itself. |
 | `flush` | `boolean` |  | For a block that draws lines of its own, such as a feature grid, stats or pricing plans: in `lined` the content reaches the rails so its lines meet them; in the other looks it keeps the gutter and gets no card around it, as the block draws its own. |
 | `scheme` | `'dark' \| 'light'` |  | A band in this colour scheme, with its own background, such as a dark band in a light page. |
-| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of `glow` and the tinted cells of `soft`. The frame's or section's, else `primary`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of `glow` and the tinted cells of `soft`. The frame's or section's, else the look's: `tertiary` in `soft`, `primary` in the others. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `ui` | `LandingSectionSlots` |  | Extra classes per part. |
 
@@ -4698,7 +4699,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |  |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Level of the title's heading. |
 | `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How it looks. Takes the frame's or the section's, else `lined`. |
-| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of the eyebrow. The frame's or section's, else `primary`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of the eyebrow. The frame's or section's, else the look's: `tertiary` in `soft`, `primary` in the others. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `ui` | `SectionHeaderSlots` |  | Extra classes per part. |
 
@@ -4746,7 +4747,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `shaderProps` | `Omit<ShaderProps, 'class' \| 'ui' \| 'preset' \| 'fragment'>` |  | More for the shader: `speed`, `pointer`, `paused`, `dpr`, `poster`, `uniforms`. |
 | `scrim` | `'none' \| 'fade' \| 'tint'` | `'fade' with a shader, else 'none'` | What keeps the text readable over a shader or a visual: `fade` is the page's colour behind the text, fading out; `tint` a veil over all of it. |
 | `mediaFrame` | `boolean` | `true` | A box around the media: a border, a shadow or a ring, by the look. |
-| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of the announcement, the glow and the tinted parts. The frame's or section's, else `primary`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of the announcement, the glow and the tinted parts. The frame's or section's, else the look's: `tertiary` in `soft`, `primary` in the others. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `ui` | `HeroSlots` |  | Extra classes per part. |
 
@@ -4785,7 +4786,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `dpr` | `number` | `2` | Most device pixels per CSS pixel the canvas has. Fewer is cheaper. |
 | `poster` | `string` |  | A picture shown until the shader draws, and where WebGL is missing. Without it a gradient of the tone. |
 | `pointer` | `boolean` |  | Follow the pointer into `u_mouse`, smoothed. |
-| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of `u_tone`. The frame's or section's around it, else `primary`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of `u_tone`. The frame's or section's around it, else the look's: `tertiary` in `soft`, `primary` in the others. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`): one still frame is drawn. Inherits from the provider; reduced motion does the same. |
 | `ui` | `ShaderSlots` |  | Extra classes per part. |
 
@@ -4825,7 +4826,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `currency` | `string` | `'USD'` | ISO 4217 code of the prices. |
 | `locale` | `string` |  | Language tag for numbers and prices. Inherits from the provider, never from the browser. |
 | `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks. Inherits from the landing frame around it, else `lined`. |
-| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family of what is highlighted. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of what is highlighted. The frame's or section's around it, else the look's: `tertiary` in `soft`, `primary` in the others. |
 | `contrastScheme` | `'dark' \| 'light'` | `'dark'` | The scheme of the dark parts of the `contrast` look. |
 | `messages` | `Partial<PricingMessages>` |  | Words, merged over `PRICING_MESSAGES`. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
@@ -4876,7 +4877,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `currency` | `string` | `'USD'` | ISO 4217 code of the prices. |
 | `locale` | `string` |  | Language tag for numbers and prices. Inherits from the provider, never from the browser. |
 | `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks. Inherits from the landing frame around it, else `lined`. |
-| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family of what is highlighted. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of what is highlighted. The frame's or section's around it, else the look's: `tertiary` in `soft`, `primary` in the others. |
 | `contrastScheme` | `'dark' \| 'light'` | `'dark'` | The scheme of the dark parts of the `contrast` look. |
 | `messages` | `Partial<PricingMessages>` |  | Words, merged over `PRICING_MESSAGES`. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
@@ -4921,7 +4922,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `currency` | `string` | `'USD'` | ISO 4217 code of the prices. |
 | `locale` | `string` |  | Language tag for numbers and prices. Inherits from the provider, never from the browser. |
 | `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks. Inherits from the landing frame around it, else `lined`. |
-| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family of what is highlighted. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of what is highlighted. The frame's or section's around it, else the look's: `tertiary` in `soft`, `primary` in the others. |
 | `contrastScheme` | `'dark' \| 'light'` | `'dark'` | The scheme of the dark parts of the `contrast` look. |
 | `messages` | `Partial<PricingMessages>` |  | Words, merged over `PRICING_MESSAGES`. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
@@ -4962,7 +4963,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `multiple` | `boolean` |  | Several answers open at once. |
 | `headingLevel` | `2 \| 3 \| 4 \| 5` | `2` | Level of the title; the questions are one below. |
 | `structuredData` | `boolean` |  | Adds the questions as schema.org `FAQPage` in JSON-LD, which search engines read. Only for questions the page itself answers, as their guidelines ask. |
-| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family of the open item. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of the open item. The frame's or section's around it, else the look's: `tertiary` in `soft`, `primary` in the others. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `ui` | `FaqSlots` |  | Extra classes per part. |
 
@@ -4995,7 +4996,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How it looks. The landing frame around it decides when not set, else `lined`. |
 | `layout` | `'start' \| 'split' \| 'center' \| 'pill'` | `'center'` | Where the brand, the items and the actions are. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |  |
-| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of the `soft` look's tint and of badges. `tertiary` in the `soft` look, else `primary`, when not set. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of the `soft` look's tint and of badges. The frame's or section's around it, else the look's: `tertiary` in `soft`, `primary` in the others. |
 | `scheme` | `'dark' \| 'light'` |  | The scheme of the bar and its menus, such as a dark bar on a light page. `contrast` is `dark` when not set. |
 | `sticky` | `boolean` | `true` | Stays at the top of the page while it scrolls. |
 | `transparent` | `boolean` | `true` | No background while the page is at the top; a surface (and a line) once it scrolls. |
@@ -5062,7 +5063,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `marks` | `boolean` | `true` | Marks where the lines between cells cross (`lined` and `contrast`), measured after mounting. |
 | `ui` | `FeatureGridSlots` |  | Extra classes per part. |
 | `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks: `lined` cells between frame lines, `plain` whitespace only, `cards` floating cards, `contrast` a dark band, `soft` tinted cards and pills. Inherits from the frame it is in, else `lined`. |
-| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'primary'` | Accent of icons, tints and pills. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` |  | Accent of icons, tints and pills. The frame's or section's around it, else the look's: `tertiary` in `soft`, `primary` in the others. |
 | `title` | `string` |  | Heading above the block. Replace it with the `header` slot, or leave it to a section header. |
 | `description` | `string` |  | A line or two below the title. |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Level of the heading. |
@@ -5106,7 +5107,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `marks` | `boolean` | `true` | Marks where the lines between cells cross (`lined` and `contrast`), measured after mounting. |
 | `ui` | `LogoCloudSlots` |  | Extra classes per part. |
 | `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks: `lined` cells between frame lines, `plain` whitespace only, `cards` floating cards, `contrast` a dark band, `soft` tinted cards and pills. Inherits from the frame it is in, else `lined`. |
-| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'primary'` | Accent of icons, tints and pills. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` |  | Accent of icons, tints and pills. The frame's or section's around it, else the look's: `tertiary` in `soft`, `primary` in the others. |
 | `title` | `string` |  | Heading above the block. Replace it with the `header` slot, or leave it to a section header. |
 | `description` | `string` |  | A line or two below the title. |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Level of the heading. |
@@ -5143,7 +5144,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `marks` | `boolean` | `true` | Marks where the lines between cells cross (`lined` only), measured after mounting. |
 | `ui` | `StatsSlots` |  | Extra classes per part. |
 | `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks: `lined` cells between frame lines, `plain` whitespace only, `cards` floating cards, `contrast` a dark band, `soft` tinted cards and pills. Inherits from the frame it is in, else `lined`. |
-| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'primary'` | Accent of icons, tints and pills. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` |  | Accent of icons, tints and pills. The frame's or section's around it, else the look's: `tertiary` in `soft`, `primary` in the others. |
 | `title` | `string` |  | Heading above the block. Replace it with the `header` slot, or leave it to a section header. |
 | `description` | `string` |  | A line or two below the title. |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Level of the heading. |
@@ -5181,7 +5182,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `messages` | `Partial<TestimonialsMessages>` |  | Every text, over the English ones. |
 | `ui` | `TestimonialsSlots` |  | Extra classes per part. |
 | `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks: `lined` cells between frame lines, `plain` whitespace only, `cards` floating cards, `contrast` a dark band, `soft` tinted cards and pills. Inherits from the frame it is in, else `lined`. |
-| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'primary'` | Accent of icons, tints and pills. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` |  | Accent of icons, tints and pills. The frame's or section's around it, else the look's: `tertiary` in `soft`, `primary` in the others. |
 | `title` | `string` |  | Heading above the block. Replace it with the `header` slot, or leave it to a section header. |
 | `description` | `string` |  | A line or two below the title. |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Level of the heading. |
@@ -5226,7 +5227,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `messages` | `Partial<CtaMessages>` |  | Every text, over the English ones. |
 | `ui` | `CtaSlots` |  | Extra classes per part. |
 | `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks: `lined` cells between frame lines, `plain` whitespace only, `cards` floating cards, `contrast` a dark band, `soft` tinted cards and pills. Inherits from the frame it is in, else `lined`. |
-| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'primary'` | Accent of icons, tints and pills. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` |  | Accent of icons, tints and pills. The frame's or section's around it, else the look's: `tertiary` in `soft`, `primary` in the others. |
 | `title` | `string` |  | Heading above the block. Replace it with the `header` slot, or leave it to a section header. |
 | `description` | `string` |  | A line or two below the title. |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Level of the heading. |
@@ -5258,7 +5259,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|---|
 | `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the footer looks: `lined` lines between its parts, `plain` whitespace only, `cards` a floating card, `contrast` a dark band, `soft` a tinted band. Inherits from the frame it is in, else `lined`. |
 | `layout` | `'columns' \| 'centered' \| 'simple'` | `'columns'` |  |
-| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'primary'` | Accent of the soft look and the newsletter button. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` |  | Accent of the soft look and the newsletter button. The frame's or section's around it, else the look's: `tertiary` in `soft`, `primary` in the others. |
 | `brand` | `string` |  | The product's name, beside its logo. |
 | `logo` | `LandingLogo` |  | The product's logo: an SVG as markup, `{ viewBox, body }`, or a logo we ship by name. |
 | `logoSrc` | `string` |  | A picture of the logo instead. |

@@ -4,8 +4,9 @@ import { computed, inject, provide } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
-import { LANDING_LOOK, useLandingLook } from '../../utils/landing'
-import { LANDING_FRAME, lookHasLines, lookMark, useLandingTone } from '../landing-frame/landing-frame'
+import { LANDING_LOOK, provideLandingTone, useLandingLook, useLandingTone } from '../../utils/landing'
+import { TONE_CLASS } from '../../utils/tone'
+import { LANDING_FRAME, lookHasLines, lookMark } from '../landing-frame/landing-frame'
 import MProvider from '../provider/Provider.vue'
 import { landingSectionMaterial } from './landing-section.material'
 import { landingSectionNormal } from './landing-section.normal'
@@ -34,7 +35,8 @@ const recipe = useThemeRecipe({ material: landingSectionMaterial, normal: landin
 const look = useLandingLook(() => props.look)
 provide(LANDING_LOOK, look)
 const frame = inject(LANDING_FRAME, undefined)
-const tone = useLandingTone(() => props.color, true)
+const tone = useLandingTone(() => props.color, look)
+provideLandingTone(() => props.color)
 
 const lined = computed(() => !props.bare && lookHasLines(look.value))
 const divider = computed(() => props.bare
@@ -87,7 +89,7 @@ const guideIndexes = computed(() => Array.from({
     <component
       :is="props.as"
       v-bind="$attrs"
-      :class="ui.root({ class: [tone, part('root'), props.class] })"
+      :class="ui.root({ class: [TONE_CLASS[tone], part('root'), props.class] })"
       :data-look="look"
       :data-mz-motion="motionAttr"
     >

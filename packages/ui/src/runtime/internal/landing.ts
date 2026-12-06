@@ -45,7 +45,7 @@ export interface LandingBlockProps {
    * frame it is in, else `lined`.
    */
   look?: LandingLook
-  /** Accent of icons, tints and pills. @default 'primary' */
+  /** Accent of icons, tints and pills. The frame's or section's around it, else the look's: `tertiary` in `soft`, `primary` in the others. */
   color?: LabelColor
   /** Heading above the block. Replace it with the `header` slot, or leave it to a section header. */
   title?: string

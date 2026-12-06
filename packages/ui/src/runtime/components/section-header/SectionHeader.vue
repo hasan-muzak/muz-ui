@@ -4,8 +4,8 @@ import { computed } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
-import { useLandingLook } from '../../utils/landing'
-import { useLandingTone } from '../landing-frame/landing-frame'
+import { useLandingLook, useLandingTone } from '../../utils/landing'
+import { TONE_CLASS } from '../../utils/tone'
 import { sectionHeaderMaterial } from './section-header.material'
 import { sectionHeaderNormal } from './section-header.normal'
 
@@ -33,7 +33,7 @@ const props = useDefaults(_props, 'MSectionHeader')
 const { motionAttr } = useMotionSetting(props)
 const recipe = useThemeRecipe({ material: sectionHeaderMaterial, normal: sectionHeaderNormal })
 const look = useLandingLook(() => props.look)
-const tone = useLandingTone(() => props.color)
+const tone = useLandingTone(() => props.color, look)
 const ui = computed(() => recipe.value({
   look: look.value,
   size: props.size,
@@ -47,7 +47,7 @@ const hasBody = computed(() => !!(props.description || slots.description || slot
 
 <template>
   <header
-    :class="ui.root({ class: [tone, part('root'), props.class] })"
+    :class="ui.root({ class: [TONE_CLASS[tone], part('root'), props.class] })"
     :data-look="look"
     :data-mz-motion="motionAttr"
   >

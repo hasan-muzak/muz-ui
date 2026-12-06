@@ -361,7 +361,7 @@ export { heatmapGrid, heatmapScale } from './utils/heatmap'
 export { histogramInterval } from './utils/histogram'
 
 export type { KeyName, KeyPlatform } from './utils/keys'
-export { LANDING_LOOK, useLandingLook } from './utils/landing'
+export { LANDING_LOOK, LANDING_TONE, lookTone, provideLandingTone, useLandingLook, useLandingTone } from './utils/landing'
 export type { LandingLook } from './utils/landing'
 export { formatLogTime, LOG_SEVERITIES, logSeverity, severityRank } from './utils/log'
 export type { TextMask } from './utils/mask'
