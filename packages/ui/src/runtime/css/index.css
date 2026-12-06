@@ -183,6 +183,9 @@
   --color-on-tone-container: var(--mz-on-tone-container);
   /* The `tonal` look: a faint wash of the accent over whatever is behind it. */
   --color-tone-tint: color-mix(in srgb, var(--mz-tone) var(--mz-tint-opacity), transparent);
+  /* A row under the pointer or pressed: a list of notifications, results, bars. */
+  --color-row-hover: var(--mz-row-hover);
+  --color-row-pressed: var(--mz-row-pressed);
 
   /*
    * Shape. Tailwind's radius scale is re-pointed at the shape tokens on purpose:
@@ -293,6 +296,13 @@
     --mz-icon-fill: 0;
     --mz-icon-weight: 400;
     --mz-icon-grade: 0;
+
+    /*
+     * A row under the pointer: a plain 5% of black or white, lighter than a state layer of
+     * `on-surface` (the user's call), and the same in both themes. 8% while pressed.
+     */
+    --mz-row-hover: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.05));
+    --mz-row-pressed: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.08));
 
     /* Scroll bars: a faint thumb on no track, darker under the pointer where a browser can say so. */
     --mz-scrollbar-thumb: color-mix(in srgb, var(--mz-color-on-surface) 24%, transparent);

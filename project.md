@@ -193,7 +193,7 @@ set of greys without a hue, taken from a reference the user chose, written by ha
 
 | Role | Light | Dark | Used for |
 |---|---|---|---|
-| `background` | `#f5f5f5` | `#121213` | The page, under cards and panes. The body. |
+| `background` | `#fafafa` | `#121213` | The page, under cards and panes. The body. `#f5f5f5` until the user found it too dark. |
 | `surface` | `#ffffff` | `#1a1a1b` | Cards and what sits on the page. |
 | `surface-container-lowest` | `#ffffff` | `#09090a` | The window a sidebar is on (`bg-app`). |
 | `surface-bright` | `#ffffff` | `#1f1f21` | What floats: menus, popovers, dialogs, drawers, rich tooltips. |
@@ -299,6 +299,12 @@ of component, and as a prop on every component (`false` turns it back on).
   `useMotionSetting(props).animationDisabled`.
 - Feedback is never removed, only its movement: hover and press states are
   instant, the spinner becomes a still hourglass, `closed` still fires.
+
+**Rows under the pointer** (notifications, command center results, bar list) take
+`bg-row-hover`: 5% black in light and 5% white in dark, 8% pressed (`bg-row-pressed`), from
+`--mz-row-hover` and `--mz-row-pressed`. The user found 8% of `on-surface` too strong in both
+schemes. Table rows were already at 5%. Small controls (calendar days, clock cells, chips)
+keep Material's state layer.
 
 **Scroll bars** are styled everywhere, as far as each browser allows (the user's wish).
 

@@ -38,7 +38,7 @@ describe('generateScheme', () => {
   it('puts cards a step lighter than the page in both schemes, and the window apart', () => {
     const tone = (hex: string) => Hct.fromInt(argbFromHex(hex)).tone
     const { light, dark } = generateScheme()
-    expect(light.background).toBe('#f5f5f5')
+    expect(light.background).toBe('#fafafa')
     expect(light.surface).toBe('#ffffff')
     expect(tone(dark.surface)).toBeGreaterThan(tone(dark.background))
     expect(tone(dark['surface-container-lowest'])).toBeLessThan(tone(dark.background))

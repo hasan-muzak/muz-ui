@@ -10,7 +10,7 @@ export const barListNormal = tv({
     root: 'm-0 grid list-none grid-cols-[minmax(0,1fr)_minmax(2.5rem,36%)_auto] items-center gap-x-3 p-0 text-on-surface',
     row: [
       'relative col-span-full -mx-1.5 grid grid-cols-subgrid items-center rounded-xs px-1.5 text-start text-inherit no-underline outline-none',
-      'data-pressable:cursor-pointer data-pressable:focus-ring data-pressable:hover:bg-on-surface/6',
+      'data-pressable:cursor-pointer data-pressable:focus-ring data-pressable:hover:bg-row-hover',
     ],
     icon: 'me-1.5 inline-flex shrink-0 align-[-0.125em] text-on-surface-variant',
     label: 'min-w-0 truncate',

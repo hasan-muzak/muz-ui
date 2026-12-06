@@ -121,6 +121,10 @@ describe('mNotifications', () => {
     const loading = box({ items: null, loading: true })
     expect(loading.get('section').attributes('aria-busy')).toBe('true')
     expect(loading.findAll('li')).toHaveLength(0)
+    // The avatar's place is a circle, not a line of text.
+    const avatar = loading.find('.size-10')
+    expect(avatar.classes()).toContain('rounded-full')
+    expect(avatar.find('span').classes()).toContain('size-full')
     expect(box({ items: [] }).text()).toContain('No notifications yet')
   })
 

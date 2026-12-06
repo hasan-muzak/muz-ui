@@ -253,7 +253,7 @@ const [DefineLeading, Leading] = createReusableTemplate<{ item: NotificationItem
         <div :class="ui.body({ class: part('body') })">
           <div v-if="props.loading && !all.length" aria-hidden="true">
             <div v-for="row in props.placeholderRows" :key="row" :class="ui.skeleton()">
-              <MSkeleton class="size-10 shrink-0 rounded-pill" />
+              <MSkeleton shape="circle" class="size-10" />
               <div class="flex grow flex-col gap-2 pt-1">
                 <MSkeleton class="h-3 w-1/3" />
                 <MSkeleton class="h-3.5 w-3/4" />

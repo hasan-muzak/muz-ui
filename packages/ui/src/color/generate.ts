@@ -38,13 +38,13 @@ type NeutralRoles = Omit<RoleColors, `${'tertiary' | 'error' | 'success' | 'warn
 
 /**
  * The palette: greys without a hue. The page is a step darker than the cards on it in both
- * schemes (#f5f5f5 under white, #121213 under #1a1a1b), and the window a sidebar sits on is
+ * schemes (#fafafa under white, #121213 under #1a1a1b), and the window a sidebar sits on is
  * white in light and the darkest in dark. Primary is the text colour, so a primary button is
  * near black in light and near white in dark. Taken from a reference the user chose.
  */
 const NEUTRAL: Record<'light' | 'dark', NeutralRoles> = {
   light: {
-    'background': '#f5f5f5',
+    'background': '#fafafa',
     'surface': '#ffffff',
     'surface-dim': '#f5f5f5',
     'surface-bright': '#ffffff',

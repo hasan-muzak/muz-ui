@@ -19,7 +19,7 @@ export const notificationsNormal = tv({
     list: 'm-0 flex list-none flex-col p-0',
     item: [
       'group/item relative flex w-full cursor-pointer gap-3 px-4 py-3 text-start outline-none transition-colors motion-150',
-      'focus-ring [--mz-focus-ring-offset:-2px] hover:bg-on-surface/8 active:bg-on-surface/10',
+      'focus-ring [--mz-focus-ring-offset:-2px] hover:bg-row-hover active:bg-row-pressed',
     ],
     leading: 'flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-sm bg-tone-tint text-tone [--mz-icon-size:1.125rem]',
     text: 'flex min-w-0 grow flex-col gap-0.5',

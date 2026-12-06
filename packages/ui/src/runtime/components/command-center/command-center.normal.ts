@@ -15,7 +15,7 @@ export const commandCenterNormal = tv({
     side: 'hidden w-52 shrink-0 flex-col gap-0.5 overflow-y-auto border-e border-outline-variant p-2 sm:flex',
     sideItem: [
       'relative flex h-8 w-full shrink-0 cursor-pointer items-center gap-2.5 rounded-sm px-3 text-start text-xs/4 text-on-surface-variant outline-none select-none focus-ring [--mz-icon-size:1.125rem]',
-      'transition-colors motion-150 hover:bg-on-surface/8 data-active:bg-tone-tint data-active:font-medium data-active:text-tone',
+      'transition-colors motion-150 hover:bg-row-hover data-active:bg-tone-tint data-active:font-medium data-active:text-tone',
     ],
     sideCount: 'ms-auto text-[0.6875rem]/4 tabular-nums',
     results: 'relative max-h-(--mz-command-height) min-h-0 grow overflow-y-auto overscroll-contain scroll-py-2',
@@ -28,7 +28,7 @@ export const commandCenterNormal = tv({
     tiles: 'grid grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))] gap-1',
     tile: [
       'relative flex min-w-0 cursor-pointer flex-col items-center gap-2 overflow-hidden rounded-md px-2 py-3 text-center outline-none select-none',
-      'transition-colors motion-150 data-highlighted:bg-on-surface/8 data-disabled:pointer-events-none data-disabled:text-on-surface/38',
+      'transition-colors motion-150 data-highlighted:bg-row-hover data-disabled:pointer-events-none data-disabled:text-on-surface/38',
       'forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:outline-[Highlight] forced-colors:data-highlighted:outline-solid',
     ],
     tileIcon: 'flex size-9 shrink-0 items-center justify-center rounded-sm bg-tone-tint text-tone [--mz-icon-size:1.25rem]',
