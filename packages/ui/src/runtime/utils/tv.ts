@@ -60,6 +60,8 @@ export const twMergeConfig = {
         'skeleton-wave',
         'empty-pop',
         'empty-wave',
+        'marquee-x',
+        'marquee-y',
       ],
       shadow: [
         'elevation-1',

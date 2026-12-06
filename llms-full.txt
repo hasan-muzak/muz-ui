@@ -74,6 +74,7 @@ The CSS file is the same three imports as above.
 
 - `useColorScheme`
 - `useDefaults`
+- `useLandingLook`
 - `useMotionSetting`
 - `useMuzConfig`
 - `useMuzContext`
@@ -1271,7 +1272,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `type` | `'text' \| 'password' \| 'email' \| 'search' \| 'tel' \| 'url'` | `'text'` | `password` hides the text and has a button to show it, `search` has an icon and a button to empty it. |
+| `type` | `'text' \| 'password' \| 'email' \| 'search' \| 'url' \| 'tel'` | `'text'` | `password` hides the text and has a button to show it, `search` has an icon and a button to empty it. |
 | `mask` | `TextMask` |  | Pattern for what is filled in: `#` is a digit, `@` a letter, `*` either, and the rest is put in by itself. `!` before one of these makes it an ordinary character. With a list, the shortest that fits is used. A function gets what was filled in and returns a pattern. |
 | `unmasked` | `boolean` |  | With `mask`: the model gets only what was filled in, without the characters of the pattern. |
 | `prefix` | `string` |  | Text before what is filled in, such as `https://`. Not part of the value. |
@@ -4602,6 +4603,258 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:email` | `[value: string]` |  |
 
 Parts for `ui`: `root`, `frame`, `visual`, `aside`, `pane`, `bar`, `brand`, `actions`, `main`, `card`, `body`, `header`, `mark`, `title`, `description`, `tabs`, `providers`, `form`, `row`, `links`, `link`, `legal`, `footer`.
+
+### Feature grid
+
+What a product does, in cells: a grid, a bento of cells that span, rows with media beside them, or a list with icons. Five looks, from lines to tinted cards.
+
+#### MFeatureGrid
+
+```ts
+import { MFeatureGrid } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/feature-grid/FeatureGrid.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `bordered` | `boolean` |  | A line around the grid, for a block that is not inside a frame (`lined` and `contrast`). |
+| `items` (required) | `FeatureItem[]` |  |  |
+| `layout` | `'list' \| 'grid' \| 'rows' \| 'bento'` | `'grid'` |  |
+| `columns` | `2 \| 3 \| 4` | `3` | Columns on a wide container (not in `rows`). |
+| `inline` | `boolean` |  | The title runs into the description, in its colour, as one paragraph. |
+| `centered` | `boolean` |  | Centre the heading and the text of each cell (`grid` only). |
+| `itemLevel` | `2 \| 3 \| 4 \| 5 \| 6` |  | Level of the titles of the features. One below `level` when not set. |
+| `marks` | `boolean` | `true` | Marks where the lines between cells cross (`lined` and `contrast`), measured after mounting. |
+| `ui` | `FeatureGridSlots` |  | Extra classes per part. |
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks: `lined` cells between frame lines, `plain` whitespace only, `cards` floating cards, `contrast` a dark band, `soft` tinted cards and pills. Inherits from the frame it is in, else `lined`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'primary'` | Accent of icons, tints and pills. |
+| `title` | `string` |  | Heading above the block. Replace it with the `header` slot, or leave it to a section header. |
+| `description` | `string` |  | A line or two below the title. |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Level of the heading. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+
+| Slot | Description |
+|---|---|
+| `header` | Replaces the title and description, such as with a section header. |
+| `media` | The media of a feature: a picture, a chart, a code block, a demo. Without it, `image`. |
+| `body` | Replaces the text of a cell; the media stays. |
+| `item` | Replaces a whole cell. |
+
+Parts for `ui`: `root`, `header`, `title`, `description`, `grid`, `item`, `body`, `icon`, `label`, `itemTitle`, `itemDescription`, `link`, `media`.
+
+### Logo cloud
+
+Customers, partners and backers: a row after a label, cells, case studies, or a marquee that never ends. Grey until the pointer is on a logo.
+
+#### MLogoCloud
+
+```ts
+import { MLogoCloud } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/logo-cloud/LogoCloud.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `bordered` | `boolean` |  | A line around the logos, for a block that is not inside a frame (`lined` and `contrast`). |
+| `items` (required) | `LogoCloudItem[]` |  |  |
+| `layout` | `'list' \| 'grid' \| 'row'` | `'row'` |  |
+| `label` | `string` |  | A few words before or above the logos: "Trusted by teams at". |
+| `columns` | `2 \| 3 \| 4 \| 5 \| 6` | `5 for `grid`, 3 for `list`` | Columns of `grid` and `list` on a wide container. |
+| `marquee` | `boolean` |  | The logos move in a loop. They stop under the pointer and while focus is inside, and stand still in a wrapped row with `disableAnimation` or when the reader asked for less motion. |
+| `rows` | `number` | `1` | Rows of the marquee. Logos are dealt among them, and every other row moves the other way. |
+| `duration` | `number` | `40` | Seconds for the logos of a row to pass once. |
+| `gap` | `string \| number` |  | Space between logos of the marquee in px (written in rem), or any length. 0 between cells of `lined`. |
+| `fade` | `boolean` | `true` | Fade the marquee out at both ends. |
+| `monochrome` | `boolean` | `true` | Logos are grey until the pointer is on them. |
+| `logoHeight` | `number` | `28` | Height of the logos in px, written in rem. |
+| `marks` | `boolean` | `true` | Marks where the lines between cells cross (`lined` and `contrast`), measured after mounting. |
+| `ui` | `LogoCloudSlots` |  | Extra classes per part. |
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks: `lined` cells between frame lines, `plain` whitespace only, `cards` floating cards, `contrast` a dark band, `soft` tinted cards and pills. Inherits from the frame it is in, else `lined`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'primary'` | Accent of icons, tints and pills. |
+| `title` | `string` |  | Heading above the block. Replace it with the `header` slot, or leave it to a section header. |
+| `description` | `string` |  | A line or two below the title. |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Level of the heading. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+
+| Slot | Description |
+|---|---|
+| `header` | Replaces the title and description, such as with a section header. |
+| `label` | Replaces the label. |
+| `item` | Replaces what is in a cell. |
+| `after` | One more cell after the logos (not in the marquee): "Your logo here". |
+
+Parts for `ui`: `root`, `header`, `title`, `description`, `label`, `grid`, `item`, `logo`, `name`, `note`.
+
+### Stats
+
+Big figures with what they count, in a row of cells or beside a heading.
+
+#### MStats
+
+```ts
+import { MStats } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/stats/Stats.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `bordered` | `boolean` |  | A line around the grid, for a block that is not inside a frame (`lined` only). |
+| `items` (required) | `StatItem[]` |  |  |
+| `layout` | `'row' \| 'aside'` | `'row'` | `row` cells under the heading, `aside` the heading beside the figures. |
+| `columns` | `1 \| 2 \| 3 \| 4` |  | Columns on a wide container. As many as there are figures, up to 4, when not set. |
+| `centered` | `boolean` |  | Centre the text of each cell. |
+| `marks` | `boolean` | `true` | Marks where the lines between cells cross (`lined` only), measured after mounting. |
+| `ui` | `StatsSlots` |  | Extra classes per part. |
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks: `lined` cells between frame lines, `plain` whitespace only, `cards` floating cards, `contrast` a dark band, `soft` tinted cards and pills. Inherits from the frame it is in, else `lined`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'primary'` | Accent of icons, tints and pills. |
+| `title` | `string` |  | Heading above the block. Replace it with the `header` slot, or leave it to a section header. |
+| `description` | `string` |  | A line or two below the title. |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Level of the heading. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+
+| Slot | Description |
+|---|---|
+| `header` | Replaces the title and description, such as with a section header. |
+| `value` | Replaces the figure of an item. |
+| `item` | Replaces a whole cell. |
+
+Parts for `ui`: `root`, `header`, `title`, `description`, `grid`, `item`, `icon`, `value`, `unit`, `label`, `note`.
+
+### Testimonials
+
+What customers say: a grid, a wall of love, one big quote, posts from other sites, a carousel, or columns that move.
+
+#### MTestimonials
+
+```ts
+import { MTestimonials } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/testimonials/Testimonials.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `bordered` | `boolean` |  | A line around the grid, for a block that is not inside a frame (`lined` and `contrast`). |
+| `items` (required) | `TestimonialItem[]` |  |  |
+| `layout` | `'grid' \| 'single' \| 'marquee' \| 'masonry' \| 'carousel'` | `'grid'` |  |
+| `columns` | `2 \| 3 \| 4` | `3` | Columns of `grid`, `masonry` and `marquee` on a wide container. |
+| `duration` | `number` | `50` | Seconds for a column of the marquee to pass once; the others are a little slower. |
+| `height` | `string \| number` | `576` | Height of the marquee's columns, in px (written in rem) or any length. |
+| `marks` | `boolean` | `true` | Marks where the lines between cells cross (`lined` and `contrast`), measured after mounting. |
+| `messages` | `Partial<TestimonialsMessages>` |  | Every text, over the English ones. |
+| `ui` | `TestimonialsSlots` |  | Extra classes per part. |
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks: `lined` cells between frame lines, `plain` whitespace only, `cards` floating cards, `contrast` a dark band, `soft` tinted cards and pills. Inherits from the frame it is in, else `lined`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'primary'` | Accent of icons, tints and pills. |
+| `title` | `string` |  | Heading above the block. Replace it with the `header` slot, or leave it to a section header. |
+| `description` | `string` |  | A line or two below the title. |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Level of the heading. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `current` | `number` | `0` | The quote shown by the carousel, from 0. |
+
+| Slot | Description |
+|---|---|
+| `header` | Replaces the title and description, such as with a section header. |
+| `media` | Media of a quote, such as the thumbnail of a video. Beside the quote in `single` and `carousel`, above it elsewhere. Render nothing for a quote without. |
+| `author` | Replaces the author of a quote. |
+| `item` | Replaces a whole quote. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `update:current` | `[value: number]` |  |
+
+Parts for `ui`: `root`, `header`, `title`, `description`, `grid`, `item`, `quote`, `author`, `name`, `role`, `logo`, `metric`, `media`, `controls`.
+
+### Call to action
+
+The band that closes a landing page: a title, a line, buttons or a field, on a pattern of the look.
+
+#### MCta
+
+```ts
+import { MCta } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/cta/Cta.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `layout` | `'inline' \| 'split' \| 'centered'` | `'centered'` |  |
+| `actions` | `CtaAction[]` |  | Buttons: the first is the main one. |
+| `input` | `boolean` |  | A field and a button instead of buttons, such as for an email. The block calls `onSubmit` with what was typed. |
+| `inputType` | `'text' \| 'email' \| 'url'` | `'email'` | Type of the field. |
+| `placeholder` | `string` |  |  |
+| `onSubmit` | `((value: string) => unknown)` |  | Called with what was typed. The button is busy until a promise is done. Return a text to show it instead of the thank you, throw to show the error. |
+| `note` | `string` |  | A small line below the buttons: "No credit card needed". |
+| `pattern` | `'none' \| 'grid' \| 'dots' \| 'glow'` |  | What is behind the band. Each look has its own when not set. |
+| `messages` | `Partial<CtaMessages>` |  | Every text, over the English ones. |
+| `ui` | `CtaSlots` |  | Extra classes per part. |
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks: `lined` cells between frame lines, `plain` whitespace only, `cards` floating cards, `contrast` a dark band, `soft` tinted cards and pills. Inherits from the frame it is in, else `lined`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'primary'` | Accent of icons, tints and pills. |
+| `title` | `string` |  | Heading above the block. Replace it with the `header` slot, or leave it to a section header. |
+| `description` | `string` |  | A line or two below the title. |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Level of the heading. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+
+| Slot | Description |
+|---|---|
+| `header` | Replaces the title and description. |
+| `actions` | Replaces the buttons or the field. |
+| `aside` | Beside the text in `split`: a picture, a code block, a panel with a figure. |
+| `pattern` | Behind everything, in place of `pattern`: a picture, a canvas, a shader. |
+| `note` | Replaces the note. |
+
+Parts for `ui`: `root`, `pattern`, `content`, `text`, `title`, `description`, `actions`, `form`, `note`, `aside`.
+
+### Site footer
+
+The bottom of a website: brand, newsletter, columns of links, profiles, how the systems are, the legal row, and the brand in giant letters.
+
+#### MSiteFooter
+
+```ts
+import { MSiteFooter } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/site-footer/SiteFooter.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the footer looks: `lined` lines between its parts, `plain` whitespace only, `cards` a floating card, `contrast` a dark band, `soft` a tinted band. Inherits from the frame it is in, else `lined`. |
+| `layout` | `'columns' \| 'centered' \| 'simple'` | `'columns'` |  |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'primary'` | Accent of the soft look and the newsletter button. |
+| `brand` | `string` |  | The product's name, beside its logo. |
+| `logo` | `LandingLogo` |  | The product's logo: an SVG as markup, `{ viewBox, body }`, or a logo we ship by name. |
+| `logoSrc` | `string` |  | A picture of the logo instead. |
+| `brandTo` | `string \| object` | `'/'` | Where the brand leads. |
+| `description` | `string` |  | A line or two about the product, below the brand. |
+| `columns` | `SiteFooterColumn[]` |  |  |
+| `social` | `SiteFooterSocial[]` |  |  |
+| `newsletter` | `boolean` |  | A field to subscribe, below the brand. The footer calls `onSubscribe` with the email. |
+| `onSubscribe` | `((email: string) => unknown)` |  | Called with the email. Busy until a promise is done; return a text to show it, throw to show the error. |
+| `status` | `SiteFooterStatus` |  | A pill with how the systems are, such as "All systems normal", leading to the status page. |
+| `legal` | `LandingLink[]` |  | Links on the last row: terms, privacy, cookies. |
+| `copyright` | `string` |  | "© 2026 Acme, Inc." |
+| `schemeSwitch` | `boolean` |  | Light, system and dark buttons on the last row, for the page's scheme (`useColorScheme`). |
+| `wordmark` | `string \| boolean` |  | The brand in giant letters at the very bottom, or other words. |
+| `messages` | `Partial<SiteFooterMessages>` |  | Every text, over the English ones. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `SiteFooterSlots` |  | Extra classes per part. |
+
+| Slot | Description |
+|---|---|
+| `brand` | Replaces the brand: logo and name. |
+| `about` | Below the brand, after the description: badges, an address, a "backed by". |
+| `newsletter` | Replaces the newsletter. |
+| `column` | Replaces a column of links. |
+| `social` | Replaces the profiles. |
+| `status` | Replaces the status pill. |
+| `settings` | At the end of the last row, before the scheme switch: a language menu, a region. |
+| `wordmark` | Replaces the giant letters at the bottom. |
+
+Parts for `ui`: `root`, `top`, `brand`, `logo`, `name`, `description`, `newsletter`, `columns`, `column`, `columnTitle`, `links`, `link`, `social`, `bottom`, `status`, `copyright`, `legal`, `wordmark`.
 
 ## Theming
 

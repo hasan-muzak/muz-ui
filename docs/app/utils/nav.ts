@@ -521,6 +521,42 @@ export const PAGE_GROUPS: NavGroup[] = [
         description: 'Sign in, sign up, codes, links and new passwords, as one page.',
         icon: 'login',
       },
+      {
+        title: 'Feature grid',
+        to: '/components/feature-grid',
+        description: 'Features in cells, bento boxes, rows with media or a list with icons.',
+        icon: 'grid_view',
+      },
+      {
+        title: 'Logo cloud',
+        to: '/components/logo-cloud',
+        description: 'Customers and partners: a row, cells, case studies or a marquee.',
+        icon: 'workspaces',
+      },
+      {
+        title: 'Stats',
+        to: '/components/stats',
+        description: 'Big figures with what they count.',
+        icon: 'monitoring',
+      },
+      {
+        title: 'Testimonials',
+        to: '/components/testimonials',
+        description: 'What customers say: a wall, one big quote, posts, a carousel or a marquee.',
+        icon: 'format_quote',
+      },
+      {
+        title: 'Call to action',
+        to: '/components/cta',
+        description: 'The closing band: a title, buttons or a field, on a pattern.',
+        icon: 'campaign',
+      },
+      {
+        title: 'Site footer',
+        to: '/components/site-footer',
+        description: 'Brand, newsletter, columns of links, profiles, status and the legal row.',
+        icon: 'bottom_navigation',
+      },
     ],
   },
   {
