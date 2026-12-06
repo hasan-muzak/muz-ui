@@ -55,18 +55,18 @@ const bento: FeatureItem[] = [
 </script>
 
 <template>
-  <MLandingFrame :look="look">
+  <MLandingFrame :look="look" color="tertiary">
     <MSiteHeader :items="items" brand="Acme" logo="deployed_code">
       <template #actions>
         <MButton variant="text" size="sm" icon="arrow_back" to="/components/landing-frame">
           Docs
         </MButton>
-        <MButton size="sm" href="#start">
+        <MButton size="sm" color="tertiary" href="#start">
           Start for free
         </MButton>
       </template>
       <template #narrow-actions>
-        <MButton size="sm" href="#start">
+        <MButton size="sm" color="tertiary" href="#start">
           Start
         </MButton>
       </template>
@@ -76,14 +76,13 @@ const bento: FeatureItem[] = [
       announcement="Acme 4.0 is here: previews for every branch"
       announcement-href="#news"
       description="Acme builds, deploys and watches your web app on a network close to every visitor. Connect a repository and the next push is live."
-      :guides="look === 'lined' ? 4 : undefined"
-      :background="look === 'lined' ? 'dots' : undefined"
+      title="Ship the web app, not the servers"
+      highlight="not the servers"
+      size="md"
+      shader="halftone"
     >
-      <template #title>
-        Ship the web app, <span class="text-tone">not the servers</span>
-      </template>
       <template #actions>
-        <MButton icon="rocket_launch">
+        <MButton color="tertiary" trailing-icon="arrow_forward">
           Start for free
         </MButton>
         <MButton variant="outlined">
@@ -111,6 +110,7 @@ const bento: FeatureItem[] = [
       <MSectionHeader
         eyebrow="Platform"
         title="Everything between git push and a page that loads"
+        highlight="a page that loads"
         description="Builds, previews, a network and the numbers to watch it by, in one place and on one bill."
         layout="split"
       >
@@ -157,7 +157,7 @@ const bento: FeatureItem[] = [
     </MLandingSection>
 
     <MLandingSection id="pricing" pad="sm">
-      <MSectionHeader eyebrow="Pricing" title="Free until it matters" description="Start on the free plan and pay for what you use once your app grows." align="center" />
+      <MSectionHeader eyebrow="Pricing" title="Free until it matters" highlight="until it matters" description="Start on the free plan and pay for what you use once your app grows." align="center" />
     </MLandingSection>
 
     <MLandingSection flush pad="sm" divider="none">

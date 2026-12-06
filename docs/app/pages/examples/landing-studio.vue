@@ -3,7 +3,7 @@ import type { AccentFamily, ThemeName } from '@muz/ui'
 import type { Part, SectionId } from '../../studio/state'
 import { watchDebounced } from '@vueuse/core'
 import { acmeMark, bento, brands, compare, cta, faq, footer, grid, meters, nav, plans, rows, stats, testimonials } from '../../studio/content'
-import { bound, fieldsOf, FONT_CLASS, frameProps, fromQuery, generateStudioCode, INHERITED, PAGE_FIELDS, PRESETS, presetState, SECTION_BY_ID, SECTIONS, toQuery } from '../../studio/state'
+import { bound, fieldsOf, FONT_CLASS, frameProps, fromQuery, generateStudioCode, HEADED, INHERITED, PAGE_FIELDS, PRESETS, presetState, SECTION_BY_ID, SECTIONS, toQuery } from '../../studio/state'
 import StudioMedia from '../../studio/StudioMedia.vue'
 import StudioProductShot from '../../studio/StudioProductShot.vue'
 
@@ -242,7 +242,7 @@ const THEMES = ['material', 'normal'] as const
               <MSectionHeader v-bind="bound(state, id, 'heading')" />
             </MLandingSection>
 
-            <MLandingSection :id="id" v-bind="bound(state, id, 'section')">
+            <MLandingSection :id="id" v-bind="bound(state, id, 'section')" :ui="SECTION_BY_ID[id].heading ? HEADED : undefined">
               <MLogoCloud v-if="id === 'logos'" v-bind="bound(state, id, 'block')" :items="brands" />
               <MStats v-else-if="id === 'stats'" v-bind="bound(state, id, 'block')" :items="stats" />
               <MFeatureGrid v-else-if="id === 'bento'" v-bind="bound(state, id, 'block')" :items="bento">
@@ -267,7 +267,7 @@ const THEMES = ['material', 'normal'] as const
               </MPricingPlans>
               <MPricingCalculator v-else-if="id === 'calculator'" v-bind="bound(state, id, 'block')" :fields="meters">
                 <template #actions>
-                  <MButton block href="#signup">
+                  <MButton block :color="accent" href="#signup">
                     Start with Pro
                   </MButton>
                 </template>
@@ -277,8 +277,9 @@ const THEMES = ['material', 'normal'] as const
               <MCta v-else-if="id === 'cta'" v-bind="bound(state, id, 'block')" :actions="cta.actions">
                 <!-- The hero's halftone again at the end of the page, clear in the middle for the words. -->
                 <template v-if="state.props.hero.block.shader === 'halftone'" #pattern>
-                  <MShader preset="halftone" class="absolute inset-0" />
-                  <span class="absolute inset-0 bg-radial from-background from-15% to-transparent to-60%" />
+                  <MShader preset="halftone" class="absolute inset-y-0 left-0 w-1/2 -scale-x-100" />
+                  <MShader preset="halftone" class="absolute inset-y-0 right-0 w-1/2" />
+                  <span class="absolute inset-0 bg-radial from-background from-25% to-transparent to-70%" />
                 </template>
               </MCta>
               <MSiteFooter

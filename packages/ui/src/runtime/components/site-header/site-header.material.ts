@@ -295,7 +295,7 @@ export const siteHeaderMaterial = tv({
       look: ['lined', 'plain'],
       filled: true,
       blur: true,
-      class: { bar: 'bg-background/80 backdrop-blur-md' },
+      class: { bar: 'bg-background/92 backdrop-blur-lg' },
     },
     {
       look: 'plain',

@@ -224,7 +224,7 @@ export const SECTIONS: SectionDef[] = [
     icon: 'quiz',
     component: 'MFaq',
     wrapped: true,
-    heading: false,
+    heading: true,
     hide: ['structuredData'],
     data: { items: 'faq' },
   },
@@ -403,7 +403,7 @@ const BASE_PROPS: Record<SectionId, Partial<Record<Part, Values>>> = {
       description: 'Retries, sleeps, limits and schedules are part of the function, not services next to it.',
       align: 'center',
     },
-    section: { flush: true, divider: 'none' },
+    section: { flush: true, pad: 'sm', divider: 'none' },
   },
   rows: {
     block: { layout: 'rows' },
@@ -414,7 +414,7 @@ const BASE_PROPS: Record<SectionId, Partial<Record<Part, Values>>> = {
       description: 'Three parts of Acme Flow that teams open every day.',
       layout: 'split',
     },
-    section: { flush: true, divider: 'none' },
+    section: { flush: true, pad: 'sm', divider: 'none' },
   },
   grid: {
     block: { layout: 'grid' },
@@ -425,7 +425,7 @@ const BASE_PROPS: Record<SectionId, Partial<Record<Part, Values>>> = {
       description: 'What your security team will ask, answered before the call.',
       align: 'center',
     },
-    section: { flush: true, divider: 'none' },
+    section: { flush: true, pad: 'sm', divider: 'none' },
   },
   testimonials: {
     block: { layout: 'grid' },
@@ -436,7 +436,7 @@ const BASE_PROPS: Record<SectionId, Partial<Record<Part, Values>>> = {
       description: 'Eighteen thousand teams run their jobs on Acme Flow. Here is what some of them say.',
       align: 'center',
     },
-    section: { flush: true, divider: 'none' },
+    section: { flush: true, pad: 'sm', divider: 'none' },
   },
   pricing: {
     heading: {
@@ -450,15 +450,34 @@ const BASE_PROPS: Record<SectionId, Partial<Record<Part, Values>>> = {
   },
   calculator: {
     block: { base: 29 },
-    heading: { title: 'Estimate your bill', description: 'Move the sliders to your use; the total follows.' },
-    section: { divider: 'none' },
+    heading: {
+      eyebrow: 'Calculator',
+      title: 'Estimate your bill',
+      highlight: 'your bill',
+      description: 'Move the sliders to your use; the total follows.',
+      align: 'center',
+    },
+    section: { pad: 'sm', divider: 'none' },
   },
   compare: {
-    heading: { title: 'Compare the plans' },
-    section: { divider: 'none' },
+    heading: {
+      eyebrow: 'Compare',
+      title: 'Every plan, side by side',
+      highlight: 'side by side',
+      align: 'center',
+    },
+    section: { pad: 'sm', divider: 'none' },
   },
   faq: {
-    block: { title: 'Questions, answered', description: 'About steps, regions and what happens when things fail.' },
+    block: { layout: 'columns' },
+    heading: {
+      eyebrow: 'FAQ',
+      title: 'Questions, answered',
+      highlight: 'answered',
+      description: 'About steps, regions and what happens when things fail.',
+      align: 'center',
+    },
+    section: { pad: 'sm', divider: 'none' },
   },
   cta: {
     block: { title: cta.title, description: cta.description, note: cta.note },
@@ -858,26 +877,66 @@ function dataAttributes(section: SectionDef): string[] {
   return Object.entries(section.data ?? {}).map(([name, expression]) => `:${kebab(name)}="${expression}"`)
 }
 
+/** The main buttons are of the page's colour, when it has one. */
+function colored(state: StudioState): string {
+  return state.page.color
+    ? ` color="${String(state.page.color)}"`
+    : ''
+}
+
 /** Template of the blocks' slots: the same buttons and pictures as the studio's page. */
-const SLOTS: Partial<Record<SectionId, string>> = {
-  header: `<template #actions>
+function slotsOf(id: SectionId, state: StudioState): string | undefined {
+  const halftone = state.props.hero.block.shader === 'halftone'
+  switch (id) {
+    case 'header':
+      return `<template #actions>
   <MButton variant="text" size="sm" href="#signin">Sign in</MButton>
-  <MButton size="sm" href="#signup">Start for free</MButton>
-</template>`,
-  hero: `<template #actions>
-  <MButton icon="bolt" href="#signup">Start for free</MButton>
+  <MButton size="sm"${colored(state)} href="#signup">Start for free</MButton>
+</template>
+<template #featured="{ featured }">
+  <a :href="featured.href" class="group/featured relative flex min-h-44 w-60 shrink-0 flex-col justify-end gap-1.5 self-stretch overflow-hidden bg-surface-container p-4 text-start focus-ring">
+    <MShader preset="halftone" class="absolute inset-0" />
+    <span class="absolute inset-0 bg-linear-to-t from-surface-container from-35% to-transparent" aria-hidden="true" />
+    <span class="relative text-sm/5 font-semibold text-balance text-on-surface">{{ featured.title }}</span>
+    <span class="relative text-[0.6875rem]/4 text-on-surface-variant">{{ featured.description }}</span>
+    <span class="relative mt-1 inline-flex items-center gap-1 text-xs font-medium text-tone">{{ featured.label }}</span>
+  </a>
+</template>`
+    case 'hero':
+      return `<template #actions>
+  <MButton${colored(state)} trailing-icon="arrow_forward" href="#signup">Start for free</MButton>
   <MButton variant="outlined" href="#docs">Read the docs</MButton>
 </template>
 <template #media>
   <ProductShot />
-</template>`,
-  bento: `<template #media="{ index }">
+</template>`
+    case 'bento':
+      return `<template #media="{ index }">
   <FeatureMedia :index="index" />
-</template>`,
-  rows: `<template #media="{ index }">
+</template>`
+    case 'rows':
+      return `<template #media="{ index }">
   <RowMedia :index="index" />
-</template>`,
+</template>`
+    case 'cta':
+      return halftone
+        ? `<template #pattern>
+  <MShader preset="halftone" class="absolute inset-y-0 left-0 w-1/2 -scale-x-100" />
+  <MShader preset="halftone" class="absolute inset-y-0 right-0 w-1/2" />
+  <span class="absolute inset-0 bg-radial from-background from-25% to-transparent to-70%" />
+</template>`
+        : undefined
+    default:
+      return undefined
+  }
 }
+
+/**
+ * A block under a heading starts where the heading's section ends: the room between them is
+ * the heading's, and the block's own would double it.
+ */
+export const HEADED = { body: 'pt-0' }
+const HEADED_ATTRIBUTE = ':ui="{ body: \'pt-0\' }"'
 
 /** The Vue file of the page as it is set up in the studio. */
 export function generateStudioCode(state: StudioState): string {
@@ -898,7 +957,7 @@ export function generateStudioCode(state: StudioState): string {
           ]
         : []),
     ]
-    const block = element(section.component, attributesOf(id, 'block', state, extra), SLOTS[id])
+    const block = element(section.component, attributesOf(id, 'block', state, extra), slotsOf(id, state))
     if (!section.wrapped) {
       blocks.push(block)
       continue
@@ -909,7 +968,12 @@ export function generateStudioCode(state: StudioState): string {
         : []
       blocks.push(element('MLandingSection', ['pad="sm"', ...band], element('MSectionHeader', attributesOf(id, 'heading', state))))
     }
-    blocks.push(element('MLandingSection', attributesOf(id, 'section', state, [`id="${id}"`]), block))
+    blocks.push(element('MLandingSection', attributesOf(id, 'section', state, [
+      `id="${id}"`,
+      ...(section.heading
+        ? [HEADED_ATTRIBUTE]
+        : []),
+    ]), block))
   }
 
   const frame = element(

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { workflowCode } from './content'
+import StudioArt from './StudioArt.vue'
 
 /**
  * The pictures of the feature blocks, made of library components as a real page would show its
@@ -55,6 +56,7 @@ const launch = [
       </div>
     </div>
     <div v-else-if="props.index === 1" class="flex flex-col gap-2 px-6 pb-6 text-xs">
+      <StudioArt kind="moon" class="mb-2" />
       <div class="flex items-center justify-between font-mono">
         <span>step.sleep("3d")</span>
         <span class="text-on-surface-variant">wakes Tue 09:00</span>
@@ -63,6 +65,7 @@ const launch = [
     </div>
     <!-- The same event sent three times: one run, two skipped. -->
     <div v-else-if="props.index === 2" class="flex flex-col gap-2 px-6 pb-6 font-mono text-[0.6875rem]/4">
+      <StudioArt kind="key" class="mb-2" />
       <div v-for="(row, at) in deliveries" :key="at" class="flex items-center justify-between gap-3 border-t border-current/15 pt-2" :class="at ? 'opacity-55' : ''">
         <span class="truncate">{{ row.key }}</span>
         <span class="shrink-0">{{ row.result }}</span>
@@ -73,6 +76,7 @@ const launch = [
     </div>
     <!-- A schedule and the next times it runs. -->
     <div v-else-if="props.index === 4" class="flex flex-col gap-2 px-6 pb-6 text-xs">
+      <StudioArt kind="clock" class="mb-2" />
       <div class="flex items-center justify-between gap-3">
         <span class="rounded-sm border border-(--mz-frame-line) bg-surface px-2 py-1 font-mono">0 9 * * 1-5</span>
         <span class="text-on-surface-variant">Europe/Istanbul</span>
@@ -85,9 +89,11 @@ const launch = [
   </template>
 
   <template v-else>
-    <div class="flex size-full flex-col justify-center p-5">
-      <MCodeBlock v-if="props.index === 0" :code="workflowCode" lang="ts" filename="onboarding.ts" class="w-full shadow-elevation-1" />
-      <div v-else-if="props.index === 1" class="rounded-lg border border-(--mz-frame-line) bg-surface p-5 text-xs shadow-elevation-1">
+    <!-- The product's own screens, on a field of dots as the page's other pictures are. -->
+    <div class="relative flex size-full flex-col justify-center p-5 @xl:p-8">
+      <div class="pattern-dots absolute inset-0 mask-[radial-gradient(ellipse_at_center,black_35%,transparent_85%)]" aria-hidden="true" />
+      <MCodeBlock v-if="props.index === 0" :code="workflowCode" lang="ts" filename="onboarding.ts" class="relative w-full shadow-elevation-1" />
+      <div v-else-if="props.index === 1" class="relative rounded-lg border border-(--mz-frame-line) bg-surface p-5 text-xs shadow-elevation-1">
         <div class="mb-4 flex flex-wrap items-center gap-2">
           <span class="font-mono font-medium">onboarding</span>
           <span class="font-mono text-on-surface-variant">run_8f2jz</span>
@@ -100,8 +106,8 @@ const launch = [
           <MTimelineItem icon="bedtime" color="info" title="wait-a-day" description="Wakes Sun 09:12" time="09:12:05" />
         </MTimeline>
       </div>
-      <div v-else class="rounded-lg border border-(--mz-frame-line) bg-surface p-5 shadow-elevation-1">
-        <MBarChart label="Runs per hour on launch day" :data="launch" x="hour" series="runs" :height="208" :format="{ notation: 'compact' }" />
+      <div v-else class="relative rounded-lg border border-(--mz-frame-line) bg-surface p-5 shadow-elevation-1">
+        <MBarChart label="Runs per hour on launch day" :data="launch" x="hour" :series="[{ key: 'runs', name: 'Runs', color: 1 }]" :height="208" :format="{ notation: 'compact' }" />
       </div>
     </div>
   </template>

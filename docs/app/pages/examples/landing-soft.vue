@@ -58,6 +58,7 @@ const features: FeatureItem[] = [
       announcement="Acme Tasks for teams is free"
       announcement-href="#news"
       title="Plan the week, not the meetings"
+      highlight="not the meetings"
       description="Acme Tasks keeps a small team's work on one calm board, so the week has room for the work itself."
     >
       <template #form>

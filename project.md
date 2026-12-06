@@ -1968,7 +1968,26 @@ How the parts work:
   titles, so every section starts the same way. The featured card of a menu is the `featured`
   slot over the same halftone. `MCta` has the halftone in its `pattern` slot, and its
   main button is of the page's colour in every look but `contrast` (it was only in `soft`,
-  so a page with a colour ended on a black button beside a coloured pricing plan). It has a site header with mega menus, an announcement and a drawer;
+  so a page with a colour ended on a black button beside a coloured pricing plan).
+  - **Every block starts the same way.** Bento, grid, testimonials, calculator, compare and
+    FAQ have an `MSectionHeader` (eyebrow, highlighted title, description) in a section before
+    them, as rows and pricing had; the blocks' own titles are not used. The heading's section
+    has the room between them: the block's section is `pad="sm"` with `ui.body: 'pt-0'`
+    (`HEADED`), which the copied code writes too. Before, a heading and its block were 9rem
+    apart.
+  - **Pictures are one family.** `StudioArt` draws a feature's picture as a print screen in
+    SVG (a field of small dots, the shape in larger dots of the tone), the hero's halftone as
+    a still, for the bento cells that had only text. The colours are on the patterns' own
+    dots: a pattern inherits from where it is defined, not from what it fills. The last band
+    has the halftone twice, mirrored, so it is even around the words.
+  - The copied code has the same slots as the page (`slotsOf`): the featured card, the
+    coloured buttons and the band's pattern.
+- **A featured cell** of `MFeatureGrid` and `MTestimonials` is dark with the tone coming in
+  from a corner (a radial gradient of `--mz-tone`), so on a page with a colour it is not a
+  black box. **The sticky bar** of `lined` and `plain` is `bg-background/92` with a larger
+  blur: at 80% a dark cell passing under it was a grey smear.
+- `/examples/landing`, `-bold` and `-soft` use `highlight`; the first has the frame's colour,
+  the halftone and an `md` title, as the studio's first preset. It has a site header with mega menus, an announcement and a drawer;
   a hero with a shader and a screenshot made of our components (table, chart, badges); logos
   as a marquee; stats; a bento, rows with code, a timeline and a chart, and a grid; quotes;
   plans with a period switch, a calculator and a comparison table; FAQ, CTA and footer. Its

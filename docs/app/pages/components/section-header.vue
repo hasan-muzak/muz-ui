@@ -22,6 +22,13 @@
       <DocsDemo name="section-header/Sizes" />
     </DocsSection>
 
+    <DocsSection title="An accent in the title">
+      <p>
+        <code>highlight</code> names words of the title to set in the header's colour: its own <code>color</code>, else the frame's. <code>MHero</code> takes the same prop. A title that does not have the words is drawn as it is.
+      </p>
+      <DocsDemo name="section-header/Highlight" />
+    </DocsSection>
+
     <DocsSection title="Looks">
       <p>
         The eyebrow is a mono label with a bar of the tone in <code>lined</code>, a coloured word in <code>plain</code>, a pill in <code>cards</code> and <code>soft</code>, and spaced capitals in <code>contrast</code>, whose title is heavier.

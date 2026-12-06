@@ -29,6 +29,13 @@ import { items } from '../../demos/site-header/items'
       <DocsDemo name="site-header/Simple" />
     </DocsSection>
 
+    <DocsSection title="Where a menu opens">
+      <p>
+        A menu opens in the middle of the bar, in the same place for every item, so going from one item to the next changes what it holds and not where it is. <code>menu-align="trigger"</code> opens it under its own item.
+      </p>
+      <DocsDemo name="site-header/Align" />
+    </DocsSection>
+
     <DocsSection title="Looks">
       <p>
         Every block of a landing page has the same five looks, and the frame around them sets one for all; <code>look</code> on the header wins. <code>lined</code> sits on the frame's lines with marks where they cross, <code>plain</code> has no lines, <code>cards</code> floats as a card on a muted page, <code>contrast</code> is a dark band (<code>scheme</code> turns it light), and <code>soft</code> is tinted glass with round items. The menus follow: cells with lines, a plain list, a card, a dark panel, a tinted one.

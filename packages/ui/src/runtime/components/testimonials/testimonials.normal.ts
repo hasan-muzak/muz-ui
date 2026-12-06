@@ -89,8 +89,9 @@ export const testimonialsNormal = tv({
       true: {},
       false: { quote: '[&>p]:before:content-[open-quote] [&>p]:after:content-[close-quote]' },
     },
+    // Dark, with the page's colour coming in from a corner, so the cell belongs to the page.
     featured: {
-      true: { item: 'z-0 bg-background' },
+      true: { item: 'z-0 bg-background bg-[radial-gradient(120%_120%_at_100%_0%,color-mix(in_srgb,var(--mz-tone)_34%,transparent),transparent_70%)]' },
     },
     /** The single quote has media beside it. */
     beside: {

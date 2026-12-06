@@ -75,6 +75,7 @@ const quote: TestimonialItem[] = [
       announcement="New: inference in 40 regions"
       announcement-href="#news"
       title="Inference close to every user"
+      highlight="every user"
       description="Acme Edge runs your models in the region nearest each request. One address, one key, no servers."
     >
       <template #actions>
@@ -99,6 +100,7 @@ const quote: TestimonialItem[] = [
       <MSectionHeader
         eyebrow="How it works"
         title="Three steps, and no fourth"
+        highlight="no fourth"
         description="Nothing to provision, nothing to scale. Requests find the model; the model finds the hardware."
         layout="split"
         size="lg"
