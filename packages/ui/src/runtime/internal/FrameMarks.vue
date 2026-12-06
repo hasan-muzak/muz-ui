@@ -27,6 +27,7 @@ const MARK_CLASS: Record<Exclude<LandingMark, 'none'>, string> = {
   square: 'frame-mark-square',
   dot: 'frame-mark-dot',
   circle: 'frame-mark-circle',
+  diamond: 'frame-mark-diamond',
 }
 const frame = inject(LANDING_FRAME, undefined)
 const mark = computed(() => frame?.mark.value ?? 'square')

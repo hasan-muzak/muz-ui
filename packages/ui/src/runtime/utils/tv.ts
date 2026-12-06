@@ -121,7 +121,13 @@ export const twMergeConfig = {
       ],
       'frame-mark': [
         {
-          'frame-mark': ['plus', 'dot', 'circle', 'square'],
+          'frame-mark': [
+            'plus',
+            'dot',
+            'circle',
+            'square',
+            'diamond',
+          ],
         },
       ],
       'pattern': [

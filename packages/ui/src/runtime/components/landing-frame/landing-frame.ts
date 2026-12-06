@@ -4,7 +4,7 @@ import type { LandingLook } from '../../utils/landing'
 import type { ClassValue } from '../../utils/tv'
 
 /** The shape where a line crosses a rail or another line. `none` draws the lines alone. */
-export type LandingMark = 'plus' | 'square' | 'dot' | 'circle' | 'none'
+export type LandingMark = 'plus' | 'square' | 'dot' | 'circle' | 'diamond' | 'none'
 /** How far a section's lines go: across the whole window, or between the rails. */
 export type LandingLineSpan = 'full' | 'page'
 

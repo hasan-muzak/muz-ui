@@ -73,6 +73,7 @@ export const landingSectionMaterial = tv({
       square: { mark: 'frame-mark-square', grid: 'cell:before:frame-mark-square cell:after:frame-mark-square' },
       dot: { mark: 'frame-mark-dot', grid: 'cell:before:frame-mark-dot cell:after:frame-mark-dot' },
       circle: { mark: 'frame-mark-circle', grid: 'cell:before:frame-mark-circle cell:after:frame-mark-circle' },
+      diamond: { mark: 'frame-mark-diamond', grid: 'cell:before:frame-mark-diamond cell:after:frame-mark-diamond' },
       none: {},
     },
     bleed: {
@@ -109,8 +110,9 @@ export const landingSectionMaterial = tv({
         grid: [
           'gap-px',
           'cell:relative cell:min-w-0 cell:p-[calc(var(--mz-page-gutter)*1.5)] cell:shadow-[1px_0_0_var(--mz-cell-line,var(--mz-frame-line)),0_1px_0_var(--mz-cell-line,var(--mz-frame-line))]',
-          'cell:before:pointer-events-none cell:before:absolute cell:before:-top-px cell:before:-left-px cell:before:z-1',
-          'cell:after:pointer-events-none cell:after:absolute cell:after:-right-px cell:after:-bottom-px cell:after:z-1',
+          // Above the lines layer (z-1), whose rails would cross the marks at the edge.
+          'cell:before:pointer-events-none cell:before:absolute cell:before:-top-px cell:before:-left-px cell:before:z-2',
+          'cell:after:pointer-events-none cell:after:absolute cell:after:-right-px cell:after:-bottom-px cell:after:z-2',
         ],
       },
     },
