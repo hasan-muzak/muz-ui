@@ -11,7 +11,7 @@ export const tabsNormal = tv({
     bar: 'relative flex min-w-0',
     // A stacking context: the indicator passes behind the text of the other tabs. Tabs out of sight fade.
     list: [
-      'relative isolate flex min-w-0 grow overflow-auto overscroll-x-contain [scrollbar-width:none]',
+      'relative isolate flex min-w-0 grow overflow-auto overscroll-x-contain scrollbar-none',
       'data-more-end:[--mz-fade-end:2.5rem] data-more-start:[--mz-fade-start:2.5rem]',
       'data-more-end:[mask-image:var(--mz-fade)] data-more-start:[mask-image:var(--mz-fade)]',
       '[--mz-fade:linear-gradient(to_right,transparent_calc(var(--mz-fade-start,0px)*0.6),black_var(--mz-fade-start,0px),black_calc(100%-var(--mz-fade-end,0px)),transparent_calc(100%-var(--mz-fade-end,0px)*0.6))]',

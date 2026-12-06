@@ -24,7 +24,7 @@ export const commandCenterMaterial = tv({
       'transition-colors motion-150 hover:bg-on-surface/8 data-active:bg-tone-container data-active:font-medium data-active:text-on-tone-container',
     ],
     sideCount: 'ms-auto text-[0.6875rem]/4 tabular-nums',
-    results: 'relative max-h-(--mz-command-height) min-h-0 grow overflow-y-auto overscroll-contain scroll-py-2 [scrollbar-width:thin]',
+    results: 'relative max-h-(--mz-command-height) min-h-0 grow overflow-y-auto overscroll-contain scroll-py-2',
     sections: 'flex flex-col py-2',
     group: 'flex min-w-0 flex-col gap-0.5 px-2 not-first:mt-2',
     groupLabel: 'truncate px-2.5 pt-1.5 pb-1 text-[0.6875rem]/4 font-medium text-on-surface-variant',

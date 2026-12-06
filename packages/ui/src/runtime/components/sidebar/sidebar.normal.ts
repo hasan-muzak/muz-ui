@@ -10,7 +10,7 @@ export const sidebarNormal = tv({
     // Its arrow points to where it goes.
     toggle: 'rtl:[&_[data-mz-icon]]:-scale-x-100',
     title: 'truncate px-5 pt-3 pb-1 text-xs/4 font-medium text-muted',
-    body: 'min-h-0 grow overflow-x-hidden overflow-y-auto overscroll-contain [scrollbar-width:thin]',
+    body: 'min-h-0 grow overflow-x-hidden overflow-y-auto overscroll-contain',
     list: '',
     footer: 'flex shrink-0 flex-col gap-2 p-3 empty:hidden',
     account: 'shrink-0 border-t border-outline-variant p-2',

@@ -7,7 +7,7 @@ import { tv } from '../../utils/tv'
 export const clockNormal = tv({
   slots: {
     root: 'group/clock flex w-fit rounded-lg text-on-surface tabular-nums select-none',
-    column: 'relative flex h-full w-13 shrink-0 grow flex-col overflow-x-hidden overflow-y-auto overscroll-contain p-1 not-first:border-s not-first:border-outline-variant [scrollbar-width:none]',
+    column: 'relative flex h-full w-13 shrink-0 grow flex-col overflow-x-hidden overflow-y-auto overscroll-contain p-1 not-first:border-s not-first:border-outline-variant scrollbar-none',
     option: [
       'flex h-(--mz-cell) shrink-0 cursor-pointer items-center justify-center rounded-md focus-ring [--mz-focus-ring-offset:-2px] hover:bg-on-surface/8 active:bg-on-surface/12',
       'aria-selected:bg-tone aria-selected:text-on-tone aria-selected:[--mz-focus-ring-color:var(--mz-on-tone)] forced-colors:aria-selected:bg-[Highlight] forced-colors:aria-selected:text-[HighlightText] forced-colors:aria-selected:forced-color-adjust-none',

@@ -206,7 +206,7 @@ export const choiceGroupMaterial = tv({
       horizontal: { items: 'flex flex-wrap' },
       wrap: { items: 'flex flex-wrap' },
       // One row that scrolls. The padding leaves room for focus rings, which would be cut off.
-      scroll: { root: 'w-full', items: 'relative -m-1.5 flex overflow-x-auto overscroll-x-contain scroll-px-8 p-1.5 [scrollbar-width:none]' },
+      scroll: { root: 'w-full', items: 'relative -m-1.5 flex overflow-x-auto overscroll-x-contain scroll-px-8 p-1.5 scrollbar-none' },
       1: { items: 'grid grid-cols-1' },
       2: { root: '@container w-full', items: 'grid grid-cols-1 @sm:grid-cols-2' },
       3: { root: '@container w-full', items: 'grid grid-cols-1 @sm:grid-cols-2 @lg:grid-cols-3' },

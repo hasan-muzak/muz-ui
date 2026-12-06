@@ -293,6 +293,11 @@
     --mz-icon-fill: 0;
     --mz-icon-weight: 400;
     --mz-icon-grade: 0;
+
+    /* Scroll bars: a faint thumb on no track, darker under the pointer where a browser can say so. */
+    --mz-scrollbar-thumb: color-mix(in srgb, var(--mz-color-on-surface) 24%, transparent);
+    --mz-scrollbar-thumb-hover: color-mix(in srgb, var(--mz-color-on-surface) 40%, transparent);
+    --mz-scrollbar-track: transparent;
   }
 
   /*
@@ -348,6 +353,43 @@
   body {
     background-color: var(--mz-color-background);
     color: var(--mz-color-on-surface);
+  }
+
+  /*
+   * Scroll bars, the same everywhere a browser lets them be. On every element and not only
+   * the root: `scrollbar-color` is inherited as a colour, so a dark part of a light page would
+   * get the page's light thumb. Chrome, Edge and Firefox take the standard properties. A
+   * browser without them (Safari before it has `scrollbar-color`) gets the same thin thumb
+   * through `::-webkit-scrollbar`, which Chrome ignores once the standard ones are set.
+   * `scrollbar-none` hides them; the tokens in `:root` change their colours.
+   */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--mz-scrollbar-thumb) var(--mz-scrollbar-track);
+  }
+
+  @supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar {
+      width: 0.625rem;
+      height: 0.625rem;
+      background-color: var(--mz-scrollbar-track);
+    }
+    /* A transparent border around a clipped background: a slim pill with room to grab. */
+    ::-webkit-scrollbar-thumb {
+      min-width: 2rem;
+      min-height: 2rem;
+      border: 2px solid transparent;
+      border-radius: 9999px;
+      background-color: var(--mz-scrollbar-thumb);
+      background-clip: padding-box;
+    }
+    ::-webkit-scrollbar-thumb:hover,
+    ::-webkit-scrollbar-thumb:active {
+      background-color: var(--mz-scrollbar-thumb-hover);
+    }
+    ::-webkit-scrollbar-corner {
+      background-color: transparent;
+    }
   }
 }
 
@@ -726,6 +768,15 @@
  */
 @utility text-trim-cap {
   text-box: trim-both cap alphabetic;
+}
+
+/* No scroll bar, for a row that scrolls by swiping or by its own buttons, such as tabs. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* Keyboard focus indicator. Width, offset and colour come from the theme. */

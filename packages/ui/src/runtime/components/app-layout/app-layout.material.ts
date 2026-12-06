@@ -15,7 +15,7 @@ export const appLayoutMaterial = tv({
     column: 'flex min-w-0 grow flex-col',
     pane: 'flex min-h-0 grow flex-col',
     header: 'shrink-0',
-    main: 'min-h-0 grow overflow-y-auto overscroll-contain outline-none [scrollbar-width:thin]',
+    main: 'min-h-0 grow overflow-y-auto overscroll-contain outline-none',
     footer: 'shrink-0',
   },
   variants: {

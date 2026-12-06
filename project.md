@@ -300,6 +300,23 @@ of component, and as a prop on every component (`false` turns it back on).
 - Feedback is never removed, only its movement: hover and press states are
   instant, the spinner becomes a still hourglass, `closed` still fires.
 
+**Scroll bars** are styled everywhere, as far as each browser allows (the user's wish).
+
+- Every element gets a thin scroll bar with a faint thumb (`on-surface` at 24%) and no
+  track. The rule is on `*` and not on the root: `scrollbar-color` is inherited as a
+  computed colour, so a dark part of a light page would get the page's light thumb.
+  Measured in Chrome and WebKit, a `.dark` box in a light page gets the light thumb.
+- The standard `scrollbar-width` and `scrollbar-color` are for Chrome, Edge, Firefox and a
+  Safari that has them (27 does). Older Safari gets the same slim pill through `::-webkit-scrollbar`
+  (a transparent border around a clipped background, darker under the pointer), behind
+  `@supports not (scrollbar-color: auto)`, because Chrome ignores those pseudo-elements
+  once the standard properties are set anyway.
+- Styling a scroll bar does not turn off the overlay scroll bars of macOS; they still only
+  show while scrolling, now in these colours.
+- `--mz-scrollbar-thumb`, `--mz-scrollbar-thumb-hover` and `--mz-scrollbar-track` change
+  the colours. `scrollbar-none` hides a scroll bar in every engine, for rows of tabs and
+  chips. It replaces `[scrollbar-width:none]`, which old Safari ignored.
+
 ### 5.5 Configuration and provider
 
 There are three levels. Use the highest one that works.

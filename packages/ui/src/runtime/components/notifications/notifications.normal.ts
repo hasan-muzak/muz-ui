@@ -15,7 +15,7 @@ export const notificationsNormal = tv({
     tabs: 'shrink-0',
     tabList: 'ps-1',
     tabActions: 'pe-2',
-    body: 'relative min-h-0 grow overflow-y-auto overscroll-contain [scrollbar-width:thin]',
+    body: 'relative min-h-0 grow overflow-y-auto overscroll-contain',
     list: 'm-0 flex list-none flex-col p-0',
     item: [
       'group/item relative flex w-full cursor-pointer gap-3 px-4 py-3 text-start outline-none transition-colors motion-150',
