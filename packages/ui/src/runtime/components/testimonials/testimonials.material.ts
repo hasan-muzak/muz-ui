@@ -1,6 +1,6 @@
 import { tv } from '../../utils/tv'
 
-const DIVIDER = 'shadow-[1px_0_0_0_var(--mz-cell-line),0_1px_0_0_var(--mz-cell-line)]'
+const DIVIDER = 'relative z-1 shadow-[1px_0_0_0_var(--mz-cell-line),0_1px_0_0_var(--mz-cell-line)]'
 const BIG_QUOTE = 'font-[family-name:var(--mz-font-display,var(--font-sans))] text-xl/snug font-medium tracking-tight text-balance @3xl:text-3xl/snug'
 
 /**
@@ -90,7 +90,7 @@ export const testimonialsMaterial = tv({
       false: { quote: '[&>p]:before:content-[open-quote] [&>p]:after:content-[close-quote]' },
     },
     featured: {
-      true: { item: 'bg-background' },
+      true: { item: 'z-0 bg-background' },
     },
     /** The single quote has media beside it. */
     beside: {

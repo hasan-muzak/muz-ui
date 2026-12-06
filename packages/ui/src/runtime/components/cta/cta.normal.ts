@@ -5,7 +5,7 @@ export const ctaNormal = tv({
   slots: {
     root: '@container relative isolate min-w-0 overflow-clip text-on-surface [--mz-cell-line:var(--mz-frame-line,var(--mz-color-outline-variant))]',
     pattern: 'pointer-events-none absolute inset-0 -z-1',
-    content: 'relative grid min-w-0 gap-8 px-6 py-14 @2xl:px-12 @2xl:py-20',
+    content: 'relative grid min-w-0 grid-cols-1 gap-8 px-6 py-14 @2xl:px-12 @2xl:py-20',
     text: 'flex min-w-0 flex-col gap-3',
     title: 'font-[family-name:var(--mz-font-display,var(--font-sans))] text-3xl/tight font-medium tracking-tight text-balance @2xl:text-4xl/tight',
     description: 'max-w-xl text-sm/6 text-pretty text-on-surface-variant @2xl:text-base/7',

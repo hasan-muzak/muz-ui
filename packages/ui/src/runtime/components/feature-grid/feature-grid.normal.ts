@@ -24,7 +24,7 @@ export const featureGridNormal = tv({
       lined: {
         header: 'px-(--mz-cell-pad)',
         grid: 'overflow-clip',
-        item: 'shadow-[1px_0_0_0_var(--mz-cell-line),0_1px_0_0_var(--mz-cell-line)]',
+        item: 'z-1 shadow-[1px_0_0_0_var(--mz-cell-line),0_1px_0_0_var(--mz-cell-line)]',
         body: 'p-(--mz-cell-pad)',
         icon: 'rounded-xs border border-(--mz-cell-line)',
       },
@@ -44,7 +44,7 @@ export const featureGridNormal = tv({
         header: 'px-(--mz-cell-pad)',
         title: '@2xl:text-4xl/tight',
         grid: 'overflow-clip',
-        item: 'shadow-[1px_0_0_0_var(--mz-cell-line),0_1px_0_0_var(--mz-cell-line)]',
+        item: 'z-1 shadow-[1px_0_0_0_var(--mz-cell-line),0_1px_0_0_var(--mz-cell-line)]',
         body: 'p-(--mz-cell-pad)',
         icon: 'rounded-xs border border-(--mz-cell-line)',
         itemTitle: 'text-lg/6',
@@ -87,7 +87,7 @@ export const featureGridNormal = tv({
       },
     },
     featured: {
-      true: { item: 'bg-background' },
+      true: { item: 'z-0 bg-background' },
     },
     bordered: {
       true: { frame: 'border border-(--mz-cell-line)' },

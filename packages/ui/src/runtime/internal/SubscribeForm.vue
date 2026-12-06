@@ -54,7 +54,7 @@ async function submit(): Promise<void> {
 
 <template>
   <form class="flex w-full min-w-0 flex-col gap-2" data-mz-subscribe @submit.prevent="submit">
-    <div class="flex min-w-0 items-start gap-2">
+    <div class="flex min-w-0 flex-wrap items-start gap-2">
       <MTextField
         v-model="value"
         :type="props.type ?? 'email'"
@@ -66,7 +66,7 @@ async function submit(): Promise<void> {
         required
         :radius="props.radius"
         :size="props.size ?? 'md'"
-        class="min-w-0 grow"
+        class="min-w-0 grow basis-48"
         :aria-describedby="props.describedby"
       />
       <MButton type="submit" :size="props.size ?? 'md'" :loading="busy" :radius="props.radius">
