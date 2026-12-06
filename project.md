@@ -1269,8 +1269,82 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
     "Clear filters" button goes. After the last tag is removed, focus moves to the trigger.
   - Not in version 1: a query builder (and/or groups), saved views, and a bottom sheet on a
     phone instead of the popover.
-- Still to come: a side panel beside the content, and ready-made layouts for
-  sign-in and settings, when a project needs them.
+- `MAuth` (**done**) is the whole sign-in page: sign in, sign up, forgot and new password,
+  a code (two-factor), a sign-in link, "check your email" and single sign-on. Login pages of
+  several SaaS products were compared for layout, spacing and states only; nothing of
+  theirs is copied. The decisions:
+  - **One component, one state machine.** `v-model:step` is one of `sign-in`, `sign-up`,
+    `forgot`, `reset`, `otp`, `magic-link`, `check-email`, `sso`. One component, because the
+    steps share the brand, layout, providers, email and busy state, and moving between them
+    is the work most auth pages get wrong (focus, kept email, emptied password). The step
+    is a model, so a page can start at `reset` from a link in an email, or put it in the
+    URL. With `routes`, a step with a route is a link instead (`/sign-up`), for apps that
+    want one URL per step. Custom steps are not supported; the `fields` slot adds fields.
+  - **The page answers, the component moves.** `onSubmit({ step, values })` may return an
+    `AuthResult`, `{ step, error, errors, notice, retryAfter }`, or a promise of one. The
+    component is busy while it waits, so the page writes no loading state. Without an
+    answer it moves on by itself: `forgot` and `magic-link` to `check-email`, `reset` to
+    `sign-in` with "Your password is changed". A throw is the `unknown` error. Taking a
+    result instead of emitting and waiting for props keeps the flow in one place and testable.
+  - **Errors are codes.** `invalid-credentials`, `invalid-code`, `rate-limited`, `locked`,
+    `expired`, `exists`, `not-found`, `sso-unknown`, `network`, `unknown`, or any code the
+    page adds to `messages.errors`. The code decides the behaviour: a wrong password
+    empties the password and focuses it; a wrong code is a message on the code field,
+    which is emptied; `retryAfter` counts down in the message and disables submit. `errors`
+    puts messages on fields by name and focuses the first. One alert for the page, never
+    one per field from the server, so a screen reader hears it once.
+  - **Busy.** While a request runs, submit shows a spinner and "Signing in…", fields are
+    readonly (not disabled, so they keep focus and their value is still sent), provider
+    buttons are disabled, and the root has `aria-busy`. Following a provider shows
+    "Taking you to Google…" until the page leaves; `pageshow` clears it on back.
+  - **Own validation, not Regle.** The checks are a handful (required, email, length,
+    match) and fixed per step; a Regle schema per step was more code than the checks.
+    The validator has Regle's shape (`$validate`, `$reset`, `$errors`, `$touch`), so
+    `MForm` and `MFormField` take it unchanged.
+  - **Focus and announcements.** When the step changes through the component's own
+    controls or a result, focus moves to the new step's first field, or to its title
+    (`tabindex="-1"`) when it has none, such as "check your email". A step set from
+    outside does not take focus, so a page that loads on `reset` does not jump. The title
+    goes to a `role="status"` region. The email is kept across steps; the password and
+    the code are not.
+  - **Providers.** A string (`'google'`) or an `AuthProvider` (`id`, `label`, `logo`,
+    `src`, `icon`, `href`, `step`). `href` makes a plain link (OAuth needs a full page
+    load); `step` opens a step (`sso` opens the SSO step); otherwise `onProvider` runs.
+    Up to three are a list of "Continue with X", four or more a grid of names.
+    `providerPosition` puts them above or below the form. `passkey` and `sso` are built in
+    with icons.
+  - **Logos.** Real SVGs from Iconify's `logos` set by Gil Barbara (svglogos.dev), copied
+    into `auth/logos.ts` for google, apple, microsoft, github, gitlab, bitbucket, atlassian,
+    slack, discord, x, facebook, linkedin, twitch, figma, notion, okta, auth0 and zoom.
+    The set is **CC0 1.0** (checked in its LICENSE.txt and Iconify's metadata); the marks
+    remain trademarks of their owners and are used only to name the provider. About 19 KB,
+    so only these are bundled; anything else is passed as `logo` (an `AuthLogoArt`), `src`
+    or `icon`. Their literal brand colours are the one exception to "no literal colours":
+    a logo must look like itself. Black marks (Apple, GitHub, X, Okta, Auth0) are drawn in
+    `currentColor`, so they follow the text in dark mode without `dark:`. Gradient and clip
+    ids are made unique per instance with `useId`, so two of the same logo do not clash.
+  - **Layouts.** `card` (a box on the background; on a narrow container the box goes away),
+    `split` (the form beside a visual), `cover` (a box on a full-bleed visual) and `plain`
+    (the content alone, for a dialog or a page's own frame). They are container queries
+    on the root (`@container/auth`), so a split in a narrow column stacks as on a phone.
+    A container cannot query itself, so the grid of `split` is an inner `frame`.
+    The brand and actions are a bar above the box in `card` and `split`, and inside the
+    box in `cover` and `plain`, where there is no page edge to hold them.
+  - **The visual is a slot.** `#visual` fills the visual area and stays behind the form
+    (`-z-10` in `cover`, its own column in `split`), so a shader or a canvas can go there
+    without touching the form; without it a token gradient is drawn. `visualScheme`
+    (default `dark`) wraps it in its own `MProvider`, so text on the visual and the
+    `#aside` slot have contrast. `visualSide` puts it before or after the form.
+  - **Words.** Every text is in `messages` (`AUTH_MESSAGES` is the English default), with
+    `{app}`, `{email}`, `{seconds}`, `{length}` and `{links}`. Legal links are joined with
+    `Intl.ListFormat` in the provider's locale, so "A and B" is right in every language.
+  - **Tabs.** `tabs` shows Sign in and Sign up as a segmented `MTabs` with one panel whose
+    content follows the step, so the two forms are never both in the DOM.
+  - `size` (`sm`, `md`, `lg`) sets the gap, the title and the size of every field and button.
+  - Not in version 1: recovery codes, a password strength meter, a "trust this device"
+    choice on the code step, and a WebAuthn flow (a `passkey` provider calls the page).
+- Still to come: a side panel beside the content, and a ready-made settings layout, when a
+  project needs them.
 
 ### 5.13 Rules for SSR and SPA
 
@@ -1369,6 +1443,13 @@ How the parts work:
   or flip to the opposite colour scheme, without touching the rest of the page.
 - **Adding a page**: create `app/demos/<component>/*.vue`, a page in
   `app/pages/components/`, and an entry in its group in `app/utils/nav.ts`.
+- **Pages group.** Ready-to-use pages and page sections (auth; later hero, footer and
+  more) have their own nav group, **Pages**, after the component groups. They are a
+  different kind of thing from a button or a chart: a whole screen to drop in and
+  configure, not a part to build one from, and someone looking for a sign-in page looks
+  for it among pages. A page that wants to be seen without the docs around it has
+  `definePageMeta({ bare: true })` (see `pages/examples/auth.vue`); `app.vue` then renders
+  it alone.
 
 Deliberately left for later: the sidebar and search (they will be built from
 the layout components in Phase 4), and Markdown content. Pages are Vue files
@@ -1435,7 +1516,7 @@ The CSS file is the same three imports as above.
 | **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support, **done**: NuxtLink, RouterLink, anchor), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload, Progress, Kbd, Timeline and Card (**done**), IconButton (`MButton` with only an icon), FAB (**done**) | Next |
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle (**done**) | **Done** |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command center (**done**) | |
-| **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header (**done**), ready-made layouts (5.12) | |
+| **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header (**done**), ready-made layouts (5.12): auth page (**done**), settings | |
 | **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state (**done**), Filters (**done**), table toolbar and bulk actions (**done**), Description list (**done**), sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |
