@@ -55,7 +55,7 @@ export const logViewerMaterial = tv({
     jump: 'absolute start-1/2 bottom-3 z-2 -translate-x-1/2 shadow-elevation-2 rtl:translate-x-1/2',
     footer: 'flex min-h-10 flex-wrap items-center gap-x-3 gap-y-1 border-t border-outline-variant px-(--mz-log-inset) py-1.5 text-[0.6875rem] text-on-surface-variant',
     progress: 'absolute inset-x-0 top-0 z-3',
-    empty: 'flex flex-1 items-center justify-center p-6',
+    empty: 'flex min-h-0 flex-1 items-center justify-center overflow-auto p-4',
     skeleton: 'h-[1lh]',
   },
   variants: {

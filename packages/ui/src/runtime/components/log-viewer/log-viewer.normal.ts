@@ -44,7 +44,7 @@ export const logViewerNormal = tv({
     date: '@max-xl/mz-log:hidden',
     time: 'font-mono whitespace-nowrap text-on-surface-variant tabular-nums',
     summary: 'flex min-w-0 items-baseline gap-2',
-    source: 'shrink-0 rounded-sm border border-outline-variant px-1 font-sans text-[0.6875rem] text-on-surface-variant',
+    source: 'shrink-0 rounded-sm inset-ring inset-ring-outline-variant px-1 font-sans text-[0.6875rem] text-on-surface-variant',
     message: 'min-w-0',
     detail: 'col-[2/-1] min-w-0 pb-2',
     detailBar: 'flex items-center gap-1 pb-1',
@@ -57,7 +57,7 @@ export const logViewerNormal = tv({
     jump: 'absolute start-1/2 bottom-3 z-2 -translate-x-1/2 shadow-elevation-2 rtl:translate-x-1/2',
     footer: 'flex min-h-10 flex-wrap items-center gap-x-3 gap-y-1 border-t border-outline-variant px-(--mz-log-inset) py-1.5 text-[0.6875rem] text-on-surface-variant',
     progress: 'absolute inset-x-0 top-0 z-3',
-    empty: 'flex flex-1 items-center justify-center p-6',
+    empty: 'flex min-h-0 flex-1 items-center justify-center overflow-auto p-4',
     skeleton: 'h-[1lh]',
   },
   variants: {
