@@ -103,7 +103,7 @@ const bento: FeatureItem[] = [
       </template>
     </MHero>
 
-    <MLandingSection pad="sm" band>
+    <MLandingSection pad="sm" flush band>
       <MLogoCloud label="Trusted by teams at" :items="brands" marquee />
     </MLandingSection>
 
