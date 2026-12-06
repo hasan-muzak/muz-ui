@@ -3280,6 +3280,119 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 Parts for `ui`: `root`, `label`, `arrow`, `items`.
 
+### Log viewer
+
+Log entries by the thousand, loaded as you scroll, followed live, expanded to their payload.
+
+#### MLogViewer
+
+```ts
+import { MLogViewer } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/log-viewer/LogViewer.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `entries` | `T[] \| null` |  | The entries, the oldest first. With `server` only those that are loaded. |
+| `rowKey` | `string \| ((entry: T) => LogKey)` | `'id'` | What tells entries apart: a field or a function. Needed, so that the place stays when older entries come in. |
+| `title` | `string` | `'Logs'` | Heading of the header. Empty for none. |
+| `label` | `string` | `title` | Name of the list for screen readers. |
+| `columns` | `LogColumn<T>[]` |  | More columns, between the time and the summary. |
+| `hiddenColumns` | `string[]` | `[]` | Keys of the columns that are hidden: `severity`, `time`, `source` or one of `columns`. Use `v-model:hidden-columns`. |
+| `expanded` | `LogKey[]` | `[]` | Keys of the entries that are expanded. Use `v-model:expanded`. |
+| `search` | `string` | `''` | What the search looks for, also marked in the messages. Use `v-model:search`. Without `server` it finds the entries itself. |
+| `searchable` | `boolean` |  | A search field in the header. |
+| `searchPlaceholder` | `string` | `'Search logs'` |  |
+| `minSeverity` | `'error' \| 'warning' \| 'info' \| 'default' \| 'debug' \| 'notice' \| 'critical' \| 'alert' \| 'emergency'` | `'default'` | The least severe level that is shown. Use `v-model:min-severity`. Without `server` it leaves out the others itself. |
+| `severityFilter` | `boolean` | `true` | A menu in the header to choose `minSeverity`. |
+| `server` | `boolean` |  | The entries come from a server, which searches and filters them. The viewer only says what: see `search`, `minSeverity`, `@load-older` and `@load-newer`. |
+| `total` | `number` |  | How many there are in all, with `server`. Beside the title, and for screen readers. |
+| `timeZone` | `string` | `'UTC'` | Zone of the timestamps: `UTC`, `local` (the visitor's, known after the first render) or a name such as `Europe/Berlin`. Use `v-model:time-zone`. |
+| `timeZones` | `string[]` | `['UTC', 'local']` | Zones to choose from in Configure. |
+| `formatTime` | `((time: number, timeZone: string) => string)` | ``2026-12-05 14:03:21.123`` | Writes a timestamp, in milliseconds, in a zone. |
+| `live` | `boolean` |  | Follows new entries at the bottom while it is there, and shows a button to them while it is not. A switch in the header when set. Use `v-model:live`. |
+| `hasOlder` | `boolean` |  | There are older entries than the first: they are asked for with `@load-older` near the top. |
+| `hasNewer` | `boolean` |  | There are newer entries than the last that are not loaded: they are asked for with `@load-newer` near the bottom. |
+| `onLoadOlder` | `(() => unknown)` |  | Asked for older entries, near the top. It is an event: `@load-older`. When it returns a promise, the viewer waits for it, shows that it loads, and offers to try again when it fails. |
+| `onLoadNewer` | `(() => unknown)` |  | Asked for newer entries, near the bottom: `@load-newer`. As `onLoadOlder`. |
+| `loadingOlder` | `boolean` |  | Older entries are on their way, when the app says so and not a promise. |
+| `loadingNewer` | `boolean` |  | Newer entries are on their way, when the app says so and not a promise. |
+| `loadDistance` | `number` | `600` | How near an end, in pixels, it asks for more. |
+| `loading` | `boolean` |  | Everything is on its way, such as after a new search. A bar shows it, and without entries there are skeletons. |
+| `error` | `string` |  | The entries could not be loaded: says this in place of them. |
+| `detail` | `((entry: T) => unknown)` | `the whole entry` | What is shown of an entry when it is expanded. |
+| `expandable` | `boolean` | `true` | Entries can be expanded. |
+| `wrap` | `boolean` | `false` | Long messages wrap in place of being cut. A choice in Configure. Use `v-model:wrap`. |
+| `mono` | `boolean` | `true` | Messages in the monospace font, as timestamps always are. |
+| `fullscreen` | `boolean` | `false` | Fills the window. Use `v-model:fullscreen`; Escape leaves it. |
+| `fullscreenButton` | `boolean` | `true` | A button in the header for `fullscreen`. |
+| `configurable` | `boolean` | `true` | A Configure menu in the header: columns, time zone, wrapping. |
+| `jumpButton` | `boolean` | `true` | A Jump to now button in the header. |
+| `start` | `'newest' \| 'oldest'` | `'newest'` | Where it begins. |
+| `height` | `string \| number` | `'30rem'` | Of the whole viewer: a number or any CSS length. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Height of the lines, and their text. |
+| `severityNames` | `Partial<Record<LogSeverity, string>>` |  | Names of the levels, for icons and the severity menu. |
+| `emptyText` | `string` | `'No log entries'` | Shown without entries. |
+| `emptyDescription` | `string` |  | Below `emptyText`, smaller: why there are none, or what brings them. |
+| `startText` | `string` | `'No older entries'` | Above the first entry, when there are no older ones. The `start` slot replaces it. |
+| `liveText` | `string` | `'Waiting for new entries'` | Below the last entry while `live` and nothing newer is waiting. |
+| `loadingOlderText` | `string` | `'Loading older entries'` |  |
+| `loadingNewerText` | `string` | `'Loading newer entries'` |  |
+| `loadErrorText` | `string` | `'Could not load entries'` | When loading more failed. |
+| `retryLabel` | `string` | `'Try again'` |  |
+| `countText` | `((count: number) => string)` | ``${count} entries`` | How many entries there are, beside the title. |
+| `newEntriesText` | `((count: number) => string)` | ``${count} new entries`` | The button to new entries that arrived out of view. |
+| `jumpLabel` | `string` | `'Jump to now'` |  |
+| `liveLabel` | `string` | `'Live'` |  |
+| `configureLabel` | `string` | `'Configure'` |  |
+| `fullscreenLabel` | `string` | `'Full screen'` |  |
+| `exitFullscreenLabel` | `string` | `'Exit full screen'` |  |
+| `severityLabel` | `string` | `'Severity'` |  |
+| `timeLabel` | `string` | `'Timestamp'` |  |
+| `summaryLabel` | `string` | `'Summary'` |  |
+| `sourceLabel` | `string` | `'Source'` | Name of the source column in Configure. |
+| `columnsLabel` | `string` | `'Columns'` |  |
+| `timeZoneLabel` | `string` | `'Time zone'` |  |
+| `localLabel` | `string` | `'Local'` |  |
+| `wrapLabel` | `string` | `'Wrap lines'` |  |
+| `expandLabel` | `string` | `'Expand entry'` | Name of the button that expands an entry. |
+| `copyLabel` | `string` | `'Copy entry'` |  |
+| `copiedLabel` | `string` | `'Copied'` |  |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `LogViewerSlots` |  | Extra classes per part. |
+
+| Slot | Description |
+|---|---|
+| `title` | Replaces the title. |
+| `toolbar` | In the header after the title, such as `MFilters` or a time range. |
+| `actions` | In the header before Configure, such as an Actions menu. |
+| `severity` | Replaces the icon of a level. |
+| `message` | Replaces the message. `query` is what is searched for, to mark with `MHighlight`. |
+| `detail` | Replaces the pretty-printed entry below an expanded line, such as with `MCodeBlock`. |
+| `entry-actions` | Buttons above the expanded entry, beside Copy. |
+| `start` | Above the first entry when there are no older ones, such as a button to look further back. Replaces `startText`. |
+| `footer` | The bar at the bottom, such as how to see more. |
+| `empty` | Replaces the empty state. |
+| `empty-actions` | Buttons in the empty state. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `copy` | `[entry: T]` |  |
+| `viewing` | `[range: [number, number] \| null]` |  |
+| `rowClick` | `[entry: T, event: MouseEvent \| KeyboardEvent]` |  |
+| `jumpToNow` | `[]` |  |
+| `update:search` | `[value: string]` |  |
+| `update:live` | `[value: boolean \| undefined]` |  |
+| `update:hiddenColumns` | `[value: string[]]` |  |
+| `update:expanded` | `[value: LogKey[]]` |  |
+| `update:minSeverity` | `[value: LogSeverity]` |  |
+| `update:timeZone` | `[value: string]` |  |
+| `update:wrap` | `[value: boolean]` |  |
+| `update:fullscreen` | `[value: boolean]` |  |
+
+Parts for `ui`: `root`, `header`, `title`, `count`, `actions`, `search`, `columns`, `scroller`, `entry`, `row`, `cell`, `chevron`, `severity`, `time`, `summary`, `source`, `message`, `detail`, `json`, `edge`, `jump`, `footer`, `progress`, `empty`.
+
 ### Table
 
 Rows of data to sort, page, select and expand, as cards on small screens.
@@ -3360,14 +3473,14 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|
 | `rowClick` | `[row: T, event: MouseEvent \| KeyboardEvent]` |  |
 | `update:search` | `[value: string]` |  |
+| `update:hiddenColumns` | `[value: string[] \| undefined]` |  |
+| `update:expanded` | `[value: TableKey[]]` |  |
 | `update:selected` | `[value: TableKey[]]` |  |
 | `update:page` | `[value: number]` |  |
 | `update:pageSize` | `[value: number \| undefined]` |  |
 | `update:sort` | `[value: TableSort[]]` |  |
-| `update:expanded` | `[value: TableKey[]]` |  |
 | `update:order` | `[value: string[] \| undefined]` |  |
 | `update:allSelected` | `[value: boolean]` |  |
-| `update:hiddenColumns` | `[value: string[] \| undefined]` |  |
 | `update:widths` | `[value: Record<string, number>]` |  |
 
 Parts for `ui`: `root`, `scroller`, `table`, `thead`, `th`, `sort`, `sortIcon`, `body`, `tr`, `td`, `cardLabel`, `control`, `expanded`, `empty`, `skeleton`, `progress`, `footer`, `dropLine`, `resizer`, `toolbar`, `search`, `bulk`, `bulkCount`.

@@ -38,6 +38,7 @@ import type { HistogramControlsProps, HistogramProps } from './components/histog
 import type { IconProps } from './components/icon/icon'
 import type { KbdProps } from './components/kbd/kbd'
 import type { ListGroupProps, ListItemProps, ListProps } from './components/list/list'
+import type { LogViewerProps } from './components/log-viewer/log-viewer'
 import type { MenuProps } from './components/menu/menu'
 import type { MetricProps } from './components/metric/metric'
 import type { NavigationRailProps } from './components/navigation-rail/navigation-rail'
@@ -141,6 +142,7 @@ export interface ComponentDefaults {
   MList?: Partial<ListProps>
   MListGroup?: Partial<ListGroupProps>
   MListItem?: Partial<ListItemProps>
+  MLogViewer?: Partial<LogViewerProps>
   MMenu?: Partial<MenuProps>
   MMetric?: Partial<MetricProps>
   MNavigationRail?: Partial<NavigationRailProps>

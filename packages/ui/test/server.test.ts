@@ -21,6 +21,18 @@ const PROPS: Record<string, object> = {
   },
   Highlight: { text: 'x' },
   Icon: { name: 'home' },
+  LogViewer: {
+    entries: [
+      {
+        id: 1,
+        time: 0,
+        severity: 'warn',
+        message: 'x',
+        payload: { a: 1 },
+      },
+    ],
+    expanded: [1],
+  },
   AccordionItem: { value: 'a' },
   Tab: { value: 'a' },
   TabPanel: { value: 'a' },

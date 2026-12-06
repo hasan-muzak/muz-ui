@@ -359,6 +359,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'list',
       },
       {
+        title: 'Log viewer',
+        to: '/components/log-viewer',
+        description: 'Log entries by the thousand, loaded as you scroll, followed live, expanded to their payload.',
+        icon: 'receipt_long',
+      },
+      {
         title: 'Table',
         to: '/components/table',
         description: 'Rows of data to sort, page, select and expand, as cards on small screens.',

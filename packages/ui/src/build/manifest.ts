@@ -61,6 +61,7 @@ export const COMPONENTS = [
   'List',
   'ListGroup',
   'ListItem',
+  'LogViewer',
   'Menu',
   'Metric',
   'NavigationRail',

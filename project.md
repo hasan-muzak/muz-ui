@@ -566,6 +566,51 @@ to the app, and its API would show through ours.
 - Without rows while loading, the cells of the real columns are skeletons: there they have the
   size of the real ones. A value that is not there is `-`.
 
+**Log viewer.** `MLogViewer` shows log entries, the oldest first as a log is written, and begins
+at the newest, at the bottom. Google Cloud's Logs Explorer was the reference for what it holds
+(severity icons, timestamp with its zone, a source chip before the message, a chevron that opens
+the entry, Jump to now, Configure, full screen), not for how it looks. Not a mode of `MTable`: a
+table pages and sorts what it has, a log is a stream that is never all there.
+- Always virtual (TanStack Virtual, as `MTable`), one measured element per entry, its expanded part
+  included, so expanded and wrapped lines have their own height. 20,000 entries kept 20 to 29
+  elements in the page while scrolled end to end in two seconds, with no frame over 17ms.
+- The server and the first render have the newest 50 lines (the oldest with `start="oldest"`) in
+  plain flow, in a scroller that is `flex-col-reverse` until mounting, so the browser shows the
+  bottom before any script runs. Nothing is measured on the server.
+- With `server` it never thinks it has everything: `hasOlder` and `hasNewer` say there is more,
+  and near an end (`loadDistance`, 600px) it calls `@load-older` or `@load-newer`. These are props
+  (`onLoadOlder`), as `MForm`'s `onSubmit`, so a promise is awaited: the edge shows that it loads,
+  and a failure offers to try again. A listener without a promise is asked once until the entries
+  at that end change, so it cannot be called on every scroll event. `search` and `minSeverity` are
+  models the server reads, as in `MTable`; without `server` the viewer filters itself.
+- Entries that come in above keep the line in view where it was, to the pixel (measured). The
+  viewer keeps the first line in view and its offset on every scroll and writes the place after
+  Vue has rendered. TanStack's own `anchorTo: 'end'` was tried and dropped: the Vue adapter hands
+  it the new count before the list is taller, so the browser clamped the place (3,956px instead of 4,700).
+- `live` (a model; the header switch is there once it is set) follows new entries while the list
+  is at the bottom. Scrolled away, it counts them on a floating button that goes back. Jump to now
+  does the same; with `hasNewer` it also sends `@jump-to-now`, as only the app can load the newest.
+- Severity is the nine levels of Cloud Logging, the names of other loggers read as these (`warn`,
+  `fatal`, `trace`), each an icon in a status colour, filled for the more severe. The filter is the
+  lowest level shown (`Warning+`), the convention of log levels, and not a set of checkboxes.
+- Timestamps are `2026-12-05 14:03:21.123`, the same in every language, in `UTC` until the
+  visitor chooses `local`, which is known only after mounting. The column is as wide as that text
+  in the monospace font (0.6em a character), and below 36rem of its own width it drops the date
+  (a container query, so the server sends it right).
+- The expanded entry is pretty-printed JSON cut into keys, strings, numbers and literals by one
+  regular expression and coloured with status roles. `MCodeBlock` was not used: it is in
+  `@muz/ui/code` with Shiki (134 KB gzip), and the log viewer is in the main entry. The `detail`
+  slot takes an `MCodeBlock` when an app wants one.
+- An ARIA feed: lines are `article`s with `aria-posinset` and `aria-setsize` (-1 while more can
+  be loaded), one stop of Tab, the arrows and Page keys between them; Enter, Space and the side
+  arrows open a line, Ctrl+C or Cmd+C copies it when no text is selected. A click with selected
+  text does not open the line, so messages can be copied with the mouse. No checkboxes:
+  `@row-click` is the selection, for a panel beside it.
+- Full screen is `fixed inset-0 z-40` with the body's scroll locked, not the Fullscreen API: in
+  that, menus in a portal at the end of `<body>` would not be seen. Escape leaves it.
+- `@viewing` gives the times of the lines in view for `MHistogram`'s `viewing`; `scrollToTime`
+  goes to a bar that was clicked.
+
 **Stepper.** One component for both directions, driven by `steps`. A step counts as
 done once someone has been past it, and going back does not undo that; `complete`
 on the step decides otherwise. It is a list of buttons with `aria-current="step"`,
@@ -1591,7 +1636,7 @@ The CSS file is the same three imports as above.
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle (**done**) | **Done** |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command center (**done**) | |
 | **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header (**done**), ready-made layouts (5.12): auth page (**done**), settings | |
-| **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state (**done**), Filters (**done**), table toolbar and bulk actions (**done**), Description list (**done**), sortable lists (VueUse `useSortable`) | |
+| **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state (**done**), Filters (**done**), table toolbar and bulk actions (**done**), Description list (**done**), Log viewer (**done**, virtual, loads at both ends, live), sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); geo chart with `@muz/ui/geo` (**done**); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |
 | **8. Hardening** | Automatic icon-name detection for subsetting, docs sidebar and search, visual regression tests, CI, first SaaS migration | |
