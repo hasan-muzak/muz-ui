@@ -1,3 +1,4 @@
+import type { GeoFeatureCollection, GeoFeatureField, GeoKey, GeoProjectionLike, GeoProjectionName, GeoScale } from '../../utils/geo'
 import type { Radius } from '../../utils/radius'
 import type { LabelColor } from '../../utils/tone'
 import type { ClassValue } from '../../utils/tv'
@@ -357,4 +358,79 @@ export interface HeatmapChartProps {
   class?: ClassValue
   /** Extra classes per part. */
   ui?: HeatmapChartSlots
+}
+
+/** Named parts of a geo chart that accept extra classes through the `ui` prop. */
+export interface GeoChartSlots {
+  root?: string
+  /** The map, which is the focus ring and fades while loading. */
+  plot?: string
+  /** A place: a country, a state. */
+  region?: string
+  legend?: string
+  empty?: string
+  tooltip?: string
+}
+
+/** A place with its value, as `@select` receives it. */
+export interface GeoChartPoint {
+  /** As in the feature, such as `DE`. */
+  key: GeoKey
+  name: string
+  value: number | null
+  /** The first row of `data` for it. */
+  row?: ChartRow
+}
+
+export interface GeoChartProps {
+  /** Places as a GeoJSON `FeatureCollection`: `world` from `@muz/ui/geo`, or the app's own, such as the states of one country. */
+  geo?: GeoFeatureCollection | null
+  /** Rows of data, each with a place and a value. Rows of the same place add up. Can be missing while they are on their way. */
+  data: ChartRow[] | null | undefined
+  /** Field of a row with the place, such as `country`. Compared with `featureKey` as text without case. @default 'id' */
+  dataKey?: string
+  /** Field with the value. @default 'value' */
+  value?: string
+  /** What a row is joined on: a property of a feature, `id` for the feature's own, or a function. The world map has `id` (alpha-2), `iso_a2`, `iso_a3` and `iso_n3`. @default 'id' */
+  featureKey?: GeoFeatureField
+  /** The name of a place: a property of a feature, or a function. @default 'name' */
+  featureName?: GeoFeatureField
+  /** What the value is, in the tooltip and for screen readers, such as `Visitors`. @default value */
+  name?: string
+  /** How values are written: options for `Intl.NumberFormat`, or a function. The legend writes them short. */
+  format?: ChartFormat
+  /** How the earth is laid flat, or a projection of d3-geo, which is fitted to the box. `auto` is Equal Earth for the world and an equal-area view from above for a part of it. @default 'auto' */
+  projection?: GeoProjectionName | GeoProjectionLike
+  /** From faint to full. @default 'primary' */
+  color?: LabelColor
+  /** How values become colour. `log` and `quantile` for when one place has most of it and the others would be pale. @default 'linear' */
+  scale?: GeoScale
+  /** Colours in this many steps, in place of a smooth scale: easier to find in the legend. `quantile` always has steps, 5 when not set. */
+  steps?: number
+  /** Where the colours begin. The smallest value, or 0 when none is below it. */
+  min?: number
+  /** Where the colours end. The largest value. */
+  max?: number
+  /** Places to mark, such as the one chosen in a list. */
+  selected?: GeoKey | GeoKey[] | null
+  /** The scale below. `true` is steps with `steps` or `quantile`, and a gradient without. @default true */
+  legend?: boolean | 'gradient' | 'steps'
+  /** Show the value while pointing at a place. @default true */
+  tooltip?: boolean
+  /** Of the map: a number or any CSS length. As high as its shape at the full width when not set. */
+  height?: number | string
+  /** Name for screen readers, such as `Visitors by country`. */
+  label?: string
+  /** New values are on their way. What is there stays. */
+  loading?: boolean
+  /** Shown without values. @default 'No data' */
+  emptyText?: string
+  /** For a place without a value, in the legend and the tooltip. @default 'No data' */
+  noDataText?: string
+  /** Turn animations off (or back on with `false`). Inherits from the provider. */
+  disableAnimation?: boolean
+  /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */
+  class?: ClassValue
+  /** Extra classes per part. */
+  ui?: GeoChartSlots
 }

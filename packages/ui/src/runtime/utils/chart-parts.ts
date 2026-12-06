@@ -39,6 +39,21 @@ export const CHART_PARTS = {
   // A hidden bold copy keeps it as wide as when it is marked, so the tiles do not move.
   heatTick: 'grid min-w-0 text-[0.6875rem]/4 whitespace-nowrap text-on-surface-variant tabular-nums transition-colors motion-100 after:invisible after:h-0 after:overflow-hidden after:font-medium after:content-[attr(data-text)] data-active:font-medium data-active:text-on-surface',
   heatLegend: 'flex items-center justify-end gap-1 pt-3 text-[0.6875rem]/4 text-on-surface-variant tabular-nums',
+  /** A map: the box is as wide as its place and as high as the shape, from its `viewBox`. */
+  geoPlot: 'block h-auto w-full max-w-full overflow-visible',
+  // Lines in the colour of the card, as thin as a hairline: the places are apart, and the
+  // line is not one more thing to read. The colour is that of a heatmap tile, from a little
+  // above faint, so that the least is still a value and a place without one is grey.
+  region: 'fill-on-surface/6 stroke-(--mz-heat-bg) [stroke-width:0.75px] [vector-effect:non-scaling-stroke] [stroke-linejoin:round] forced-color-adjust-none [print-color-adjust:exact] data-heat:fill-[color-mix(in_oklab,var(--mz-tone)_calc(var(--mz-heat)*100%),var(--mz-heat-base))] forced-colors:stroke-[CanvasText]',
+  /** The outline of the place that is pointed at or marked, drawn over all of them. */
+  regionMark: 'pointer-events-none fill-none stroke-on-surface [stroke-width:1.5px] [vector-effect:non-scaling-stroke] [stroke-linejoin:round] forced-colors:stroke-[Highlight]',
+  /** A ring in the card's colour under the outline, so it is seen on the darkest place too. */
+  regionHalo: 'pointer-events-none fill-none stroke-(--mz-heat-bg) [stroke-width:4px] [vector-effect:non-scaling-stroke] [stroke-linejoin:round] forced-colors:hidden',
+  geoLegend: 'flex flex-wrap items-center justify-end gap-x-4 gap-y-1 pt-3 text-[0.6875rem]/4 text-on-surface-variant tabular-nums',
+  /** A smooth scale from the least to the most. */
+  ramp: 'relative h-2.5 w-32 rounded-[2px] forced-color-adjust-none [print-color-adjust:exact] shape-sharp:rounded-none',
+  /** Where the place that is pointed at is on it. */
+  rampMark: 'absolute -inset-y-0.5 w-0.5 -translate-x-1/2 rounded-pill bg-on-surface ring-2 ring-(--mz-heat-bg)',
   emptyLabel: 'relative rounded-pill border border-outline-variant bg-surface px-2.5 py-1 text-xs/4 text-on-surface-variant',
   ghost: 'absolute inset-0 size-full fill-on-surface/3 stroke-outline-variant [vector-effect:non-scaling-stroke]',
   /** The box of a donut or a radar, which is as wide as it is high. */

@@ -46,8 +46,13 @@ function attribute(prop: PropMeta, value: unknown): string | undefined {
     return `:${name}="${value}"`
   if (typeof value === 'function')
     return `:${name}="${prop.name}"`
-  if (typeof value === 'object')
-    return `:${name}="${literal(value)}"`
+  if (typeof value === 'object') {
+    const written = literal(value)
+    // Nobody reads or copies a map of the world: it is named, as a function is.
+    return written.length > 2000
+      ? `:${name}="${prop.name}"`
+      : `:${name}="${written}"`
+  }
   return `${name}="${String(value).replace(/"/g, '&quot;')}"`
 }
 
