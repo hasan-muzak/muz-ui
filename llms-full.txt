@@ -3304,7 +3304,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `search` | `string` | `''` | What the search looks for, also marked in the messages. Use `v-model:search`. Without `server` it finds the entries itself. |
 | `searchable` | `boolean` |  | A search field in the header. |
 | `searchPlaceholder` | `string` | `'Search logs'` |  |
-| `minSeverity` | `'error' \| 'warning' \| 'info' \| 'default' \| 'debug' \| 'notice' \| 'critical' \| 'alert' \| 'emergency'` | `'default'` | The least severe level that is shown. Use `v-model:min-severity`. Without `server` it leaves out the others itself. |
+| `minSeverity` | `'error' \| 'warning' \| 'info' \| 'default' \| 'notice' \| 'debug' \| 'critical' \| 'alert' \| 'emergency'` | `'default'` | The least severe level that is shown. Use `v-model:min-severity`. Without `server` it leaves out the others itself. |
 | `severityFilter` | `boolean` | `true` | A menu in the header to choose `minSeverity`. |
 | `server` | `boolean` |  | The entries come from a server, which searches and filters them. The viewer only says what: see `search`, `minSeverity`, `@load-older` and `@load-newer`. |
 | `total` | `number` |  | How many there are in all, with `server`. Beside the title, and for screen readers. |
