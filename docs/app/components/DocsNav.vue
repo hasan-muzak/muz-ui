@@ -19,6 +19,6 @@ const items = PAGE_GROUPS.map(({ title, icon, pages }) => ({
 
 <template>
   <nav aria-label="Components">
-    <MList v-model:opened="opened" guides navigation color="secondary" size="sm" :items="items" />
+    <MList v-model:opened="opened" guides navigation color="secondary" :items="items" />
   </nav>
 </template>
