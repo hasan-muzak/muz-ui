@@ -25,7 +25,7 @@ export const buttonNormal = tv({
     },
     size: {
       sm: { root: 'h-7 gap-1.5 px-2.5 text-xs [--mz-icon-size:1rem]' },
-      md: { root: 'h-8 gap-1.5 px-3 text-xs [--mz-icon-size:1rem]' },
+      md: { root: 'h-9 gap-1.5 px-3 text-xs [--mz-icon-size:1rem]' },
       lg: { root: 'h-10 gap-2 px-4 text-sm [--mz-icon-size:1.25rem]' },
     },
     /** An icon and no label. */

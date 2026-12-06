@@ -28,7 +28,7 @@ describe('mButton', () => {
       'bg-tone',
       'text-on-tone',
       'tone-primary',
-      'h-8',
+      'h-9',
       'text-xs',
     ]))
     expect(wrapper.text()).toBe('Save')
@@ -169,7 +169,7 @@ describe('mButton', () => {
     })
     expect(wrapper.classes()).toEqual(expect.arrayContaining(['rounded-none', 'h-12']))
     expect(wrapper.classes()).not.toContain('rounded-pill')
-    expect(wrapper.classes()).not.toContain('h-8')
+    expect(wrapper.classes()).not.toContain('h-9')
   })
 
   it('disables natively and marks the state for styling', () => {

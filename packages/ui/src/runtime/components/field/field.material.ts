@@ -103,7 +103,7 @@ export const fieldMaterial = tv({
     },
     size: {
       sm: { container: '[--mz-field-h:1.75rem] [--mz-field-line:1rem] [--mz-field-small:0.6875rem] [--mz-field-tag:0.0625rem] [--mz-field-text:0.75rem] [--mz-field-x:0.625rem] [--mz-icon-size:1rem]', button: 'size-5' },
-      md: { container: '[--mz-field-h:2rem] [--mz-field-line:1rem] [--mz-field-small:0.6875rem] [--mz-field-tag:0.125rem] [--mz-field-text:0.75rem] [--mz-field-x:0.75rem] [--mz-icon-size:1.125rem]', button: 'size-6' },
+      md: { container: '[--mz-field-h:2.25rem] [--mz-field-line:1rem] [--mz-field-small:0.6875rem] [--mz-field-tag:0.125rem] [--mz-field-text:0.75rem] [--mz-field-x:0.75rem] [--mz-icon-size:1.125rem]', button: 'size-6' },
       lg: { container: '[--mz-field-h:2.5rem] [--mz-field-line:1.25rem] [--mz-field-small:0.75rem] [--mz-field-tag:0.25rem] [--mz-field-text:0.875rem] [--mz-field-x:0.875rem] [--mz-icon-size:1.25rem]', button: 'size-7' },
     },
     placement: {
@@ -236,7 +236,7 @@ export const fieldMaterial = tv({
     {
       placement: 'start',
       size: 'md',
-      class: { label: 'pt-2' },
+      class: { label: 'pt-2.5' },
     },
     {
       placement: 'start',
