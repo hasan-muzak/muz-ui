@@ -1432,6 +1432,9 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
     Up to three are a list of "Continue with X", four or more a grid of names.
     `providerPosition` puts them above or below the form. `passkey` and `sso` are built in
     with icons.
+    A `logo` may also be SVG markup as icones.js.org copies it (the user's ask: add a
+    provider with its logo and text in the array); `parseSvg` splits it into `viewBox` and
+    body. It is drawn as given, so it must be the app's own, not a visitor's.
   - **The header** (the user's call) is a `<header>` across the top of the page with the
     brand at the start and `actions` at the end, also in `cover`, where it is over the
     visual in the visual's scheme. `align="center"` centres the form, never the header: a

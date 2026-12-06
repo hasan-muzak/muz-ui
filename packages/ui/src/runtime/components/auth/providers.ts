@@ -49,6 +49,27 @@ export function resolveProvider(provider: string | AuthProvider): AuthProvider {
       }
 }
 
+/**
+ * An SVG as markup, as icones.js.org and design tools copy it, split into what the page draws.
+ * Without a `viewBox` the width and height make one.
+ */
+export function parseSvg(markup: string): AuthLogoArt | undefined {
+  const match = /^<svg\b([^>]*)>([\s\S]*)<\/svg>$/i.exec(markup.trim())
+  if (!match)
+    return undefined
+  const attrs = match[1]!
+  const read = (name: string): string | undefined => new RegExp(`\\s${name}="([^"]+)"`, 'i').exec(attrs)?.[1]
+  const width = Number.parseFloat(read('width') ?? '')
+  const height = Number.parseFloat(read('height') ?? '')
+  const viewBox = read('viewBox') ?? (width && height
+    ? `0 0 ${width} ${height}`
+    : '0 0 24 24')
+  return {
+    viewBox,
+    body: match[2]!.trim(),
+  }
+}
+
 /** Ids inside a drawing get a prefix, so that two of the same logo on a page do not share a gradient. */
 function uniqueIds(body: string, prefix: string): string {
   return body.replace(/(id="|url\(#|href="#)([^")]+)/g, (_, before: string, id: string) => `${before}${prefix}${id}`)
@@ -71,7 +92,9 @@ export const AuthLogo = defineComponent({
         return h('img', { 'src': provider.src, 'alt': '', 'aria-hidden': 'true' })
       const art: AuthLogoArt | undefined = typeof provider.logo === 'object'
         ? provider.logo
-        : AUTH_LOGOS[provider.logo ?? (provider.icon ? '' : provider.id)]
+        : provider.logo?.trimStart().startsWith('<')
+          ? parseSvg(provider.logo)
+          : AUTH_LOGOS[provider.logo ?? (provider.icon ? '' : provider.id)]
       if (art) {
         return h('svg', {
           'viewBox': art.viewBox,

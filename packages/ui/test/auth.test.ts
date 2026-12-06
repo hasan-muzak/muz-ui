@@ -397,4 +397,17 @@ describe('mAuth', () => {
     const plain = auth({ appName: 'Acme', layout: 'plain' })
     expect(plain.find('header').exists()).toBe(false)
   })
+
+  it('takes a provider\'s logo as SVG markup, and changes ours by id', () => {
+    const wrapper = auth({
+      providers: [
+        { id: 'google', label: 'Google Workspace' },
+        { id: 'acme', label: 'Acme ID', logo: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="10"><rect id="a" width="20" height="10"/></svg>' },
+      ],
+    })
+    expect(wrapper.text()).toContain('Continue with Google Workspace')
+    const svg = wrapper.get('[data-provider=acme] svg')
+    expect(svg.attributes('viewBox')).toBe('0 0 20 10')
+    expect(svg.find('rect').attributes('id')).toMatch(/-a$/)
+  })
 })

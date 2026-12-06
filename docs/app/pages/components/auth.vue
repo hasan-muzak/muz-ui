@@ -72,8 +72,9 @@
         The logos are the real ones, from Gil Barbara's SVG Logos (CC0), as Iconify serves them: <code>google</code>, <code>apple</code>, <code>microsoft</code>, <code>github</code>, <code>gitlab</code>, <code>bitbucket</code>, <code>atlassian</code>, <code>slack</code>, <code>discord</code>, <code>x</code>, <code>facebook</code>, <code>linkedin</code>, <code>twitch</code>, <code>figma</code>, <code>notion</code>, <code>okta</code>, <code>auth0</code> and <code>zoom</code>. Those in one colour (Apple, GitHub, X, Okta, Auth0) are drawn in the text's colour, so they are white on a dark page. <code>sso</code> and <code>passkey</code> have an icon.
       </p>
       <p>
-        A provider of the app's own is <code>{ id, label }</code> with a <code>logo</code> (<code>{ viewBox, body }</code> of an SVG), a picture (<code>src</code>) or an <code>icon</code>. With <code>href</code> it is a link, such as the address that starts OAuth, which works before the page is hydrated. Without it, <code>@provider</code> is called and the button says where it goes until the promise is done.
+        <code>providers</code> takes names and objects, mixed. An object with the <code>id</code> of one of ours changes only what it gives, such as its <code>label</code> or <code>href</code>. A provider of the app's own is <code>{ id, label }</code> with a <code>logo</code>: an SVG as markup, as icones.js.org copies it, or <code>{ viewBox, body }</code>. A picture (<code>src</code>) or an <code>icon</code> works too. With <code>href</code> it is a link, such as the address that starts OAuth, which works before the page is hydrated. Without it, <code>@provider</code> is called and the button says where it goes until the promise is done.
       </p>
+      <DocsDemo name="auth/Providers" />
     </DocsSection>
 
     <DocsSection title="Fields and buttons">

@@ -75,7 +75,7 @@ export interface AuthProvider {
   id: string
   /** Its name, as in "Continue with {label}". Ours have one. */
   label?: string
-  /** A logo: the name of one of ours (`'github'`), or an SVG as `{ viewBox, body }`. */
+  /** A logo: the name of one of ours (`'github'`), an SVG as markup (`'<svg …>…</svg>'`, as icones.js.org copies it), or as `{ viewBox, body }`. Drawn as it is given, so only the app's own. */
   logo?: string | AuthLogoArt
   /** A picture by address, in place of a logo. */
   src?: string
