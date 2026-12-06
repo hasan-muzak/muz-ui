@@ -54,9 +54,9 @@ function estimate(values: PricingValues): PricingEstimate {
 </script>
 
 <template>
-  <MPricingCalculator :fields="fields" :estimate="estimate" layout="inline" look="soft" class="w-full">
+  <MPricingCalculator :fields="fields" :estimate="estimate" layout="inline" look="soft" color="tertiary" class="w-full">
     <template #actions>
-      <MButton to="#top-up">
+      <MButton color="tertiary" to="#top-up">
         Buy credits
       </MButton>
     </template>
