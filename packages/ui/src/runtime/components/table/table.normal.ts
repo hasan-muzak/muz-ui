@@ -93,12 +93,12 @@ export const tableNormal = tv({
     size: {
       sm: {
         root: 'text-xs/4 [--mz-icon-size:0.875rem] [--mz-table-control:1.75rem]',
-        th: 'h-8 text-[0.6875rem]/4',
-        td: 'h-8 py-1',
+        th: 'h-9 text-[0.6875rem]/4',
+        td: 'h-9 py-1',
         footer: 'py-1.5',
       },
       md: {
-        root: 'text-xs/5 [--mz-icon-size:1rem] [--mz-table-control:2rem]',
+        root: 'text-xs/5 [--mz-icon-size:1rem] [--mz-table-control:2.25rem]',
         th: 'h-10 text-xs/4',
         td: 'h-11 py-2',
         footer: 'py-2',

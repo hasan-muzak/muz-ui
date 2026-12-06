@@ -59,7 +59,7 @@ export const logViewerNormal = tv({
     jsonString: 'text-success',
     jsonNumber: 'text-tertiary',
     jsonLiteral: 'text-warning',
-    edge: 'flex min-h-8 items-center justify-center gap-2 px-(--mz-log-inset) py-1 text-center text-[0.6875rem] text-on-surface-variant',
+    edge: 'flex min-h-9 items-center justify-center gap-2 px-(--mz-log-inset) py-1 text-center text-[0.6875rem] text-on-surface-variant',
     jump: 'absolute start-1/2 bottom-3 z-2 -translate-x-1/2 shadow-elevation-2 rtl:translate-x-1/2',
     footer: 'flex min-h-10 flex-wrap items-center gap-x-3 gap-y-1 border-t border-outline-variant px-(--mz-log-inset) py-1.5 text-[0.6875rem] text-on-surface-variant',
     progress: 'absolute inset-x-0 top-0 z-3',
@@ -80,7 +80,7 @@ export const logViewerNormal = tv({
       },
       lg: {
         root: 'text-sm/5 [--mz-icon-size:1.125rem]',
-        columns: 'h-8 text-[0.6875rem]',
+        columns: 'h-9 text-[0.6875rem]',
         cell: 'py-1.5',
       },
     },

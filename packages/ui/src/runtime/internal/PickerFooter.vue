@@ -21,7 +21,7 @@ defineSlots<{
 </script>
 
 <template>
-  <div class="flex min-h-8 min-w-0 items-center gap-2">
+  <div class="flex min-h-9 min-w-0 items-center gap-2">
     <!-- As wide as there is room for, and never the reason for more. -->
     <div class="w-0 grow truncate text-[0.6875rem]/4 text-on-surface-variant tabular-nums" aria-live="polite" :title="summary || undefined">
       <slot name="summary">

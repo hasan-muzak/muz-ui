@@ -56,9 +56,9 @@ export const cohortTableMaterial = tv({
       },
       md: {
         root: 'text-xs/4',
-        cell: 'h-8 min-w-16',
-        label: 'h-8',
-        size: 'h-8',
+        cell: 'h-9 min-w-16',
+        label: 'h-9',
+        size: 'h-9',
       },
       lg: {
         root: 'text-xs/5',

@@ -22,7 +22,7 @@ export const fabNormal = tv({
       surface: { root: 'border-outline-variant bg-surface text-on-surface hover:bg-surface-container-low active:bg-surface-container' },
     },
     size: {
-      xs: { root: 'h-8 min-w-8 rounded-md text-xs [--mz-fab-gap:0.375rem] [--mz-icon-size:1rem]' },
+      xs: { root: 'h-9 min-w-9 rounded-md text-xs [--mz-fab-gap:0.375rem] [--mz-icon-size:1rem]' },
       sm: { root: 'h-10 min-w-10 rounded-lg text-xs [--mz-fab-gap:0.375rem] [--mz-icon-size:1rem]' },
       md: { root: 'h-14 min-w-14 rounded-xl text-xs [--mz-fab-gap:0.5rem] [--mz-icon-size:1rem]' },
       lg: { root: 'h-20 min-w-20 rounded-2xl text-sm [--mz-fab-gap:0.5rem] [--mz-icon-size:1.25rem]' },
@@ -153,7 +153,7 @@ export const fabMenuNormal = tv({
       surface: { item: 'border-outline-variant bg-surface text-on-surface hover:bg-surface-container-low' },
     },
     size: {
-      sm: { item: 'h-8 px-3 text-xs [--mz-icon-size:1rem]' },
+      sm: { item: 'h-9 px-3 text-xs [--mz-icon-size:1rem]' },
       md: { item: 'h-10 px-4 text-xs [--mz-icon-size:1rem]' },
       lg: { item: 'h-12 px-5 text-sm [--mz-icon-size:1.25rem]' },
     },

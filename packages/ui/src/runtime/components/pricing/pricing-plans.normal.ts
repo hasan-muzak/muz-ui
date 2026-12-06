@@ -10,7 +10,7 @@ export const pricingPlansNormal = tv({
     toolbar: 'mb-8 flex',
     switch: 'relative inline-flex items-center gap-1 p-1 text-xs',
     option: [
-      'relative inline-flex h-8 cursor-pointer items-center gap-2 px-4 font-medium whitespace-nowrap text-on-surface-variant select-none',
+      'relative inline-flex h-9 cursor-pointer items-center gap-2 px-4 font-medium whitespace-nowrap text-on-surface-variant select-none',
       'transition-[background-color,color,box-shadow] motion-150 ease-standard hover:text-on-surface',
       'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-(--mz-focus-ring-color)',
       'has-checked:text-on-surface',

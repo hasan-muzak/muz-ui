@@ -41,7 +41,7 @@ describe('mFab', () => {
   })
 
   it('follows the sizes, variants and lowering of the spec', () => {
-    expect(fab({ size: 'xs' }).classes()).toEqual(expect.arrayContaining(['h-8', 'rounded-sm', 'px-2', 'text-xs']))
+    expect(fab({ size: 'xs' }).classes()).toEqual(expect.arrayContaining(['h-9', 'rounded-sm', 'px-2', 'text-xs']))
     expect(fab({ size: 'sm' }).classes()).toEqual(expect.arrayContaining(['h-10', 'rounded-md']))
     expect(fab({ size: 'lg' }).classes()).toEqual(expect.arrayContaining(['h-20', 'rounded-xl']))
     expect(fab({ size: 'xl' }).classes()).toEqual(expect.arrayContaining(['h-24', 'rounded-xl']))

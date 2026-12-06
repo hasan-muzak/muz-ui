@@ -42,7 +42,7 @@ export const otpFieldNormal = tv({
       false: {},
     },
     size: {
-      sm: { cells: 'gap-1.5 text-sm [--mz-cell:2rem] [--mz-icon-size:1rem]' },
+      sm: { cells: 'gap-1.5 text-sm [--mz-cell:2.25rem] [--mz-icon-size:1rem]' },
       md: { cells: 'gap-2 text-base [--mz-cell:2.5rem] [--mz-icon-size:1.25rem]' },
       lg: { cells: 'gap-2.5 text-xl [--mz-cell:3rem] [--mz-icon-size:1.5rem]' },
     },

@@ -24,7 +24,7 @@ export const fileUploadMaterial = tv({
     meta: 'flex min-w-0 items-center min-h-[1lh] gap-1.5 text-on-surface-variant tabular-nums [--mz-icon-size:0.875rem]',
     size: 'shrink-0 font-mono text-[0.6875rem] whitespace-nowrap',
     actions: 'ms-auto flex shrink-0 items-center',
-    progress: 'min-w-8 grow',
+    progress: 'min-w-9 grow',
     /** The button that takes a file away, with a circle around it. */
     remove: 'relative flex items-center justify-center',
     circle: 'pointer-events-none absolute',
@@ -42,7 +42,7 @@ export const fileUploadMaterial = tv({
     },
     size: {
       sm: { file: 'p-2', thumb: 'size-6' },
-      md: { file: 'p-2.5', thumb: 'size-8' },
+      md: { file: 'p-2.5', thumb: 'size-9' },
       lg: {
         root: 'text-sm/5',
         file: 'p-3',

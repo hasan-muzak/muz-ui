@@ -22,7 +22,7 @@ export const siteFooterNormal = tv({
     link: LINK,
     social: 'flex flex-wrap items-center gap-1',
     socialLink: [
-      'flex size-8 items-center justify-center rounded-md text-on-surface-variant grayscale transition-[color,background-color,filter] motion-150 ease-standard focus-ring',
+      'flex size-9 items-center justify-center rounded-md text-on-surface-variant grayscale transition-[color,background-color,filter] motion-150 ease-standard focus-ring',
       'hover:bg-row-hover hover:text-on-surface hover:grayscale-0 [&>:is(svg,img)]:size-4 [--mz-icon-size:1.125rem]',
     ],
     bottom: 'mt-12 flex min-w-0 flex-wrap items-center gap-x-6 gap-y-3 pt-6',

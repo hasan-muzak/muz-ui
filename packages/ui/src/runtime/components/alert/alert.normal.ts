@@ -60,11 +60,11 @@ export const alertNormal = tv({
       },
       lg: {
         inner: 'gap-3 px-4 py-3',
-        icon: 'h-8 [--mz-icon-size:1.375rem]',
+        icon: 'h-9 [--mz-icon-size:1.375rem]',
         content: 'py-1',
         title: 'text-base/6',
         description: 'text-sm/5',
-        close: 'size-8 [--mz-icon-size:1.25rem]',
+        close: 'size-9 [--mz-icon-size:1.25rem]',
       },
     },
     layout: {

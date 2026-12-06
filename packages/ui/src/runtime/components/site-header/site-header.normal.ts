@@ -58,7 +58,7 @@ export const siteHeaderNormal = tv({
     panelDescription: 'text-[0.6875rem]/4 text-on-surface-variant',
     featured: 'group/featured relative flex min-h-44 w-60 shrink-0 flex-col justify-end gap-1.5 overflow-hidden p-4 text-start focus-ring',
     featuredMedia: 'mb-2 aspect-video w-full rounded-sm object-cover',
-    featuredIcon: 'mb-auto flex size-8 items-center justify-center rounded-md bg-tone text-on-tone [--mz-icon-size:1.125rem]',
+    featuredIcon: 'mb-auto flex size-9 items-center justify-center rounded-md bg-tone text-on-tone [--mz-icon-size:1.125rem]',
     featuredTitle: 'text-sm/5 font-semibold text-balance',
     featuredDescription: 'text-[0.6875rem]/4 opacity-75',
     featuredLabel: 'mt-1 inline-flex items-center gap-1 text-xs font-medium [--mz-icon-size:0.875rem] *:transition-transform *:motion-200 group-hover/featured:*:translate-x-0.5',
@@ -188,7 +188,7 @@ export const siteHeaderNormal = tv({
       },
       md: {
         container: 'h-14',
-        trigger: 'h-8 px-3 text-xs',
+        trigger: 'h-9 px-3 text-xs',
       },
       lg: {
         container: 'h-16',

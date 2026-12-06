@@ -26,7 +26,7 @@ export const pageHeaderMaterial = tv({
     size: {
       sm: {
         back: '-my-1',
-        icon: 'size-8 [--mz-icon-size:1.125rem]',
+        icon: 'size-9 [--mz-icon-size:1.125rem]',
         title: 'text-sm/5',
         description: 'text-xs/4',
         actions: '-my-1',

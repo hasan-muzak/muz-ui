@@ -54,7 +54,7 @@ export const chipMaterial = tv({
         remove: 'me-1 size-5',
       },
       lg: {
-        root: 'h-8 text-sm/5 [--mz-avatar-size:1.5rem] [--mz-chip-gap:0.5rem] [--mz-icon-size:1.125rem]',
+        root: 'h-9 text-sm/5 [--mz-avatar-size:1.5rem] [--mz-chip-gap:0.5rem] [--mz-icon-size:1.125rem]',
         action: 'gap-(--mz-chip-gap) px-3',
         remove: 'me-1 size-6',
       },

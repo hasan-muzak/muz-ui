@@ -226,7 +226,7 @@ describe('mChipGroup', () => {
     expect(inputs()).toHaveLength(1)
     button('More').click()
     expect(pressed).toHaveBeenCalledOnce()
-    expect(button('More').parentElement!.classList).toContain('h-8')
+    expect(button('More').parentElement!.classList).toContain('h-9')
   })
 
   it('blocks changes while loading, and spins on the one that was changed', async () => {

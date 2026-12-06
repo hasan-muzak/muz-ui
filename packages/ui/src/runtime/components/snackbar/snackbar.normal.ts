@@ -39,9 +39,9 @@ export const snackbarNormal = tv({
       },
       lg: {
         root: 'gap-3 px-4 py-1.75 text-sm/5',
-        icon: 'h-8 [--mz-icon-size:1.25rem]',
+        icon: 'h-9 [--mz-icon-size:1.25rem]',
         content: 'py-1.5',
-        close: '-me-2 size-8 [--mz-icon-size:1.25rem]',
+        close: '-me-2 size-9 [--mz-icon-size:1.25rem]',
       },
     },
     colored: {

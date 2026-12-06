@@ -141,7 +141,7 @@ export const tabsNormal = tv({
     {
       boxed: false,
       size: 'sm',
-      class: { tab: 'h-8 px-3' },
+      class: { tab: 'h-9 px-3' },
     },
     {
       boxed: false,

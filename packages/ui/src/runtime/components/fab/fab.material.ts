@@ -24,7 +24,7 @@ export const fabMaterial = tv({
       surface: { root: 'bg-surface-container-high text-tone' },
     },
     size: {
-      xs: { root: 'h-8 min-w-8 rounded-sm text-xs [--mz-fab-gap:0.375rem] [--mz-icon-size:1rem]' },
+      xs: { root: 'h-9 min-w-9 rounded-sm text-xs [--mz-fab-gap:0.375rem] [--mz-icon-size:1rem]' },
       sm: { root: 'h-10 min-w-10 rounded-md text-xs [--mz-fab-gap:0.375rem] [--mz-icon-size:1rem]' },
       md: { root: 'h-14 min-w-14 rounded-lg text-xs [--mz-fab-gap:0.5rem] [--mz-icon-size:1rem]' },
       lg: { root: 'h-20 min-w-20 rounded-xl text-sm [--mz-fab-gap:0.5rem] [--mz-icon-size:1.25rem]' },
@@ -155,7 +155,7 @@ export const fabMenuMaterial = tv({
       surface: { item: 'bg-surface-container-high text-tone' },
     },
     size: {
-      sm: { item: 'h-8 px-3 text-xs [--mz-icon-size:1rem]' },
+      sm: { item: 'h-9 px-3 text-xs [--mz-icon-size:1rem]' },
       md: { item: 'h-10 px-4 text-xs [--mz-icon-size:1rem]' },
       lg: { item: 'h-12 px-5 text-sm [--mz-icon-size:1.25rem]' },
     },

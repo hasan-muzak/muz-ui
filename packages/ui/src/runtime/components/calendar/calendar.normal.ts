@@ -14,7 +14,7 @@ export const calendarNormal = tv({
     months: 'flex flex-col gap-4 sm:flex-row',
     // On a phone one month at a time.
     month: 'not-first:max-sm:hidden w-[calc(var(--mz-cell)*var(--mz-columns,7))]',
-    header: 'flex h-8 items-center justify-between',
+    header: 'flex h-9 items-center justify-between',
     titles: 'flex min-w-0 grow items-center justify-center',
     title: 'inline-flex h-7 cursor-pointer items-center rounded-md px-2.5 font-medium whitespace-nowrap not-first:-ms-1 focus-ring not-disabled:hover:bg-row-hover disabled:cursor-default',
     nav: 'shrink-0',
@@ -56,14 +56,14 @@ export const calendarNormal = tv({
       month: {
         body: 'py-2',
         grid: 'h-full',
-        cell: 'before:inset-y-auto before:top-1/2 before:h-8 before:-translate-y-1/2',
-        day: 'h-8 w-[calc(100%-0.25rem)]',
+        cell: 'before:inset-y-auto before:top-1/2 before:h-9 before:-translate-y-1/2',
+        day: 'h-9 w-[calc(100%-0.25rem)]',
       },
       year: {
         body: 'py-2',
         grid: 'h-full',
-        cell: 'before:inset-y-auto before:top-1/2 before:h-8 before:-translate-y-1/2',
-        day: 'h-8 w-[calc(100%-0.25rem)]',
+        cell: 'before:inset-y-auto before:top-1/2 before:h-9 before:-translate-y-1/2',
+        day: 'h-9 w-[calc(100%-0.25rem)]',
       },
     },
     weekNumbers: {

@@ -107,7 +107,7 @@ function changeSize(size: unknown): void {
         :model-value="pageSize"
         :label="props.pageSizeLabel"
         label-placement="start"
-        :size="props.size === 'lg' ? 'md' : 'sm'"
+        :size="props.size"
         :options="sizeOptions"
         :disabled="props.disabled"
         :disable-animation="props.disableAnimation"
