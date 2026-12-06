@@ -17,7 +17,7 @@ export const tabsMaterial = tv({
       '[--mz-fade:linear-gradient(to_right,transparent_calc(var(--mz-fade-start,0px)*0.6),black_var(--mz-fade-start,0px),black_calc(100%-var(--mz-fade-end,0px)),transparent_calc(100%-var(--mz-fade-end,0px)*0.6))]',
       'rtl:[--mz-fade:linear-gradient(to_left,transparent_calc(var(--mz-fade-start,0px)*0.6),black_var(--mz-fade-start,0px),black_calc(100%-var(--mz-fade-end,0px)),transparent_calc(100%-var(--mz-fade-end,0px)*0.6))]',
     ],
-    scroll: 'absolute inset-y-0 my-auto flex size-6 cursor-pointer items-center justify-center rounded-pill text-on-surface-variant transition-colors motion-150 [--mz-icon-size:1.125rem] hover:bg-on-surface/8 hover:text-on-surface rtl:-scale-x-100 pointer-coarse:hidden',
+    scroll: 'absolute inset-y-0 my-auto flex size-6 cursor-pointer items-center justify-center rounded-pill text-on-surface-variant transition-colors motion-150 [--mz-icon-size:1.125rem] hover:bg-row-hover hover:text-on-surface rtl:-scale-x-100 pointer-coarse:hidden',
     actions: 'ms-auto flex shrink-0 items-center gap-1',
     tab: [
       'group/tab relative flex shrink-0 cursor-pointer items-center justify-center font-medium whitespace-nowrap text-on-surface-variant select-none',

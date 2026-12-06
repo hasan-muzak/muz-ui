@@ -12,7 +12,7 @@ export const MODAL_PARTS_NORMAL = {
   description: ['text-on-surface-variant not-first:mt-1', ...RICH_TEXT],
   body: 'min-h-0 grow overflow-y-auto overscroll-contain px-5 py-1 wrap-break-word first:pt-5 last:pb-5',
   actions: 'mt-auto flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-transparent px-5 pt-4 pb-5 transition-colors motion-150 first:pt-5 data-divided:border-outline-variant',
-  close: 'absolute end-4 top-4.5 size-7 inline-flex cursor-pointer items-center justify-center rounded-sm text-on-surface-variant focus-ring select-none [--mz-icon-size:1.25rem] transition-colors motion-150 hover:bg-on-surface/8',
+  close: 'absolute end-4 top-4.5 size-7 inline-flex cursor-pointer items-center justify-center rounded-sm text-on-surface-variant focus-ring select-none [--mz-icon-size:1.25rem] transition-colors motion-150 hover:bg-row-hover',
 }
 
 /**

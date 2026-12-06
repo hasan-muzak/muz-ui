@@ -16,7 +16,7 @@ useHead({ title: '@muz/ui' })
       </h2>
       <ul class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <li v-for="page in group.pages" :key="page.to">
-          <NuxtLink :to="page.to" class="flex h-full flex-col gap-1 rounded-lg border border-outline-variant p-4 outline-primary hover:bg-on-surface/4 focus-visible:outline-2">
+          <NuxtLink :to="page.to" class="flex h-full flex-col gap-1 rounded-lg border border-outline-variant p-4 outline-primary hover:bg-row-hover focus-visible:outline-2">
             <MIcon :name="page.icon" :size="24" class="text-primary" />
             <span class="mt-2 text-title-md">{{ page.title }}</span>
             <span class="text-xs text-on-surface-variant">{{ page.description }}</span>

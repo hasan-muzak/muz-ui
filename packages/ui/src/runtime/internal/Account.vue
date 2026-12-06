@@ -41,7 +41,7 @@ const box = computed(() => props.row
       <button
         type="button"
         :aria-label="label"
-        class="cursor-pointer focus-ring transition-colors motion-150 hover:bg-on-surface/8 data-[state=open]:bg-on-surface/8" :class="[box]"
+        class="cursor-pointer focus-ring transition-colors motion-150 hover:bg-row-hover data-[state=open]:bg-on-surface/8" :class="[box]"
       >
         <MAvatar :name="name" v-bind="avatar" :size="props.row ? 'sm' : 'md'" class="shrink-0" />
         <template v-if="props.row">

@@ -84,10 +84,11 @@
     --mz-chart-error: var(--mz-chart-8);
     --mz-chart-neutral: var(--mz-color-outline);
 
-    --mz-state-hover: 0.06;
-    --mz-state-focus: 0.1;
+    /* Lighter than the spec's 8 / 12 / 12 / 16: the user found every hover too dark. */
+    --mz-state-hover: 0.05;
+    --mz-state-focus: 0.08;
     --mz-state-pressed: 0.1;
-    --mz-state-dragged: 0.14;
+    --mz-state-dragged: 0.12;
 
     --mz-focus-ring-width: 2px;
     --mz-focus-ring-offset: 2px;

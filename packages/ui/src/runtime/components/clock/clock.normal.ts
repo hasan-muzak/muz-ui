@@ -9,7 +9,7 @@ export const clockNormal = tv({
     root: 'group/clock flex w-fit rounded-lg text-on-surface tabular-nums select-none',
     column: 'relative flex h-full w-13 shrink-0 grow flex-col overflow-x-hidden overflow-y-auto overscroll-contain p-1 not-first:border-s not-first:border-outline-variant scrollbar-none',
     option: [
-      'flex h-(--mz-cell) shrink-0 cursor-pointer items-center justify-center rounded-md focus-ring [--mz-focus-ring-offset:-2px] hover:bg-on-surface/8 active:bg-on-surface/12',
+      'flex h-(--mz-cell) shrink-0 cursor-pointer items-center justify-center rounded-md focus-ring [--mz-focus-ring-offset:-2px] hover:bg-row-hover active:bg-row-pressed',
       'aria-selected:bg-tone aria-selected:text-on-tone aria-selected:[--mz-focus-ring-color:var(--mz-on-tone)] forced-colors:aria-selected:bg-[Highlight] forced-colors:aria-selected:text-[HighlightText] forced-colors:aria-selected:forced-color-adjust-none',
       'aria-disabled:cursor-not-allowed aria-disabled:bg-transparent aria-disabled:text-on-surface/38! aria-disabled:aria-selected:bg-on-surface/12',
     ],
@@ -22,7 +22,7 @@ export const clockNormal = tv({
     ],
     periods: 'flex flex-col overflow-hidden rounded-md border border-outline-variant text-[0.6875rem]/4 font-medium',
     period: [
-      'cursor-pointer px-2 py-0.75 text-on-surface-variant focus-ring [--mz-focus-ring-offset:-2px] not-first:border-t not-first:border-outline-variant hover:bg-on-surface/8',
+      'cursor-pointer px-2 py-0.75 text-on-surface-variant focus-ring [--mz-focus-ring-offset:-2px] not-first:border-t not-first:border-outline-variant hover:bg-row-hover',
       'aria-pressed:bg-tone-container aria-pressed:text-on-tone-container forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:forced-color-adjust-none disabled:pointer-events-none disabled:bg-transparent disabled:text-on-surface/38! disabled:aria-pressed:bg-on-surface/12',
     ],
     dial: 'relative size-(--mz-dial) cursor-pointer touch-none rounded-full bg-surface-container-highest focus-ring data-disabled:cursor-not-allowed data-readonly:cursor-default forced-colors:border',

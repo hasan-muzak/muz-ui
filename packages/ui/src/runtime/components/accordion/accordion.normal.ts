@@ -16,7 +16,7 @@ export const accordionNormal = tv({
       'group/trigger relative flex min-w-0 grow cursor-pointer items-center rounded-[inherit] text-start',
       'focus-ring [--mz-focus-ring-offset:calc(var(--mz-focus-ring-width)*-1)]',
       'data-disabled:pointer-events-none data-disabled:opacity-50',
-      'transition-colors motion-150 hover:bg-on-surface/4 active:bg-on-surface/6',
+      'transition-colors motion-150 hover:bg-row-hover active:bg-row-pressed',
     ],
     icon: 'flex shrink-0 text-on-surface-variant transition-colors motion-200 group-data-disabled/trigger:text-inherit group-data-[state=open]/trigger:text-tone',
     text: 'min-w-0 grow wrap-break-word',

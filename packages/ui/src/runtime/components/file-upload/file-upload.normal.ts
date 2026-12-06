@@ -66,7 +66,7 @@ export const fileUploadNormal = tv({
       class: {
         zone: [
           'rounded-md border border-dashed border-outline transition-[background-color,border-color] motion-150 ease-standard',
-          'not-data-disabled:hover:border-on-surface-variant not-data-disabled:hover:bg-on-surface/4',
+          'not-data-disabled:hover:border-on-surface-variant not-data-disabled:hover:bg-row-hover',
           'group-data-invalid/upload:border-error data-disabled:border-outline-variant',
           'data-dragging:border-tone! data-dragging:bg-tone-tint! forced-colors:data-dragging:border-[Highlight]!',
         ],

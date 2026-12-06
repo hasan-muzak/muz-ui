@@ -21,7 +21,7 @@ export const commandCenterMaterial = tv({
     side: 'hidden w-52 shrink-0 flex-col gap-0.5 overflow-y-auto border-e border-outline-variant p-2 sm:flex',
     sideItem: [
       'relative flex h-8 w-full shrink-0 cursor-pointer items-center gap-2.5 rounded-pill px-4 text-start text-xs/4 text-on-surface-variant outline-none select-none focus-ring [--mz-icon-size:1.125rem]',
-      'transition-colors motion-150 hover:bg-row-hover data-active:bg-tone-container data-active:font-medium data-active:text-on-tone-container',
+      'transition-colors motion-150 hover:bg-row-hover data-active:bg-row-selected data-active:font-medium data-active:text-on-surface',
     ],
     sideCount: 'ms-auto text-[0.6875rem]/4 tabular-nums',
     results: 'relative max-h-(--mz-command-height) min-h-0 grow overflow-y-auto overscroll-contain scroll-py-2',

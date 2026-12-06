@@ -14,7 +14,7 @@ export const snackbarNormal = tv({
     title: RICH_TEXT,
     description: ['opacity-80', ...RICH_TEXT],
     actions: 'ms-auto flex shrink-0 flex-wrap items-center gap-1',
-    close: 'relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm hover:bg-current/10 focus-ring select-none',
+    close: 'relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm hover:bg-current/5 focus-ring select-none',
   },
   variants: {
     variant: {

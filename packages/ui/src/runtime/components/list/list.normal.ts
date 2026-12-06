@@ -16,7 +16,7 @@ export const listNormal = tv({
     item: 'min-w-0',
     row: [
       'group/row relative flex min-w-0 items-stretch text-on-surface transition-[background-color,color] motion-150 ease-standard',
-      'current:bg-tone-tint current:text-on-tone-container',
+      'current:bg-row-selected current:text-on-tone-container',
       // Folded, with the current page inside.
       '[&:has(+[hidden]_:is([data-active],[aria-current=page]))]:text-on-tone-container',
       'data-disabled:text-on-surface/38',
@@ -43,12 +43,12 @@ export const listNormal = tv({
       // `focus-ring` on the row would follow its buttons too.
       list: {
         action: 'focus-ring [--mz-focus-ring-offset:calc(var(--mz-focus-ring-width)*-1)]',
-        row: 'has-[>[data-mz-action]:hover]:bg-current/6 current:has-[>[data-mz-action]:hover]:bg-tone/15',
+        row: 'has-[>[data-mz-action]:hover]:bg-row-hover current:has-[>[data-mz-action]:hover]:bg-row-pressed',
       },
       // Only one row is highlighted, by the pointer or the keys. Reka moves focus to say which.
       menu: {
         row: [
-          'has-[>[data-highlighted]]:bg-current/8 has-[>[data-state=open]]:bg-current/8',
+          'has-[>[data-highlighted]]:bg-row-hover has-[>[data-state=open]]:bg-row-hover',
           // A sweep is a highlight of its own.
           'has-[>[data-highlighted]:is(:hover,:focus-visible)>[data-mz-ripple=sweep]]:bg-transparent',
           'forced-colors:has-[>[data-highlighted]]:bg-[Highlight] forced-colors:has-[>[data-highlighted]]:text-[HighlightText] forced-colors:has-[>[data-highlighted]]:forced-color-adjust-none',

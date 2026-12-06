@@ -19,7 +19,7 @@ export const listMaterial = tv({
     item: 'min-w-0',
     row: [
       'group/row relative flex min-w-0 items-stretch text-on-surface transition-[background-color,color] motion-150 ease-standard',
-      'current:bg-tone-tint current:text-tone',
+      'current:bg-row-selected current:text-tone',
       // Folded, with the current page inside.
       '[&:has(+[hidden]_:is([data-active],[aria-current=page]))]:text-tone',
       'data-disabled:text-on-surface/38',
@@ -50,8 +50,8 @@ export const listMaterial = tv({
       // Only one row is highlighted, by the pointer or the keys. Reka moves focus to say which.
       menu: {
         row: [
-          'has-[>[data-highlighted]]:bg-current/8 has-[>[data-state=open]]:bg-current/8',
-          'current:has-[>[data-highlighted]]:bg-tone/15',
+          'has-[>[data-highlighted]]:bg-row-hover has-[>[data-state=open]]:bg-row-hover',
+          'current:has-[>[data-highlighted]]:bg-row-pressed',
           // A sweep is a highlight of its own.
           'has-[>[data-highlighted]:is(:hover,:focus-visible)>[data-mz-ripple=sweep]]:bg-transparent',
           'forced-colors:has-[>[data-highlighted]]:bg-[Highlight] forced-colors:has-[>[data-highlighted]]:text-[HighlightText] forced-colors:has-[>[data-highlighted]]:forced-color-adjust-none',

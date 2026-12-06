@@ -39,10 +39,10 @@ export const fieldNormal = tv({
     tag: 'z-1 h-[calc(var(--mz-field-line)+var(--mz-field-tag)*2)] max-w-full min-w-0 shrink',
     suffix: 'relative mt-(--mz-field-top,0px) -ms-1.5 shrink-0 text-on-surface-variant opacity-[calc(1-var(--mz-rest,0))] group-has-[[data-mz-input]:focus]/box:transition-opacity group-has-[[data-mz-input]:focus]/box:motion-150 group-has-[[data-mz-input]:focus]/box:delay-[calc(75ms*var(--mz-motion-scale))] group-data-disabled/field:text-on-surface/38',
     trailing: 'relative flex h-(--mz-field-row) shrink-0 items-center gap-1.5 text-on-surface-variant group-data-disabled/field:text-on-surface/38',
-    button: 'relative -mx-1 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm hover:bg-on-surface/8 focus-ring select-none [--mz-focus-ring-offset:0px] hover:text-on-surface',
+    button: 'relative -mx-1 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm hover:bg-row-hover focus-ring select-none [--mz-focus-ring-offset:0px] hover:text-on-surface',
     // As tall as the box with one line, and at its edge.
     steps: 'relative my-[calc((var(--mz-field-row)-var(--mz-field-h))/2)] flex h-(--mz-field-h) shrink-0 gap-px p-1 text-on-surface-variant [--mz-icon-size:1rem]',
-    step: 'relative flex min-h-0 grow cursor-pointer touch-manipulation items-center justify-center overflow-hidden rounded-sm select-none [-webkit-touch-callout:none] hover:bg-on-surface/8 hover:text-on-surface active:bg-on-surface/12 disabled:pointer-events-none disabled:text-on-surface/38',
+    step: 'relative flex min-h-0 grow cursor-pointer touch-manipulation items-center justify-center overflow-hidden rounded-sm select-none [-webkit-touch-callout:none] hover:bg-row-hover hover:text-on-surface active:bg-row-pressed disabled:pointer-events-none disabled:text-on-surface/38',
     support: 'flex items-start gap-3 pt-1 text-xs/4',
     description: ['min-w-0 grow text-on-surface-variant group-data-disabled/field:text-on-surface/38', ...RICH_TEXT, '[&_a]:text-tone'],
     error: 'flex min-w-0 grow animate-fade-in items-start gap-1 text-tone [--mz-icon-size:1rem]',
@@ -78,7 +78,7 @@ export const fieldNormal = tv({
         ],
       },
       text: {
-        container: 'group-not-data-disabled/field:hover:bg-on-surface/5',
+        container: 'group-not-data-disabled/field:hover:bg-row-hover',
         outline: [
           'border border-transparent group-data-invalid/field:border-tone',
           'group-has-[[data-mz-input]:focus]/box:border-tone group-has-[[data-mz-input]:focus]/box:ring-3 group-has-[[data-mz-input]:focus]/box:ring-tone/20 forced-colors:group-has-[[data-mz-input]:focus]/box:border-2 forced-colors:group-has-[[data-mz-input]:focus]/box:border-[Highlight]',
