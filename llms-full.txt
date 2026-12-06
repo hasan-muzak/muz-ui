@@ -3143,7 +3143,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `separator` | `string` |  | Text between the keys, such as `+`. |
 | `icons` | `boolean` | `true` | Icons for the keys that have one, such as Enter and Shift. Otherwise their names. |
 | `platform` | `'mac' \| 'other'` |  | Whose keyboard it is. Without it that of the visitor, which the server does not know: it sends `other`. |
-| `labels` | `Partial<Record<'end' \| 'shift' \| 'alt' \| 'escape' \| 'right' \| 'left' \| 'command' \| 'option' \| 'control' \| 'windows' \| 'capslock' \| 'enter' \| 'tab' \| 'backspace' \| 'space' \| 'up' \| 'down' \| 'delete' \| 'insert' \| 'home' \| 'pageup' \| 'pagedown' \| 'plus', string>>` |  | Names of keys in another language: `{ control: 'Strg' }`. Also read for those with an icon. |
+| `labels` | `Partial<Record<'end' \| 'shift' \| 'alt' \| 'escape' \| 'right' \| 'left' \| 'plus' \| 'command' \| 'option' \| 'control' \| 'windows' \| 'capslock' \| 'enter' \| 'tab' \| 'backspace' \| 'space' \| 'up' \| 'down' \| 'delete' \| 'insert' \| 'home' \| 'pageup' \| 'pagedown', string>>` |  | Names of keys in another language: `{ control: 'Strg' }`. Also read for those with an icon. |
 | `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode. |
 | `ui` | `KbdSlots` |  | Extra classes per part. |
 
@@ -4603,6 +4603,202 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:email` | `[value: string]` |  |
 
 Parts for `ui`: `root`, `frame`, `visual`, `aside`, `pane`, `bar`, `brand`, `actions`, `main`, `card`, `body`, `header`, `mark`, `title`, `description`, `tabs`, `providers`, `form`, `row`, `links`, `link`, `legal`, `footer`.
+
+### Landing frame
+
+The page of a landing site: a column between two rails, and the look of every block in it.
+
+#### MLandingFrame
+
+```ts
+import { MLandingFrame } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/landing-frame/LandingFrame.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` | `'lined'` | How every block inside looks: `lined` (rails, lines and marks), `plain` (no lines, much space), `cards` (floating cards on a muted page), `contrast` (strong lines, dark bands, heavy type) or `soft` (tinted surfaces from `color`, round shapes). A block's own `look` wins. |
+| `width` | `string \| number` | `'75rem'` | Width of the page between the rails (`--mz-page-width`). A number is px, written in rem. |
+| `gutter` | `string \| number` | `'1.5rem', '1rem' on a phone` | Space inside the rails (`--mz-page-gutter`). A number is px, written in rem. |
+| `mark` | `'none' \| 'dot' \| 'circle' \| 'plus' \| 'square'` |  | Mark where a section's line crosses a rail. Sections take it unless they have their own. `square` in `lined` and `contrast`. |
+| `lines` | `'full' \| 'page'` | `'full'` | How far the lines between sections go. Sections take it unless they have their own. |
+| `rails` | `boolean` |  | The two vertical lines at the page's edges. On in `lined` and `contrast`. |
+| `guides` | `number` |  | Thin column lines inside every section, as many columns as this, with marks where they cross a section's lines. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family of the page, which `soft` tints its surfaces and glows with. |
+| `as` | `string` | `'div'` | Element to render. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `LandingFrameSlots` |  | Extra classes per part. |
+
+| Slot | Description |
+|---|---|
+| `default` | The page: a header, sections, a footer. |
+
+Parts for `ui`: `root`, `rails`.
+
+### Landing section
+
+A band of a landing page, with lines at its edges, a pattern behind it and an optional grid of cells.
+
+#### MLandingSection
+
+```ts
+import { MLandingSection } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/landing-section/LandingSection.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the section looks. Takes the frame's, else `lined`. |
+| `as` | `string` | `'section'` | Element to render. |
+| `pad` | `'none' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Space above and below the content. |
+| `divider` | `'none' \| 'top' \| 'bottom' \| 'both'` |  | Lines at the section's edges. `top` in `lined` and `contrast`, `none` in the other looks. |
+| `lines` | `'full' \| 'page'` |  | How far the lines go: the whole window, or between the rails. Takes the frame's, else `full`. |
+| `mark` | `'none' \| 'dot' \| 'circle' \| 'plus' \| 'square'` |  | Mark where a line crosses a rail. Takes the frame's, else `plus` in `lined`, `square` in `contrast`, none in the others. |
+| `rails` | `boolean` |  | The rails along this band. Takes the frame's, else on in `lined` and `contrast`. |
+| `guides` | `number` |  | Thin column lines through the band, as many columns as this, with marks where they meet its lines. Takes the frame's. Hidden on narrow pages. |
+| `background` | `'none' \| 'grid' \| 'dots' \| 'glow' \| 'hatch'` | `'none'` | A pattern behind the content. |
+| `backgroundSpan` | `'full' \| 'page'` | `'page'` | How far the background goes: between the rails, or the whole window. |
+| `columns` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` |  | Makes the content a grid with this many columns, and each child a cell. In `lined` and `contrast` the cells touch and have lines between them with marks at their corners; in the other looks they are apart, and cards in `cards` and `soft`. A cell takes `col-span-2` and `row-span-2` for a bento. The cells' `::before` and `::after` are the marks. |
+| `bleed` | `boolean` |  | The content as wide as the window, past the rails, such as a picture from edge to edge. |
+| `bare` | `boolean` |  | Only the content: no lines, no marks, no card. For a header or a band that draws itself. |
+| `flush` | `boolean` |  | For a block that draws lines of its own, such as a feature grid, stats or pricing plans: in `lined` the content reaches the rails so its lines meet them; in the other looks it keeps the gutter and gets no card around it, as the block draws its own. |
+| `scheme` | `'dark' \| 'light'` |  | A band in this colour scheme, with its own background, such as a dark band in a light page. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of `glow` and the tinted cells of `soft`. The frame's or section's, else `primary`. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `LandingSectionSlots` |  | Extra classes per part. |
+
+| Slot | Description |
+|---|---|
+| `default` | The content. With `columns`, each child is a cell. |
+| `background` | Fills the band behind the content, over the pattern: a picture, a gradient, a canvas or a shader. |
+
+Parts for `ui`: `root`, `background`, `body`, `grid`, `lines`, `line`, `rails`, `mark`, `guides`, `guide`.
+
+### Section header
+
+The heading of a landing section: eyebrow, title, description and actions.
+
+#### MSectionHeader
+
+```ts
+import { MSectionHeader } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/section-header/SectionHeader.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `eyebrow` | `string` |  | A short word above the title, such as the name of a feature. A mono label in `lined`, a pill in `cards` and `soft`. |
+| `title` | `string` |  |  |
+| `description` | `string` |  | One or two sentences below the title. |
+| `align` | `'start' \| 'center'` | `'start'` |  |
+| `layout` | `'split' \| 'stack'` | `'stack'` |  |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |  |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Level of the title's heading. |
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How it looks. Takes the frame's or the section's, else `lined`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of the eyebrow. The frame's or section's, else `primary`. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `SectionHeaderSlots` |  | Extra classes per part. |
+
+| Slot | Description |
+|---|---|
+| `eyebrow` | Replaces the eyebrow, such as a badge or an icon and a word. |
+| `title` | Replaces the text of the title, so part of it can be coloured. The heading stays. |
+| `description` | Replaces the description. |
+| `actions` | Buttons or links below the description. |
+| `default` | Below the rest, such as tabs or a note. |
+
+Parts for `ui`: `root`, `inner`, `lead`, `eyebrow`, `title`, `body`, `description`, `actions`, `bottom`.
+
+### Hero
+
+The first band of a landing page: an announcement, a large title, calls to action, a form, media and logos.
+
+#### MHero
+
+```ts
+import { MHero } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/hero/Hero.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `layout` | `'start' \| 'split' \| 'overlap' \| 'centered' \| 'minimal'` | `'centered'` |  |
+| `size` | `'md' \| 'lg' \| 'xl'` | `'lg', 'md' for `minimal`` | Size of the title. |
+| `title` | `string` |  |  |
+| `description` | `string` |  | A sentence or two under the title. |
+| `announcement` | `string` |  | A short line in a pill above the title, such as news. |
+| `announcementTo` | `string \| object` |  | Makes the announcement a link of the app. |
+| `announcementHref` | `string` |  | Makes the announcement a link. |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` | Level of the title's heading. One page has one `h1`. |
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How it looks. Takes the frame's, else `lined`. `contrast` makes it a dark band unless `scheme` says otherwise. |
+| `scheme` | `'dark' \| 'light'` |  | Colour scheme of the band; of the upper band in `overlap` (dark by default there). |
+| `background` | `'none' \| 'grid' \| 'dots' \| 'glow' \| 'hatch'` |  | A pattern behind it. `glow` in `soft`, else none. |
+| `divider` | `'none' \| 'top' \| 'bottom' \| 'both'` |  | Lines at its edges, as on a section. |
+| `mark` | `'none' \| 'dot' \| 'circle' \| 'plus' \| 'square'` |  | Mark where its lines cross the rails, as on a section. |
+| `lines` | `'full' \| 'page'` |  | How far its lines go, as on a section. |
+| `pad` | `'none' \| 'sm' \| 'md' \| 'lg'` | `'lg', 'sm' for `minimal`` | Space above and below. |
+| `guides` | `number` |  | Thin column lines behind it, as on a section. |
+| `shader` | `ShaderPreset \| ShaderSource` |  | A shader behind the hero: a built-in one by name (`'mesh'`, `'aurora'` …) or the app's own `{ fragment, uniforms }`. Between the rails in `lined`, so the lines are over it; across the window in the other looks. The `visual` slot goes over it. |
+| `shaderProps` | `Omit<ShaderProps, 'class' \| 'ui' \| 'preset' \| 'fragment'>` |  | More for the shader: `speed`, `pointer`, `paused`, `dpr`, `poster`, `uniforms`. |
+| `scrim` | `'none' \| 'fade' \| 'tint'` | `'fade' with a shader, else 'none'` | What keeps the text readable over a shader or a visual: `fade` is the page's colour behind the text, fading out; `tint` a veil over all of it. |
+| `mediaFrame` | `boolean` | `true` | A box around the media: a border, a shadow or a ring, by the look. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of the announcement, the glow and the tinted parts. The frame's or section's, else `primary`. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `HeroSlots` |  | Extra classes per part. |
+
+| Slot | Description |
+|---|---|
+| `announcement` | Replaces the announcement pill. |
+| `title` | Replaces the text of the title, so part of it can be coloured. The heading stays. |
+| `description` | Replaces the description. |
+| `actions` | The calls to action. Buttons in it are `lg` unless they say otherwise. |
+| `form` | A field to start with, such as an email or an address to try. |
+| `media` | A screenshot, a code block or a picture, in a box by the look (`media-frame`). |
+| `logos` | A row of logos at the end. |
+| `visual` | Fills the band behind everything: a picture, a canvas or a shader. |
+
+Parts for `ui`: `root`, `inner`, `text`, `copy`, `announcement`, `title`, `description`, `cta`, `actions`, `form`, `media`, `logos`, `shader`, `scrim`.
+
+### Shader
+
+A fragment shader behind content, in the theme's colours, with a gradient until it draws.
+
+#### MShader
+
+```ts
+import { MShader } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/shader/Shader.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `preset` | `'dots' \| 'lines' \| 'mesh' \| 'aurora' \| 'grain' \| 'plasma'` | `'mesh'` | A built-in shader, used when there is no `fragment`. |
+| `fragment` | `string` |  | A fragment shader of GLSL ES 1.0, or 3.0 when it starts with `#version 300 es` (then WebGL 2 is needed). It is given the uniforms in `SHADER_HEADER` and `uniforms`. |
+| `uniforms` | `ShaderUniforms` |  | Values of the shader's own uniforms. Reactive: a change shows in the next frame. |
+| `speed` | `number` | `1` | How fast `u_time` runs. |
+| `paused` | `boolean` |  | Stops time, and drawing, where it is. |
+| `dpr` | `number` | `2` | Most device pixels per CSS pixel the canvas has. Fewer is cheaper. |
+| `poster` | `string` |  | A picture shown until the shader draws, and where WebGL is missing. Without it a gradient of the tone. |
+| `pointer` | `boolean` |  | Follow the pointer into `u_mouse`, smoothed. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of `u_tone`. The frame's or section's around it, else `primary`. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`): one still frame is drawn. Inherits from the provider; reduced motion does the same. |
+| `ui` | `ShaderSlots` |  | Extra classes per part. |
+
+| Slot | Description |
+|---|---|
+| `default` | Content over the shader. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `error` | `[message: string]` |  |
+| `ready` | `[]` |  |
+
+Parts for `ui`: `root`, `fallback`, `canvas`, `content`.
 
 ### Pricing plans
 

@@ -36,10 +36,13 @@ import type { FileIconProps } from './components/file-icon/file-icon'
 import type { FileUploadProps } from './components/file-upload/file-upload'
 import type { FiltersProps } from './components/filters/filters'
 import type { FormFieldProps, FormProps } from './components/form/form'
+import type { HeroProps } from './components/hero/hero'
 import type { HighlightProps } from './components/highlight/highlight'
 import type { HistogramControlsProps, HistogramProps } from './components/histogram/histogram'
 import type { IconProps } from './components/icon/icon'
 import type { KbdProps } from './components/kbd/kbd'
+import type { LandingFrameProps } from './components/landing-frame/landing-frame'
+import type { LandingSectionProps } from './components/landing-section/landing-section'
 import type { ListGroupProps, ListItemProps, ListProps } from './components/list/list'
 import type { LogViewerProps } from './components/log-viewer/log-viewer'
 import type { LogoCloudProps } from './components/logo-cloud/logo-cloud'
@@ -57,7 +60,9 @@ import type { ProgressBarProps } from './components/progress-bar/progress-bar'
 import type { ProgressCircleProps } from './components/progress-circle/progress-circle'
 import type { RadioGroupProps, RadioProps } from './components/radio/radio'
 import type { RippleProps } from './components/ripple/ripple'
+import type { SectionHeaderProps } from './components/section-header/section-header'
 import type { AutocompleteProps, ComboboxProps, SelectProps } from './components/select/select'
+import type { ShaderProps } from './components/shader/shader'
 import type { SidebarProps } from './components/sidebar/sidebar'
 import type { SiteFooterProps } from './components/site-footer/site-footer'
 import type { SiteHeaderProps } from './components/site-header/site-header'
@@ -203,6 +208,11 @@ export interface ComponentDefaults {
   MTimelineItem?: Partial<TimelineItemProps>
   MTooltip?: Partial<TooltipProps>
   MAuth?: Partial<AuthProps>
+  MLandingFrame?: Partial<LandingFrameProps>
+  MLandingSection?: Partial<LandingSectionProps>
+  MSectionHeader?: Partial<SectionHeaderProps>
+  MHero?: Partial<HeroProps>
+  MShader?: Partial<ShaderProps>
   MPricingPlans?: Partial<PricingPlansProps>
   MPricingCalculator?: Partial<PricingCalculatorProps>
   MPricingTable?: Partial<PricingTableProps>

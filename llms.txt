@@ -113,6 +113,11 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 ## Pages
 
 - [Auth](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/auth.vue): A whole page to get in: sign in, sign up, codes, links and new passwords, with other accounts and every state. `MAuth`
+- [Landing frame](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/landing-frame.vue): The page of a landing site: a column between two rails, and the look of every block in it. `MLandingFrame`
+- [Landing section](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/landing-section.vue): A band of a landing page, with lines at its edges, a pattern behind it and an optional grid of cells. `MLandingSection`
+- [Section header](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/section-header.vue): The heading of a landing section: eyebrow, title, description and actions. `MSectionHeader`
+- [Hero](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/hero.vue): The first band of a landing page: an announcement, a large title, calls to action, a form, media and logos. `MHero`
+- [Shader](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/shader.vue): A fragment shader behind content, in the theme's colours, with a gradient until it draws. `MShader`
 - [Pricing plans](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/pricing-plans.vue): The plans of a pricing page: prices per period with a switch, a recommended plan, lists of what each has, and a usage slider, in five looks. `MPricingPlans`
 - [Pricing calculator](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/pricing-calculator.vue): Pricing by use: fields for what a customer expects to use, and the cost of it as they move, with volume tiers, credits or any formula. `MPricingCalculator`
 - [Pricing table](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/pricing-table.vue): Every feature of every plan, in sections, with the plans, their prices and buttons at the top while it scrolls, and one plan at a time on a phone. `MPricingTable`

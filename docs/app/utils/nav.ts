@@ -522,6 +522,36 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'login',
       },
       {
+        title: 'Landing frame',
+        to: '/components/landing-frame',
+        description: 'The page of a landing site: rails, marks and the look of every block in it.',
+        icon: 'view_column',
+      },
+      {
+        title: 'Landing section',
+        to: '/components/landing-section',
+        description: 'A band of a landing page, with lines, patterns and a grid of cells.',
+        icon: 'view_agenda',
+      },
+      {
+        title: 'Section header',
+        to: '/components/section-header',
+        description: 'Eyebrow, title, description and actions at the top of a landing section.',
+        icon: 'title',
+      },
+      {
+        title: 'Hero',
+        to: '/components/hero',
+        description: 'The first band of a landing page, in five layouts and five looks.',
+        icon: 'featured_video',
+      },
+      {
+        title: 'Shader',
+        to: '/components/shader',
+        description: 'A fragment shader behind content, in the theme\'s colours.',
+        icon: 'gradient',
+      },
+      {
         title: 'Pricing plans',
         to: '/components/pricing-plans',
         description: 'Plans with prices per period, a recommended one, lists and a usage slider, in five looks.',

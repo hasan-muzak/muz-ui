@@ -119,6 +119,16 @@ export const twMergeConfig = {
           'drop-elevation': ['1', '2', '3', '4', '5'],
         },
       ],
+      'frame-mark': [
+        {
+          'frame-mark': ['plus', 'dot', 'circle', 'square'],
+        },
+      ],
+      'pattern': [
+        {
+          pattern: ['dots', 'grid', 'hatch', 'glow'],
+        },
+      ],
       'focus-ring': ['focus-ring'],
       'text-trim-cap': ['text-trim-cap'],
       'scrollbar-none': ['scrollbar-none'],
@@ -129,6 +139,9 @@ export const twMergeConfig = {
       'shadow': ['drop-elevation'],
       'drop-elevation': ['shadow', 'drop-shadow'],
       'drop-shadow': ['drop-elevation'],
+      // A pattern is a background image.
+      'pattern': ['bg-image'],
+      'bg-image': ['pattern'],
     },
   },
 } satisfies TWMergeConfig
