@@ -1,7 +1,11 @@
 <script setup lang="ts">
-/** The two per-demo view switches: compare themes, and opposite colour scheme. */
+/**
+ * The per-demo view switches: compare themes, opposite colour scheme, and full screen. The last
+ * is only shown when `v-model:fullscreen` is bound.
+ */
 const compare = defineModel<boolean>('compare', { default: false })
 const flip = defineModel<boolean>('flip', { default: false })
+const fullscreen = defineModel<boolean | undefined>('fullscreen', { default: undefined })
 </script>
 
 <template>
@@ -24,5 +28,16 @@ const flip = defineModel<boolean>('flip', { default: false })
     aria-label="Show the opposite colour scheme"
     title="Show the opposite colour scheme"
     @click="flip = !flip"
+  />
+  <MButton
+    v-if="fullscreen !== undefined"
+    size="sm"
+    color="secondary"
+    :icon="fullscreen ? 'close_fullscreen' : 'open_in_full'"
+    :variant="fullscreen ? 'tonal' : 'text'"
+    :aria-pressed="fullscreen"
+    aria-label="Full screen"
+    :title="fullscreen ? 'Exit full screen' : 'Show the playground full screen'"
+    @click="fullscreen = !fullscreen"
   />
 </template>

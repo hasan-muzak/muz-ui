@@ -17,6 +17,7 @@
     "@regle/rules": "catalog:",
     "@vueuse/core": "catalog:",
     "nuxt": "catalog:",
+    "reka-ui": "catalog:",
     "tailwindcss": "catalog:",
     "vue": "catalog:"
   },

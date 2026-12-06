@@ -2,6 +2,11 @@
 import type { RippleMode, ShapeName, ThemeName } from '@muz/ui'
 
 /** App-wide settings. Every demo on the page follows them unless it overrides one. */
+const props = defineProps<{
+  /** Only theme and colour scheme, for the bar of a full-screen view. */
+  compact?: boolean
+}>()
+
 const config = useMuzConfig()!
 const { preference } = useColorScheme()
 
@@ -37,17 +42,19 @@ const animated = computed({
   <div class="flex flex-wrap items-center gap-2">
     <DocsSegmented v-model="theme" label="Theme" :options="['material', 'normal']" />
     <DocsSegmented v-model="preference" label="Colour scheme" :options="['light', 'dark', 'auto']" />
-    <DocsSegmented v-model="shape" label="Shape" :options="['rounded', 'sharp']" />
-    <DocsSegmented v-model="ripple" label="Ripple" :options="['wave', 'sweep', 'none']" />
-    <MButton
-      size="sm"
-      color="secondary"
-      icon="animation"
-      :variant="animated ? 'tonal' : 'text'"
-      :aria-pressed="animated"
-      aria-label="Animations"
-      :title="animated ? 'Turn animations off' : 'Turn animations on'"
-      @click="animated = !animated"
-    />
+    <template v-if="!props.compact">
+      <DocsSegmented v-model="shape" label="Shape" :options="['rounded', 'sharp']" />
+      <DocsSegmented v-model="ripple" label="Ripple" :options="['wave', 'sweep', 'none']" />
+      <MButton
+        size="sm"
+        color="secondary"
+        icon="animation"
+        :variant="animated ? 'tonal' : 'text'"
+        :aria-pressed="animated"
+        aria-label="Animations"
+        :title="animated ? 'Turn animations off' : 'Turn animations on'"
+        @click="animated = !animated"
+      />
+    </template>
   </div>
 </template>

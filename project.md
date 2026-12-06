@@ -1919,6 +1919,23 @@ How the parts work:
   library component available. A template that fails to compile keeps the last
   good render and shows the error. Demos with a `<script>` show their full
   source read-only.
+- **Controls.** `DocsPropControls` turns a list of props into controls by their type, and the
+  playground and the landing studio both use it: names are a select, or segmented buttons when
+  there are three or fewer and a default; a boolean is a switch; a number with a range a
+  slider, else a number field; the rest a text field. A prop whose empty value comes from
+  around it (`look`, `color`, the frame's `mark`) offers "inherit".
+- **Full screen.** Every playground has a full-screen button beside its view switches.
+  `DocsWorkbench` is the view: the preview fills the window, the controls are a panel docked
+  left or right or floating over the preview, resized by its edge (pointer, or the arrows
+  with focus on it) and folded away; the code is a sheet under the preview, closed until
+  asked for; a switch shows the preview 390px wide in a frame, as on a phone. The docs header
+  is hidden, so the bar has the theme and the scheme. A fixed overlay and not the Fullscreen
+  API, for the reason of the log viewer: menus in a portal at the end of `<body>` would not be
+  seen in it. It is a modal dialog (Reka `FocusScope`, trapped): focus goes to its close
+  button and back to the button that opened it, the page's scroll is locked, and Escape
+  closes it unless a menu or dialog of the preview is open (a `[data-dismissable-layer]`),
+  which closes first. Only one preview exists at a time, so the page's playground shows a
+  placeholder while full screen is open.
 - **Themes.** The header switches theme, colour scheme, shape and ripple for
   the whole site. Each example can also show Material and Normal side by side,
   or flip to the opposite colour scheme, without touching the rest of the page.

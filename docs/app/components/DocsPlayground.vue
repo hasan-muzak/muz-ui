@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Control, Option } from '~~/shared/meta'
+import type { Control } from '~~/shared/meta'
 import meta from 'virtual:muz-docs-meta'
 import { h } from 'vue'
 import DocsLive from './DocsLive.vue'
@@ -56,6 +56,8 @@ const slotContent = reactive<Record<string, string>>(
 const error = ref<string>()
 const compare = ref(false)
 const flip = ref(false)
+/** The preview fills the window and the controls are a panel beside it (`DocsWorkbench`). */
+const fullscreen = ref(false)
 
 /**
  * What is passed to the component: unset fields dropped, digits turned into numbers where the prop takes both.
@@ -128,11 +130,6 @@ const code = computed(() => {
     : own
 })
 
-function choose(prop: typeof fields[number], event: Event): void {
-  if (prop.control.kind === 'choice')
-    values[prop.name] = prop.control.options[Number((event.target as HTMLSelectElement).value)]?.value
-}
-
 function reset(): void {
   for (const prop of fields)
     values[prop.name] = props.initial[prop.name] ?? parseDefault(prop.default)
@@ -141,7 +138,12 @@ function reset(): void {
   error.value = undefined
 }
 
-const field = 'h-7 w-full min-w-0 rounded-sm border border-outline-variant bg-surface px-2 font-mono text-xs text-on-surface outline-primary focus-visible:outline-2'
+function setValue(name: string, value: unknown): void {
+  values[name] = value
+}
+function setSlot(name: string, content: string): void {
+  slotContent[name] = content
+}
 </script>
 
 <template>
@@ -153,9 +155,13 @@ const field = 'h-7 w-full min-w-0 rounded-sm border border-outline-variant bg-su
       <div class="grid lg:grid-cols-[minmax(0,1fr)_17rem]">
         <div class="flex min-w-0 flex-col">
           <DocsPreview pinned :compare="compare" :flip="flip" class="grow">
-            <Preview />
+            <!-- One instance at a time: in full screen the preview lives there. -->
+            <Preview v-if="!fullscreen" />
+            <MButton v-else variant="text" color="secondary" icon="open_in_full" @click="fullscreen = false">
+              Shown in full screen
+            </MButton>
           </DocsPreview>
-          <p v-if="error" role="alert" class="border-t border-outline-variant bg-error-container px-4 py-2 font-mono text-xs text-on-error-container">
+          <p v-if="error && !fullscreen" role="alert" class="border-t border-outline-variant bg-error-container px-4 py-2 font-mono text-xs text-on-error-container">
             {{ error }}
           </p>
         </div>
@@ -163,80 +169,32 @@ const field = 'h-7 w-full min-w-0 rounded-sm border border-outline-variant bg-su
         <form class="flex flex-col gap-3 border-t border-outline-variant bg-surface-container-low p-3 text-xs lg:border-t-0 lg:border-l" @submit.prevent>
           <div class="flex items-center gap-1">
             <span class="mr-auto text-label-lg">Props</span>
-            <DocsViewToggles v-model:compare="compare" v-model:flip="flip" />
+            <DocsViewToggles v-model:compare="compare" v-model:flip="flip" v-model:fullscreen="fullscreen" />
             <MButton size="sm" variant="text" color="secondary" icon="restart_alt" aria-label="Reset the playground" title="Reset the playground" @click="reset" />
           </div>
-
-          <template v-for="prop in fields" :key="prop.name">
-            <MCheckbox
-              v-if="prop.control.kind === 'boolean'"
-              v-model="values[prop.name] as boolean | undefined"
-              size="sm"
-              control-position="end"
-              :label="prop.name"
-              :ui="{ label: 'font-mono text-on-surface-variant' }"
-            />
-
-            <div v-else-if="prop.control.kind === 'select' && prop.control.options.length <= 3 && prop.default" class="flex items-center justify-between gap-2">
-              <span class="font-mono text-on-surface-variant">{{ prop.name }}</span>
-              <DocsSegmented v-model="values[prop.name] as Option" :options="prop.control.options" :label="prop.name" />
-            </div>
-
-            <label v-else class="grid grid-cols-[7.5rem_minmax(0,1fr)] items-center gap-2">
-              <span class="truncate font-mono text-on-surface-variant">{{ prop.name }}</span>
-
-              <select v-if="prop.control.kind === 'select'" v-model="values[prop.name]" :class="field">
-                <option v-if="!prop.default" :value="undefined">
-                  (default)
-                </option>
-                <option v-for="option in prop.control.options" :key="String(option)" :value="option">
-                  {{ option }}
-                </option>
-              </select>
-
-              <select v-else-if="prop.control.kind === 'choice'" :value="prop.control.options.findIndex(option => JSON.stringify(option.value) === JSON.stringify(values[prop.name]))" :class="field" @change="choose(prop, $event)">
-                <option v-for="(option, index) in prop.control.options" :key="option.label" :value="index">
-                  {{ option.label }}
-                </option>
-              </select>
-
-              <MSlider
-                v-else-if="prop.control.kind === 'number' && prop.control.max !== undefined"
-                v-model="values[prop.name] as number | undefined"
-                size="sm"
-                value-label="never"
-                :aria-label="prop.name"
-                :min="prop.control.min"
-                :max="prop.control.max"
-                :step="prop.control.step"
-              >
-                <template #trailing>
-                  <span class="w-7 text-right font-mono tabular-nums">{{ values[prop.name] ?? '–' }}</span>
-                </template>
-              </MSlider>
-
-              <input v-else-if="prop.control.kind === 'number'" v-model.number="values[prop.name]" type="number" :class="field">
-              <input v-else v-model="values[prop.name]" type="text" :class="field" spellcheck="false">
-            </label>
-          </template>
-
-          <template v-if="component.slots.length">
-            <span class="mt-1 text-label-lg">Slots</span>
-            <label v-for="slot in component.slots" :key="slot.name" class="grid grid-cols-[7.5rem_minmax(0,1fr)] items-center gap-2">
-              <span class="truncate font-mono text-on-surface-variant">#{{ slot.name }}</span>
-              <input
-                v-model="slotContent[slot.name]"
-                type="text"
-                :class="field"
-                spellcheck="false"
-                :placeholder="slot.name === 'default' ? 'Text or markup' : '<MIcon name=&quot;star&quot; />'"
-              >
-            </label>
-          </template>
+          <DocsPropControls :fields="fields" :values="values" :slots="component.slots" :slot-values="slotContent" @update="setValue" @update-slot="setSlot" />
         </form>
       </div>
 
       <MCodeBlock :code="code" lang="vue-html" :ui="{ root: 'rounded-none border-0 border-t border-outline-variant bg-surface-container-low' }" />
     </figure>
+
+    <DocsWorkbench v-if="fullscreen" v-model:open="fullscreen" closable :title="component.name" :code="code">
+      <template #toolbar>
+        <DocsViewToggles v-model:compare="compare" v-model:flip="flip" />
+        <MButton size="sm" variant="text" color="secondary" icon="restart_alt" aria-label="Reset the playground" title="Reset the playground" @click="reset" />
+      </template>
+      <DocsPreview :compare="compare" :flip="flip" class="min-h-full">
+        <Preview />
+      </DocsPreview>
+      <template #panel>
+        <form class="flex flex-col gap-3 p-3" @submit.prevent>
+          <p v-if="error" role="alert" class="rounded-sm bg-error-container px-2 py-1.5 font-mono text-on-error-container">
+            {{ error }}
+          </p>
+          <DocsPropControls :fields="fields" :values="values" :slots="component.slots" :slot-values="slotContent" @update="setValue" @update-slot="setSlot" />
+        </form>
+      </template>
+    </DocsWorkbench>
   </section>
 </template>
