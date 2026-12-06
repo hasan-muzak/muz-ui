@@ -745,6 +745,30 @@
 }
 
 /*
+ * Fades in from `--mz-shift-x` and `--mz-shift-y` away, or out to there. The menus of a site
+ * header: the box drops in a little, and a menu that takes another's place comes from the
+ * side of its item while the other leaves to the opposite side.
+ */
+@keyframes mz-shift-in {
+  from {
+    opacity: 0;
+    translate: var(--mz-shift-x, 0) var(--mz-shift-y, 0);
+  }
+}
+@keyframes mz-shift-out {
+  to {
+    opacity: 0;
+    translate: var(--mz-shift-x, 0) var(--mz-shift-y, 0);
+  }
+}
+@utility animate-shift-in {
+  animation: mz-shift-in calc(250ms * var(--mz-motion-scale)) var(--mz-ease-emphasized-decelerate);
+}
+@utility animate-shift-out {
+  animation: mz-shift-out calc(150ms * var(--mz-motion-scale)) var(--mz-ease-standard-accelerate) forwards;
+}
+
+/*
  * An empty state's picture. The boxes around it come one after the other, each at `--d`
  * milliseconds, and wait unseen until then. The wave goes out from the middle while it is
  * still working; it is left out without animations, so it is not scaled.

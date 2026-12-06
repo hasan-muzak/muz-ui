@@ -117,6 +117,7 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 - [Pricing calculator](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/pricing-calculator.vue): Pricing by use: fields for what a customer expects to use, and the cost of it as they move, with volume tiers, credits or any formula. `MPricingCalculator`
 - [Pricing table](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/pricing-table.vue): Every feature of every plan, in sections, with the plans, their prices and buttons at the top while it scrolls, and one plan at a time on a phone. `MPricingTable`
 - [FAQ](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/faq.vue): Questions and answers for a landing or pricing page: beside a heading, in one column or two, with structured data for search engines. `MFaq`
+- [Site header](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/site-header.vue): The top of a marketing site: the brand, links and mega menus, actions, an announcement above it and a drawer on a phone. `MSiteHeader`
 
 ## Theming
 

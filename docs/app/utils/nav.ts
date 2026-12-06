@@ -545,6 +545,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         description: 'Questions and answers beside a heading, in one or two columns, with structured data.',
         icon: 'quiz',
       },
+      {
+        title: 'Site header',
+        to: '/components/site-header',
+        description: 'The top of a marketing site: links, mega menus, a drawer on a phone and an announcement.',
+        icon: 'web_asset',
+      },
     ],
   },
   {

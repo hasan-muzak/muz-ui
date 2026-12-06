@@ -4777,6 +4777,70 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 Parts for `ui`: `root`, `frame`, `header`, `title`, `description`, `aside`, `body`, `accordion`.
 
+### Site header
+
+The top of a marketing site: the brand, links and mega menus, actions, an announcement above it and a drawer on a phone.
+
+#### MSiteHeader
+
+```ts
+import { MSiteHeader } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/site-header/SiteHeader.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `SiteNavItem[]` |  | The entries of the header, and of its drawer on a narrow screen. |
+| `brand` | `string` |  | The name of the site, beside the logo. Replaced by the `brand` slot. |
+| `logo` | `string` |  | Material Symbols name of the logo. |
+| `brandTo` | `string \| object` | `'/'` | Where the brand goes. |
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How it looks. The landing frame around it decides when not set, else `lined`. |
+| `layout` | `'start' \| 'split' \| 'center' \| 'pill'` | `'center'` | Where the brand, the items and the actions are. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |  |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of the `soft` look's tint and of badges. `tertiary` in the `soft` look, else `primary`, when not set. |
+| `scheme` | `'dark' \| 'light'` |  | The scheme of the bar and its menus, such as a dark bar on a light page. `contrast` is `dark` when not set. |
+| `sticky` | `boolean` | `true` | Stays at the top of the page while it scrolls. |
+| `transparent` | `boolean` | `true` | No background while the page is at the top; a surface (and a line) once it scrolls. |
+| `blur` | `boolean` | `true` | Blurs what scrolls under the bar. |
+| `hideOnScroll` | `boolean` |  | Slides away while the page goes down, and comes back when it goes up. |
+| `scrollTarget` | `string \| HTMLElement` |  | What scrolls, as an element or a selector. The nearest box that scrolls, else the window. |
+| `collapse` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'lg'` | Below this width of the header, the items move into a drawer. |
+| `hover` | `boolean` | `true` | Opens a menu when the pointer rests on its item, after `openDelay` ms. With `false` only a press opens it. |
+| `openDelay` | `number` | `150` | Milliseconds the pointer rests on an item before its menu opens. |
+| `skipDelay` | `number` | `300` | Milliseconds after leaving one item in which the next opens at once. |
+| `announcement` | `string \| SiteHeaderAnnouncement` |  | The bar above the header. Replaced by the `announcement` slot. |
+| `announcementDismissible` | `boolean` | `true` | The announcement has a close button. |
+| `announcementCloseLabel` | `string` | `'Dismiss'` | Accessible name of the announcement's close button. |
+| `label` | `string` | `'Main'` | Accessible name of the navigation. |
+| `menuLabel` | `string` | `'Open menu'` | Accessible name of the button that opens the drawer. |
+| `drawerProps` | `Partial<Omit<DrawerProps, 'title'>>` |  | Props of the drawer on a narrow screen, such as `side` or `size`. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `SiteHeaderSlots` |  | Extra classes per part. |
+| `value` | `string` | `''` | The value of the open menu, `''` when none is. |
+| `menuOpen` | `boolean` | `false` | The drawer of a narrow screen is open. |
+| `announcementOpen` | `boolean` | `true` | The announcement is shown. It closes with its close button. |
+
+| Slot | Description |
+|---|---|
+| `brand` | Replaces the logo and the name. It is inside the link to `brandTo`. |
+| `actions` | At the end of the bar on a wide screen, such as Sign in and a main button. Also at the bottom of the drawer, full width, unless `drawer-actions` is given. |
+| `narrow-actions` | Beside the menu button on a narrow screen, such as one main button. |
+| `drawer-actions` | Replaces the actions at the bottom of the drawer. |
+| `drawer` | Replaces the list of items in the drawer. |
+| `announcement` | Replaces what the announcement says. |
+| `featured` | Replaces the featured card of every menu. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `update:value` | `[value: string]` |  |
+| `update:menuOpen` | `[value: boolean]` |  |
+| `update:announcementOpen` | `[value: boolean]` |  |
+| `announcementClose` | `[event: Event]` |  |
+| `announcementClosed` | `[]` |  |
+
+Parts for `ui`: `root`, `announcement`, `bar`, `container`, `brand`, `list`, `trigger`, `link`, `indicator`, `viewport`, `panel`, `panelLink`, `featured`, `footer`, `actions`, `menu`.
+
 ## Theming
 
 ### Provider

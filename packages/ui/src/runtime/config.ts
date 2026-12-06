@@ -56,6 +56,7 @@ import type { RadioGroupProps, RadioProps } from './components/radio/radio'
 import type { RippleProps } from './components/ripple/ripple'
 import type { AutocompleteProps, ComboboxProps, SelectProps } from './components/select/select'
 import type { SidebarProps } from './components/sidebar/sidebar'
+import type { SiteHeaderProps } from './components/site-header/site-header'
 import type { SkeletonProps } from './components/skeleton/skeleton'
 import type { SliderProps } from './components/slider/slider'
 import type { SnackbarQueue } from './components/snackbar/queue'
@@ -200,6 +201,7 @@ export interface ComponentDefaults {
   MPricingCalculator?: Partial<PricingCalculatorProps>
   MPricingTable?: Partial<PricingTableProps>
   MFaq?: Partial<FaqProps>
+  MSiteHeader?: Partial<SiteHeaderProps>
 }
 
 type ShapeToken = `shape-${'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'}`

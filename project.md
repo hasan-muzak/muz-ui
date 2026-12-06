@@ -1546,6 +1546,55 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
 - Still to come: a side panel beside the content, and a ready-made settings layout, when a
   project needs them.
 
+#### Landing components
+
+- **`MSiteHeader`** is the top of a marketing site: brand, nav items with mega menus,
+  actions, an announcement bar, and a drawer on a phone. It is not `MAppBar` (the bar of
+  an app, inside `MAppLayout`) nor `MPageHeader` (the title of one page).
+  - **Reka `NavigationMenu`** does the menus: hover intent (`openDelay`, `skipDelay`),
+    click, the keyboard (Enter or Space opens, the down arrow goes in, the side arrows move
+    between items over both lists of `split`, Escape returns to the item) and one
+    `NavigationMenuViewport` that takes the size of the open panel and moves under it, so
+    going from one item to the next morphs one box instead of closing and opening two.
+    Panels slide in from the side of the item before (`animate-shift-in/out`, through
+    `--mz-shift-x`). Hidden panels are unmounted (Reka's default): a `:unmount-on-hide=false`
+    keeps the links in the HTML but makes the down arrow land on the panel's first link even
+    after Escape, which breaks the keyboard; a site that wants the links crawled lists them
+    in its footer.
+  - **Items are data.** `SiteNavItem` is a link (`to`, `href`), a short list (`links`), or a
+    mega menu (`groups`, `featured`, `footer`). `layout` picks the panel: `columns` (a
+    column per group), `featured` (the card beside one list) or `grid` (every link as a
+    tile). Every link goes through `useLink`. `panel-<value>` replaces a whole panel and
+    gets `close`; `featured` replaces the card.
+  - **Looks.** `look` comes from `useLandingLook` (the frame's look, else `lined`), so a
+    header inside an `MLanding…` frame matches it. `lined` sits on the frame's lines
+    (`--mz-frame-line`) with marks at the corners and panels drawn as cells; `plain` has no
+    lines; `cards` and `soft` float as a detached box with a soft shadow, `soft` tinted
+    glass with pill items and `tertiary` by default; `contrast` is a dark band, an
+    `MProvider scheme="dark"` around the bar and its panels (`scheme` changes it). The
+    viewport's offset under the bar is per look.
+  - **Layouts.** `center` (brand, items in the middle, actions), `start` (items after the
+    brand), `split` (brand in the middle, items in two halves) and `pill` (the whole bar
+    is one rounded box). The width and the gutter are `--mz-page-width` and
+    `--mz-page-gutter`, the frame's.
+  - **Narrow.** `collapse` (`sm` to `xl`) is a container query on the header itself, so the
+    server sends the right bar for its own width. Below it the items go into an `MDrawer`:
+    menus as `MAccordion` sections, plain links as rows, and the `actions` slot again at
+    full width, filled and `lg`, through a local `MProvider` (`drawer-actions` replaces it).
+    The drawer locks the page's scroll and closes on a link or when the header grows past
+    `collapse`.
+  - **Scroll.** The scroller is the nearest scrolling box or the window (`scrollTarget`
+    overrides it), as in `MFab`. `transparent` keeps the bar clear until the page moves,
+    then it gets the look's surface, `blur` and its line. `hideOnScroll` slides it away
+    going down and back going up, never while a menu, the drawer or focus is inside it.
+    Nothing is read before mount, so the server always renders the top of the page.
+  - **Announcement.** A bar above the header that scrolls away with the page (the sticky
+    offset is its measured height in `--mz-site-announcement`). `announcementClose` can
+    be cancelled; whether it stays closed between visits is the app's (`announcementOpen`
+    is a model).
+- Not in version 1: a search field in the bar, a language picker, and keeping the
+  announcement closed by itself.
+
 ### 5.13 Rules for SSR and SPA
 
 1. Nothing may touch `window` or `document` during setup. Use VueUse, which
@@ -1716,7 +1765,7 @@ The CSS file is the same three imports as above.
 | **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support, **done**: NuxtLink, RouterLink, anchor), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload, Progress, Kbd, Timeline and Card (**done**), IconButton (`MButton` with only an icon), FAB (**done**) | Next |
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle (**done**) | **Done** |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command center (**done**) | |
-| **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header (**done**), ready-made layouts (5.12): auth page (**done**), settings | |
+| **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header (**done**), ready-made layouts (5.12): auth page (**done**), settings; landing components (5.12): site header with mega menus (**done**) | |
 | **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state (**done**), Filters (**done**), table toolbar and bulk actions (**done**), Description list (**done**), Log viewer (**done**, virtual, loads at both ends, live), sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); geo chart with `@muz/ui/geo` (**done**); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |
