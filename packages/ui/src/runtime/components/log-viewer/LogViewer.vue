@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T extends LogEntry">
-import type { LogColumn, LogEntry, LogKey, LogSeverity, LogViewerProps } from './log-viewer'
+import type { LogColumn, LogDetailView, LogEntry, LogKey, LogSeverity, LogViewerProps } from './log-viewer'
 import { useVirtualizer } from '@tanstack/vue-virtual'
 import { useClipboard, useResizeObserver, useScrollLock } from '@vueuse/core'
 import { computed, getCurrentInstance, inject, nextTick, onMounted, reactive, ref, useTemplateRef, watch } from 'vue'
@@ -9,7 +9,7 @@ import { useMuzContext } from '../../composables/useMuz'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import Spinner from '../../internal/Spinner.vue'
 import { toLength } from '../../utils/length'
-import { formatLogTime, jsonParts, LOG_SEVERITIES, logMillis, logSearch, logSeverity, prettyJson, SEVERITY_LOOK, SEVERITY_NAMES, zoneLabel } from '../../utils/log'
+import { formatLogTime, jsonParts, LOG_SEVERITIES, logFields, logMillis, logSearch, logSeverity, prettyJson, SEVERITY_LOOK, SEVERITY_NAMES, zoneLabel } from '../../utils/log'
 import { cellValue, rowKeyOf } from '../../utils/table'
 import MButton from '../button/Button.vue'
 import { CARD } from '../card/context'
@@ -62,6 +62,9 @@ const _props = withDefaults(defineProps<LogViewerProps<T>>(), {
   localLabel: 'Local',
   wrapLabel: 'Wrap lines',
   expandLabel: 'Expand entry',
+  fieldsLabel: 'Fields',
+  jsonLabel: 'JSON',
+  noFieldsText: 'Nothing more in this entry.',
   copyLabel: 'Copy entry',
   copiedLabel: 'Copied',
   live: undefined,
@@ -123,6 +126,8 @@ const live = defineModel<boolean | undefined>('live', { default: undefined })
 const wrap = defineModel<boolean>('wrap', { default: false })
 // Fills the window.
 const fullscreen = defineModel<boolean>('fullscreen', { default: false })
+/** How expanded entries are shown: the fields one by one, or all of it as JSON. */
+const detailView = defineModel<LogDetailView>('detailView', { default: 'fields' })
 
 const props = useDefaults(_props, 'MLogViewer')
 const { motionAttr, animationDisabled } = useMotionSetting(props)
@@ -289,6 +294,34 @@ function detailOf(entry: T): unknown {
     : entry
 }
 const copyText = (entry: T): string => prettyJson(detailOf(entry))
+/** Values in the colours of the JSON view, so the two read alike. */
+const FIELD_TONE = computed(() => ({
+  string: ui.value.jsonString(),
+  number: ui.value.jsonNumber(),
+  literal: ui.value.jsonLiteral(),
+  empty: 'text-on-surface-variant',
+}))
+
+/** What the line already says. */
+const ON_THE_LINE = [
+  'time',
+  'severity',
+  'message',
+  'source',
+]
+/**
+ * The fields below the line: what it does not already say, and the payload's own at the top,
+ * as `httpRequest.status` reads better than `payload.httpRequest.status`.
+ */
+function fieldsOf(entry: T) {
+  if (props.detail)
+    return logFields(props.detail(entry))
+  const { payload, ...rest } = entry
+  return [
+    ...logFields(rest, ON_THE_LINE),
+    ...logFields(payload, [], 'payload'),
+  ]
+}
 
 // ── Scrolling ─────────────────────────────────────────────────────────────────────────────
 
@@ -949,18 +982,45 @@ defineExpose({
                   :class="expandedSet.has(item.row.key) ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'"
                 >
                   <div class="min-h-0 overflow-hidden">
-                    <div :class="ui.detailBar()">
-                      <MCopyButton
-                        :value="() => copyText(item.row.entry)"
-                        :label="props.copyLabel"
-                        :copied-label="props.copiedLabel"
-                        :disable-animation="props.disableAnimation"
-                        @click="emit('copy', item.row.entry)"
-                      />
-                      <slot name="entry-actions" :entry="item.row.entry" />
+                    <div :class="ui.detailBar({ class: part('detailBar') })">
+                      <template v-if="!$slots.detail">
+                        <button
+                          v-for="option in (['fields', 'json'] as const)"
+                          :key="option"
+                          type="button"
+                          :aria-pressed="detailView === option"
+                          :class="ui.detailTab({ class: part('detailTab') })"
+                          @click="detailView = option"
+                        >
+                          {{ option === 'fields' ? props.fieldsLabel : props.jsonLabel }}
+                        </button>
+                      </template>
+                      <span class="ms-auto flex items-center gap-1">
+                        <slot name="entry-actions" :entry="item.row.entry" />
+                        <MCopyButton
+                          :value="() => copyText(item.row.entry)"
+                          :label="props.copyLabel"
+                          :copied-label="props.copiedLabel"
+                          :disable-animation="props.disableAnimation"
+                          @click="emit('copy', item.row.entry)"
+                        />
+                      </span>
                     </div>
                     <slot name="detail" :entry="item.row.entry" :value="detailOf(item.row.entry)">
-                      <pre :class="ui.json({ class: part('json') })"><template v-for="(token, index) in jsonParts(detailOf(item.row.entry))" :key="index"><span v-if="token.kind === 'key'" :class="ui.jsonKey()">{{ token.text }}</span><span v-else-if="token.kind === 'string'" :class="ui.jsonString()">{{ token.text }}</span><span v-else-if="token.kind === 'number'" :class="ui.jsonNumber()">{{ token.text }}</span><span v-else-if="token.kind === 'literal'" :class="ui.jsonLiteral()">{{ token.text }}</span><template v-else>{{ token.text }}</template></template></pre>
+                      <dl v-if="detailView === 'fields' && fieldsOf(item.row.entry).length" :class="ui.fields({ class: part('fields') })">
+                        <div v-for="field in fieldsOf(item.row.entry)" :key="field.path" :class="ui.field({ class: part('field') })">
+                          <dt :class="ui.fieldKey({ class: part('fieldKey') })" :title="field.path">
+                            {{ field.path }}
+                          </dt>
+                          <dd :class="ui.fieldValue({ class: [FIELD_TONE[field.kind], part('fieldValue')] })">
+                            {{ field.text }}
+                          </dd>
+                        </div>
+                      </dl>
+                      <p v-else-if="detailView === 'fields'" :class="ui.fieldKey({ class: 'py-1' })">
+                        {{ props.noFieldsText }}
+                      </p>
+                      <pre v-else :class="ui.json({ class: part('json') })"><template v-for="(token, index) in jsonParts(detailOf(item.row.entry))" :key="index"><span v-if="token.kind === 'key'" :class="ui.jsonKey()">{{ token.text }}</span><span v-else-if="token.kind === 'string'" :class="ui.jsonString()">{{ token.text }}</span><span v-else-if="token.kind === 'number'" :class="ui.jsonNumber()">{{ token.text }}</span><span v-else-if="token.kind === 'literal'" :class="ui.jsonLiteral()">{{ token.text }}</span><template v-else>{{ token.text }}</template></template></pre>
                     </slot>
                   </div>
                 </div>

@@ -228,7 +228,7 @@ describe('mLogViewer', () => {
     expect(wrapper.text()).toContain('900 entries')
   })
 
-  it('expands a line with its chevron, and shows the entry as JSON', async () => {
+  it('expands a line with its chevron, and shows its fields or all of it as JSON', async () => {
     const wrapper = mount(MLogViewer, {
       ...withMuz(),
       props: {
@@ -246,6 +246,15 @@ describe('mLogViewer', () => {
     await wrapper.setProps({
       expanded: [1],
     })
+    // Fields first: what the line does not say, the payload's own at the top.
+    const keys = wrapper.findAll('[data-mz-detail] dt').map(dt => dt.text())
+    expect(keys).toContain('ok')
+    expect(keys).not.toContain('message')
+    expect(keys).not.toContain('payload.ok')
+    const json = wrapper.findAll('[data-mz-detail] button[aria-pressed]').find(b => b.text() === 'JSON')!
+    await json.trigger('click')
+    expect(wrapper.emitted('update:detailView')?.[0]).toEqual(['json'])
+    await wrapper.setProps({ detailView: 'json' })
     expect(wrapper.find('article[data-expanded]').text()).toContain('"payload"')
     expect(wrapper.find('[data-mz-detail] pre').text()).toContain('"ok": true')
   })

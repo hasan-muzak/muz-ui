@@ -216,6 +216,68 @@ const searchTexts = new WeakMap<object, { label: string, rest: string }>()
  * Whether an entry has every word, in its message, its source or anywhere else in it.
  * The folded text of an entry is remembered, so typing does not write thousands again.
  */
+export type LogFieldKind = 'string' | 'number' | 'literal' | 'empty'
+/** One value of an entry, by where it is. */
+export interface LogField {
+  /** Where it is: `http.status`, `tags.0`. */
+  path: string
+  text: string
+  kind: LogFieldKind
+}
+/**
+ * Every value inside, each by its path, as logging tools list them. An empty object or list is
+ * one field. `skip` leaves out keys at the top.
+ */
+export function logFields(value: unknown, skip: readonly string[] = [], root = 'value'): LogField[] {
+  const fields: LogField[] = []
+  const walk = (item: unknown, path: string): void => {
+    if (item === undefined || typeof item === 'function')
+      return
+    if (item instanceof Date) {
+      fields.push({
+        path: path || root,
+        text: Number.isNaN(item.getTime())
+          ? String(item)
+          : item.toISOString(),
+        kind: 'string',
+      })
+      return
+    }
+    if (item !== null && typeof item === 'object') {
+      const keys = Object.keys(item)
+      if (!keys.length) {
+        fields.push({
+          path: path || root,
+          text: Array.isArray(item)
+            ? '[]'
+            : '{}',
+          kind: 'empty',
+        })
+        return
+      }
+      for (const key of keys) {
+        if (!path && skip.includes(key))
+          continue
+        walk((item as Record<string, unknown>)[key], path
+          ? `${path}.${key}`
+          : key)
+      }
+      return
+    }
+    fields.push({
+      path: path || root,
+      text: String(item),
+      kind: typeof item === 'string'
+        ? 'string'
+        : typeof item === 'number' || typeof item === 'bigint'
+          ? 'number'
+          : 'literal',
+    })
+  }
+  walk(value, '')
+  return fields
+}
+
 export function logSearch(query: string): (entry: LogEntry) => boolean {
   if (!query.trim())
     return () => true

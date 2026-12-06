@@ -1,6 +1,9 @@
 import type { ClassValue } from '../../utils/tv'
 
 /** Levels of Cloud Logging, from the least to the most severe. Others (`warn`, `fatal`, `trace`) are read as these. */
+/** How an expanded entry is shown: its fields one by one, or all of it as JSON. */
+export type LogDetailView = 'fields' | 'json'
+
 export type LogSeverity = 'default' | 'debug' | 'info' | 'notice' | 'warning' | 'error' | 'critical' | 'alert' | 'emergency'
 /** A moment: a timestamp in milliseconds, a `Date`, or ISO text. Text without a zone is UTC. */
 export type LogTime = string | number | Date
@@ -78,6 +81,15 @@ export interface LogViewerSlots {
   message?: string
   /** Below an expanded entry. */
   detail?: string
+  /** The buttons above it: Fields, JSON and Copy. */
+  detailBar?: string
+  /** Fields and JSON. */
+  detailTab?: string
+  /** The list of fields in it. */
+  fields?: string
+  field?: string
+  fieldKey?: string
+  fieldValue?: string
   /** The pretty-printed entry in it. */
   json?: string
   /** The lines above the first and below the last entry: loading, the end, an error. */
@@ -221,6 +233,12 @@ export interface LogViewerProps<T extends LogEntry = LogEntry> {
   wrapLabel?: string
   /** Name of the button that expands an entry. @default 'Expand entry' */
   expandLabel?: string
+  /** The view of the list of fields of an expanded entry. @default 'Fields' */
+  fieldsLabel?: string
+  /** The view of all of an expanded entry, pretty-printed. @default 'JSON' */
+  jsonLabel?: string
+  /** In the list of fields of an entry that has no more than its line. @default 'Nothing more in this entry.' */
+  noFieldsText?: string
   /** @default 'Copy entry' */
   copyLabel?: string
   /** @default 'Copied' */

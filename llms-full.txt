@@ -3357,10 +3357,14 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `localLabel` | `string` | `'Local'` |  |
 | `wrapLabel` | `string` | `'Wrap lines'` |  |
 | `expandLabel` | `string` | `'Expand entry'` | Name of the button that expands an entry. |
+| `fieldsLabel` | `string` | `'Fields'` | The view of the list of fields of an expanded entry. |
+| `jsonLabel` | `string` | `'JSON'` | The view of all of an expanded entry, pretty-printed. |
+| `noFieldsText` | `string` | `'Nothing more in this entry.'` | In the list of fields of an entry that has no more than its line. |
 | `copyLabel` | `string` | `'Copy entry'` |  |
 | `copiedLabel` | `string` | `'Copied'` |  |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `ui` | `LogViewerSlots` |  | Extra classes per part. |
+| `detailView` | `'fields' \| 'json'` | `'fields'` | How expanded entries are shown: the fields one by one, or all of it as JSON. |
 
 | Slot | Description |
 |---|---|
@@ -3390,8 +3394,9 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:timeZone` | `[value: string]` |  |
 | `update:wrap` | `[value: boolean]` |  |
 | `update:fullscreen` | `[value: boolean]` |  |
+| `update:detailView` | `[value: LogDetailView]` |  |
 
-Parts for `ui`: `root`, `header`, `title`, `count`, `actions`, `search`, `columns`, `scroller`, `entry`, `row`, `cell`, `chevron`, `severity`, `time`, `summary`, `source`, `message`, `detail`, `json`, `edge`, `jump`, `footer`, `progress`, `empty`.
+Parts for `ui`: `root`, `header`, `title`, `count`, `actions`, `search`, `columns`, `scroller`, `entry`, `row`, `cell`, `chevron`, `severity`, `time`, `summary`, `source`, `message`, `detail`, `detailBar`, `detailTab`, `fields`, `field`, `fieldKey`, `fieldValue`, `json`, `edge`, `jump`, `footer`, `progress`, `empty`.
 
 ### Table
 

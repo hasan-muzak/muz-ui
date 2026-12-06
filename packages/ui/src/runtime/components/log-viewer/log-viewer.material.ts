@@ -28,7 +28,7 @@ export const logViewerMaterial = tv({
     list: 'relative w-full',
     entry: [
       'group/entry grid grid-cols-(--mz-log-cols) @max-xl/mz-log:grid-cols-(--mz-log-cols-narrow) gap-x-2 px-(--mz-log-inset)',
-      'hover:bg-row-hover active:bg-row-pressed data-expanded:bg-row-hover',
+      'hover:bg-row-hover active:not-data-expanded:bg-row-pressed data-expanded:bg-row-hover',
       // Inside the line, as the lines above and below would cover it.
       'focus-ring [--mz-focus-ring-offset:calc(var(--mz-focus-ring-width)*-1)]',
     ],
@@ -44,9 +44,15 @@ export const logViewerMaterial = tv({
     summary: 'flex min-w-0 items-baseline gap-2',
     source: 'shrink-0 rounded-xs bg-surface-container-high px-1 font-sans text-[0.6875rem] text-on-surface-variant',
     message: 'min-w-0',
-    detail: 'col-[2/-1] min-w-0 pb-2',
-    detailBar: 'flex items-center gap-1 pb-1',
-    json: 'max-h-96 overflow-auto rounded-sm bg-surface-container-low px-3 py-2 font-mono text-[0.6875rem]/4 whitespace-pre-wrap text-on-surface [overflow-wrap:anywhere]',
+    // Under the line, from its severity on, with a guide down its side as in nested lists.
+    detail: 'col-[2/-1] min-w-0 cursor-auto pb-3',
+    detailBar: 'flex min-h-7 items-center gap-0.5 border-s border-outline-variant ps-3',
+    detailTab: 'cursor-pointer rounded-xs px-1.5 py-0.5 text-[0.6875rem] font-medium text-on-surface-variant hover:bg-row-hover hover:text-on-surface aria-pressed:bg-row-selected aria-pressed:text-on-surface focus-ring',
+    fields: 'grid grid-cols-[minmax(6rem,max-content)_minmax(0,1fr)] border-s border-outline-variant ps-1.5 font-mono text-[0.6875rem]/4',
+    field: 'col-span-2 grid grid-cols-subgrid gap-x-6 rounded-xs px-1.5 py-0.5 hover:bg-row-hover',
+    fieldKey: 'truncate text-on-surface-variant',
+    fieldValue: 'whitespace-pre-wrap select-text [overflow-wrap:anywhere]',
+    json: 'max-h-96 overflow-auto border-s border-outline-variant py-1 ps-3 font-mono text-[0.6875rem]/4 whitespace-pre-wrap text-on-surface select-text [overflow-wrap:anywhere]',
     jsonKey: 'text-info',
     jsonString: 'text-success',
     jsonNumber: 'text-tertiary',

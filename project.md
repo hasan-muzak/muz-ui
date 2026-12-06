@@ -310,11 +310,14 @@ of component, and as a prop on every component (`false` turns it back on).
 - Feedback is never removed, only its movement: hover and press states are
   instant, the spinner becomes a still hourglass, `closed` still fires.
 
-**Rows under the pointer** (notifications, command center results, bar list) take
-`bg-row-hover`: 5% black in light and 5% white in dark, 8% pressed (`bg-row-pressed`), from
-`--mz-row-hover` and `--mz-row-pressed`. The user found 8% of `on-surface` too strong in both
-schemes. Table rows were already at 5%. Small controls (calendar days, clock cells, chips)
-keep Material's state layer.
+**Rows and hovers are light** (the user's call, said more than once and with feeling). A
+row under the pointer is `bg-row-hover`, 3% of black in light and of white in dark. A
+chosen row (checked in a menu, the current page, an expanded log line) is `bg-row-selected`,
+5%. Both, or pressed, is `bg-row-pressed`, 7%. Menus, lists, the command center,
+notifications, the log viewer and small hover targets (calendar days, clock cells, the
+buttons in fields and dialogs) all take these; a row is never tinted with its tone, and
+no hover is a literal `on-surface/8`. State layers of ripples are lighter than the spec's
+8 / 12 / 12 / 16 too: 5, 8, 10 and 12% in both themes.
 
 **Scroll bars** are styled everywhere, as far as each browser allows (the user's wish).
 
@@ -597,8 +600,14 @@ table pages and sorts what it has, a log is a stream that is never all there.
   visitor chooses `local`, which is known only after mounting. The column is as wide as that text
   in the monospace font (0.6em a character), and below 36rem of its own width it drops the date
   (a container query, so the server sends it right).
-- The expanded entry is pretty-printed JSON cut into keys, strings, numbers and literals by one
-  regular expression and coloured with status roles. `MCodeBlock` was not used: it is in
+- An expanded entry shows its **fields** first (the user found a block of JSON on a white box
+  with a lone copy button too heavy): one line per value by its path (`httpRequest.status`),
+  without what the line already says (time, severity, message, source), and the payload's
+  own keys at the top, as the prefix `payload.` says nothing. **JSON** is the other view,
+  one choice for all entries (`v-model:detail-view`). Both hang under the line from its
+  severity on, beside a guide line as in nested lists, with Fields, JSON and Copy in one row.
+- The JSON view is pretty-printed JSON cut into keys, strings, numbers and literals by one
+  regular expression and coloured with status roles; the field values take the same colours. `MCodeBlock` was not used: it is in
   `@muz/ui/code` with Shiki (134 KB gzip), and the log viewer is in the main entry. The `detail`
   slot takes an `MCodeBlock` when an app wants one.
 - An ARIA feed: lines are `article`s with `aria-posinset` and `aria-setsize` (-1 while more can
