@@ -51,6 +51,7 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 - [Chart card](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/chart-card.vue): The large chart of a dashboard: a card with what it shows, the totals in its legend and room for what to group by. `MChartCard`
 - [Cohort table](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/cohort-table.vue): How groups that started together go on: retention, revenue and more by period. `MCohortTable`
 - [Donut chart](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/donut-chart.vue): Parts of a whole, and how large each is. `MDonutChart`
+- [Geo chart](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/geo-chart.vue): A value for each country, or each region of one, as a map from faint to full. `MGeoChart`
 - [Heatmap chart](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/heatmap-chart.vue): A value for two things at once, such as the hour and the day, as tiles from faint to full. `MHeatmapChart`
 - [Histogram](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/histogram.vue): When things happened, such as logs, and the part of it to look at. `MHistogram`, `MHistogramControls`
 - [Line chart](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/line-chart.vue): How something changes over time. `MLineChart`

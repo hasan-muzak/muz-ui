@@ -34,6 +34,9 @@ defineSlots<{
   empty?: () => unknown
 }>()
 
+/** The key of the row that is pointed at. Give an `MGeoChart` the same one and they point together. */
+const active = defineModel<string | number | null>('active', { default: null })
+
 const props = useDefaults(_props, 'MBarList')
 const { motionAttr } = useMotionSetting(props)
 const { locale } = useMuzContext()
@@ -91,6 +94,13 @@ const isSkeleton = computed(() => props.loading && !rows.value.length)
 function onClick(event: MouseEvent, item: BarListItem): void {
   emit('select', item, event)
 }
+
+/** Only with `v-model:active`: a list alone has no reason to mark rows that are not buttons. */
+const isPointing = computed(() => 'onUpdate:active' in (instance?.vnode.props ?? {}))
+function point(key: string | number | null): void {
+  if (isPointing.value)
+    active.value = key
+}
 </script>
 
 <template>
@@ -132,7 +142,12 @@ function onClick(event: MouseEvent, item: BarListItem): void {
         v-bind="row.attrs"
         :class="ui.row({ class: part('row') })"
         :data-pressable="row.pressable ? '' : undefined"
+        :data-active="active !== null && active === row.key ? '' : undefined"
         @click="row.is === 'div' ? undefined : onClick($event, row.item)"
+        @pointerenter="point(row.key)"
+        @pointerleave="point(null)"
+        @focus="point(row.key)"
+        @blur="point(null)"
       >
         <MRipple v-if="row.pressable" :disable-animation="props.disableAnimation" />
         <span :class="ui.label({ class: part('label') })">

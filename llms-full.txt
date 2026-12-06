@@ -1974,6 +1974,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `emptyText` | `string` | `'No data'` | Shown without rows. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `ui` | `BarListSlots` |  | Extra classes per part. |
+| `active` | `string \| number \| null` | `null` | The key of the row that is pointed at. Give an `MGeoChart` the same one and they point together. |
 
 | Slot | Description |
 |---|---|
@@ -1984,6 +1985,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | Event | Payload | Description |
 |---|---|---|
 | `select` | `[item: BarListItem, event: MouseEvent]` |  |
+| `update:active` | `[value: string \| number \| null]` |  |
 
 Parts for `ui`: `root`, `row`, `icon`, `label`, `track`, `bar`, `value`, `empty`, `emptyText`, `skeleton`.
 
@@ -2169,6 +2171,58 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:hidden` | `[value: string[]]` |  |
 
 Parts for `ui`: `root`, `plot`, `slice`, `center`, `legend`, `legendItem`, `tooltip`.
+
+### Geo chart
+
+A value for each country, or each region of one, as a map from faint to full.
+
+#### MGeoChart
+
+```ts
+import { MGeoChart } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/chart/GeoChart.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `geo` | `GeoFeatureCollection \| null` |  | Places as a GeoJSON `FeatureCollection`: `world` from `@muz/ui/geo`, or the app's own, such as the states of one country. |
+| `data` (required) | `ChartRow[] \| null` |  | Rows of data, each with a place and a value. Rows of the same place add up. Can be missing while they are on their way. |
+| `dataKey` | `string` | `'id'` | Field of a row with the place, such as `country`. Compared with `featureKey` as text without case. |
+| `value` | `string` | `'value'` | Field with the value. |
+| `featureKey` | `GeoFeatureField` | `'id'` | What a row is joined on: a property of a feature, `id` for the feature's own, or a function. The world map has `id` (alpha-2), `iso_a2`, `iso_a3` and `iso_n3`. |
+| `featureName` | `GeoFeatureField` | `'name'` | The name of a place: a property of a feature, or a function. |
+| `name` | `string` | `value` | What the value is, in the tooltip and for screen readers, such as `Visitors`. |
+| `format` | `ChartFormat` |  | How values are written: options for `Intl.NumberFormat`, or a function. The legend writes them short. |
+| `projection` | `GeoProjectionName \| GeoProjectionLike` | `'auto'` | How the earth is laid flat, or a projection of d3-geo, which is fitted to the box. `auto` is Equal Earth for the world and an equal-area view from above for a part of it. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'primary'` | From faint to full. |
+| `scale` | `'linear' \| 'log' \| 'quantile'` | `'linear'` | How values become colour. `log` and `quantile` for when one place has most of it and the others would be pale. |
+| `steps` | `number` |  | Colours in this many steps, in place of a smooth scale: easier to find in the legend. `quantile` always has steps, 5 when not set. |
+| `min` | `number` |  | Where the colours begin. The smallest value, or 0 when none is below it. |
+| `max` | `number` |  | Where the colours end. The largest value. |
+| `selected` | `GeoKey \| GeoKey[] \| null` |  | Places to mark, such as the one chosen in a list. |
+| `legend` | `boolean \| 'gradient' \| 'steps'` | `true` | The scale below. `true` is steps with `steps` or `quantile`, and a gradient without. |
+| `tooltip` | `boolean` | `true` | Show the value while pointing at a place. |
+| `height` | `string \| number` |  | Of the map: a number or any CSS length. As high as its shape at the full width when not set. |
+| `label` | `string` |  | Name for screen readers, such as `Visitors by country`. |
+| `loading` | `boolean` |  | New values are on their way. What is there stays. |
+| `emptyText` | `string` | `'No data'` | Shown without values. |
+| `noDataText` | `string` | `'No data'` | For a place without a value, in the legend and the tooltip. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`). Inherits from the provider. |
+| `ui` | `GeoChartSlots` |  | Extra classes per part. |
+| `active` | `GeoKey \| null` | `null` | The key of the place that is pointed at. Give an `MBarList` the same one and they point together. |
+
+| Slot | Description |
+|---|---|
+| `tooltip` | Replaces what is in the tooltip. Receives `index`, `row`, `title` and `items`. |
+| `empty` | Replaces `emptyText`. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `select` | `[point: GeoChartPoint]` |  |
+| `update:active` | `[value: GeoKey \| null]` |  |
+
+Parts for `ui`: `root`, `plot`, `region`, `legend`, `empty`, `tooltip`.
 
 ### Heatmap chart
 

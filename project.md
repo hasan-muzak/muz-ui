@@ -78,6 +78,7 @@ expensively later, so they are also listed under [Open questions](#open-question
 | Behaviour primitives | Reka UI | 2.12 |
 | Forms | Regle | 1.30 |
 | Charts | `d3-shape`, `d3-array` (only maths, no drawing) | 3 |
+| Maps | `d3-geo` (projections and paths, only maths) | 3.1 |
 | Code | Shiki *(Phase 6)* | 4 |
 | Colour science | @material/material-color-utilities (bundled, build time) | 0.4 |
 | Fonts | @nuxt/fonts / fontless | 1.2 / 1.4 |
@@ -136,6 +137,7 @@ Entry points of the package:
 | `@muz/ui/material`, `@muz/ui/normal` | Theme CSS |
 | `@muz/ui/color` | Scheme generation (build time, or opt-in at runtime) |
 | `@muz/ui/code` | `MCodeBlock`, `highlight()`, `registerLanguages()` |
+| `@muz/ui/geo` | `world` and `antarctica`: countries for `MGeoChart` (Natural Earth, public domain) |
 
 ---
 
@@ -1056,6 +1058,9 @@ are already the text fields' shared box.
     `to` or `href`. Skeletons only while loading without rows.
   - Without rows, made-up faint rows with `emptyText` over them, as charts do: a dashboard
     keeps its cards in line, and an empty card does not look broken.
+  - `v-model:active` is the key of the row that is pointed at or has focus, so a map beside it
+    (`MGeoChart`) points together with it. Rows are marked only when it is bound: a list alone
+    has no reason to light up rows that are not buttons.
 - **`MCohortTable`** (`components/cohort-table/`) is how groups that started together go on:
   cohorts in rows, periods in columns, each value a tile coloured from low to high.
   - Data is `{ label, size, values }`: one value per period, fewer for a young cohort, so the
@@ -1088,6 +1093,58 @@ are already the text fields' shared box.
   - Tiles are square and at most 4rem, and the chart is as wide as they are, so a few columns
     are not giant squares. `cellHeight` gives rows a height and lets tiles fill the width.
   - It is always left to right: hours and days read that way in every language.
+- **`MGeoChart`** (`components/chart/GeoChart.vue`) is a value for each place: countries, or
+  the regions of one, coloured from faint to full (a choropleth). The user asked for a "country
+  chart"; it is named for what it draws, which is any GeoJSON, as the other charts are named.
+  - **`d3-geo` draws it** (ISC, about 11 KB compressed, only in apps that use the chart, as the
+    runtime ships per file). Projections, clipping at 180° and fitting are cartography that would
+    take long to get right by hand. Like the other charts it is only maths: the paths are in the
+    server's HTML, in a box 1000 wide and as high as the shape (`viewBox`), so nothing is measured
+    and a new width is only layout. Places are rounded to a tenth (`digits(1)`), as the last
+    digits of sines differ between engines.
+  - **`projection="auto"`**: Equal Earth for the world, as it keeps areas, and a choropleth is read
+    by area; for a part of it an azimuthal equal-area view from above its middle, so a country
+    is neither stretched (Mercator) nor sheared (Equal Earth away from its middle). Named ones and
+    any projection of d3-geo (`geoAlbersUsa()`) can be given.
+  - **GeoJSON from apps is wound the other way.** RFC 7946 has outlines anticlockwise, d3-geo
+    clockwise, and a polygon wound the wrong way is the whole earth without it. A polygon that
+    covers more than half of the earth is turned (`utils/geo.ts`), so files from anywhere work.
+  - **The world is `@muz/ui/geo`**, a separate entry like `@muz/ui/code`, and is passed in as
+    `geo`. A default world inside the chart would be in every app that draws only its own regions.
+    It is Natural Earth 5.1.2 (public domain): the 1:110m countries at a tenth of a degree, which is
+    a third of a pixel at a dashboard's width, and the 62 that 1:110m leaves out (Singapore, Malta,
+    Bahrain …) from 1:50m, so that a country in the data has a place. `scripts/gen-world.ts` writes
+    it (`pnpm gen:world`), as whole steps from place to place: 236 countries in 27 KB compressed, half of
+    GeoJSON. Not `world-atlas`: its TopoJSON needs a decoder too and has no ISO codes but numbers.
+  - **Keys**: `id` is ISO 3166-1 alpha-2, as analytics services send, and `iso_a2`, `iso_a3`,
+    `iso_n3` are properties; `featureKey` says which one the data has, or is a function. Keys are
+    compared as text without case. Natural Earth's own codes are `-99` for France and Norway; its
+    `_EH` codes are used. Northern Cyprus and Somaliland have no code and are drawn as part of
+    Cyprus and Somalia, where data keyed by ISO counts them. Kosovo is `XK`. Antarctica is left
+    out of `world` (a dashboard has no visitors there, and it would take a sixth of the height)
+    and is exported on its own.
+  - **Colour** is one hue from faint to full, `color` mixed into the faint grey of a heatmap
+    tile, so it fits the card in both schemes and is lighter, not darker, for more in dark. The
+    least value is still 12% of the colour and a place without one is grey (`on-surface/6`), so
+    a small value is not taken for none. `scale` is `linear`, `log` or `quantile`: web traffic is
+    one or two countries and a long tail, which a linear scale leaves pale. `steps` (and always
+    `quantile`) make a few classes. Borders are hairlines in the card's colour: places are apart,
+    and the line is not one more thing to read.
+  - **The legend** is under the map, as with a heatmap: a ramp, or steps with each value centred
+    under the edge where it begins, as an axis. Written short to two figures (640, not 644.5).
+    The place that is pointed at is marked on it. "No data" has a key of its own.
+  - **Pointing** is `useChartPointer`: a `slider` that the arrow keys walk from the largest value
+    down, as a list of the places is ordered, and round. `v-model:active` is the place's key, not
+    an index, so `MBarList` (which got `v-model:active` for this) points together with it. The
+    place is outlined by a path drawn again over all of them, as SVG has no z-index, on a ring in
+    the card's colour, so the line is seen on the darkest place too.
+    `selected` outlines places a dashboard is filtered to; `@select` is a click or Enter.
+  - **The card is composition**, not a prop: `MCard` with a container query puts `MBarList`
+    beside the map from `@2xl` and below it under that. A card that knew about maps and lists
+    would have to grow a prop for every layout.
+  - Zooming and panning are left out: a dashboard map is read at a glance, gestures would fight
+    with scrolling the page, and a closer look is a map of the regions. No flags: emoji flags are
+    two letters on Windows, and pictures of 250 flags are not small.
 - **`info`** is a prop of `MCard`: an icon after the title with a tooltip. `MMetric` and
   `MChartCard` hand theirs on, so it looks the same on every card of a dashboard.
 - **`MMetric`** (`components/metric/`) is an `MCard` made for one number: its title as a
@@ -1535,7 +1592,7 @@ The CSS file is the same three imports as above.
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command center (**done**) | |
 | **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header (**done**), ready-made layouts (5.12): auth page (**done**), settings | |
 | **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state (**done**), Filters (**done**), table toolbar and bulk actions (**done**), Description list (**done**), sortable lists (VueUse `useSortable`) | |
-| **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
+| **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); geo chart with `@muz/ui/geo` (**done**); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |
 | **8. Hardening** | Automatic icon-name detection for subsetting, docs sidebar and search, visual regression tests, CI, first SaaS migration | |
 

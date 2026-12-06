@@ -221,6 +221,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'donut_large',
       },
       {
+        title: 'Geo chart',
+        to: '/components/geo-chart',
+        description: 'A value for each country, or each region of one, as a map from faint to full.',
+        icon: 'public',
+      },
+      {
         title: 'Heatmap chart',
         to: '/components/heatmap-chart',
         description: 'A value for two things at once, such as the hour and the day, as tiles from faint to full.',
