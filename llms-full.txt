@@ -4623,7 +4623,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` | `'lined'` | How every block inside looks: `lined` (rails, lines and marks), `plain` (no lines, much space), `cards` (floating cards on a muted page), `contrast` (strong lines, dark bands, heavy type) or `soft` (tinted surfaces from `color`, round shapes). A block's own `look` wins. |
 | `width` | `string \| number` | `'75rem'` | Width of the page between the rails (`--mz-page-width`). A number is px, written in rem. |
 | `gutter` | `string \| number` | `'1.5rem', '1rem' on a phone` | Space inside the rails (`--mz-page-gutter`). A number is px, written in rem. |
-| `mark` | `'none' \| 'dot' \| 'circle' \| 'plus' \| 'square'` |  | Mark where a section's line crosses a rail. Sections take it unless they have their own. `square` in `lined` and `contrast`. |
+| `mark` | `'none' \| 'dot' \| 'circle' \| 'plus' \| 'square' \| 'diamond'` |  | Mark where a section's line crosses a rail. Sections take it unless they have their own. `square` in `lined` and `contrast`. |
 | `lines` | `'full' \| 'page'` | `'full'` | How far the lines between sections go. Sections take it unless they have their own. |
 | `rails` | `boolean` |  | The two vertical lines at the page's edges. On in `lined` and `contrast`. |
 | `guides` | `number` |  | Thin column lines inside every section, as many columns as this, with marks where they cross a section's lines. |
@@ -4657,7 +4657,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `pad` | `'none' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Space above and below the content. |
 | `divider` | `'none' \| 'top' \| 'bottom' \| 'both'` |  | Lines at the section's edges. `top` in `lined` and `contrast`, `none` in the other looks. |
 | `lines` | `'full' \| 'page'` |  | How far the lines go: the whole window, or between the rails. Takes the frame's, else `full`. |
-| `mark` | `'none' \| 'dot' \| 'circle' \| 'plus' \| 'square'` |  | Mark where a line crosses a rail. Takes the frame's, else `plus` in `lined`, `square` in `contrast`, none in the others. |
+| `mark` | `'none' \| 'dot' \| 'circle' \| 'plus' \| 'square' \| 'diamond'` |  | Mark where a line crosses a rail. Takes the frame's, else `plus` in `lined`, `square` in `contrast`, none in the others. |
 | `rails` | `boolean` |  | The rails along this band. Takes the frame's, else on in `lined` and `contrast`. |
 | `guides` | `number` |  | Thin column lines through the band, as many columns as this, with marks where they meet its lines. Takes the frame's. Hidden on narrow pages. |
 | `background` | `'none' \| 'grid' \| 'dots' \| 'glow' \| 'hatch'` | `'none'` | A pattern behind the content. |
@@ -4742,7 +4742,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `scheme` | `'dark' \| 'light'` |  | Colour scheme of the band; of the upper band in `overlap` (dark by default there). |
 | `background` | `'none' \| 'grid' \| 'dots' \| 'glow' \| 'hatch'` |  | A pattern behind it. `glow` in `soft`, else none. |
 | `divider` | `'none' \| 'top' \| 'bottom' \| 'both'` |  | Lines at its edges, as on a section. |
-| `mark` | `'none' \| 'dot' \| 'circle' \| 'plus' \| 'square'` |  | Mark where its lines cross the rails, as on a section. |
+| `mark` | `'none' \| 'dot' \| 'circle' \| 'plus' \| 'square' \| 'diamond'` |  | Mark where its lines cross the rails, as on a section. |
 | `lines` | `'full' \| 'page'` |  | How far its lines go, as on a section. |
 | `pad` | `'none' \| 'sm' \| 'md' \| 'lg'` | `'lg', 'sm' for `minimal`` | Space above and below. |
 | `guides` | `number` |  | Thin column lines behind it, as on a section. |

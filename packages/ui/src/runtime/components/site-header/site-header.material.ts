@@ -144,6 +144,7 @@ export const siteHeaderMaterial = tv({
       square: { mark: 'frame-mark-square' },
       dot: { mark: 'frame-mark-dot' },
       circle: { mark: 'frame-mark-circle' },
+      diamond: { mark: 'frame-mark-diamond' },
       none: { mark: 'invisible' },
     },
     /** The bar stands away from the page's edges. */

@@ -27,7 +27,7 @@
 
     <DocsSection title="Marks and guides">
       <p>
-        <code>mark</code> is the shape where lines cross: <code>plus</code>, <code>square</code>, <code>dot</code>, <code>circle</code> or <code>none</code>; <code>square</code> by default, the same mark the landing blocks draw in their grids. Marks are an odd number of pixels, so a 1px line runs through their middle at every width and zoom. <code>lines="page"</code> keeps the lines between the rails. <code>guides</code> draws thin column lines through every section, behind the content, with marks where they meet the lines; they line up with the cells of a section with as many <code>columns</code>.
+        <code>mark</code> is the shape where lines cross: <code>plus</code>, <code>square</code>, <code>dot</code>, <code>circle</code>, <code>diamond</code> (a star whose points thin into the lines) or <code>none</code>; <code>square</code> by default, the same mark the landing blocks draw in their grids. Marks are an odd number of pixels, so a 1px line runs through their middle at every width and zoom. <code>lines="page"</code> keeps the lines between the rails. <code>guides</code> draws thin column lines through every section, behind the content, with marks where they meet the lines; they line up with the cells of a section with as many <code>columns</code>.
       </p>
       <DocsDemo name="landing-frame/Marks" />
     </DocsSection>

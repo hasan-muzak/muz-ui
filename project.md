@@ -1652,12 +1652,18 @@ nothing of theirs is copied.
   rails are. The frame's rails, a section's rails and body, its background and its guides are
   all this box, so the browser snaps their edges to the same pixel at every width. Nothing is
   measured; the server sends the final picture.
-- **Marks are pixels, not rem** (`frame-mark-plus | square | dot | circle`, utilities in
+- **Marks are pixels, not rem** (`frame-mark-plus | square | dot | circle | diamond`, utilities in
   `index.css`): 9, 9, 9 and 7px, odd, so a 1px line runs through the middle pixel. In rem
   they would be 6.5 or 7.5px at some root sizes and miss the line by half a pixel. A mark is
   placed at the corner of the crossing pixel and centred by a negative margin, not a
   transform, which would be drawn between pixels. Hollow marks are filled with
   `--mz-frame-bg` to cut the lines. Checked in Chrome at 1440 and 390, at 1x and 2x.
+  A cell's marks are `z-2`: the rails are drawn in the section's lines layer (`z-1`), after
+  the cells, and ran through the hollow marks at the edge (the user saw a line inside the
+  circles).
+- **`diamond`** (the user's wish, as on a reference page): an 11px star, four quarter circles
+  cut from the corners of a filled square by a mask, so its points thin into the lines and
+  they seem to flare where they meet. Filled, so nothing shows through.
 - **One kind of mark on a page, drawn one way.** The default in `lined` and `contrast` is the
   hollow `square` in `--mz-frame-mark`. `plus`, `dot` and `circle` are for a page that wants
   another. The section's marks, the site header's and those the blocks measure in their grids

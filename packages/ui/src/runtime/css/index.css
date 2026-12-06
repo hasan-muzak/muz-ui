@@ -917,6 +917,22 @@
   border-radius: 9999px;
   background: var(--mz-frame-bg);
 }
+/*
+ * Four quarter circles cut from the corners leave a star whose points thin into the lines,
+ * so the lines seem to flare where they meet. Filled, so nothing shows through it.
+ */
+@utility frame-mark-diamond {
+  width: 11px;
+  height: 11px;
+  margin: -5px;
+  background: var(--mz-frame-mark);
+  mask:
+    radial-gradient(circle at 0 0, transparent 5.5px, black 6px),
+    radial-gradient(circle at 100% 0, transparent 5.5px, black 6px),
+    radial-gradient(circle at 0 100%, transparent 5.5px, black 6px),
+    radial-gradient(circle at 100% 100%, transparent 5.5px, black 6px);
+  mask-composite: intersect;
+}
 @utility frame-mark-square {
   width: 9px;
   height: 9px;
