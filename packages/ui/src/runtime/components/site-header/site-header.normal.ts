@@ -249,7 +249,7 @@ export const siteHeaderNormal = tv({
         featured: 'order-first',
       },
       grid: {
-        body: 'grid w-[min(56rem,calc(100vw-2.5rem))] grid-cols-3 gap-1 p-2',
+        body: 'grid w-[min(56rem,calc(100cqw-2.5rem))] grid-cols-3 gap-1 p-2',
         group: 'contents',
         groupLinks: 'contents',
         panelLink: 'flex-col gap-3 p-3.5',
