@@ -26,7 +26,7 @@ export const fabMaterial = tv({
     size: {
       xs: { root: 'h-9 min-w-9 rounded-sm text-xs [--mz-fab-gap:0.375rem] [--mz-icon-size:1rem]' },
       sm: { root: 'h-10 min-w-10 rounded-md text-xs [--mz-fab-gap:0.375rem] [--mz-icon-size:1rem]' },
-      md: { root: 'h-14 min-w-14 rounded-lg text-xs [--mz-fab-gap:0.5rem] [--mz-icon-size:1rem]' },
+      md: { root: 'h-14 min-w-14 rounded-lg text-sm [--mz-fab-gap:0.5rem] [--mz-icon-size:1rem]' },
       lg: { root: 'h-20 min-w-20 rounded-xl text-sm [--mz-fab-gap:0.5rem] [--mz-icon-size:1.25rem]' },
       xl: { root: 'h-24 min-w-24 rounded-xl text-base [--mz-fab-gap:0.75rem] [--mz-icon-size:1.5rem]' },
     },
@@ -156,7 +156,7 @@ export const fabMenuMaterial = tv({
     },
     size: {
       sm: { item: 'h-9 px-3 text-xs [--mz-icon-size:1rem]' },
-      md: { item: 'h-10 px-4 text-xs [--mz-icon-size:1rem]' },
+      md: { item: 'h-10 px-4 text-sm [--mz-icon-size:1rem]' },
       lg: { item: 'h-12 px-5 text-sm [--mz-icon-size:1.25rem]' },
     },
     /** Where the actions come from: up out of a FAB below them, down out of one above. */

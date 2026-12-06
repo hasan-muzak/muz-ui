@@ -468,7 +468,7 @@ function closeAnnouncement(): void {
                       :key="link.label"
                       v-bind="resolve(link.to, link.href)?.attrs"
                       :data-active="link.active ? '' : undefined"
-                      class="flex min-h-9 items-center gap-3 rounded-md px-3 py-1.5 text-xs/4 text-on-surface focus-ring transition-colors motion-150 hover:bg-row-hover current:bg-row-selected current:font-medium [--mz-icon-size:1rem]"
+                      class="flex min-h-11 items-center gap-3 rounded-md px-3 py-1.5 text-xs/4 text-on-surface focus-ring transition-colors motion-150 hover:bg-row-hover current:bg-row-selected current:font-medium [--mz-icon-size:1rem]"
                       @click="close"
                     >
                       <MIcon v-if="link.icon" :name="link.icon" class="text-on-surface-variant" />

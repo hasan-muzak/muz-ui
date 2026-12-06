@@ -2,7 +2,7 @@ import { tv } from '../../utils/tv'
 
 /**
  * Material has no log viewer. This is a dense list in the colours and type of Material 3:
- * rows of `text-xs` with 16px icons, the time and the message in the monospace font.
+ * rows of `text-sm` with 16px icons, the time and the message in the monospace font.
  *
  * `--mz-log-bg` is under the header and in full screen, the card's own in a card.
  * `--mz-log-inset` is the space at the edges, which a `flush` card sets to its own.
@@ -57,7 +57,7 @@ export const logViewerMaterial = tv({
     jsonString: 'text-success',
     jsonNumber: 'text-tertiary',
     jsonLiteral: 'text-warning',
-    edge: 'flex min-h-9 items-center justify-center gap-2 px-(--mz-log-inset) py-1 text-center text-[0.6875rem] text-on-surface-variant',
+    edge: 'flex min-h-11 items-center justify-center gap-2 px-(--mz-log-inset) py-1 text-center text-[0.6875rem] text-on-surface-variant',
     jump: 'absolute start-1/2 bottom-3 z-2 -translate-x-1/2 shadow-elevation-2 rtl:translate-x-1/2',
     footer: 'flex min-h-10 flex-wrap items-center gap-x-3 gap-y-1 border-t border-outline-variant px-(--mz-log-inset) py-1.5 text-[0.6875rem] text-on-surface-variant',
     progress: 'absolute inset-x-0 top-0 z-3',
@@ -72,7 +72,7 @@ export const logViewerMaterial = tv({
         cell: 'py-1',
       },
       md: {
-        root: 'text-xs/4 [--mz-icon-size:1rem]',
+        root: 'text-sm/5 [--mz-icon-size:1rem]',
         columns: 'h-7',
         cell: 'py-1.5',
       },

@@ -79,7 +79,7 @@ export const listNormal = tv({
         items: '[--mz-list-gap:0.5rem] [--mz-list-icon:1rem] [--mz-list-padding:var(--mz-list-inset,0.5rem)]',
       },
       md: {
-        action: 'min-h-9 gap-(--mz-list-gap) py-2 pe-(--mz-list-padding) ps-[calc(var(--mz-list-padding)+var(--mz-list-level,0)*(var(--mz-icon-size)+var(--mz-list-gap)))] text-xs/4 [--mz-avatar-size:1.5rem] [--mz-icon-size:1.125rem] [--mz-list-gap:0.625rem] [--mz-list-padding:var(--mz-list-inset,0.625rem)]',
+        action: 'min-h-11 gap-(--mz-list-gap) py-2 pe-(--mz-list-padding) ps-[calc(var(--mz-list-padding)+var(--mz-list-level,0)*(var(--mz-icon-size)+var(--mz-list-gap)))] text-sm/5 [--mz-avatar-size:1.5rem] [--mz-icon-size:1.125rem] [--mz-list-gap:0.625rem] [--mz-list-padding:var(--mz-list-inset,0.625rem)]',
         description: 'text-[0.6875rem]/4',
         groupLabel: 'px-[var(--mz-list-inset,0.625rem)] py-1.5 text-[0.6875rem]/4',
         items: '[--mz-list-gap:0.625rem] [--mz-list-icon:1.125rem] [--mz-list-padding:var(--mz-list-inset,0.625rem)]',

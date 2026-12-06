@@ -18,7 +18,7 @@ export const paginationMaterial = tv({
     },
     size: {
       sm: { root: 'text-xs/4 [--mz-pagination-button:1.75rem]', list: 'gap-0.5' },
-      md: { root: 'text-xs/4 [--mz-pagination-button:2.25rem]', list: 'gap-1' },
+      md: { root: 'text-sm/5 [--mz-pagination-button:2.25rem]', list: 'gap-1' },
       lg: { root: 'text-sm/5 [--mz-pagination-button:2.5rem]', list: 'gap-1' },
     },
   },

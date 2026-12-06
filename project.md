@@ -48,7 +48,7 @@ and why. Rows marked **changed** are where the original idea was adjusted.
 | Icons | Material Symbols **variable font** with ligatures, via `<MIcon>`. Fill, weight and grade are supported and animatable. | SVG icon sets only ship fixed weights and no grade, so they cannot meet the requirement. |
 | Icon font size (**problem fixed**) | Full symbol fonts are 3.5–5.4 MB each (measured). `icons.names` subsets the font to the listed icons at build time. | Without subsetting the icon font would be the heaviest asset in every app. Automatic detection of used names is on the roadmap. |
 | Fonts | Google Sans Flex and JetBrains Mono, self-hosted automatically: `@nuxt/fonts` in Nuxt, `fontless` in Vite (same engine). | No requests to Google at runtime, fallback metrics to avoid layout shift. |
-| Base size | Root is 16px. Lengths are in `rem`, so an app or a reader can make everything larger at once. Buttons and inputs default to `text-xs` (12px) at 32px height. | As requested. This is denser than Material's 14px / 40px default; `size="lg"` gives the Material size. |
+| Base size | Root is 16px. Lengths are in `rem`, so an app or a reader can make everything larger at once. Buttons and inputs default to `text-sm` (14px), Material's size. Buttons are 36px high, fields 42px (48px with a floating label; `lg` 48 and 56px). Rows that were `min-h-9` are `min-h-11` (44px). | The user first asked for 12px, then went back to 14px (2026-12-07). |
 | Shape | `shape: 'rounded' \| 'sharp'`. `sharp` sets every shape token to 0. | One attribute, no component changes. Works for both themes. |
 | Ripple | `ripple: 'wave' \| 'sweep' \| 'none'`. `wave` is the Material ripple; `sweep` is the low-opacity bar from the leading edge. | `sweep` and all hover feedback are pure CSS. Only the `wave` press needs script, because it starts at the pointer. |
 | Provider (**your Ant Design question**) | Both. App-wide settings go in `nuxt.config` / `createMuz()`. `<MProvider>` overrides a subtree, including raw tokens like Ant's `theme.token`. | App-wide settings are known at build time, so they compile to CSS with no runtime cost and no SSR flash. A provider is still needed for local overrides (a dark sidebar, a branded section). See [5.5](#55-configuration-and-provider). |
@@ -266,8 +266,9 @@ surface instead.
 
 Things to know:
 
-- **Type scale (the user's rule).** At a component's default size (`md`) everything is 12px
-  (`text-xs`): rows, labels, fields, buttons, body text. Secondary text (descriptions, group
+- **Type scale (the user's rule).** At a component's default size (`md`) everything is 14px
+  (`text-sm`): rows, labels, fields, buttons, body text. It was 12px (`text-xs`) until
+  2026-12-07, when the user asked for 14px; `sm` and the 11px secondary text did not change. Secondary text (descriptions, group
   labels, counts, key hints) is 11px (`text-[0.6875rem]`). One step up, 14px (`text-sm`,
   medium), is only for the title of a container: a card, dialog, drawer, the notifications
   panel, the app bar, and for a search field. A page's title (`MPageHeader`) is one step more,
@@ -1310,8 +1311,8 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
   variant of `MButton`. Sizes: `sm` 40, `md` 56 and `xl` 96px are the spec's (corners 12, 16
   and 28px), `lg` 80px is Material 3 Expressive's medium FAB, and `xs` 32px is ours for dense
   screens (the user asked for it). All measured in the docs.
-  - Text and icons are the library's dense ones and not the spec's 14px and 24px: 12px
-    (`text-xs`) and 16px icons up to `md`, `text-sm` and 20px at `lg`, `text-base` and 24px at
+  - Text and icons are the library's and not the spec's 24px icons: 12px
+    (`text-xs`) and 16px icons up to `sm`, 14px (`text-sm`) at `md`, `text-sm` and 20px at `lg`, `text-base` and 24px at
     `xl` (the user's call; it holds for every component, as on `MButton`). The box sizes stay,
     so an icon alone sits in the middle with more room around it.
   - `elevation` (0–5, the same scale as every surface) defaults to the spec's 3; hover rises

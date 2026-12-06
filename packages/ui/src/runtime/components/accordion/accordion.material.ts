@@ -21,7 +21,7 @@ export const accordionMaterial = tv({
     text: 'min-w-0 grow wrap-break-word',
     title: 'font-medium',
     description: 'text-on-surface-variant group-data-disabled/trigger:text-inherit',
-    trailing: 'flex shrink-0 items-center gap-2 text-xs text-on-surface-variant group-data-disabled/trigger:text-inherit',
+    trailing: 'flex shrink-0 items-center gap-2 text-sm text-on-surface-variant group-data-disabled/trigger:text-inherit',
     indicator: 'flex shrink-0 text-on-surface-variant transition-[rotate,color] motion-200 ease-standard group-data-disabled/trigger:text-inherit group-data-[state=open]/trigger:text-tone',
     actions: 'flex shrink-0 items-center gap-1 pe-2',
     content: '',
@@ -41,16 +41,16 @@ export const accordionMaterial = tv({
     // `--mz-leads` is the number of icons before the title, so the panel's text lines up with it.
     size: {
       sm: {
-        trigger: 'min-h-9 gap-2 px-3 py-1.5 [--mz-icon-size:1rem]',
+        trigger: 'min-h-11 gap-2 px-3 py-1.5 [--mz-icon-size:1rem]',
         title: 'text-xs/5',
         description: 'text-xs/4',
         body: 'ps-[calc(0.75rem+var(--mz-leads)*1.5rem)] pe-3 pt-0.5 pb-3 text-xs/5',
       },
       md: {
         trigger: 'min-h-11 gap-3 px-4 py-2.5 [--mz-icon-size:1.25rem]',
-        title: 'text-xs/5',
-        description: 'text-xs/4',
-        body: 'ps-[calc(1rem+var(--mz-leads)*2rem)] pe-4 pt-0.5 pb-4 text-xs/5',
+        title: 'text-sm/5',
+        description: 'text-sm/5',
+        body: 'ps-[calc(1rem+var(--mz-leads)*2rem)] pe-4 pt-0.5 pb-4 text-sm/5',
       },
       lg: {
         trigger: 'min-h-14 gap-4 px-5 py-3 [--mz-icon-size:1.5rem]',

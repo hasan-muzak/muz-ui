@@ -7,7 +7,7 @@ import { tv } from '../../utils/tv'
  */
 export const descriptionListMaterial = tv({
   slots: {
-    root: '@container/dl w-full min-w-0 text-xs/5 text-on-surface',
+    root: '@container/dl w-full min-w-0 text-sm/5 text-on-surface',
     list: 'grid min-w-0 gap-x-8',
     item: 'min-w-0',
     label: 'min-w-0 text-on-surface-variant wrap-break-word',

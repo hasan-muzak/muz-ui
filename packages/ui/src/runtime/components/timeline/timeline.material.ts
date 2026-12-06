@@ -29,7 +29,7 @@ export const timelineMaterial = tv({
     },
     size: {
       sm: { root: 'text-[0.6875rem]/4 [--mz-dot-full:1.25rem] [--mz-dot:0.5rem] [--mz-timeline-gap:1.25rem]' },
-      md: { root: 'text-xs/4 [--mz-dot-full:1.5rem] [--mz-dot:0.625rem] [--mz-timeline-gap:1.5rem]' },
+      md: { root: 'text-sm/5 [--mz-dot-full:1.5rem] [--mz-dot:0.625rem] [--mz-timeline-gap:1.5rem]' },
       lg: { root: 'text-sm/5 [--mz-dot-full:2rem] [--mz-dot:0.75rem] [--mz-timeline-gap:1.75rem]' },
     },
   },

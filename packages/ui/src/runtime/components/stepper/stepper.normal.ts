@@ -44,7 +44,7 @@ export const stepperNormal = tv({
       },
       md: {
         root: '[--mz-icon-size:1rem] [--mz-step:1.5rem]',
-        step: 'gap-2 text-xs/4',
+        step: 'gap-2 text-sm/5',
         indicator: 'text-[0.6875rem]/4',
         description: 'text-[0.6875rem]/4',
       },

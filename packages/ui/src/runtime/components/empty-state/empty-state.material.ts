@@ -51,8 +51,8 @@ export const emptyStateMaterial = tv({
       md: {
         root: 'gap-4 px-6 py-10',
         title: 'text-sm/5',
-        description: 'max-w-80 text-xs/4',
-        footer: 'text-xs/4',
+        description: 'max-w-80 text-sm/5',
+        footer: 'text-sm/5',
       },
       lg: {
         root: 'gap-5 px-6 py-16',

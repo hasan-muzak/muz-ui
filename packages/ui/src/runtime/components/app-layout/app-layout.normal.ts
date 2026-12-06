@@ -4,7 +4,7 @@ import { tv } from '../../utils/tv'
 export const appLayoutNormal = tv({
   slots: {
     root: '@container/app relative flex h-dvh min-h-0 w-full flex-col overflow-hidden text-start text-on-surface',
-    skip: 'sr-only rounded-sm bg-inverse-surface px-3 py-2 text-xs/4 text-inverse-on-surface focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus-ring',
+    skip: 'sr-only rounded-sm bg-inverse-surface px-3 py-2 text-sm/5 text-inverse-on-surface focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus-ring',
     frame: 'flex min-h-0 grow',
     navigation: 'min-h-0 shrink-0',
     column: 'flex min-w-0 grow flex-col',

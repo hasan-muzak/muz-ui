@@ -51,7 +51,7 @@ export const fieldMaterial = tv({
     // As tall as the box with one line, and at its edge.
     steps: 'relative my-[calc((var(--mz-field-row)-var(--mz-field-h))/2)] flex h-(--mz-field-h) shrink-0 gap-px p-1 text-on-surface-variant [--mz-icon-size:1rem]',
     step: 'relative flex min-h-0 grow cursor-pointer touch-manipulation items-center justify-center overflow-hidden rounded-xs select-none [-webkit-touch-callout:none] hover:bg-row-hover hover:text-on-surface active:bg-row-pressed disabled:pointer-events-none disabled:text-on-surface/38',
-    support: 'flex items-start gap-3 pt-1 text-xs/4',
+    support: 'flex items-start gap-3 pt-1 text-sm/5',
     description: ['min-w-0 grow text-on-surface-variant group-data-disabled/field:text-on-surface/38', ...RICH_TEXT, '[&_a]:text-tone'],
     error: 'flex min-w-0 grow animate-fade-in items-start gap-1 text-tone [--mz-icon-size:1rem]',
     counter: 'ms-auto shrink-0 text-on-surface-variant tabular-nums group-data-disabled/field:text-on-surface/38',
@@ -103,8 +103,8 @@ export const fieldMaterial = tv({
     },
     size: {
       sm: { container: '[--mz-field-h:1.75rem] [--mz-field-line:1rem] [--mz-field-small:0.6875rem] [--mz-field-tag:0.0625rem] [--mz-field-text:0.75rem] [--mz-field-x:0.625rem] [--mz-icon-size:1rem]', button: 'size-5' },
-      md: { container: '[--mz-field-h:2.25rem] [--mz-field-line:1rem] [--mz-field-small:0.6875rem] [--mz-field-tag:0.125rem] [--mz-field-text:0.75rem] [--mz-field-x:0.75rem] [--mz-icon-size:1.125rem]', button: 'size-6' },
-      lg: { container: '[--mz-field-h:2.5rem] [--mz-field-line:1.25rem] [--mz-field-small:0.75rem] [--mz-field-tag:0.25rem] [--mz-field-text:0.875rem] [--mz-field-x:0.875rem] [--mz-icon-size:1.25rem]', button: 'size-7' },
+      md: { container: '[--mz-field-h:2.625rem] [--mz-field-line:1.25rem] [--mz-field-small:0.6875rem] [--mz-field-tag:0.125rem] [--mz-field-text:0.875rem] [--mz-field-x:0.75rem] [--mz-icon-size:1.125rem]', button: 'size-6' },
+      lg: { container: '[--mz-field-h:3rem] [--mz-field-line:1.25rem] [--mz-field-small:0.75rem] [--mz-field-tag:0.25rem] [--mz-field-text:0.875rem] [--mz-field-x:0.875rem] [--mz-icon-size:1.25rem]', button: 'size-7' },
     },
     placement: {
       floating: {
@@ -116,8 +116,8 @@ export const fieldMaterial = tv({
           'group-has-[[data-mz-input]:focus]/box:text-tone',
         ],
       },
-      top: { root: 'flex-col gap-1.5', label: 'text-xs/4' },
-      start: { root: 'gap-4', label: 'w-32 shrink-0 text-xs/4' },
+      top: { root: 'flex-col gap-1.5', label: 'text-sm/5' },
+      start: { root: 'gap-4', label: 'w-32 shrink-0 text-sm/5' },
     },
     rests: {
       true: {
@@ -197,13 +197,13 @@ export const fieldMaterial = tv({
       placement: 'floating',
       variant: ['filled', 'underlined'],
       size: 'md',
-      class: { container: '[--mz-field-h:2.75rem]' },
+      class: { container: '[--mz-field-h:3rem]' },
     },
     {
       placement: 'floating',
       variant: ['filled', 'underlined'],
       size: 'lg',
-      class: { container: '[--mz-field-h:3.25rem] [--mz-field-top:1rem] [--mz-field-up:0.625rem]' },
+      class: { container: '[--mz-field-h:3.5rem] [--mz-field-top:1rem] [--mz-field-up:0.625rem]' },
     },
     // Lower than text would be, to stay clear of the label. The box is a little taller for it.
     {

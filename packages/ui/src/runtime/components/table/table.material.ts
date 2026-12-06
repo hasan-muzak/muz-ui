@@ -71,10 +71,10 @@ export const tableMaterial = tv({
     toolbar: 'px-(--mz-table-inset) py-2',
     tools: 'flex min-h-10 min-w-0 flex-wrap items-center gap-2',
     search: 'max-w-80 min-w-40 flex-1 basis-48',
-    results: 'text-xs text-on-surface-variant tabular-nums',
+    results: 'text-sm text-on-surface-variant tabular-nums',
     toolbarEnd: 'ms-auto flex flex-wrap items-center gap-1',
     bulk: 'flex min-h-10 min-w-0 flex-wrap items-center gap-x-2 gap-y-1 rounded-md bg-tone-tint py-1 ps-3 pe-1 text-on-surface',
-    bulkCount: 'text-xs text-on-surface-variant tabular-nums',
+    bulkCount: 'text-sm text-on-surface-variant tabular-nums',
     // In a card the actions go below, so the bar is two lines as the toolbar is.
     bulkActions: 'flex flex-wrap items-center gap-1 stacked:order-last stacked:basis-full',
     bulkClear: 'ms-auto',
@@ -99,8 +99,8 @@ export const tableMaterial = tv({
         footer: 'py-1.5',
       },
       md: {
-        root: 'text-xs/5 [--mz-icon-size:1rem] [--mz-table-control:2.25rem]',
-        th: 'h-10 text-xs/4',
+        root: 'text-sm/5 [--mz-icon-size:1rem] [--mz-table-control:2.25rem]',
+        th: 'h-10 text-sm/5',
         td: 'h-11 py-2',
         footer: 'py-2',
       },

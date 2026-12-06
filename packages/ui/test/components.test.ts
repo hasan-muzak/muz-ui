@@ -29,7 +29,7 @@ describe('mButton', () => {
       'text-on-tone',
       'tone-primary',
       'h-9',
-      'text-xs',
+      'text-sm',
     ]))
     expect(wrapper.text()).toBe('Save')
   })

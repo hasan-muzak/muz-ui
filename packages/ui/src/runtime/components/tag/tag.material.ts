@@ -36,7 +36,7 @@ export const tagMaterial = tv({
         remove: 'me-0.5 size-3.5',
       },
       md: {
-        root: 'h-6 text-xs/4 [--mz-avatar-size:1rem] [--mz-icon-size:0.875rem]',
+        root: 'h-6 text-sm/5 [--mz-avatar-size:1rem] [--mz-icon-size:0.875rem]',
         action: 'gap-1.5 px-2',
         name: 'pe-1.5',
         remove: 'me-1 size-4',

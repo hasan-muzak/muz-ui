@@ -41,7 +41,7 @@ export const clockNormal = tv({
     },
     size: {
       sm: { root: 'text-xs/4 [--mz-cell:1.75rem] [--mz-dial:11rem] [--mz-number:1.75rem]', digits: 'text-headline-md' },
-      md: { root: 'text-xs/4 [--mz-cell:2.125rem] [--mz-dial:13rem] [--mz-number:2rem]' },
+      md: { root: 'text-sm/5 [--mz-cell:2.125rem] [--mz-dial:13rem] [--mz-number:2rem]' },
       lg: { root: 'text-sm/5 [--mz-cell:2.5rem] [--mz-dial:16rem] [--mz-number:2.5rem]', digits: 'text-display-sm' },
     },
     /** It follows the pointer at once. Otherwise it turns. */

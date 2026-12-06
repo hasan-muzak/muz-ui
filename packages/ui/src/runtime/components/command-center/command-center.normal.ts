@@ -3,7 +3,7 @@ import { tv } from '../../utils/tv'
 /** Normal command center. Provisional: the slots and variants are Material's. */
 export const commandCenterNormal = tv({
   slots: {
-    root: 'flex max-h-full min-h-0 w-full flex-col overflow-hidden text-start text-xs/4 text-on-surface [--mz-command-height:24rem]',
+    root: 'flex max-h-full min-h-0 w-full flex-col overflow-hidden text-start text-sm/5 text-on-surface [--mz-command-height:24rem]',
     header: 'relative flex h-11 shrink-0 items-center gap-1 border-b border-outline-variant px-2',
     lead: 'flex size-9 shrink-0 items-center justify-center text-on-surface-variant [--mz-icon-size:1.25rem]',
     crumb: 'flex max-w-48 min-w-0 items-center gap-0.5 text-on-surface-variant [--mz-icon-size:1.125rem]',
@@ -14,7 +14,7 @@ export const commandCenterNormal = tv({
     body: 'flex min-h-0 grow',
     side: 'hidden w-52 shrink-0 flex-col gap-0.5 overflow-y-auto border-e border-outline-variant p-2 sm:flex',
     sideItem: [
-      'relative flex h-9 w-full shrink-0 cursor-pointer items-center gap-2.5 rounded-sm px-3 text-start text-xs/4 text-on-surface-variant outline-none select-none focus-ring [--mz-icon-size:1.125rem]',
+      'relative flex h-9 w-full shrink-0 cursor-pointer items-center gap-2.5 rounded-sm px-3 text-start text-sm/5 text-on-surface-variant outline-none select-none focus-ring [--mz-icon-size:1.125rem]',
       'transition-colors motion-150 hover:bg-row-hover data-active:bg-row-selected data-active:font-medium data-active:text-on-surface',
     ],
     sideCount: 'ms-auto text-[0.6875rem]/4 tabular-nums',
@@ -32,7 +32,7 @@ export const commandCenterNormal = tv({
       'forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:outline-[Highlight] forced-colors:data-highlighted:outline-solid',
     ],
     tileIcon: 'flex size-9 shrink-0 items-center justify-center rounded-sm bg-tone-tint text-tone [--mz-icon-size:1.25rem]',
-    tileLabel: 'max-w-full truncate text-xs/4 font-medium',
+    tileLabel: 'max-w-full truncate text-sm/5 font-medium',
     tileDescription: 'max-w-full truncate text-[0.6875rem]/4 text-on-surface-variant',
     empty: 'px-6 py-6',
     footer: 'flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-t border-outline-variant px-4 py-2 text-[0.6875rem]/4 text-on-surface-variant',

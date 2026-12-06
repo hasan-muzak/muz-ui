@@ -46,8 +46,8 @@ export const choiceNormal = tv({
     // Centred on the capitals, without making the line taller.
     badge: 'relative -top-px -my-1 ms-0.5',
     description: ['text-on-surface-variant group-data-disabled/choice:text-inherit', '[&_a]:relative [&_a]:z-2', ...RICH_TEXT],
-    error: 'mt-1 flex items-start gap-1 text-xs/4 text-error [--mz-icon-size:1rem]',
-    actions: 'relative z-2 mt-1.5 flex w-fit flex-wrap items-center gap-x-3 gap-y-1 text-xs/4 font-medium [&_a]:text-tone [&_a]:underline-offset-2 [&_a]:hover:underline',
+    error: 'mt-1 flex items-start gap-1 text-sm/5 text-error [--mz-icon-size:1rem]',
+    actions: 'relative z-2 mt-1.5 flex w-fit flex-wrap items-center gap-x-3 gap-y-1 text-sm/5 font-medium [&_a]:text-tone [&_a]:underline-offset-2 [&_a]:hover:underline',
   },
   variants: {
     // `--mz-choice-size` is set here and nowhere else in the recipe: two of them would be merged into one.
@@ -128,7 +128,7 @@ export const choiceNormal = tv({
     },
     size: {
       sm: { root: 'gap-3 text-xs/5 [--mz-icon-size:1rem]', description: 'text-xs/4' },
-      md: { root: 'gap-3.5 text-sm/5 [--mz-icon-size:1.25rem]', description: 'text-xs/4' },
+      md: { root: 'gap-3.5 text-sm/5 [--mz-icon-size:1.25rem]', description: 'text-sm/5' },
       lg: { root: 'gap-4 text-base/6 [--mz-icon-size:1.5rem]', description: 'text-sm/5' },
     },
     // A switch is taller than a box of the same size.
@@ -157,7 +157,7 @@ export const choiceNormal = tv({
     {
       lone: true,
       size: 'md',
-      class: { root: 'text-xs/5' },
+      class: { root: 'text-sm/5' },
     },
     {
       lone: true,
@@ -197,7 +197,7 @@ export const choiceGroupNormal = tv({
     label: 'font-medium',
     description: 'text-on-surface-variant',
     items: '',
-    error: 'flex items-start gap-1 text-xs/4 text-error [--mz-icon-size:1rem]',
+    error: 'flex items-start gap-1 text-sm/5 text-error [--mz-icon-size:1rem]',
   },
   variants: {
     layout: {
@@ -218,7 +218,7 @@ export const choiceGroupNormal = tv({
     },
     size: {
       sm: { root: 'gap-2 text-xs/5', description: 'text-xs/4' },
-      md: { root: 'gap-3 text-sm/5', description: 'text-xs/4' },
+      md: { root: 'gap-3 text-sm/5', description: 'text-sm/5' },
       lg: { root: 'gap-3 text-base/6', description: 'text-sm/5' },
     },
   },

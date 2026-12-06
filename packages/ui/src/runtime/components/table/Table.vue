@@ -1251,7 +1251,7 @@ defineExpose({
     <div
       v-if="drag?.active"
       aria-hidden="true"
-      class="pointer-events-none fixed z-50 rounded-sm bg-inverse-surface px-2 py-1 text-xs/4 text-inverse-on-surface shadow-elevation-2"
+      class="pointer-events-none fixed z-50 rounded-sm bg-inverse-surface px-2 py-1 text-sm/5 text-inverse-on-surface shadow-elevation-2"
       :class="!animationDisabled && 'animate-pop-in'"
       :style="{ left: `${drag.x + 12}px`, top: `${drag.y + 12}px` }"
     >

@@ -16,7 +16,7 @@ export const badgeMaterial = tv({
     },
     size: {
       sm: { root: 'h-4 gap-1 px-1.5 text-[0.6875rem]/4 [--mz-icon-size:0.75rem]' },
-      md: { root: 'h-5 gap-1 px-2 text-xs/4 [--mz-icon-size:0.875rem]' },
+      md: { root: 'h-5 gap-1 px-2 text-sm/5 [--mz-icon-size:0.875rem]' },
       lg: { root: 'h-6 gap-1.5 px-2.5 text-xs/4 [--mz-icon-size:1rem]' },
     },
   },

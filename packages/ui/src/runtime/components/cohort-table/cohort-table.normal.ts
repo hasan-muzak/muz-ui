@@ -42,7 +42,7 @@ export const cohortTableNormal = tv({
     // Made-up tiles keep the height and the triangle, with the text over them, as a chart without values does.
     ghost: 'bg-on-surface/5',
     empty: 'pointer-events-none absolute inset-0 z-3 grid place-items-center',
-    emptyText: 'rounded-pill border border-outline-variant bg-(--mz-cohort-bg) px-2.5 py-1 text-xs/4 text-on-surface-variant',
+    emptyText: 'rounded-pill border border-outline-variant bg-(--mz-cohort-bg) px-2.5 py-1 text-sm/5 text-on-surface-variant',
     skeleton: 'h-[1lh] w-full',
   },
   variants: {
@@ -54,7 +54,7 @@ export const cohortTableNormal = tv({
         size: 'h-7',
       },
       md: {
-        root: 'text-xs/4',
+        root: 'text-sm/5',
         cell: 'h-9 min-w-16',
         label: 'h-9',
         size: 'h-9',

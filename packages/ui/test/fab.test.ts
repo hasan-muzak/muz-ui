@@ -33,7 +33,7 @@ describe('mFab', () => {
       'min-w-14',
       'rounded-lg',
       'px-5',
-      'text-xs',
+      'text-sm',
       '[--mz-icon-size:1rem]',
       'shadow-elevation-3',
     ]))

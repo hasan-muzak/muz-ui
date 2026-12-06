@@ -47,7 +47,7 @@ const box = computed(() => props.row
         <template v-if="props.row">
           <span class="flex min-w-0 grow flex-col">
             <span class="truncate text-sm/5 font-medium text-on-surface">{{ name }}</span>
-            <span v-if="props.account.description" class="truncate text-xs/4 text-on-surface-variant">{{ props.account.description }}</span>
+            <span v-if="props.account.description" class="truncate text-sm/5 text-on-surface-variant">{{ props.account.description }}</span>
           </span>
           <MIcon name="unfold_more" class="shrink-0 text-on-surface-variant" />
         </template>
@@ -56,7 +56,7 @@ const box = computed(() => props.row
     <template #header>
       <div class="flex min-w-0 flex-col">
         <span class="truncate text-sm/5 font-medium text-on-surface">{{ name }}</span>
-        <span v-if="props.account.description" class="truncate text-xs/4 text-on-surface-variant">{{ props.account.description }}</span>
+        <span v-if="props.account.description" class="truncate text-sm/5 text-on-surface-variant">{{ props.account.description }}</span>
       </div>
     </template>
   </MMenu>
@@ -64,7 +64,7 @@ const box = computed(() => props.row
     <MAvatar :name="name" v-bind="avatar" :size="props.row ? 'sm' : 'md'" class="shrink-0" />
     <span v-if="props.row" class="flex min-w-0 grow flex-col">
       <span class="truncate text-sm/5 font-medium text-on-surface">{{ name }}</span>
-      <span v-if="props.account.description" class="truncate text-xs/4 text-on-surface-variant">{{ props.account.description }}</span>
+      <span v-if="props.account.description" class="truncate text-sm/5 text-on-surface-variant">{{ props.account.description }}</span>
     </span>
   </div>
 </template>

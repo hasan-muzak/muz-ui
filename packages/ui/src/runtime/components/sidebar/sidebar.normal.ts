@@ -9,7 +9,7 @@ export const sidebarNormal = tv({
     header: 'flex min-h-14 shrink-0 items-center gap-2 px-3 pt-2',
     // Its arrow points to where it goes.
     toggle: 'rtl:[&_[data-mz-icon]]:-scale-x-100',
-    title: 'truncate px-5 pt-3 pb-1 text-xs/4 font-medium text-muted',
+    title: 'truncate px-5 pt-3 pb-1 text-sm/5 font-medium text-muted',
     body: 'min-h-0 grow overflow-x-hidden overflow-y-auto overscroll-contain',
     list: '',
     footer: 'flex shrink-0 flex-col gap-2 p-3 empty:hidden',

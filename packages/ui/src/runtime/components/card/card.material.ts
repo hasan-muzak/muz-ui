@@ -70,9 +70,9 @@ export const cardMaterial = tv({
         description: 'text-[0.6875rem]/4',
       },
       md: {
-        root: 'text-xs/5 [--mz-card-gap:0.75rem] [--mz-card-pad:1rem] [--mz-icon-size:1.125rem]',
+        root: 'text-sm/5 [--mz-card-gap:0.75rem] [--mz-card-pad:1rem] [--mz-icon-size:1.125rem]',
         header: 'text-sm/5',
-        description: 'text-xs/4.5',
+        description: 'text-sm/5',
       },
       lg: {
         root: 'text-sm/5 [--mz-card-gap:1rem] [--mz-card-pad:1.25rem] [--mz-icon-size:1.25rem]',
@@ -145,7 +145,7 @@ export const cardMaterial = tv({
       size: 'md',
       titleVariant: 'label',
       layout: 'plain',
-      class: { root: '[--mz-card-gap:0.375rem]', header: 'text-xs/4' },
+      class: { root: '[--mz-card-gap:0.375rem]', header: 'text-sm/5' },
     },
     {
       size: 'lg',
@@ -162,7 +162,7 @@ export const cardMaterial = tv({
     {
       size: 'md',
       layout: 'outside',
-      class: { header: 'text-xs/4' },
+      class: { header: 'text-sm/5' },
     },
 
     // The box.
@@ -319,7 +319,7 @@ export const cardSectionMaterial = tv({
   variants: {
     size: {
       sm: { header: 'text-xs/4', description: 'text-[0.6875rem]/4' },
-      md: { header: 'text-sm/5', description: 'text-xs/4.5' },
+      md: { header: 'text-sm/5', description: 'text-sm/5' },
       lg: { header: 'text-base/6', description: 'text-sm/5' },
     },
     flush: {

@@ -49,7 +49,7 @@ export const chipNormal = tv({
         remove: 'me-1 size-4',
       },
       md: {
-        root: 'h-7 text-xs/4 [--mz-avatar-size:1.25rem] [--mz-chip-gap:0.375rem] [--mz-icon-size:1rem]',
+        root: 'h-7 text-sm/5 [--mz-avatar-size:1.25rem] [--mz-chip-gap:0.375rem] [--mz-icon-size:1rem]',
         action: 'gap-(--mz-chip-gap) px-2.5',
         remove: 'me-1 size-5',
       },

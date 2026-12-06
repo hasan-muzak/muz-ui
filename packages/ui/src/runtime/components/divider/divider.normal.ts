@@ -6,7 +6,7 @@ import { tv } from '../../utils/tv'
  */
 export const dividerNormal = tv({
   slots: {
-    root: 'shrink-0 border-outline-variant text-xs/4 text-on-surface-variant',
+    root: 'shrink-0 border-outline-variant text-sm/5 text-on-surface-variant',
     label: 'min-w-0 shrink-0 wrap-break-word',
   },
   variants: {

@@ -13,7 +13,7 @@ export const siteHeaderMaterial = tv({
       'transition-[translate] motion-300 ease-standard focus-within:translate-y-0',
     ],
     announcement: 'grid grid-rows-[1fr] text-xs',
-    announcementInner: 'relative flex min-h-9 items-center justify-center gap-2 overflow-hidden px-12 py-1.5 text-center',
+    announcementInner: 'relative flex min-h-11 items-center justify-center gap-2 overflow-hidden px-12 py-1.5 text-center',
     announcementBadge: 'shrink-0 rounded-pill bg-tone px-2 py-px text-[0.6875rem]/4 font-medium text-on-tone',
     announcementText: 'min-w-0 [--mz-icon-size:1rem]',
     announcementLink: 'inline-flex items-center gap-1 rounded-xs font-medium underline-offset-4 focus-ring hover:underline [--mz-icon-size:0.875rem]',

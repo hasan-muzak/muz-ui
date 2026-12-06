@@ -3,7 +3,7 @@ import { tv } from '../../utils/tv'
 /** Material 3 linear progress: round ends, a gap between what is done and what is not, and a dot where it ends. */
 export const progressBarMaterial = tv({
   slots: {
-    root: 'flex w-full min-w-0 flex-col gap-1.5 text-xs/4',
+    root: 'flex w-full min-w-0 flex-col gap-1.5 text-sm/5',
     header: 'flex min-w-0 items-baseline justify-between gap-3',
     label: 'min-w-0 truncate font-medium text-on-surface',
     value: 'ms-auto shrink-0 text-on-surface-variant tabular-nums',

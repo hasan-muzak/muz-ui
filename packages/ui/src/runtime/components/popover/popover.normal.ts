@@ -7,7 +7,7 @@ import { tv } from '../../utils/tv'
  */
 export const popoverNormal = tv({
   slots: {
-    root: 'relative z-50 flex max-h-(--reka-popover-content-available-height) max-w-(--reka-popover-content-available-width) flex-col rounded-md border border-outline-variant bg-surface-bright [--mz-card-bg:var(--mz-color-surface-bright)] shadow-elevation-4 text-start text-xs/4 text-on-surface outline-hidden',
+    root: 'relative z-50 flex max-h-(--reka-popover-content-available-height) max-w-(--reka-popover-content-available-width) flex-col rounded-md border border-outline-variant bg-surface-bright [--mz-card-bg:var(--mz-color-surface-bright)] shadow-elevation-4 text-start text-sm/5 text-on-surface outline-hidden',
     inner: 'flex min-h-0 grow flex-col',
     // The lines appear while content is scrolled under the header or the actions.
     header: 'flex shrink-0 items-start gap-2.5 border-b border-transparent px-4 pt-3 pb-1 transition-colors motion-150 last:pb-3 data-divided:border-outline-variant',

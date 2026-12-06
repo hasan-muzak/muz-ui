@@ -36,7 +36,7 @@ export const snackbarMaterial = tv({
         close: '-me-1.5 size-7 [--mz-icon-size:1rem]',
       },
       md: {
-        root: 'gap-2.5 px-3.5 py-1.25 text-xs/4',
+        root: 'gap-2.5 px-3.5 py-1.25 text-sm/5',
         icon: 'h-7 [--mz-icon-size:1.125rem]',
         content: 'py-1.5',
         close: '-me-2 size-7 [--mz-icon-size:1.125rem]',

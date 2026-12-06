@@ -7,7 +7,7 @@ import { tv } from '../../utils/tv'
 export const menuNormal = tv({
   slots: {
     // Reka measures the room there is; a menu taller than that scrolls.
-    root: 'relative z-50 flex max-h-(--reka-popper-available-height) w-max max-w-[min(var(--reka-popper-available-width),20rem)] min-w-40 flex-col overflow-hidden rounded-md border border-outline-variant bg-surface-bright shadow-elevation-4 text-start text-xs/4 text-on-surface outline-hidden',
+    root: 'relative z-50 flex max-h-(--reka-popper-available-height) w-max max-w-[min(var(--reka-popper-available-width),20rem)] min-w-40 flex-col overflow-hidden rounded-md border border-outline-variant bg-surface-bright shadow-elevation-4 text-start text-sm/5 text-on-surface outline-hidden',
     header: 'shrink-0 border-b border-outline-variant px-3 py-2.5',
     viewport: 'relative flex min-h-0 grow flex-col overflow-y-auto overscroll-contain',
     footer: 'shrink-0 border-t border-outline-variant px-3 py-2.5',

@@ -12,11 +12,11 @@ export const tooltipNormal = tv({
   variants: {
     variant: {
       plain: {
-        root: 'rounded-sm bg-inverse-surface px-2 py-1 text-xs/4 text-inverse-on-surface',
+        root: 'rounded-sm bg-inverse-surface px-2 py-1 text-sm/5 text-inverse-on-surface',
         arrow: 'fill-inverse-surface',
       },
       surface: {
-        root: 'rounded-md border border-outline-variant bg-surface-bright px-3 py-2 text-xs/5 text-on-surface-variant shadow-elevation-3',
+        root: 'rounded-md border border-outline-variant bg-surface-bright px-3 py-2 text-sm/5 text-on-surface-variant shadow-elevation-3',
         arrow: 'fill-surface stroke-outline-variant',
       },
     },

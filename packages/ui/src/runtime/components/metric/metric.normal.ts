@@ -17,12 +17,12 @@ export const metricNormal = tv({
     skeleton: 'inline-block h-[0.75lh] align-middle',
     description: 'mt-1 text-on-surface-variant',
     chart: '',
-    empty: 'relative rounded-pill border border-outline-variant bg-surface px-2.5 py-1 text-xs/4 text-on-surface-variant',
+    empty: 'relative rounded-pill border border-outline-variant bg-surface px-2.5 py-1 text-sm/5 text-on-surface-variant',
   },
   variants: {
     size: {
       sm: { value: 'text-xl/7', change: 'text-[0.6875rem]/4 [--mz-icon-size:0.75rem]', limit: 'text-xs/4' },
-      md: { value: 'text-2xl/8', change: 'text-xs/4 [--mz-icon-size:0.875rem]', limit: 'text-sm/5' },
+      md: { value: 'text-2xl/8', change: 'text-sm/5 [--mz-icon-size:0.875rem]', limit: 'text-sm/5' },
       lg: { value: 'text-[2rem]/10', change: 'text-sm/5 [--mz-icon-size:1rem]', limit: 'text-base/6' },
     },
     tone: {

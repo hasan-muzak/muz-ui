@@ -48,7 +48,7 @@ export const calendarNormal = tv({
   variants: {
     size: {
       sm: { root: 'text-xs/4 [--mz-cell:1.75rem]' },
-      md: { root: 'text-xs/4 [--mz-cell:2.125rem]' },
+      md: { root: 'text-sm/5 [--mz-cell:2.125rem]' },
       lg: { root: 'text-sm/5 [--mz-cell:2.5rem]', weekday: 'text-xs/4', weekNumber: 'text-xs/4' },
     },
     view: {

@@ -35,7 +35,7 @@ export const pageHeaderMaterial = tv({
         back: '-my-1',
         icon: 'size-9 [--mz-icon-size:1.25rem]',
         title: 'text-base/6',
-        description: 'text-xs/4',
+        description: 'text-sm/5',
         actions: '-my-1',
       },
       lg: {

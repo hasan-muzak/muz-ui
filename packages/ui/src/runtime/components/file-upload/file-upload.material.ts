@@ -4,7 +4,7 @@ import { tv } from '../../utils/tv'
 /** Not a Material component. The lines and colours are those of an outlined field. */
 export const fileUploadMaterial = tv({
   slots: {
-    root: 'group/upload flex w-full min-w-0 flex-col text-xs/4 text-on-surface',
+    root: 'group/upload flex w-full min-w-0 flex-col text-sm/5 text-on-surface',
     label: 'mb-1.5 self-start font-medium select-none group-data-disabled/upload:text-on-surface/38 group-data-invalid/upload:text-error',
     /** The native input covers it, so every press is one on the input. */
     zone: 'group/zone relative isolate flex focus-ring has-[>input:focus-visible]:outline-(--mz-focus-ring-color)',

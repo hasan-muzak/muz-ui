@@ -177,7 +177,7 @@ const part = (name: keyof NonNullable<MetricProps['ui']>): string | undefined =>
           </slot>
         </span>
         <span v-if="props.max !== undefined && !isSkeleton" :class="ui.limit({ class: part('limit') })">/ {{ write(props.max) }}</span>
-        <MSkeleton v-if="isSkeleton && props.change !== false" :class="ui.skeleton({ class: ['w-10 text-xs', part('skeleton')] })" />
+        <MSkeleton v-if="isSkeleton && props.change !== false" :class="ui.skeleton({ class: ['w-10 text-sm', part('skeleton')] })" />
         <MTooltip v-else-if="change && !isSkeleton" :text="previousText">
           <span :class="ui.change({ class: part('change') })">
             <MIcon

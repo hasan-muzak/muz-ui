@@ -29,7 +29,7 @@ export const tabsNormal = tv({
     label: '',
     badge: 'flex shrink-0',
     indicator: 'pointer-events-none absolute -z-10 opacity-0 group-current/tab:opacity-100 group-data-disabled/tab:grayscale forced-colors:z-auto',
-    panel: 'min-w-0 grow focus-ring text-xs/5',
+    panel: 'min-w-0 grow focus-ring text-sm/5',
   },
   variants: {
     variant: {
@@ -60,7 +60,7 @@ export const tabsNormal = tv({
     },
     size: {
       sm: { tab: 'text-xs/4 [--mz-icon-size:1rem]', content: 'gap-1.5' },
-      md: { tab: 'text-xs/4 [--mz-icon-size:1.125rem]', content: 'gap-2' },
+      md: { tab: 'text-sm/5 [--mz-icon-size:1.125rem]', content: 'gap-2' },
       lg: { tab: 'text-sm/5 [--mz-icon-size:1.25rem]', content: 'gap-2' },
     },
     orientation: {

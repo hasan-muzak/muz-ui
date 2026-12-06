@@ -21,13 +21,13 @@ export const barListNormal = tv({
     empty: 'relative col-span-full grid grid-cols-subgrid',
     ghost: 'block h-1.5 rounded-pill bg-on-surface/6',
     emptyLabel: 'absolute inset-0 grid place-items-center',
-    emptyText: 'rounded-pill border border-outline-variant bg-(--mz-card-bg,var(--mz-color-background)) px-2.5 py-1 text-xs/4 text-on-surface-variant',
+    emptyText: 'rounded-pill border border-outline-variant bg-(--mz-card-bg,var(--mz-color-background)) px-2.5 py-1 text-sm/5 text-on-surface-variant',
     skeleton: 'h-[1lh] py-[0.3em]',
   },
   variants: {
     size: {
       sm: { root: 'text-xs/4', row: 'py-1', icon: '[--mz-icon-size:0.875rem]' },
-      md: { root: 'text-xs/5', row: 'py-1.5', icon: '[--mz-icon-size:1rem]' },
+      md: { root: 'text-sm/5', row: 'py-1.5', icon: '[--mz-icon-size:1rem]' },
       lg: { root: 'text-sm/5', row: 'py-2', icon: '[--mz-icon-size:1.125rem]' },
     },
   },

@@ -4,7 +4,7 @@ import { tv } from '../../utils/tv'
 /** Material 3 slider. `line` is the one of material-web, `bar` the newer one with a gap around the thumb. */
 export const sliderMaterial = tv({
   slots: {
-    root: 'group/field flex min-w-0 flex-col text-xs/4 text-on-surface',
+    root: 'group/field flex min-w-0 flex-col text-sm/5 text-on-surface',
     header: 'flex min-w-0 items-baseline justify-between gap-3',
     label: 'min-w-0 truncate font-medium select-none group-data-disabled/field:text-on-surface/38 group-data-invalid/field:text-error',
     value: 'ms-auto shrink-0 text-on-surface-variant tabular-nums group-data-disabled/field:text-on-surface/38',
@@ -23,7 +23,7 @@ export const sliderMaterial = tv({
     /** Nobody sees it. It has the keyboard, the form and the screen reader. */
     input: 'pointer-events-none absolute inset-0 m-0 size-full appearance-none opacity-0',
     bubble: [
-      'pointer-events-none absolute flex scale-0 items-center justify-center rounded-pill bg-inverse-surface px-2 py-1 text-xs/4 font-medium whitespace-nowrap text-inverse-on-surface tabular-nums opacity-0',
+      'pointer-events-none absolute flex scale-0 items-center justify-center rounded-pill bg-inverse-surface px-2 py-1 text-sm/5 font-medium whitespace-nowrap text-inverse-on-surface tabular-nums opacity-0',
       'transition-[scale,opacity] motion-150 ease-standard data-shown:scale-100 data-shown:opacity-100 forced-colors:border',
     ],
     mark: 'pointer-events-none absolute rounded-pill bg-on-surface-variant/60 data-filled:bg-on-tone/80 group-data-disabled/field:bg-on-surface/38 group-data-disabled/field:data-filled:bg-surface forced-colors:bg-[CanvasText]',

@@ -26,7 +26,7 @@ export const breadcrumbMaterial = tv({
         more: 'h-4 w-5',
       },
       md: {
-        root: 'text-xs/4 [--mz-icon-size:1rem]',
+        root: 'text-sm/5 [--mz-icon-size:1rem]',
         list: 'gap-1.5',
         item: 'gap-1.5',
         link: 'gap-1.5',

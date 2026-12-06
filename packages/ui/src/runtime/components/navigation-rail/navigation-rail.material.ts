@@ -27,7 +27,7 @@ export const navigationRailMaterial = tv({
     ],
     icon: 'relative',
     // Regular, as the rows beside it; the spec's medium weight looked a size larger. The current one stands out.
-    label: 'max-w-full truncate text-xs/4 transition-colors motion-200 group-current/rail:font-medium group-current/rail:text-on-surface group-data-disabled/rail:text-inherit',
+    label: 'max-w-full truncate text-sm/5 transition-colors motion-200 group-current/rail:font-medium group-current/rail:text-on-surface group-data-disabled/rail:text-inherit',
     badge: 'absolute start-[calc(50%+0.375rem)] top-0.5',
     footer: 'mt-auto flex w-full shrink-0 flex-col items-center gap-3 pt-3',
     /** Who is signed in, at the very bottom. */
