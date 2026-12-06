@@ -59,6 +59,8 @@ export const heroMaterial = tv({
       },
       split: {
         inner: 'grid items-center @4xl/section:grid-cols-2',
+        // Under both columns, not in the next cell.
+        logos: '@4xl/section:col-span-2',
         text: 'items-start',
         copy: 'items-start',
         cta: 'items-start',

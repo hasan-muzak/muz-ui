@@ -14,7 +14,10 @@ export function tokensToVars(tokens: TokenOverrides | undefined): CssVars {
     const property: `--${string}` = name.startsWith('--')
       ? name as `--${string}`
       : `--mz-${name}`
-    vars[property] = String(value)
+    // A pair follows the scheme where it is used, as the built-in colours do.
+    vars[property] = Array.isArray(value)
+      ? `light-dark(${value[0]}, ${value[1]})`
+      : String(value)
   }
   return vars
 }

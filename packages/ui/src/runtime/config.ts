@@ -242,9 +242,12 @@ type KnownToken
 
 /**
  * Raw design-token overrides, written without the `--mz-` prefix:
- * `{ 'color-primary': '#00b96b', 'shape-md': '2px' }`.
+ * `{ 'color-primary': '#00b96b', 'shape-md': '2px' }`. A pair is the value in light and in
+ * dark, `{ 'color-background': ['#f9f8f6', '#14120f'] }`: a colour given as one value is
+ * the same in both, so a dark band inside would stay light.
  */
-export type TokenOverrides = Partial<Record<KnownToken, string | number>> & Record<string, string | number | undefined>
+export type TokenValue = string | number | readonly [light: string, dark: string]
+export type TokenOverrides = Partial<Record<KnownToken, TokenValue>> & Record<string, TokenValue | undefined>
 
 export interface MuzConfig {
   /** Visual language. @default 'material' */

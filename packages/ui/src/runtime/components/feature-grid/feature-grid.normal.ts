@@ -1,5 +1,8 @@
 import { tv } from '../../utils/tv'
 
+/** A tab between lines: the open one is on the surface, with a bar of the tone at its start. */
+const LINED_TAB = 'border-b border-(--mz-cell-line) first:border-t before:absolute before:inset-y-0 before:start-0 before:w-0.5 before:bg-tone before:opacity-0 data-active:bg-surface data-active:before:opacity-100'
+
 /** Material's recipe with Normal's smaller corners. Slots and variants are the same. */
 export const featureGridNormal = tv({
   slots: {
@@ -18,6 +21,14 @@ export const featureGridNormal = tv({
     inline: 'text-sm/6 text-pretty text-on-surface-variant [&>:first-child]:inline [&>:first-child]:text-sm/6 [&>:first-child]:text-on-surface [&>:last-child]:inline',
     link: 'mt-1 inline-flex items-center gap-1 rounded-xs text-sm font-medium text-tone underline-offset-4 focus-ring hover:underline [--mz-icon-size:1rem]',
     media: 'relative min-w-0 overflow-clip [&>img]:block [&>img]:size-full [&>img]:object-cover',
+    foot: 'flex min-w-0 flex-col items-start gap-2',
+    // `showcase`: a list of tabs and the panel of the open one.
+    showcase: 'grid min-w-0 items-stretch gap-4 @3xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] @3xl:gap-5',
+    tabs: 'flex min-w-0 flex-col',
+    tab: 'relative min-w-0',
+    tabTrigger: 'flex w-full cursor-pointer items-center gap-3 py-4 text-start font-[family-name:var(--mz-font-display,var(--font-sans))] text-xl/7 tracking-tight text-on-surface-variant focus-ring motion-colors hover:text-on-surface data-[state=active]:text-on-surface [--mz-icon-size:1.25rem]',
+    tabBody: 'flex min-w-0 flex-col items-start gap-3 pb-5 text-sm/6 text-pretty text-on-surface-variant',
+    panel: 'relative min-h-64 min-w-0 overflow-clip @3xl:min-h-96 [&>img]:block [&>img]:size-full [&>img]:object-cover',
   },
   variants: {
     look: {
@@ -26,9 +37,17 @@ export const featureGridNormal = tv({
         grid: 'overflow-clip',
         item: 'z-1 shadow-[1px_0_0_0_var(--mz-cell-line),0_1px_0_0_var(--mz-cell-line)]',
         body: 'p-(--mz-cell-pad)',
+        foot: 'p-(--mz-cell-pad)',
         icon: 'rounded-xs border border-(--mz-cell-line)',
+        tab: LINED_TAB,
+        tabTrigger: 'px-(--mz-cell-pad)',
+        tabBody: 'px-(--mz-cell-pad)',
+        panel: 'border border-(--mz-cell-line) bg-surface',
       },
       plain: {
+        foot: 'mt-4',
+        tab: 'border-b border-outline-variant',
+        panel: 'rounded-md bg-surface-container-low',
         grid: 'gap-x-10 gap-y-14',
         icon: 'size-auto',
         media: 'mt-5 rounded-md',
@@ -37,7 +56,13 @@ export const featureGridNormal = tv({
         grid: 'gap-3 @2xl:gap-4',
         item: 'overflow-clip rounded-lg border border-outline-variant/60 bg-surface shadow-elevation-1',
         body: 'p-(--mz-cell-pad)',
+        foot: 'p-(--mz-cell-pad)',
         icon: 'rounded-md bg-tone-tint',
+        tabs: 'gap-2',
+        tab: 'rounded-md border border-transparent data-active:border-outline-variant/60 data-active:bg-surface data-active:shadow-elevation-1',
+        tabTrigger: 'px-(--mz-cell-pad)',
+        tabBody: 'px-(--mz-cell-pad)',
+        panel: 'rounded-lg border border-outline-variant/60 bg-surface shadow-elevation-1',
       },
       contrast: {
         root: 'bg-background px-6 py-12 [--mz-card-bg:var(--mz-color-background)] @2xl:px-12 @2xl:py-16',
@@ -46,8 +71,13 @@ export const featureGridNormal = tv({
         grid: 'overflow-clip',
         item: 'z-1 shadow-[1px_0_0_0_var(--mz-cell-line),0_1px_0_0_var(--mz-cell-line)]',
         body: 'p-(--mz-cell-pad)',
+        foot: 'p-(--mz-cell-pad)',
         icon: 'rounded-xs border border-(--mz-cell-line)',
         itemTitle: 'text-lg/6',
+        tab: LINED_TAB,
+        tabTrigger: 'px-(--mz-cell-pad)',
+        tabBody: 'px-(--mz-cell-pad)',
+        panel: 'border border-(--mz-cell-line) bg-surface',
       },
       soft: {
         grid: 'gap-3 @2xl:gap-4',
@@ -55,6 +85,12 @@ export const featureGridNormal = tv({
         body: 'p-(--mz-cell-pad)',
         icon: 'rounded-pill bg-linear-to-br from-tone to-tone/60 text-on-tone shadow-elevation-1',
         label: 'rounded-pill bg-tone-tint px-2.5 py-0.5 text-tone',
+        foot: 'p-(--mz-cell-pad)',
+        tabs: 'gap-2',
+        tab: 'rounded-lg data-active:bg-tone/8',
+        tabTrigger: 'px-(--mz-cell-pad)',
+        tabBody: 'px-(--mz-cell-pad)',
+        panel: 'rounded-xl bg-radial-[at_top_left] from-tone/14 to-tone/4',
         media: 'mx-(--mz-cell-pad) mb-(--mz-cell-pad) rounded-lg',
       },
     },
@@ -73,12 +109,17 @@ export const featureGridNormal = tv({
         itemTitle: 'font-[family-name:var(--mz-font-display,var(--font-sans))] text-xl/7 tracking-tight @3xl:text-2xl/8',
         media: 'aspect-video',
       },
+      showcase: {},
       list: {
         item: 'flex-row items-start gap-4',
         body: 'gap-1',
         icon: 'mb-0',
         itemTitle: 'text-sm/6',
       },
+    },
+    itemSize: {
+      md: {},
+      lg: { itemTitle: 'font-[family-name:var(--mz-font-display,var(--font-sans))] text-2xl/7 font-normal tracking-tight' },
     },
     centered: {
       true: {

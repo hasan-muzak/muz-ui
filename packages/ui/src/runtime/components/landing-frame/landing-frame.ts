@@ -28,6 +28,9 @@ export function lookMark(look: LandingLook): LandingMark {
     : 'none'
 }
 
+/** The pattern outside the rails. */
+export type LandingEdge = 'none' | 'dots' | 'hatch'
+
 /** Whether a look draws rails and lines between sections. */
 export function lookHasLines(look: LandingLook): boolean {
   return look === 'lined' || look === 'contrast'
@@ -58,6 +61,13 @@ export interface LandingFrameProps {
   lines?: LandingLineSpan
   /** The two vertical lines at the page's edges. On in `lined` and `contrast`. */
   rails?: boolean
+  /**
+   * A strip of pattern outside each rail, in the frame's colour, which fades towards the
+   * window's edge: `dots` a print screen, `hatch` fine diagonal lines. It shows where the
+   * window is wider than the page.
+   * @default 'none'
+   */
+  edge?: LandingEdge
   /** Thin column lines inside every section, as many columns as this, with marks where they cross a section's lines. */
   guides?: number
   /**

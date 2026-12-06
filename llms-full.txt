@@ -4626,6 +4626,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `mark` | `'none' \| 'dot' \| 'circle' \| 'plus' \| 'square' \| 'diamond'` |  | Mark where a section's line crosses a rail. Sections take it unless they have their own. `square` in `lined` and `contrast`. |
 | `lines` | `'full' \| 'page'` | `'full'` | How far the lines between sections go. Sections take it unless they have their own. |
 | `rails` | `boolean` |  | The two vertical lines at the page's edges. On in `lined` and `contrast`. |
+| `edge` | `'none' \| 'dots' \| 'hatch'` | `'none'` | A strip of pattern outside each rail, in the frame's colour, which fades towards the window's edge: `dots` a print screen, `hatch` fine diagonal lines. It shows where the window is wider than the page. |
 | `guides` | `number` |  | Thin column lines inside every section, as many columns as this, with marks where they cross a section's lines. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent of the page: every block inside without a `color` of its own takes it. Without one, `tertiary` in `soft` (its tints of the near-black `primary` would be grey) and `primary` in the other looks. |
 | `as` | `string` | `'div'` | Element to render. |
@@ -5061,8 +5062,11 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|---|
 | `bordered` | `boolean` |  | A line around the grid, for a block that is not inside a frame (`lined` and `contrast`). |
 | `items` (required) | `FeatureItem[]` |  |  |
-| `layout` | `'list' \| 'grid' \| 'rows' \| 'bento'` | `'grid'` |  |
-| `columns` | `2 \| 3 \| 4` | `3` | Columns on a wide container (not in `rows`). |
+| `layout` | `'list' \| 'grid' \| 'rows' \| 'bento' \| 'showcase'` | `'grid'` |  |
+| `columns` | `2 \| 3 \| 4 \| 5 \| 6` | `3` | Columns on a wide container (not in `rows` and `showcase`). Five and six are for a `bento` whose rows divide differently: two cells of three above three cells of two. |
+| `mediaPlacement` | `'end' \| 'between'` | `'end'` | Where the media of a cell is: after the text, or between the title and the description, so a cell reads title, picture, caption. |
+| `itemSize` | `'md' \| 'lg'` | `'md'` | Size of the features' titles. `lg` sets them in the display font, as small headlines. |
+| `active` | `number` | `0` | `showcase`: the index of the open feature. Use with `v-model:active`. `showcase`: the index of the open feature. |
 | `inline` | `boolean` |  | The title runs into the description, in its colour, as one paragraph. |
 | `centered` | `boolean` |  | Centre the heading and the text of each cell (`grid` only). |
 | `itemLevel` | `2 \| 3 \| 4 \| 5 \| 6` |  | Level of the titles of the features. One below `level` when not set. |
@@ -5082,7 +5086,11 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `body` | Replaces the text of a cell; the media stays. |
 | `item` | Replaces a whole cell. |
 
-Parts for `ui`: `root`, `header`, `title`, `description`, `grid`, `item`, `body`, `icon`, `label`, `itemTitle`, `itemDescription`, `link`, `media`.
+| Event | Payload | Description |
+|---|---|---|
+| `update:active` | `[value: number]` |  |
+
+Parts for `ui`: `root`, `header`, `title`, `description`, `grid`, `item`, `body`, `icon`, `label`, `itemTitle`, `itemDescription`, `link`, `media`, `foot`, `showcase`, `tabs`, `tab`, `tabTrigger`, `tabBody`, `panel`.
 
 ### Logo cloud
 

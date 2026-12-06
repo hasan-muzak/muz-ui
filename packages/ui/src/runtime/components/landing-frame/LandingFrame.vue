@@ -17,6 +17,7 @@ import { landingFrameNormal } from './landing-frame.normal'
 const _props = withDefaults(defineProps<LandingFrameProps>(), {
   as: 'div',
   rails: undefined,
+  edge: 'none',
   disableAnimation: undefined,
 })
 defineSlots<{
@@ -41,7 +42,7 @@ provide(LANDING_FRAME, context)
 const tone = useLandingTone(() => props.color, look)
 provideLandingTone(() => props.color)
 
-const ui = computed(() => recipe.value({ look: look.value, rails: rails.value }))
+const ui = computed(() => recipe.value({ look: look.value, rails: rails.value, edge: props.edge }))
 const style = computed(() => {
   const vars: Record<string, string> = {}
   const width = toLength(props.width)

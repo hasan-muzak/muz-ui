@@ -1,5 +1,7 @@
 import { tv } from '../../utils/tv'
 
+const EDGE_STRIP = 'before:absolute before:inset-y-0 before:right-full before:w-16 after:absolute after:inset-y-0 after:left-full after:w-16 before:[mask-composite:intersect] after:[mask-composite:intersect] before:[mask-image:linear-gradient(to_left,black_25%,transparent),repeating-linear-gradient(black_0,rgb(0_0_0/0.3)_16rem,black_32rem)] after:[mask-image:linear-gradient(to_right,black_25%,transparent),repeating-linear-gradient(rgb(0_0_0/0.3)_0,black_16rem,rgb(0_0_0/0.3)_32rem)]'
+
 /**
  * Normal theme. PROVISIONAL until its references arrive; slots and variants match Material.
  * The page of a landing site: its background and the two rails at the edges of the column,
@@ -23,6 +25,19 @@ export const landingFrameNormal = tv({
     },
     rails: {
       true: { rails: 'border-(--mz-frame-line)' },
+    },
+    // A strip outside each rail. Two masks: it fades to the window's edge, and it is denser
+    // and thinner in turn down the page, out of step on the two sides.
+    edge: {
+      none: {},
+      dots: {
+        root: 'overflow-x-clip',
+        rails: `${EDGE_STRIP} before:bg-[radial-gradient(circle,var(--mz-edge-ink)_1.5px,transparent_2px)] before:bg-size-[0.4375rem_0.4375rem] after:bg-[radial-gradient(circle,var(--mz-edge-ink)_1.5px,transparent_2px)] after:bg-size-[0.4375rem_0.4375rem] [--mz-edge-ink:color-mix(in_srgb,var(--mz-tone)_60%,transparent)]`,
+      },
+      hatch: {
+        root: 'overflow-x-clip',
+        rails: `${EDGE_STRIP} before:bg-[repeating-linear-gradient(135deg,var(--mz-edge-ink)_0_1px,transparent_1px_6px)] after:bg-[repeating-linear-gradient(135deg,var(--mz-edge-ink)_0_1px,transparent_1px_6px)] [--mz-edge-ink:color-mix(in_srgb,var(--mz-tone)_45%,transparent)]`,
+      },
     },
   },
 })

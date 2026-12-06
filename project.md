@@ -1986,6 +1986,24 @@ How the parts work:
   from a corner (a radial gradient of `--mz-tone`), so on a page with a colour it is not a
   black box. **The sticky bar** of `lined` and `plain` is `bg-background/92` with a larger
   blur: at 80% a dark cell passing under it was a grey smear.
+- **The test of the blocks is a page that is not a SaaS template** (`/examples/landing-editorial`):
+  the structure of one of the user's reference pages (paper, a serif, square corners, one
+  warm accent) rebuilt from blocks only, after the user said it could not be made with them.
+  It could not. What it needed went into the library, not the page:
+  - `MFeatureGrid layout="showcase"`: the features as vertical tabs (Reka `Tabs`) beside one
+    panel with the open feature's `media`; `v-model:active`.
+  - `columns` 5 and 6 with `colSpan` up to 6 (`WIDE_COLUMNS`, `WIDE_COL_SPAN`: one column,
+    then two, then all), `mediaPlacement="between"` (title, picture, caption) and
+    `itemSize="lg"` (titles in the display font).
+  - `MLandingFrame edge` (`dots`, `hatch`): a strip outside each rail, CSS only, two masks.
+  - **A token may be a pair**, `[light, dark]`, written as `light-dark()`. The colour tokens
+    are `light-dark()` themselves, so one value at a provider replaced both schemes and every
+    dark band inside a page with its own palette stayed light.
+  - A block's `header` slot is not capped at the block's own measure, so an
+    `MSectionHeader` there is as wide as it would be alone. A split hero's `logos` are under
+    both columns.
+  - Sections that are one of a kind (the two cards of people) are `MCard`, `MAvatar` and
+    `MDescriptionList` in a section's grid: a landing page always has some, and that is fine.
 - `/examples/landing`, `-bold` and `-soft` use `highlight`; the first has the frame's colour,
   the halftone and an `md` title, as the studio's first preset. It has a site header with mega menus, an announcement and a drawer;
   a hero with a shader and a screenshot made of our components (table, chart, badges); logos

@@ -1,8 +1,9 @@
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
 import { computed, defineComponent, h, provide } from 'vue'
 import { LANDING_LOOK, MFeatureGrid, MHero, MLandingFrame, MLandingSection, MSectionHeader, MStats, useLandingLook } from '../src/runtime'
 import Marquee from '../src/runtime/internal/Marquee.vue'
+import { tokensToVars } from '../src/runtime/utils/tokens'
 import { withMuz } from './overlay-utils'
 
 afterEach(() => {
@@ -166,5 +167,61 @@ describe('highlight', () => {
     })
     expect(wrapper.find('h2').text()).toBe('Pricing')
     expect(wrapper.find('h2 span').exists()).toBe(false)
+  })
+})
+
+describe('the showcase of a feature grid', () => {
+  const items = [
+    { title: 'Retries', description: 'Every step retries on its own.' },
+    { title: 'Sleep', description: 'Wait for a day.' },
+  ]
+
+  it('lists the features as tabs and shows the text and media of the open one', async () => {
+    const wrapper = mount(MFeatureGrid, {
+      ...withMuz(),
+      attachTo: document.body,
+      props: { items, layout: 'showcase' },
+      slots: {
+        media: ({ item }: { item: { title: string } }) => h('i', `media of ${item.title}`),
+      },
+    })
+    const tabs = wrapper.findAll('[role="tab"]')
+    expect(tabs.map(tab => tab.attributes('aria-selected'))).toEqual(['true', 'false'])
+    expect(wrapper.text()).toContain('Every step retries on its own.')
+    expect(wrapper.text()).not.toContain('Wait for a day.')
+    expect(wrapper.find('[role="tabpanel"][data-state="active"]').text()).toBe('media of Retries')
+
+    await wrapper.findAll('[role="tab"]')[1]!.trigger('mousedown')
+    await flushPromises()
+    expect(wrapper.emitted('update:active')?.at(-1)).toEqual([1])
+    await wrapper.setProps({ active: 1 })
+    await flushPromises()
+    expect(wrapper.text()).toContain('Wait for a day.')
+    expect(wrapper.find('[role="tabpanel"][data-state="active"]').text()).toBe('media of Sleep')
+    wrapper.unmount()
+  })
+
+  it('puts the media between the title and the description', () => {
+    const wrapper = mount(MFeatureGrid, {
+      ...withMuz(),
+      props: { items, mediaPlacement: 'between' },
+      slots: {
+        media: () => h('i', 'media'),
+      },
+    })
+    const cell = wrapper.find('li')
+    expect(cell.text()).toBe('RetriesmediaEvery step retries on its own.')
+  })
+})
+
+describe('token overrides', () => {
+  it('writes a pair as a colour that follows the scheme', () => {
+    expect(tokensToVars({
+      'color-background': ['#fff', '#000'],
+      'shape-md': '2px',
+    })).toEqual({
+      '--mz-color-background': 'light-dark(#fff, #000)',
+      '--mz-shape-md': '2px',
+    })
   })
 })

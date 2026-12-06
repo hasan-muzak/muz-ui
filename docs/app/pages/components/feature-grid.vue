@@ -47,6 +47,20 @@ import { features } from '~/demos/feature-grid/features'
       <DocsDemo name="feature-grid/List" />
     </DocsSection>
 
+    <DocsSection title="Showcase">
+      <p>
+        <code>layout="showcase"</code> lists the features as tabs beside one large panel. The open feature shows its description and link under its title, and the panel shows its <code>media</code>. They are tabs for a keyboard and a screen reader: the arrow keys move between them. <code>v-model:active</code> has the index of the open one.
+      </p>
+      <DocsDemo name="feature-grid/Showcase" />
+    </DocsSection>
+
+    <DocsSection title="A picture with a caption">
+      <p>
+        <code>media-placement="between"</code> puts the media between a cell's title and its description, and <code>item-size="lg"</code> sets the titles in the display font. With six <code>columns</code> a bento divides into two cells of three above three cells of two.
+      </p>
+      <DocsDemo name="feature-grid/Caption" />
+    </DocsSection>
+
     <DocsSection title="Accessibility">
       <p>
         The features are a list, each title a heading one level below the block's (<code>level</code>, <code>item-level</code>). <code>inline</code> keeps the heading and runs it into the description. Icons, marks and media without <code>imageAlt</code> are hidden from screen readers.

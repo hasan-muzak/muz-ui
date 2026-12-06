@@ -63,7 +63,7 @@ const lined = computed(() => look.value === 'lined' || look.value === 'contrast'
       :data-look="look"
     >
       <div :class="ui.layout()">
-        <div v-if="hasHeader" :class="ui.header({ class: props.ui?.header })">
+        <div v-if="hasHeader" :class="ui.header({ class: [$slots.header && 'max-w-none', props.ui?.header] })">
           <slot name="header">
             <component :is="`h${props.level}`" v-if="props.title" :class="ui.title({ class: props.ui?.title })">
               {{ props.title }}

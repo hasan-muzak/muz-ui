@@ -107,6 +107,22 @@ export const COL_SPAN: Record<number, string> = {
   4: '@2xl:col-span-2 @4xl:col-span-4',
 }
 
+/** Columns of a grid of five or six whose cells hold text: one column, then two, then all. */
+export const WIDE_COLUMNS: Record<number, string> = {
+  5: 'grid-cols-1 @2xl:grid-cols-2 @4xl:grid-cols-5',
+  6: 'grid-cols-1 @2xl:grid-cols-2 @4xl:grid-cols-6',
+}
+
+/** Spans in such a grid: a cell of two is one of the two columns until all six are there. */
+export const WIDE_COL_SPAN: Record<number, string> = {
+  1: '',
+  2: '@4xl:col-span-2',
+  3: '@2xl:col-span-2 @4xl:col-span-3',
+  4: '@2xl:col-span-2 @4xl:col-span-4',
+  5: '@2xl:col-span-2 @4xl:col-span-5',
+  6: '@2xl:col-span-2 @4xl:col-span-6',
+}
+
 /** How many rows a cell spans, once there is more than one column. */
 export const ROW_SPAN: Record<number, string> = {
   1: '',
