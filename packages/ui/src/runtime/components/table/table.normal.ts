@@ -3,8 +3,8 @@ import { tv } from '../../utils/tv'
 /**
  * As on Cloudflare: quiet headers, lines between rows, and the same measures as Material.
  *
- * `--mz-table-bg` is under fixed cells, which have to cover what scrolls below them. A card
- * says its own (`--mz-card-bg`). `--mz-row-bg` is that with the state of the row on it.
+ * `--mz-table-bg` is under fixed cells, which have to cover what scrolls below them. A card,
+ * a dialog or a layout says its own (`--mz-card-bg`); without one it is the page. `--mz-row-bg` is that with the state of the row on it.
  * `--mz-table-inset` is the space at the edges, which a `flush` card sets to its own.
  *
  * `stacked:` is a table narrower than its `stack`: every row is a card, see css/index.css.
@@ -13,7 +13,7 @@ export const tableNormal = tv({
   slots: {
     root: [
       'group/table relative flex min-w-0 flex-col text-on-surface tone-primary',
-      '[--mz-table-bg:var(--mz-card-bg,var(--mz-color-surface))] [--mz-table-inset:var(--mz-list-inset,1rem)]',
+      '[--mz-table-bg:var(--mz-card-bg,var(--mz-color-background))] [--mz-table-inset:var(--mz-list-inset,1rem)]',
     ],
     scroller: 'relative min-w-0 overflow-auto overscroll-x-contain',
     table: [

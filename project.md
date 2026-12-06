@@ -582,6 +582,11 @@ panel, focus goes to the new panel.
 - `title-variant="label"` is the quiet title of a metric. `media` goes to the edges, `flush`
   takes the space away for a table or list, `MCardSection` draws the lines between parts. A
   `flush` card tells a `flush` list its space (`--mz-list-inset`), so their text lines up.
+- **`--mz-card-bg` is the colour of the surface under something**, for parts that must
+  cover what scrolls below them (fixed cells of a table or a cohort table, gaps of a heatmap,
+  a pill over a bar list). Cards, dialogs, drawers, popovers, a filled sidebar and the parts
+  of `MAppLayout` set it. Without one it is the page (`background`), not `surface`: a table
+  put straight on the page painted white cells on the grey page.
   A data table should read the same variable.
 - A card that can be pressed is not itself a button: that may not hold other buttons. A button
   or link lies behind the content, the content lets the pointer through, and what can be used
@@ -1094,6 +1099,10 @@ are already the text fields' shared box.
     `useBreakpoints`, so the server renders the same columns as the browser.
   - Its box is that of `MCard`: `variant="tonal"` with `bordered` is the quiet filled look.
   - The chart is the shape only: no tooltip, no cursor, not focusable. The number is above it.
+  - The chart's own settings that matter for a small one are props of the metric:
+    `lineWidth`, `curve`, `fill`, `points`, `dashed`, `connect`, `chartMin`, `chartMax`,
+    `barWidth` and `barRadius`. Named props and not an object handed on, so the docs, the
+    types and provider defaults know them. Each chart is given only what it takes.
   - Nothing is `-` (never a dash of another length). A chart without values draws a made-up
     line, its own in each chart from `useId`, so the server draws the same one.
   - `loader`: `skeleton` stands in for the numbers on the first load, `progress` keeps them.

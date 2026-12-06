@@ -16,13 +16,13 @@ export const appLayoutNormal = tv({
   variants: {
     variant: {
       bordered: {
-        root: 'bg-pane',
-        navigation: 'border-e border-outline-variant bg-app',
+        root: 'bg-pane [--mz-card-bg:var(--mz-pane)]',
+        navigation: 'border-e border-outline-variant bg-app [--mz-card-bg:var(--mz-app)]',
         header: 'border-b border-outline-variant',
         footer: 'border-t border-outline-variant',
       },
-      inset: { root: 'bg-app', pane: 'overflow-hidden bg-pane' },
-      plain: { root: 'bg-pane', navigation: 'bg-app' },
+      inset: { root: 'bg-app [--mz-card-bg:var(--mz-app)]', pane: 'overflow-hidden bg-pane [--mz-card-bg:var(--mz-pane)]' },
+      plain: { root: 'bg-pane [--mz-card-bg:var(--mz-pane)]', navigation: 'bg-app [--mz-card-bg:var(--mz-app)]' },
     },
     breakpoint: {
       md: {},

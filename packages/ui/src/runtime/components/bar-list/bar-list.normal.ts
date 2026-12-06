@@ -21,7 +21,7 @@ export const barListNormal = tv({
     empty: 'relative col-span-full grid grid-cols-subgrid',
     ghost: 'block h-1.5 rounded-pill bg-on-surface/6',
     emptyLabel: 'absolute inset-0 grid place-items-center',
-    emptyText: 'rounded-pill border border-outline-variant bg-(--mz-card-bg,var(--mz-color-surface)) px-2.5 py-1 text-xs/4 text-on-surface-variant',
+    emptyText: 'rounded-pill border border-outline-variant bg-(--mz-card-bg,var(--mz-color-background)) px-2.5 py-1 text-xs/4 text-on-surface-variant',
     skeleton: 'h-[1lh] py-[0.3em]',
   },
   variants: {

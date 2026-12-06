@@ -19,7 +19,7 @@ export const sidebarNormal = tv({
     variant: {
       plain: {},
       bordered: { root: 'border-e border-outline-variant', rail: 'border-e border-outline-variant' },
-      filled: { root: 'bg-surface-container-low' },
+      filled: { root: 'bg-surface-container-low [--mz-card-bg:var(--mz-color-surface-container-low)]' },
     },
     collapsed: {
       true: { header: 'flex-col justify-center px-0', footer: 'items-center px-0', account: 'flex justify-center px-0' },

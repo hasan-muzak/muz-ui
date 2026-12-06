@@ -235,7 +235,7 @@ const plotPlace = computed(() => ({
 
 <template>
   <figure
-    :class="ui.root({ class: [TONE_CLASS[props.color], '[--mz-heat-bg:var(--mz-card-bg,var(--mz-color-surface))]', props.cellHeight === undefined && 'w-fit max-w-full', part('root'), props.class] })"
+    :class="ui.root({ class: [TONE_CLASS[props.color], '[--mz-heat-bg:var(--mz-card-bg,var(--mz-color-background))]', props.cellHeight === undefined && 'w-fit max-w-full', part('root'), props.class] })"
     :aria-busy="props.loading ? 'true' : undefined"
     :data-mz-motion="motionAttr"
   >
