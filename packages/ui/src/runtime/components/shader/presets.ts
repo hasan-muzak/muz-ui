@@ -161,6 +161,41 @@ void main() {
 }
 `
 
+/**
+ * A print screen: rows of dots of the tone whose size draws nested diamonds that widen from
+ * a point at the end side, under a slow drift, so it is a picture and not a texture. The
+ * dots go to nothing where the picture is light, which leaves the page for the text.
+ */
+const halftone = `${SHADER_HEADER}${NOISE}
+void main() {
+  float size = 7.0 * u_dpr;
+  // Every other row is half a step along, as on a print screen.
+  vec2 g = gl_FragCoord.xy / size;
+  g.x += mod(floor(g.y), 2.0) * 0.5;
+  vec2 cell = floor(g);
+  vec2 local = (fract(g) - 0.5) * size;
+  vec2 centre = (cell + 0.5) * size;
+  centre.x -= mod(cell.y, 2.0) * 0.5 * size;
+  float aspect = u_resolution.x / u_resolution.y;
+  vec2 uv = centre / u_resolution;
+  vec2 focus = mix(vec2(0.78, 0.5), u_mouse, 0.12);
+  vec2 p = vec2((uv.x - focus.x) * aspect, uv.y - focus.y);
+  float t = u_time * 0.12;
+  float d = abs(p.x) + abs(p.y) * 1.25;
+  float rings = 0.5 + 0.5 * cos(d * 13.0 - t * 5.0);
+  float reach = smoothstep(1.15, 0.05, d);
+  float drift = fbm(uv * vec2(aspect, 1.0) * 2.4 + vec2(t, -t * 0.6));
+  float v = clamp(rings * reach * (0.55 + 0.75 * drift), 0.0, 1.0);
+  v = smoothstep(0.08, 0.95, v);
+  float radius = v * size * 0.46;
+  float edge = u_dpr * 0.6;
+  float mask = (1.0 - smoothstep(radius - edge, radius + edge, length(local))) * step(0.02, v);
+  vec3 ink = mix(u_tone, toneTwo(), drift * 0.6);
+  vec3 col = mix(u_surface, ink, mask * mix(0.55, 0.95, v));
+  gl_FragColor = vec4(col, 1.0);
+}
+`
+
 /** The built-in fragment shaders, made of the tone and the surface so they follow the theme. */
 export const SHADER_PRESETS: Record<ShaderPreset, string> = {
   mesh,
@@ -169,4 +204,5 @@ export const SHADER_PRESETS: Record<ShaderPreset, string> = {
   dots,
   lines,
   plasma,
+  halftone,
 }

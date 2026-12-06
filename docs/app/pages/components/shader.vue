@@ -16,7 +16,7 @@
 
     <DocsSection title="Presets">
       <p>
-        <code>mesh</code>, <code>aurora</code>, <code>grain</code>, <code>dots</code>, <code>lines</code> and <code>plasma</code> are made of the tone and the surface where the shader is, so they follow <code>color</code>, the theme and the scheme. With <code>pointer</code>, <code>mesh</code> and <code>dots</code> follow the pointer. They are quiet on purpose: they sit behind text.
+        <code>mesh</code>, <code>aurora</code>, <code>grain</code>, <code>dots</code>, <code>lines</code>, <code>plasma</code> and <code>halftone</code> are made of the tone and the surface where the shader is, so they follow <code>color</code>, the theme and the scheme. With <code>pointer</code>, <code>mesh</code> and <code>dots</code> follow the pointer. They are quiet on purpose: they sit behind text.
       </p>
       <DocsDemo name="shader/Presets" />
     </DocsSection>

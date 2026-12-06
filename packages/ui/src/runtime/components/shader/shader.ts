@@ -2,7 +2,7 @@ import type { AccentFamily } from '../../color/roles'
 import type { ClassValue } from '../../utils/tv'
 
 /** The built-in shaders. All are made of the tone and the surface, so they follow the theme and the scheme. */
-export type ShaderPreset = 'mesh' | 'aurora' | 'grain' | 'dots' | 'lines' | 'plasma'
+export type ShaderPreset = 'mesh' | 'aurora' | 'grain' | 'dots' | 'lines' | 'plasma' | 'halftone'
 
 /**
  * A value for a uniform: a number (`float`, `int`, `bool`), an array of 2 to 4 numbers

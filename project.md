@@ -1728,6 +1728,11 @@ nothing of theirs is copied.
   The announcement pill sets its own text colour: in `overlap` it sits in the dark band's
   provider and inherited the light page's colour, dark on dark in `lined` and `cards` (found in
   the landing studio).
+- **An accent in the headline.** `MHero` and `MSectionHeader` take `highlight`: words of the
+  title that are set in the tone (`highlightParts` in `utils/landing.ts`; nothing when the
+  title does not have them). All three reference pages colour two or three words of every
+  headline; with the frame's `color` it is the one accent a page needs. The `title` slot is
+  still there for anything else.
 - `MHero` takes `shader` (a preset name or `{ fragment, uniforms }`, with `shaderProps`) in
   its band's background: between the rails in `lined`, so the lines are drawn over it, across
   the window in the other looks. `scrim` keeps text readable over it: `fade` (the default
@@ -1764,7 +1769,10 @@ the CTA, the auth visual and any section.
   Literal colours only come from the app's `uniforms` (a CSS colour string becomes a `vec3`).
 - **Presets** (`SHADER_PRESETS`, `preset`): `mesh`, `aurora`, `grain`, `dots`, `lines`,
   `plasma`, made only of tone and surface, about a third of the tone at most, and dithered
-  against banding. They sit behind text, so they are quiet.
+  against banding. They sit behind text, so they are quiet. `halftone` is the exception: a
+  print screen of dots of the full tone that draws nested diamonds from the end side, a
+  picture beside the text and not a wash behind it (the references' dot-matrix art); it is
+  empty where the picture is light, and the hero's scrim keeps the text side clear.
 - **SSR.** The server and the first client render have only the fallback, a radial gradient
   of the tone in CSS (or `poster`), and an empty canvas at opacity 0. After mounting the
   canvas is sized, set up and drawn, and fades in on its first frame (`data-ready`). Nothing
@@ -1797,6 +1805,10 @@ the CTA, the auth visual and any section.
     column per group), `featured` (the card beside one list) or `grid` (every link as a
     tile). Every link goes through `useLink`. `panel-<value>` replaces a whole panel and
     gets `close`; `featured` replaces the card.
+  - **Where a menu opens** (the user's call, after the references: a menu that follows its
+    item slides from side to side between items, and a wide one ran off the page). `menuAlign`
+    is `center` by default: the viewport is in the middle of the bar for every item, so only
+    its size and what it holds change. `trigger` is under the item, for a bar of short lists.
   - **Looks.** `look` comes from `useLandingLook` (the frame's look, else `lined`), so a
     header inside an `MLanding…` frame matches it. `lined` sits on the frame's lines
     (`--mz-frame-line`) with marks at the corners and panels drawn as cells; `plain` has no
@@ -1948,7 +1960,15 @@ How the parts work:
 - **Landing studio** (`/examples/landing-studio`, first in the Pages group; the user asked for
   a real landing page to judge the blocks by, full screen, with props picked by their type). A
   whole page of an invented product, Acme Flow (background jobs for TypeScript), in the
-  density of the reference pages: site header with mega menus, an announcement and a drawer;
+  density of the reference pages. Its first preset follows them (the user found the earlier
+  one, a mono display face at 80px in black and white, far from a real page): a sans
+  headline of the hero's `md` size in the middle, the `halftone` shader behind it, one accent
+  colour (`tertiary`) for the highlighted words, the main buttons and the marks, and an
+  `MSectionHeader` with an eyebrow and a highlight before every block, not the blocks' own
+  titles, so every section starts the same way. The featured card of a menu is the `featured`
+  slot over the same halftone. `MCta` has the halftone in its `pattern` slot, and its
+  main button is of the page's colour in every look but `contrast` (it was only in `soft`,
+  so a page with a colour ended on a black button beside a coloured pricing plan). It has a site header with mega menus, an announcement and a drawer;
   a hero with a shader and a screenshot made of our components (table, chart, badges); logos
   as a marquee; stats; a bento, rows with code, a timeline and a chart, and a grid; quotes;
   plans with a period switch, a calculator and a comparison table; FAQ, CTA and footer. Its

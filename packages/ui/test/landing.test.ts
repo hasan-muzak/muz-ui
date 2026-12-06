@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
 import { computed, defineComponent, h, provide } from 'vue'
-import { LANDING_LOOK, MFeatureGrid, MLandingFrame, MLandingSection, MStats, useLandingLook } from '../src/runtime'
+import { LANDING_LOOK, MFeatureGrid, MHero, MLandingFrame, MLandingSection, MSectionHeader, MStats, useLandingLook } from '../src/runtime'
 import Marquee from '../src/runtime/internal/Marquee.vue'
 import { withMuz } from './overlay-utils'
 
@@ -142,5 +142,29 @@ describe('marquee', () => {
     expect(wrapper.findAll('span')).toHaveLength(1)
     expect(wrapper.find('[aria-hidden="true"]').exists()).toBe(false)
     expect(wrapper.find('.animate-marquee-x').exists()).toBe(false)
+  })
+})
+
+describe('highlight', () => {
+  it('sets the words of a title in the accent colour, in the hero and the section header', () => {
+    for (const component of [MHero, MSectionHeader]) {
+      const wrapper = mount(component, {
+        ...withMuz(),
+        props: { title: 'Jobs that always finish', highlight: 'Always Finish' },
+      })
+      const heading = wrapper.find('h1, h2')
+      expect(heading.text()).toBe('Jobs that always finish')
+      expect(heading.find('span').text()).toBe('always finish')
+      expect(heading.find('span').classes()).toContain('text-tone')
+    }
+  })
+
+  it('draws the title as it is when it does not have the words', () => {
+    const wrapper = mount(MSectionHeader, {
+      ...withMuz(),
+      props: { title: 'Pricing', highlight: 'always finish' },
+    })
+    expect(wrapper.find('h2').text()).toBe('Pricing')
+    expect(wrapper.find('h2 span').exists()).toBe(false)
   })
 })

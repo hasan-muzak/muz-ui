@@ -7,7 +7,7 @@ import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { useLink } from '../../internal/useLink'
-import { useLandingLook } from '../../utils/landing'
+import { highlightParts, useLandingLook } from '../../utils/landing'
 import MIcon from '../icon/Icon.vue'
 import MLandingSection from '../landing-section/LandingSection.vue'
 import MProvider from '../provider/Provider.vue'
@@ -88,6 +88,7 @@ const link = useLink({
   },
 })
 const heading = computed(() => `h${props.level}`)
+const titleParts = computed(() => highlightParts(props.title, props.highlight))
 const hasCta = computed(() => !!(slots.actions || slots.form))
 /** Calls to action on a landing page are a step larger than the app's controls, fields with them. */
 const actionDefaults: ComponentDefaults = {
@@ -136,7 +137,12 @@ const actionDefaults: ComponentDefaults = {
             </slot>
             <component :is="heading" v-if="$slots.title || props.title" :class="ui.title({ class: part('title') })">
               <slot name="title">
-                {{ props.title }}
+                <template v-if="titleParts">
+                  {{ titleParts[0] }}<span :class="ui.highlight({ class: part('highlight') })">{{ titleParts[1] }}</span>{{ titleParts[2] }}
+                </template>
+                <template v-else>
+                  {{ props.title }}
+                </template>
               </slot>
             </component>
             <div v-if="$slots.description || props.description" :class="ui.description({ class: part('description') })">

@@ -31,6 +31,8 @@ export interface HeroSlots {
   copy?: string
   announcement?: string
   title?: string
+  /** The words of the title in the accent colour. */
+  highlight?: string
   description?: string
   /** The actions and the form. */
   cta?: string
@@ -51,6 +53,8 @@ export interface HeroProps {
   /** Size of the title. @default 'lg', 'md' for `minimal` */
   size?: HeroSize
   title?: string
+  /** Words of the title to set in the accent colour, such as its last two. Ignored when the title does not have them. */
+  highlight?: string
   /** A sentence or two under the title. */
   description?: string
   /** A short line in a pill above the title, such as news. */

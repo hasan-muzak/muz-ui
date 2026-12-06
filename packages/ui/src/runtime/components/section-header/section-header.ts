@@ -16,6 +16,8 @@ export interface SectionHeaderSlots {
   lead?: string
   eyebrow?: string
   title?: string
+  /** The words of the title in the accent colour. */
+  highlight?: string
   /** The description and the actions. */
   body?: string
   description?: string
@@ -28,6 +30,8 @@ export interface SectionHeaderProps {
   /** A short word above the title, such as the name of a feature. A mono label in `lined`, a pill in `cards` and `soft`. */
   eyebrow?: string
   title?: string
+  /** Words of the title to set in the accent colour, such as its last two. Ignored when the title does not have them. */
+  highlight?: string
   /** One or two sentences below the title. */
   description?: string
   /** @default 'start' */

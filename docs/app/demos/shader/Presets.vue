@@ -1,7 +1,7 @@
 <template>
   <div class="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
     <MShader
-      v-for="preset in ['mesh', 'aurora', 'grain', 'dots', 'lines', 'plasma']"
+      v-for="preset in ['mesh', 'aurora', 'grain', 'dots', 'lines', 'plasma', 'halftone']"
       :key="preset"
       :preset="preset"
       color="info"

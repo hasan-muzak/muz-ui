@@ -65,3 +65,21 @@ export function useLandingBand(): ComputedRef<boolean> {
 
 /** What a block that is a dark box in `contrast` leaves off in a band: its fill and the room around it. */
 export const BAND_ROOT = 'bg-transparent p-0 @2xl:p-0'
+
+/**
+ * A title cut around the words to set in the tone: what is before them, the words as the
+ * title has them, and what is after. Nothing when the title does not have them, so a
+ * `highlight` left over from another title draws nothing odd.
+ */
+export function highlightParts(title: string | undefined, highlight: string | undefined): [string, string, string] | undefined {
+  if (!title || !highlight)
+    return undefined
+  const at = title.toLowerCase().indexOf(highlight.toLowerCase())
+  return at < 0
+    ? undefined
+    : [
+        title.slice(0, at),
+        title.slice(at, at + highlight.length),
+        title.slice(at + highlight.length),
+      ]
+}

@@ -4696,6 +4696,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|---|
 | `eyebrow` | `string` |  | A short word above the title, such as the name of a feature. A mono label in `lined`, a pill in `cards` and `soft`. |
 | `title` | `string` |  |  |
+| `highlight` | `string` |  | Words of the title to set in the accent colour, such as its last two. Ignored when the title does not have them. |
 | `description` | `string` |  | One or two sentences below the title. |
 | `align` | `'start' \| 'center'` | `'start'` |  |
 | `layout` | `'split' \| 'stack'` | `'stack'` |  |
@@ -4714,7 +4715,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `actions` | Buttons or links below the description. |
 | `default` | Below the rest, such as tabs or a note. |
 
-Parts for `ui`: `root`, `inner`, `lead`, `eyebrow`, `title`, `body`, `description`, `actions`, `bottom`.
+Parts for `ui`: `root`, `inner`, `lead`, `eyebrow`, `title`, `highlight`, `body`, `description`, `actions`, `bottom`.
 
 ### Hero
 
@@ -4733,6 +4734,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `layout` | `'start' \| 'split' \| 'overlap' \| 'centered' \| 'minimal'` | `'centered'` |  |
 | `size` | `'md' \| 'lg' \| 'xl'` | `'lg', 'md' for `minimal`` | Size of the title. |
 | `title` | `string` |  |  |
+| `highlight` | `string` |  | Words of the title to set in the accent colour, such as its last two. Ignored when the title does not have them. |
 | `description` | `string` |  | A sentence or two under the title. |
 | `announcement` | `string` |  | A short line in a pill above the title, such as news. |
 | `announcementTo` | `string \| object` |  | Makes the announcement a link of the app. |
@@ -4765,7 +4767,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `logos` | A row of logos at the end. |
 | `visual` | Fills the band behind everything: a picture, a canvas or a shader. |
 
-Parts for `ui`: `root`, `inner`, `text`, `copy`, `announcement`, `title`, `description`, `cta`, `actions`, `form`, `media`, `logos`, `shader`, `scrim`.
+Parts for `ui`: `root`, `inner`, `text`, `copy`, `announcement`, `title`, `highlight`, `description`, `cta`, `actions`, `form`, `media`, `logos`, `shader`, `scrim`.
 
 ### Shader
 
@@ -4781,7 +4783,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `preset` | `'dots' \| 'lines' \| 'mesh' \| 'aurora' \| 'grain' \| 'plasma'` | `'mesh'` | A built-in shader, used when there is no `fragment`. |
+| `preset` | `'dots' \| 'lines' \| 'mesh' \| 'aurora' \| 'grain' \| 'plasma' \| 'halftone'` | `'mesh'` | A built-in shader, used when there is no `fragment`. |
 | `fragment` | `string` |  | A fragment shader of GLSL ES 1.0, or 3.0 when it starts with `#version 300 es` (then WebGL 2 is needed). It is given the uniforms in `SHADER_HEADER` and `uniforms`. |
 | `uniforms` | `ShaderUniforms` |  | Values of the shader's own uniforms. Reactive: a change shows in the next frame. |
 | `speed` | `number` | `1` | How fast `u_time` runs. |

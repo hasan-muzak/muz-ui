@@ -190,6 +190,7 @@ export const nav: SiteNavItem[] = [
 export const hero = {
   announcement: 'New: replay a step with new code',
   title: 'Background jobs that always finish',
+  highlight: 'always finish',
   description: 'Write a TypeScript function, call it from anywhere, and Acme Flow runs it to the end: retries, sleeps, schedules and a timeline of every step. No queues or workers to look after.',
 }
 

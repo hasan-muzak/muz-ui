@@ -4,7 +4,7 @@ import { computed } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
-import { useLandingLook, useLandingTone } from '../../utils/landing'
+import { highlightParts, useLandingLook, useLandingTone } from '../../utils/landing'
 import { TONE_CLASS } from '../../utils/tone'
 import { sectionHeaderMaterial } from './section-header.material'
 import { sectionHeaderNormal } from './section-header.normal'
@@ -42,6 +42,7 @@ const ui = computed(() => recipe.value({
 }))
 const part = (name: keyof NonNullable<SectionHeaderProps['ui']>) => props.ui?.[name]
 const heading = computed(() => `h${props.level}`)
+const titleParts = computed(() => highlightParts(props.title, props.highlight))
 const hasBody = computed(() => !!(props.description || slots.description || slots.actions))
 </script>
 
@@ -60,7 +61,12 @@ const hasBody = computed(() => !!(props.description || slots.description || slot
         </div>
         <component :is="heading" v-if="$slots.title || props.title" :class="ui.title({ class: part('title') })">
           <slot name="title">
-            {{ props.title }}
+            <template v-if="titleParts">
+              {{ titleParts[0] }}<span :class="ui.highlight({ class: part('highlight') })">{{ titleParts[1] }}</span>{{ titleParts[2] }}
+            </template>
+            <template v-else>
+              {{ props.title }}
+            </template>
           </slot>
         </component>
       </div>

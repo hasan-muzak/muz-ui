@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ThemeName } from '@muz/ui'
+import type { AccentFamily, ThemeName } from '@muz/ui'
 import type { Part, SectionId } from '../../studio/state'
 import { watchDebounced } from '@vueuse/core'
 import { acmeMark, bento, brands, compare, cta, faq, footer, grid, meters, nav, plans, rows, stats, testimonials } from '../../studio/content'
@@ -48,6 +48,8 @@ const visible = computed(() => state.order.filter(id => !state.hidden.includes(i
 const theme = computed(() => state.page.theme as ThemeName)
 const scheme = computed(() => state.page.scheme as 'light' | 'dark')
 const code = computed(() => generateStudioCode(state))
+/** The main buttons are in the page's colour, as its headlines' accents are. */
+const accent = computed(() => state.page.color as AccentFamily | undefined)
 
 /** The preset the page is in, if nothing was changed since. */
 const activePreset = computed(() => {
@@ -192,16 +194,29 @@ const THEMES = ['material', 'normal'] as const
       <MLandingFrame v-bind="frameProps(state)" :class="FONT_CLASS[state.page.font as string]">
         <template v-for="id in visible" :key="id">
           <MSiteHeader v-if="id === 'header'" v-bind="bound(state, 'header', 'block')" :items="nav">
+            <!-- The featured card of a menu, over the page's halftone in place of an empty box. -->
+            <template #featured="{ featured }">
+              <a :href="featured.href" class="group/featured relative flex min-h-44 w-60 shrink-0 flex-col justify-end gap-1.5 self-stretch overflow-hidden bg-surface-container p-4 text-start focus-ring">
+                <MShader preset="halftone" class="absolute inset-0" />
+                <span class="absolute inset-0 bg-linear-to-t from-surface-container from-35% to-transparent" aria-hidden="true" />
+                <span class="relative text-sm/5 font-semibold text-balance text-on-surface">{{ featured.title }}</span>
+                <span class="relative text-[0.6875rem]/4 text-on-surface-variant">{{ featured.description }}</span>
+                <span class="relative mt-1 inline-flex items-center gap-1 text-xs font-medium text-tone [--mz-icon-size:0.875rem]">
+                  {{ featured.label }}
+                  <MIcon name="arrow_forward" class="transition-transform motion-200 group-hover/featured:translate-x-0.5" />
+                </span>
+              </a>
+            </template>
             <template #actions>
               <MButton variant="text" size="sm" href="#signin">
                 Sign in
               </MButton>
-              <MButton size="sm" href="#signup">
+              <MButton size="sm" :color="accent" href="#signup">
                 Start for free
               </MButton>
             </template>
             <template #narrow-actions>
-              <MButton size="sm" href="#signup">
+              <MButton size="sm" :color="accent" href="#signup">
                 Start
               </MButton>
             </template>
@@ -209,7 +224,7 @@ const THEMES = ['material', 'normal'] as const
 
           <MHero v-else-if="id === 'hero'" v-bind="bound(state, 'hero', 'block')">
             <template #actions>
-              <MButton icon="bolt" href="#signup">
+              <MButton :color="accent" trailing-icon="arrow_forward" href="#signup">
                 Start for free
               </MButton>
               <MButton variant="outlined" href="#docs">
@@ -259,7 +274,13 @@ const THEMES = ['material', 'normal'] as const
               </MPricingCalculator>
               <MPricingTable v-else-if="id === 'compare'" v-bind="bound(state, id, 'block')" :period="period" :plans="plans" :sections="compare" />
               <MFaq v-else-if="id === 'faq'" v-bind="bound(state, id, 'block')" :items="faq" />
-              <MCta v-else-if="id === 'cta'" v-bind="bound(state, id, 'block')" :actions="cta.actions" />
+              <MCta v-else-if="id === 'cta'" v-bind="bound(state, id, 'block')" :actions="cta.actions">
+                <!-- The hero's halftone again at the end of the page, clear in the middle for the words. -->
+                <template v-if="state.props.hero.block.shader === 'halftone'" #pattern>
+                  <MShader preset="halftone" class="absolute inset-0" />
+                  <span class="absolute inset-0 bg-radial from-background from-15% to-transparent to-60%" />
+                </template>
+              </MCta>
               <MSiteFooter
                 v-else-if="id === 'footer'"
                 v-bind="bound(state, id, 'block')"

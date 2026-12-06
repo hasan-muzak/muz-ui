@@ -128,6 +128,7 @@ export const SECTIONS: SectionDef[] = [
           'dots',
           'lines',
           'plasma',
+          'halftone',
         ],
       },
     },
@@ -156,7 +157,7 @@ export const SECTIONS: SectionDef[] = [
     icon: 'dashboard',
     component: 'MFeatureGrid',
     wrapped: true,
-    heading: false,
+    heading: true,
     data: { items: 'bento' },
   },
   {
@@ -174,7 +175,7 @@ export const SECTIONS: SectionDef[] = [
     icon: 'grid_view',
     component: 'MFeatureGrid',
     wrapped: true,
-    heading: false,
+    heading: true,
     data: { items: 'grid' },
   },
   {
@@ -183,7 +184,7 @@ export const SECTIONS: SectionDef[] = [
     icon: 'format_quote',
     component: 'MTestimonials',
     wrapped: true,
-    heading: false,
+    heading: true,
     hide: ['current'],
     data: { items: 'testimonials' },
   },
@@ -324,6 +325,7 @@ export function fieldsOf(id: SectionId, part: Part): PropMeta[] {
     return meta.MSectionHeader!.props.filter(prop => [
       'eyebrow',
       'title',
+      'highlight',
       'description',
       'align',
       'layout',
@@ -375,15 +377,14 @@ export interface Preset {
 /** The page with nothing chosen: the "Lined" preset, a developer tool's page. */
 const BASE_PROPS: Record<SectionId, Partial<Record<Part, Values>>> = {
   header: {
-    block: { brand: 'Acme Flow', layout: 'start', announcement },
+    block: { brand: 'Acme Flow', layout: 'center', announcement },
   },
   hero: {
     block: {
       ...hero,
-      layout: 'start',
-      shader: 'dots',
-      background: 'grid',
-      guides: 4,
+      layout: 'centered',
+      size: 'md',
+      shader: 'halftone',
     },
   },
   logos: {
@@ -394,39 +395,54 @@ const BASE_PROPS: Record<SectionId, Partial<Record<Part, Values>>> = {
     section: { flush: true, band: true },
   },
   bento: {
-    block: {
-      layout: 'bento',
+    block: { layout: 'bento' },
+    heading: {
+      eyebrow: 'Platform',
       title: 'Everything a job needs, nothing to run',
+      highlight: 'nothing to run',
       description: 'Retries, sleeps, limits and schedules are part of the function, not services next to it.',
+      align: 'center',
     },
-    section: { flush: true, band: true },
+    section: { flush: true, divider: 'none' },
   },
   rows: {
     block: { layout: 'rows' },
     heading: {
       eyebrow: 'How it works',
       title: 'Write it, watch it, forget about it',
+      highlight: 'forget about it',
       description: 'Three parts of Acme Flow that teams open every day.',
       layout: 'split',
     },
     section: { flush: true, divider: 'none' },
   },
   grid: {
-    block: {
-      layout: 'grid',
+    block: { layout: 'grid' },
+    heading: {
+      eyebrow: 'Security',
       title: 'Ready for the security review',
+      highlight: 'security review',
       description: 'What your security team will ask, answered before the call.',
+      align: 'center',
     },
-    section: { flush: true, band: true },
+    section: { flush: true, divider: 'none' },
   },
   testimonials: {
-    block: { layout: 'grid', title: 'Teams that stopped writing retry loops' },
-    section: { flush: true, band: true },
+    block: { layout: 'grid' },
+    heading: {
+      eyebrow: 'Customers',
+      title: 'Teams that stopped writing retry loops',
+      highlight: 'retry loops',
+      description: 'Eighteen thousand teams run their jobs on Acme Flow. Here is what some of them say.',
+      align: 'center',
+    },
+    section: { flush: true, divider: 'none' },
   },
   pricing: {
     heading: {
       eyebrow: 'Pricing',
       title: 'Free until it runs your business',
+      highlight: 'runs your business',
       description: 'Every plan has every feature that keeps a run alive. Pay for steps once you grow.',
       align: 'center',
     },
@@ -462,10 +478,10 @@ const BASE_PROPS: Record<SectionId, Partial<Record<Part, Values>>> = {
 const BASE_PAGE: Values = {
   theme: 'material',
   scheme: 'light',
-  font: 'mono',
   look: 'lined',
-  width: '75rem',
-  mark: 'diamond',
+  color: 'tertiary',
+  width: '68rem',
+  mark: 'plus',
 }
 const BASE_HIDDEN: SectionId[] = ['compare']
 
@@ -505,7 +521,7 @@ export function baseState(): StudioState {
 export const PRESETS: Preset[] = [
   {
     name: 'Lined (dev tool)',
-    description: 'Rails with diamond marks, a mono display face, dots and guides behind the hero.',
+    description: 'Rails with marks, a centred hero over a halftone, an accent in every headline.',
   },
   {
     name: 'Bold (dark, serif)',
@@ -529,9 +545,6 @@ export const PRESETS: Preset[] = [
           background: undefined,
           guides: undefined,
         },
-      },
-      bento: {
-        block: { title: 'Everything a job needs' },
       },
       testimonials: {
         block: { layout: 'carousel' },

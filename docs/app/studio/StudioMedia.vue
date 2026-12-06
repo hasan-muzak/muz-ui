@@ -14,6 +14,12 @@ const perCustomer = [
   { label: 'kestrel', value: 4 },
   { label: 'lumen', value: 2 },
 ]
+const deliveries = [
+  { key: 'evt_91c2 · inv_4410', result: 'ran' },
+  { key: 'evt_91c2 · inv_4410', result: 'skipped' },
+  { key: 'evt_91c2 · inv_4410', result: 'skipped' },
+]
+const nextRuns = ['Mon 09:00', 'Tue 09:00', 'Wed 09:00']
 const launch = [
   12,
   14,
@@ -55,8 +61,26 @@ const launch = [
       </div>
       <MProgressBar :value="38" label="Time slept" />
     </div>
+    <!-- The same event sent three times: one run, two skipped. -->
+    <div v-else-if="props.index === 2" class="flex flex-col gap-2 px-6 pb-6 font-mono text-[0.6875rem]/4">
+      <div v-for="(row, at) in deliveries" :key="at" class="flex items-center justify-between gap-3 border-t border-current/15 pt-2" :class="at ? 'opacity-55' : ''">
+        <span class="truncate">{{ row.key }}</span>
+        <span class="shrink-0">{{ row.result }}</span>
+      </div>
+    </div>
     <div v-else-if="props.index === 3" class="px-6 pb-6">
       <MBarList :items="perCustomer" :format="{ maximumFractionDigits: 0 }" label="Runs at once, per customer" />
+    </div>
+    <!-- A schedule and the next times it runs. -->
+    <div v-else-if="props.index === 4" class="flex flex-col gap-2 px-6 pb-6 text-xs">
+      <div class="flex items-center justify-between gap-3">
+        <span class="rounded-sm border border-(--mz-frame-line) bg-surface px-2 py-1 font-mono">0 9 * * 1-5</span>
+        <span class="text-on-surface-variant">Europe/Istanbul</span>
+      </div>
+      <div v-for="next in nextRuns" :key="next" class="flex items-center gap-2 font-mono text-[0.6875rem]/4 text-on-surface-variant">
+        <span class="size-1 rounded-full bg-tone" />
+        {{ next }}
+      </div>
     </div>
   </template>
 

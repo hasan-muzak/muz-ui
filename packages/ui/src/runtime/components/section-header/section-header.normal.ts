@@ -15,6 +15,7 @@ export const sectionHeaderNormal = tv({
     lead: 'flex min-w-0 flex-col gap-4',
     eyebrow: 'inline-flex max-w-full items-center gap-2',
     title: 'max-w-4xl font-(family-name:--mz-font-display) text-balance text-on-surface',
+    highlight: 'text-tone',
     body: 'flex min-w-0 flex-col gap-6',
     description: 'max-w-2xl text-pretty text-on-surface-variant',
     actions: 'flex flex-wrap items-center gap-2',

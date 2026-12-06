@@ -15,6 +15,7 @@ describe('mShader', () => {
       'aurora',
       'dots',
       'grain',
+      'halftone',
       'lines',
       'mesh',
       'plasma',

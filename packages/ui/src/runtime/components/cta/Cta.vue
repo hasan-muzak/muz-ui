@@ -61,8 +61,8 @@ const ui = computed(() => recipe.value({
   layout: props.layout,
   pattern: props.pattern ?? PATTERN[look.value],
 }))
-/** The soft look's buttons are of its colour. */
-const buttonColor = computed(() => look.value === 'soft' && tone.value !== 'neutral'
+/** The buttons are of the page's colour, as its other main buttons are; a dark band keeps its own. */
+const buttonColor = computed(() => look.value !== 'contrast' && tone.value !== 'neutral'
   ? tone.value
   : undefined)
 /** The look's buttons: pills when soft. */
