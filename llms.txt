@@ -14,6 +14,7 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 - [Button](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/button.vue): Buttons let people take an action or make a choice with one tap. `MButton`
 - [Chip](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/chip.vue): A small control for filters, suggestions and actions that belong to the content. `MChip`, `MChipGroup`
 - [Copy button](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/copy-button.vue): Copies a value, and says so. `MCopyButton`
+- [FAB](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/fab.vue): The one main action of a screen, floating over it. `MFab`
 - [Menu](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/menu.vue): Actions and choices that open from a button or a right click. `MMenu`
 
 ## Forms

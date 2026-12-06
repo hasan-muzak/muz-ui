@@ -250,6 +250,43 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 Parts for `ui`: `root`, `button`.
 
+### FAB
+
+The one main action of a screen, floating over it.
+
+#### MFab
+
+```ts
+import { MFab } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/fab/Fab.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `icon` | `string` |  | Material Symbols icon name. A FAB without a label needs an `aria-label`. |
+| `label` | `string` |  | Text beside the icon, which makes it an extended FAB. Also the default slot. |
+| `extended` | `boolean` | `true` | Shows the label. `false` folds it away, so that the FAB is its icon, as while a page scrolls down; the label stays its accessible name. |
+| `variant` | `'tonal' \| 'filled' \| 'surface'` | `'tonal'` | `tonal` is the tone's container colour, `filled` the tone itself, `surface` a raised surface with the tone's icon. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | `sm` 40px, `md` 56px, `lg` 96px tall. |
+| `lowered` | `boolean` |  | Less shadow, for a FAB on a surface that is raised already, such as a sheet. |
+| `disabled` | `boolean` |  |  |
+| `to` | `string \| object` |  | Makes it a link of the app: `NuxtLink` in Nuxt, `RouterLink` in a Vue app, an anchor without a router. |
+| `href` | `string` |  | Renders an anchor instead of a button. |
+| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | Native button type. |
+| `as` | `string \| object` |  | Element or component to render. Defaults to `button`, or the link that `to` or `href` makes. |
+| `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The size decides when not set. Always square in `sharp` mode. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `FabSlots` |  | Extra classes per part. |
+
+| Slot | Description |
+|---|---|
+| `default` | The label, instead of `label`. |
+| `icon` | Replaces the icon. |
+
+Parts for `ui`: `root`, `icon`, `label`.
+
 ### Menu
 
 Actions and choices that open from a button or a right click.

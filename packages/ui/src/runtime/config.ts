@@ -26,6 +26,7 @@ import type { DialogProps } from './components/dialog/dialog'
 import type { DividerProps } from './components/divider/divider'
 import type { DrawerProps } from './components/drawer/drawer'
 import type { EmptyStateProps } from './components/empty-state/empty-state'
+import type { FabProps } from './components/fab/fab'
 import type { FileFieldProps } from './components/file-field/file-field'
 import type { FileIconProps } from './components/file-icon/file-icon'
 import type { FileUploadProps } from './components/file-upload/file-upload'
@@ -155,6 +156,7 @@ export interface ComponentDefaults {
   MNumberField?: Partial<NumberFieldProps>
   MOtpField?: Partial<OtpFieldProps>
   MCopyButton?: Partial<CopyButtonProps>
+  MFab?: Partial<FabProps>
   MDescriptionList?: Partial<DescriptionListProps>
   MEmptyState?: Partial<EmptyStateProps>
   MFilters?: Partial<FiltersProps>

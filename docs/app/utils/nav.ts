@@ -35,6 +35,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'content_copy',
       },
       {
+        title: 'FAB',
+        to: '/components/fab',
+        description: 'The one main action of a screen, floating over it.',
+        icon: 'add_circle',
+      },
+      {
         title: 'Menu',
         to: '/components/menu',
         description: 'Actions and choices from a button or a right click.',

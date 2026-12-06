@@ -41,6 +41,7 @@ export const COMPONENTS = [
   'DonutChart',
   'Drawer',
   'EmptyState',
+  'Fab',
   'FileField',
   'FileIcon',
   'FileUpload',

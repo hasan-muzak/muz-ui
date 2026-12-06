@@ -1153,6 +1153,16 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
   `divided` gives every item a line below and cuts the last row's off with `overflow-clip`, so
   it works in any number of columns. An empty value says `emptyText`; `copy` and `mono` are
   per item, for IDs and keys; `loading` keeps the labels and shows skeletons for the values.
+- `MFab` (**done**) is Material's floating action button, a component of its own and not a
+  variant of `MButton`: its sizes (40, 56, 96px), corners (12, 16, 28px) and elevation (3,
+  hover 4; `lowered` 1 and 2) are the spec's, measured in the docs. `tonal` (the tone's
+  container) is the default, as Material's primary FAB; `filled` and `surface` are the others,
+  and `color` picks the tone, as on `MButton`. Material Web's default is `surface`, but a FAB
+  should be the most visible thing on a screen. `label` makes it extended, 16px at the start
+  and 20px at the end. `extended: false` folds the label into the icon, by animating the
+  columns of a grid from `1fr` to `0fr`, so nothing is measured and the server renders it the
+  same; the text stays in the tree as its name. The page places it: no `fixed` prop, because
+  where it floats (the window, a pane, above a bottom bar) is the page's to say.
 - `MCopyButton` (**done**) is the one copy button: `MCodeBlock` and the field demos use it.
   VueUse's `useClipboard` with `legacy`, so a page without HTTPS (an app on a local network)
   copies too. The tooltip says `label`, and stays open with `copiedLabel` after a press,
@@ -1372,7 +1382,7 @@ The CSS file is the same three imports as above.
 |---|---|---|
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
-| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support, **done**: NuxtLink, RouterLink, anchor), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload, Progress, Kbd, Timeline and Card (**done**), IconButton, FAB | Next |
+| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support, **done**: NuxtLink, RouterLink, anchor), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload, Progress, Kbd, Timeline and Card (**done**), IconButton (`MButton` with only an icon), FAB (**done**) | Next |
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle (**done**) | **Done** |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command center (**done**) | |
 | **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header (**done**), ready-made layouts (5.12) | |
