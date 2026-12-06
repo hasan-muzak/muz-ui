@@ -499,6 +499,19 @@ export const PAGE_GROUPS: NavGroup[] = [
     ],
   },
   {
+    // Ready-made pages and parts of pages, rather than parts of a screen.
+    title: 'Pages',
+    icon: 'web',
+    pages: [
+      {
+        title: 'Auth',
+        to: '/components/auth',
+        description: 'Sign in, sign up, codes, links and new passwords, as one page.',
+        icon: 'login',
+      },
+    ],
+  },
+  {
     title: 'Theming',
     icon: 'palette',
     pages: [
