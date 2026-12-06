@@ -15,6 +15,9 @@
     </p>
     <DocsDemo name="landing-frame/Basic" />
     <p>
+      The <NuxtLink to="/examples/landing-studio">landing studio</NuxtLink> is a whole page of an invented product made of every landing block, full screen, with a panel for the look, the colour, the theme and scheme, the display font, every block's props, the order of the blocks and five presets. Its state is the address, so a page set up there can be shared, and <em>Copy code</em> gives its template.
+    </p>
+    <p>
       Whole pages: <NuxtLink to="/examples/landing">lined</NuxtLink>, <NuxtLink to="/examples/landing?look=plain">plain</NuxtLink>, <NuxtLink to="/examples/landing?look=cards">cards</NuxtLink>, <NuxtLink to="/examples/landing?look=contrast">contrast</NuxtLink>, <NuxtLink to="/examples/landing?look=soft">soft</NuxtLink>, and two compositions of their own: <NuxtLink to="/examples/landing-bold">bold</NuxtLink> and <NuxtLink to="/examples/landing-soft">soft</NuxtLink>.
     </p>
 

@@ -65,26 +65,10 @@ const fullscreen = ref(false)
  */
 const resolved = computed(() => ({
   ...props.initial.class !== undefined && { class: props.initial.class },
-  ...Object.fromEntries(
-    [
-      ...fixed,
-      ...fields,
-    ].flatMap((prop) => {
-      const value = values[prop.name]
-      // An unchecked boolean without a default means "not set", so it can inherit.
-      if (value === undefined || value === '' || (value === false && prop.default === undefined && prop.control.kind === 'boolean'))
-        return []
-      const numeric = prop.control.kind === 'text' && prop.control.numeric && /^-?\d+(?:\.\d+)?$/.test(String(value))
-      return [
-        [
-          prop.name,
-          numeric
-            ? Number(value)
-            : value,
-        ],
-      ]
-    }),
-  ),
+  ...resolveProps([
+    ...fixed,
+    ...fields,
+  ], values),
 }))
 
 /** Rendered with `h()` rather than from the code, so prop changes patch the same instance. */

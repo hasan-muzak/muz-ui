@@ -1725,6 +1725,9 @@ nothing of theirs is copied.
   `lg`), so it is large on a desktop and fits a phone without a breakpoint; the text below stays
   `text-sm` to `text-base`. Buttons in `actions` and fields in `form` default to `lg` (a local
   provider): a 32px button under a 76px title looked lost. In `contrast` the hero is a dark band.
+  The announcement pill sets its own text colour: in `overlap` it sits in the dark band's
+  provider and inherited the light page's colour, dark on dark in `lined` and `cards` (found in
+  the landing studio).
 - `MHero` takes `shader` (a preset name or `{ fragment, uniforms }`, with `shaderProps`) in
   its band's background: between the rails in `lined`, so the lines are drawn over it, across
   the window in the other looks. `scrim` keeps text readable over it: `fade` (the default
@@ -1942,6 +1945,36 @@ How the parts work:
   closes it unless a menu or dialog of the preview is open (a `[data-dismissable-layer]`),
   which closes first. Only one preview exists at a time, so the page's playground shows a
   placeholder while full screen is open.
+- **Landing studio** (`/examples/landing-studio`, first in the Pages group; the user asked for
+  a real landing page to judge the blocks by, full screen, with props picked by their type). A
+  whole page of an invented product, Acme Flow (background jobs for TypeScript), in the
+  density of the reference pages: site header with mega menus, an announcement and a drawer;
+  a hero with a shader and a screenshot made of our components (table, chart, badges); logos
+  as a marquee; stats; a bento, rows with code, a timeline and a chart, and a grid; quotes;
+  plans with a period switch, a calculator and a comparison table; FAQ, CTA and footer. Its
+  content is `app/studio/content.ts`, its model `app/studio/state.ts`.
+  - It is a `DocsWorkbench`, so it has the playground's full-screen panel, phone width and
+    code sheet. The panel has five **presets** (Lined: dev tool, mono display face, diamond
+    marks; Bold: contrast, dark, serif; Soft: pill header, mesh, friendly; Cards: overlapping
+    hero; Plain: no lines, fewer blocks), the **page** (theme, scheme, display font, and the
+    frame's look, colour, width, mark, lines, rails, guides) and one group per **block**: a
+    switch to show it, arrows to move it (the header stays first and the footer last), and
+    the block's props, its heading's and its section's, all through `DocsPropControls` from
+    the same metadata as the playground. Data, `ui`, `class`, levels and words for other
+    languages have no control. `look`, `color` and the frame's props start at "inherit".
+  - **The state is the query**, and only what differs from the first preset: `look=soft`,
+    `hero.layout=split`, `pricing.section.pad=sm`, `hide=…`, `order=…`, `phone=1`; an empty
+    value clears what a preset set. It is read from the route in setup, so the server renders
+    the page that a link describes and hydration matches; it is written back with
+    `router.replace` a quarter second after the last change. Values that do not fit a prop's
+    type are ignored. A preset is pressed when the state equals it.
+  - The theme and scheme are an `MProvider` around the studio, panel included, and not the
+    site's settings, which a link could not carry and the next docs page would keep.
+  - **Copy code** gives a Vue file: an `MLandingFrame` (in an `MProvider` when theme or scheme
+    are not the app's) with each shown block in its section, only the props that differ from
+    their defaults, data by name from the content, and the screenshots as named components.
+  - The screenshot and the pictures of the blocks are narrow by container query, so the phone
+    width is right without a viewport: no landing block uses a viewport breakpoint.
 - **Themes.** The header switches theme, colour scheme, shape and ripple for
   the whole site. Each example can also show Material and Normal side by side,
   or flip to the opposite colour scheme, without touching the rest of the page.
