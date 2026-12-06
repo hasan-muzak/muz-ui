@@ -54,7 +54,7 @@ export const pricingCalculatorMaterial = tv({
       cards: {
         frame: 'gap-4',
         main: 'rounded-xl bg-surface p-6 shadow-elevation-1',
-        summary: 'rounded-xl bg-surface-container-low p-6',
+        summary: 'rounded-xl bg-surface p-6 shadow-elevation-3 ring-1 ring-tone/20',
         choice: 'rounded-lg',
       },
       contrast: {
