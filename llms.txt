@@ -77,6 +77,7 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 - [Icon](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/icon.vue): Material Symbols as a variable font, with fill, weight and grade. `MIcon`
 - [Kbd](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/kbd.vue): Keys of the keyboard, alone or as a shortcut. `MKbd`
 - [List](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/list.vue): Rows of text, links and actions: from a settings page to a sidebar. `MList`, `MListItem`, `MListGroup`
+- [Log viewer](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/log-viewer.vue): Log entries by the thousand, loaded as you scroll, followed live, expanded to their payload. `MLogViewer`
 - [Table](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/table.vue): Rows of data to sort, page, select and expand, as cards on small screens. `MTable`
 - [Tag](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/tag.vue): A label on something: a category, an owner, a property. `MTag`, `MTagGroup`
 - [Timeline](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/timeline.vue): What happened, in order. `MTimeline`, `MTimelineItem`
