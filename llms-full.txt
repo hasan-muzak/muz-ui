@@ -269,14 +269,19 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `extended` | `boolean` | `true` | Shows the label. `false` folds it away, so that the FAB is its icon, as while a page scrolls down; the label stays its accessible name. |
 | `variant` | `'tonal' \| 'filled' \| 'surface'` | `'tonal'` | `tonal` is the tone's container colour, `filled` the tone itself, `surface` a raised surface with the tone's icon. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family. |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | `sm` 40px, `md` 56px, `lg` 96px tall. |
-| `lowered` | `boolean` |  | Less shadow, for a FAB on a surface that is raised already, such as a sheet. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 32px, `sm` 40px, `md` 56px, `lg` 80px, `xl` 96px tall. |
+| `lowered` | `boolean` |  | Elevation 1, Material's name for a FAB on a surface that is raised already, such as a sheet. |
+| `position` | `'top' \| 'bottom' \| 'bottom-end' \| 'bottom-start' \| 'top-end' \| 'top-start'` |  | Floats it in a corner of the window, or at the middle of an edge, clear of a phone's notch and home bar. Without it the page places the FAB. |
+| `absolute` | `boolean` |  | With `position`: in the nearest positioned ancestor instead of the window. |
+| `visible` | `boolean` | `true` | `false` shrinks it away, as while a page scrolls down; it cannot be reached then. |
+| `loading` | `boolean` |  | Shows a spinner instead of the icon (a still hourglass when animations are off) and blocks interaction. |
 | `disabled` | `boolean` |  |  |
 | `to` | `string \| object` |  | Makes it a link of the app: `NuxtLink` in Nuxt, `RouterLink` in a Vue app, an anchor without a router. |
 | `href` | `string` |  | Renders an anchor instead of a button. |
 | `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | Native button type. |
 | `as` | `string \| object` |  | Element or component to render. Defaults to `button`, or the link that `to` or `href` makes. |
 | `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The size decides when not set. Always square in `sharp` mode. |
+| `elevation` | `0 \| 1 \| 2 \| 3 \| 4 \| 5` | `3` | Shadow depth, from the theme's scale; hover raises it one level. `0` removes it. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `ui` | `FabSlots` |  | Extra classes per part. |
 
@@ -3711,7 +3716,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `position` | `'top' \| 'bottom' \| 'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | `'bottom'` | Edge of the screen, or corner. On a phone, snackbars are as wide as the screen. |
+| `position` | `'top' \| 'bottom' \| 'bottom-end' \| 'bottom-start' \| 'top-end' \| 'top-start'` | `'bottom'` | Edge of the screen, or corner. On a phone, snackbars are as wide as the screen. |
 | `max` | `number` | `3` | How many are shown at once. The others wait for their turn. |
 | `duration` | `number` | `5000` | How long each one stays, in milliseconds. Twice as long when it has an action. |
 | `queue` | `SnackbarQueue` |  | Where the snackbars come from, when it is not `useSnackbar()`. |

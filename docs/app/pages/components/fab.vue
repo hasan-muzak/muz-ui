@@ -10,12 +10,12 @@
     />
 
     <p>
-      A floating action button is for the action a screen is for, such as writing a message in a mailbox, and a screen has at most one. It is placed by the page, most often in the corner at the bottom end with <code>class="fixed end-4 bottom-4"</code>. For other actions use <code>MButton</code>.
+      A floating action button is for the action a screen is for, such as writing a message in a mailbox, and a screen has at most one. For other actions use <code>MButton</code>.
     </p>
 
     <DocsSection title="Sizes">
       <p>
-        <code>sm</code> is 40px, <code>md</code> 56px and <code>lg</code> 96px, as in Material. An icon alone says nothing to a screen reader, so it needs <code>aria-label</code>.
+        <code>sm</code> 40px, <code>md</code> 56px, <code>lg</code> 80px and <code>xl</code> 96px are Material's; <code>xs</code>, 32px, is for dense screens. An icon alone says nothing to a screen reader, so it needs <code>aria-label</code>.
       </p>
       <DocsDemo name="fab/Sizes" />
     </DocsSection>
@@ -41,11 +41,25 @@
       <DocsDemo name="fab/Variants" />
     </DocsSection>
 
-    <DocsSection title="Lowered">
+    <DocsSection title="Elevation">
       <p>
-        On something that is raised already, such as a sheet, <code>lowered</code> takes away most of the shadow.
+        <code>elevation</code> takes a level of the theme's shadows, 3 by default; under the pointer it rises one level. On something that is raised already, such as a sheet, <code>lowered</code> is level 1, as Material calls it. In dark mode a shadow hardly shows, so the colour sets a FAB apart there.
       </p>
-      <DocsDemo name="fab/Lowered" />
+      <DocsDemo name="fab/Elevation" />
+    </DocsSection>
+
+    <DocsSection title="Position">
+      <p>
+        <code>position</code> floats it in a corner of the window, or at the middle of an edge, 16px in and clear of a phone's notch and home bar. It stays under dialogs and snackbars. With <code>absolute</code> it is placed in the nearest positioned box instead.
+      </p>
+      <DocsDemo name="fab/Position" />
+    </DocsSection>
+
+    <DocsSection title="Hiding and loading">
+      <p>
+        <code>:visible="false"</code> shrinks it away into its middle, and it cannot be reached by the keyboard then. <code>loading</code> puts a spinner in the place of the icon.
+      </p>
+      <DocsDemo name="fab/Visible" />
     </DocsSection>
 
     <DocsSection title="Links">

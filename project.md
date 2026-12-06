@@ -1171,15 +1171,27 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
   it works in any number of columns. An empty value says `emptyText`; `copy` and `mono` are
   per item, for IDs and keys; `loading` keeps the labels and shows skeletons for the values.
 - `MFab` (**done**) is Material's floating action button, a component of its own and not a
-  variant of `MButton`: its sizes (40, 56, 96px), corners (12, 16, 28px) and elevation (3,
-  hover 4; `lowered` 1 and 2) are the spec's, measured in the docs. `tonal` (the tone's
-  container) is the default, as Material's primary FAB; `filled` and `surface` are the others,
-  and `color` picks the tone, as on `MButton`. Material Web's default is `surface`, but a FAB
-  should be the most visible thing on a screen. `label` makes it extended, 16px at the start
-  and 20px at the end. `extended: false` folds the label into the icon, by animating the
-  columns of a grid from `1fr` to `0fr`, so nothing is measured and the server renders it the
-  same; the text stays in the tree as its name. The page places it: no `fixed` prop, because
-  where it floats (the window, a pane, above a bottom bar) is the page's to say.
+  variant of `MButton`. Sizes: `sm` 40, `md` 56 and `xl` 96px are the spec's (corners 12, 16
+  and 28px), `lg` 80px is Material 3 Expressive's medium FAB, and `xs` 32px is ours for dense
+  screens (the user asked for it). All measured in the docs.
+  - Text and icons are the library's dense ones and not the spec's 14px and 24px: 12px
+    (`text-xs`) and 16px icons up to `md`, `text-sm` and 20px at `lg`, `text-base` and 24px at
+    `xl` (the user's call; it holds for every component, as on `MButton`). The box sizes stay,
+    so an icon alone sits in the middle with more room around it.
+  - `elevation` (0–5, the same scale as every surface) defaults to the spec's 3; hover rises
+    one level. `lowered` is Material's name for level 1 and loses to `elevation`.
+  - `tonal` (the tone's container) is the default, as Material's primary FAB; `filled` and
+    `surface` are the others, and `color` picks the tone. Material Web's default is
+    `surface`, but a FAB should be the most visible thing on a screen.
+  - `label` makes it extended, with more room at the end than at the start. `extended: false`
+    folds the label into the icon by animating the columns of a grid from `1fr` to `0fr`, so
+    nothing is measured and the server renders it the same; the text stays its name.
+  - `position` (the snackbar's six places) makes it `fixed` 16px from the edges, clear of a
+    notch and home bar through `env(safe-area-inset-*)`, at `z-40` under dialogs and
+    snackbars; `absolute` places it in the nearest positioned box. The user found a FAB the
+    page has to place by hand lacking, so the first version's "the page places it" is gone.
+  - `:visible="false"` scales it to nothing and makes it `inert`, so it leaves the tab order
+    too. `loading` puts the spinner in the icon's place, as on `MButton`.
 - `MCopyButton` (**done**) is the one copy button: `MCodeBlock` and the field demos use it.
   VueUse's `useClipboard` with `legacy`, so a page without HTTPS (an app on a local network)
   copies too. The tooltip says `label`, and stays open with `copiedLabel` after a press,

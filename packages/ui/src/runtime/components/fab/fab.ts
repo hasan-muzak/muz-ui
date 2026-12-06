@@ -1,9 +1,11 @@
 import type { AccentFamily } from '../../color/roles'
 import type { Radius } from '../../utils/radius'
+import type { Elevation } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
 
 export type FabVariant = 'tonal' | 'filled' | 'surface'
-export type FabSize = 'sm' | 'md' | 'lg'
+export type FabSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+export type FabPosition = 'bottom-end' | 'bottom-start' | 'bottom' | 'top-end' | 'top-start' | 'top'
 
 /** Named parts of the FAB that accept extra classes through the `ui` prop. */
 export interface FabSlots {
@@ -27,10 +29,23 @@ export interface FabProps {
   variant?: FabVariant
   /** Accent family. @default 'primary' */
   color?: AccentFamily
-  /** `sm` 40px, `md` 56px, `lg` 96px tall. @default 'md' */
+  /** `xs` 32px, `sm` 40px, `md` 56px, `lg` 80px, `xl` 96px tall. @default 'md' */
   size?: FabSize
-  /** Less shadow, for a FAB on a surface that is raised already, such as a sheet. */
+  /** Shadow depth, from the theme's scale; hover raises it one level. `0` removes it. @default 3 */
+  elevation?: Elevation
+  /** Elevation 1, Material's name for a FAB on a surface that is raised already, such as a sheet. */
   lowered?: boolean
+  /**
+   * Floats it in a corner of the window, or at the middle of an edge, clear of a phone's
+   * notch and home bar. Without it the page places the FAB.
+   */
+  position?: FabPosition
+  /** With `position`: in the nearest positioned ancestor instead of the window. */
+  absolute?: boolean
+  /** `false` shrinks it away, as while a page scrolls down; it cannot be reached then. @default true */
+  visible?: boolean
+  /** Shows a spinner instead of the icon (a still hourglass when animations are off) and blocks interaction. */
+  loading?: boolean
   disabled?: boolean
   /** Makes it a link of the app: `NuxtLink` in Nuxt, `RouterLink` in a Vue app, an anchor without a router. */
   to?: string | object
