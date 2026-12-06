@@ -50,3 +50,18 @@ export function provideLandingTone(color: () => AccentFamily | undefined): void 
   const around = inject(LANDING_TONE, undefined)
   provide(LANDING_TONE, computed(() => color() ?? around?.value))
 }
+
+/**
+ * Provided by a section: whether it is a band of its own scheme (`scheme`, or `band` in
+ * `contrast`). A block in one draws no box of its own: the band is its box, across the window.
+ */
+export const LANDING_BAND: InjectionKey<ComputedRef<boolean>> = Symbol('mz-landing-band')
+
+/** Whether a block is in a section that is a band of its own scheme. */
+export function useLandingBand(): ComputedRef<boolean> {
+  const band = inject(LANDING_BAND, undefined)
+  return computed(() => band?.value ?? false)
+}
+
+/** What a block that is a dark box in `contrast` leaves off in a band: its fill and the room around it. */
+export const BAND_ROOT = 'bg-transparent p-0 @2xl:p-0'

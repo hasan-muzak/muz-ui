@@ -82,6 +82,12 @@ export interface LandingSectionProps {
   flush?: boolean
   /** A band in this colour scheme, with its own background, such as a dark band in a light page. */
   scheme?: ResolvedScheme
+  /**
+   * In `contrast`, a dark band across the window, as the hero is, for a block that is a dark
+   * box in that look (features, stats, quotes, logos, a call to action, the footer): the block
+   * draws no box of its own, the band is its box. The other looks leave it as it is.
+   */
+  band?: boolean
   /** Accent family of `glow` and the tinted cells of `soft`. The frame's or section's, else the look's: `tertiary` in `soft`, `primary` in the others. */
   color?: AccentFamily
   /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */

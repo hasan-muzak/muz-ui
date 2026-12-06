@@ -6,7 +6,7 @@ import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import FrameMarks from '../../internal/FrameMarks.vue'
 import { clampTo, GRID_COLUMNS } from '../../internal/landing'
-import { useLandingLook, useLandingTone } from '../../utils/landing'
+import { BAND_ROOT, useLandingBand, useLandingLook, useLandingTone } from '../../utils/landing'
 import { TONE_CLASS } from '../../utils/tone'
 import MIcon from '../icon/Icon.vue'
 import MProvider from '../provider/Provider.vue'
@@ -35,6 +35,8 @@ const { motionAttr } = useMotionSetting(props)
 const look = useLandingLook(() => props.look)
 /** Its own colour, else the frame's or section's, else the look's. */
 const tone = useLandingTone(() => props.color, look)
+/** In a section that is a dark band, the band is the box: no fill or room of its own. */
+const inBand = useLandingBand()
 const recipe = useThemeRecipe({ material: statsMaterial, normal: statsNormal })
 const slots = useSlots()
 const grid = useTemplateRef<HTMLElement>('grid')
@@ -56,7 +58,7 @@ const lined = computed(() => look.value === 'lined' || look.value === 'contrast'
   <MProvider local :scheme="look === 'contrast' ? 'dark' : undefined">
     <section
       v-bind="$attrs"
-      :class="ui.root({ class: [TONE_CLASS[tone], props.ui?.root, props.class] })"
+      :class="ui.root({ class: [TONE_CLASS[tone], look === 'contrast' && inBand && BAND_ROOT, props.ui?.root, props.class] })"
       :data-mz-motion="motionAttr"
       :data-look="look"
     >

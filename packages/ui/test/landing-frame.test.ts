@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
 import { createSSRApp, h, nextTick } from 'vue'
 import { renderToString } from 'vue/server-renderer'
-import { createMuz, MButton, MHero, MLandingFrame, MLandingSection, MSectionHeader } from '../src/runtime'
+import { createMuz, MButton, MHero, MLandingFrame, MLandingSection, MSectionHeader, MStats } from '../src/runtime'
 import { tv } from '../src/runtime/utils/tv'
 import { withMuz } from './overlay-utils'
 
@@ -73,6 +73,21 @@ describe('mLandingFrame and mLandingSection', () => {
     expect(body('lined')).toContain('px-0')
     expect(body('contrast')).toContain('px-(--mz-page-gutter)')
     expect(body('cards')).not.toContain('shadow-elevation-1')
+  })
+
+  it('makes a band a dark band across the window in contrast only, and the block in it drops its box', () => {
+    const page = (look: 'lined' | 'contrast') => mount(() => h(MLandingFrame, { look }, () => h(MLandingSection, { band: true, flush: true }, () => h(MStats, {
+      items: [
+        { value: 1, label: 'A' },
+      ],
+    }))), withMuz())
+    const contrast = page('contrast')
+    const section = contrast.get('section')
+    expect(section.element.closest('[data-mz-scheme]')!.getAttribute('data-mz-scheme')).toBe('dark')
+    expect(section.find('div').classes()).not.toContain('px-(--mz-page-gutter)')
+    expect(contrast.findAll('section')[1]!.classes()).toContain('bg-transparent')
+    const lined = page('lined')
+    expect(lined.get('section').element.closest('[data-mz-scheme]')).toBeNull()
   })
 
   it('is a card in cards only with panel, so a block that draws its own cards is not nested in one', () => {

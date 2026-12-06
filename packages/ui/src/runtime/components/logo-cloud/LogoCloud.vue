@@ -9,7 +9,7 @@ import { clampTo, externalAttrs, GRID_COLUMNS } from '../../internal/landing'
 import LandingLogo from '../../internal/LandingLogo'
 import Marquee from '../../internal/Marquee.vue'
 import { useLinkResolver } from '../../internal/useLink'
-import { useLandingLook, useLandingTone } from '../../utils/landing'
+import { BAND_ROOT, useLandingBand, useLandingLook, useLandingTone } from '../../utils/landing'
 import { toLength } from '../../utils/length'
 import { TONE_CLASS } from '../../utils/tone'
 import MIcon from '../icon/Icon.vue'
@@ -46,6 +46,8 @@ const { animationDisabled, motionAttr } = useMotionSetting(props)
 const look = useLandingLook(() => props.look)
 /** Its own colour, else the frame's or section's, else the look's. */
 const tone = useLandingTone(() => props.color, look)
+/** In a section that is a dark band, the band is the box: no fill or room of its own. */
+const inBand = useLandingBand()
 const recipe = useThemeRecipe({ material: logoCloudMaterial, normal: logoCloudNormal })
 const slots = useSlots()
 const resolveLink = useLinkResolver()
@@ -93,7 +95,7 @@ function link(item: LogoCloudItem) {
   <MProvider local :scheme="look === 'contrast' ? 'dark' : undefined">
     <section
       v-bind="$attrs"
-      :class="ui.root({ class: [TONE_CLASS[tone], props.ui?.root, props.class] })"
+      :class="ui.root({ class: [TONE_CLASS[tone], look === 'contrast' && inBand && BAND_ROOT, props.ui?.root, props.class] })"
       :style="style"
       :data-mz-motion="motionAttr"
       :data-look="look"

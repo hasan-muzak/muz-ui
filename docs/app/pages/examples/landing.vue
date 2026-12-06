@@ -103,7 +103,7 @@ const bento: FeatureItem[] = [
       </template>
     </MHero>
 
-    <MLandingSection pad="sm">
+    <MLandingSection pad="sm" band>
       <MLogoCloud label="Trusted by teams at" :items="brands" marquee />
     </MLandingSection>
 
@@ -137,7 +137,8 @@ const bento: FeatureItem[] = [
 
     <MLandingSection v-if="look === 'lined' || look === 'contrast'" pad="sm" background="hatch" />
 
-    <MLandingSection flush>
+    <!-- `band`: in contrast these are dark bands across the window, as the hero is. -->
+    <MLandingSection flush band>
       <MFeatureGrid layout="bento" :items="bento" title="Built for the busy path" description="The parts of the platform teams use every day.">
         <template #media="{ index }">
           <div v-if="index === 0" class="px-6 pb-6">
@@ -147,11 +148,11 @@ const bento: FeatureItem[] = [
       </MFeatureGrid>
     </MLandingSection>
 
-    <MLandingSection flush>
+    <MLandingSection flush band>
       <MStats :items="figures" title="Numbers we are proud of" />
     </MLandingSection>
 
-    <MLandingSection flush>
+    <MLandingSection flush band>
       <MTestimonials :items="quotes" title="Loved by teams that ship" />
     </MLandingSection>
 
@@ -167,7 +168,7 @@ const bento: FeatureItem[] = [
       <MFaq title="Questions" description="The short answers." :items="faq" />
     </MLandingSection>
 
-    <MLandingSection id="start">
+    <MLandingSection id="start" band>
       <MCta
         title="Your next deploy could be on Acme"
         description="Connect a repository in a minute. No card needed."
@@ -178,7 +179,7 @@ const bento: FeatureItem[] = [
       />
     </MLandingSection>
 
-    <MLandingSection pad="none">
+    <MLandingSection pad="none" band>
       <MSiteFooter
         brand="Acme"
         :logo="acmeLogo"

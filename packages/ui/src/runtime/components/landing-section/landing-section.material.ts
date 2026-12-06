@@ -90,6 +90,14 @@ export const landingSectionMaterial = tv({
       lined: true,
       class: { body: 'px-0' },
     },
+    // A dark band of contrast holds the block's lines between the rails, as lined does.
+    {
+      flush: true,
+      look: 'contrast',
+      lined: true,
+      band: true,
+      class: { body: 'px-0' },
+    },
     // Cells that touch, with a line after and below each, drawn as a 1px shadow into the gap.
     // A mark at the top-left and the bottom-right corner of every cell reaches every crossing,
     // spans included; the frame's own marks cover the two corners left.

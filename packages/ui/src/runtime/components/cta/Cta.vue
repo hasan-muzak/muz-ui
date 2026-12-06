@@ -6,7 +6,7 @@ import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import SubscribeForm from '../../internal/SubscribeForm.vue'
-import { useLandingLook, useLandingTone } from '../../utils/landing'
+import { BAND_ROOT, useLandingBand, useLandingLook, useLandingTone } from '../../utils/landing'
 import { TONE_CLASS } from '../../utils/tone'
 import MButton from '../button/Button.vue'
 import MProvider from '../provider/Provider.vue'
@@ -40,6 +40,8 @@ const { motionAttr } = useMotionSetting(props)
 const look = useLandingLook(() => props.look)
 /** Its own colour, else the frame's or section's, else the look's. */
 const tone = useLandingTone(() => props.color, look)
+/** In a section that is a dark band, the band is the box: no fill or room of its own. */
+const inBand = useLandingBand()
 const recipe = useThemeRecipe({ material: ctaMaterial, normal: ctaNormal })
 const t = computed(() => ({
   ...CTA_MESSAGES,
@@ -84,7 +86,7 @@ function press(action: CtaAction, event: MouseEvent): void {
   <MProvider local :scheme="look === 'contrast' ? 'dark' : undefined">
     <section
       v-bind="$attrs"
-      :class="ui.root({ class: [TONE_CLASS[tone], props.ui?.root, props.class] })"
+      :class="ui.root({ class: [TONE_CLASS[tone], look === 'contrast' && inBand && BAND_ROOT, props.ui?.root, props.class] })"
       :data-mz-motion="motionAttr"
       :data-look="look"
       :data-layout="props.layout"

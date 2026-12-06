@@ -1681,7 +1681,21 @@ nothing of theirs is copied.
 - **A block in a section.** Blocks with lines of their own (feature grid, stats,
   testimonials, pricing plans) go in a `flush` section: in `lined` the section drops its
   gutter so the block's lines meet the rails, as the pricing page did by hand; in the other
-  looks the gutter stays. The site header goes straight in the frame, before the hero.
+  looks the gutter stays, except in a dark band of `contrast` (below). The site header goes
+  straight in the frame, before the hero.
+- **In `contrast` the dark bands are full width.** The hero was a dark band across the
+  window while the other dark blocks (features, stats, quotes, logos, CTA, footer) were dark
+  boxes inside the gutter, which read as cards, the job of `cards`. A section with `band` is,
+  in `contrast`, a dark band across the window (a `scheme="dark"` of its own, so its lines and
+  marks are the dark scheme's), and with `flush` its block's lines meet the rails as in
+  `lined`. The other looks ignore `band`, so a page marks its bands once and keeps them in
+  every look. A section that is a band of its own scheme (`band` in `contrast`, or any
+  `scheme`) provides `LANDING_BAND`, and a block that is a dark box in `contrast` leaves off its
+  fill and the room around it there (`BAND_ROOT`): the band is its box. This is also why the
+  logo cloud in a dark hero no longer draws a box in the box. A dark block alone, or in a
+  section without `band`, keeps its own box. It is opt-in, not automatic: the section cannot
+  know what its slot holds before the server has sent it, and pricing plans, also flush, are
+  light in `contrast` with one dark plan.
 - **In `cards` the blocks are the cards, never the section** (the user found sections drawn as
   big cards around blocks that draw their own: a CTA card, a footer card and FAQ cards each in
   a card). A section is a band of space on the muted page; what is in it draws the cards: the
