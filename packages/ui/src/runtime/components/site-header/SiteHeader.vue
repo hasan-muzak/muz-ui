@@ -60,8 +60,8 @@ defineSlots<{
   'announcement'?: (props: { close: () => void }) => unknown
   /** Replaces the featured card of every menu. */
   'featured'?: (props: { featured: SiteNavFeatured, item: SiteNavItem }) => unknown
-  /** The whole menu of the item with this `value`, in place of the one from its data. An item with only this slot opens it too. */
-  [key: `panel-${string}`]: (props: { item: SiteNavItem }) => unknown
+  /** The whole menu of the item with this `value`, in place of the one from its data. An item with only this slot opens it too. `close` closes the menu, such as after a link of your own. */
+  [key: `panel-${string}`]: (props: { item: SiteNavItem, close: () => void }) => unknown
 }>()
 /** The value of the open menu, `''` when none is. */
 const value = defineModel<string>('value', { default: '' })
@@ -170,8 +170,9 @@ const drawerBind = computed<Partial<DrawerProps>>(() => ({
     ...props.drawerProps?.ui,
   },
 }))
+/** The drawer's own buttons are `text`; these are the bar's, so they keep the button's default. */
 const DRAWER_ACTIONS = {
-  MButton: { block: true, size: 'lg' as const },
+  MButton: { block: true, size: 'lg' as const, variant: 'filled' as const },
 }
 
 // ── Items ─────────────────────────────────────────────────────────────────────────────────
@@ -205,6 +206,10 @@ const brandLink = computed(() => resolve(props.brandTo))
 
 /** Hidden while a menu or the drawer is open: the bar stays where it is used. */
 const isAway = computed(() => !!props.hideOnScroll && away.value && !value.value && !menuOpen.value)
+
+function closeMenu(): void {
+  value.value = ''
+}
 
 // ── Look ──────────────────────────────────────────────────────────────────────────────────
 
@@ -325,7 +330,6 @@ function closeAnnouncement(): void {
             :delay-duration="props.openDelay"
             :skip-delay-duration="props.skipDelay"
             :disable-hover-trigger="!props.hover"
-            :unmount-on-hide="false"
             :class="ui.container({ class: part('container') })"
           >
             <MButton
@@ -366,7 +370,7 @@ function closeAnnouncement(): void {
                       <MIcon name="expand_more" :class="ui.chevron()" />
                     </NavigationMenuTrigger>
                     <NavigationMenuContent :class="panelUi[entry.kind].panel({ class: part('panel') })">
-                      <slot :name="`panel-${entry.key}`" :item="entry.item">
+                      <slot :name="`panel-${entry.key}`" :item="entry.item" :close="closeMenu">
                         <SiteHeaderPanel
                           :item="entry.item"
                           :kind="entry.kind"
@@ -440,7 +444,7 @@ function closeAnnouncement(): void {
               variant="text"
               multiple
               :disable-animation="props.disableAnimation"
-              :ui="{ trigger: 'px-3', title: 'text-sm/5', body: 'px-0 pb-3' }"
+              :ui="{ trigger: 'px-3', title: 'text-sm/5', body: 'px-0 pb-3 [&_a]:font-normal [&_a]:no-underline' }"
             >
               <template v-for="entry in items" :key="entry.key">
                 <MAccordionItem v-if="entry.kind && !entry.custom" :value="entry.key" :title="entry.item.label" :icon="entry.item.icon">

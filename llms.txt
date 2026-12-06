@@ -113,6 +113,7 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 ## Pages
 
 - [Auth](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/auth.vue): A whole page to get in: sign in, sign up, codes, links and new passwords, with other accounts and every state. `MAuth`
+- [Site header](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/site-header.vue): The top of a marketing site: the brand, links and mega menus, actions, an announcement above it and a drawer on a phone. `MSiteHeader`
 
 ## Theming
 

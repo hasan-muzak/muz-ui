@@ -3,7 +3,7 @@ import { shortItems } from './items'
 </script>
 
 <template>
-  <div class="h-[34rem] w-full overflow-hidden rounded-xl border border-outline-variant bg-background">
+  <div class="isolate h-[34rem] w-full overflow-hidden rounded-xl border border-outline-variant bg-background">
     <MSiteHeader :items="shortItems" brand="Acme" logo="deployed_code" collapse="sm" :sticky="false">
       <template #actions>
         <MButton variant="text" size="sm" href="#sign-in">

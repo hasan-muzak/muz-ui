@@ -4603,57 +4603,9 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 Parts for `ui`: `root`, `frame`, `visual`, `aside`, `pane`, `bar`, `brand`, `actions`, `main`, `card`, `body`, `header`, `mark`, `title`, `description`, `tabs`, `providers`, `form`, `row`, `links`, `link`, `legal`, `footer`.
 
-## Theming
+### Site header
 
-### Provider
-
-Overrides theme, colour scheme, shape, ripple, icons, default props or tokens for part of the page.
-
-#### MProvider
-
-```ts
-import { MProvider } from '@muz/ui'
-```
-
-Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/provider/Provider.vue
-
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `theme` | `'material' \| 'normal'` |  | Switch theme for this subtree. Its CSS must be imported. |
-| `scheme` | `'dark' \| 'light'` |  | Force a colour scheme for this subtree (e.g. a dark sidebar in a light app). |
-| `shape` | `'rounded' \| 'sharp'` |  |  |
-| `ripple` | `'none' \| 'wave' \| 'sweep'` |  |  |
-| `disableAnimation` | `boolean` |  | Turn animations off for everything inside, or back on with `false`. |
-| `locale` | `string` |  | Language tag for numbers inside, such as `tr` or `en-GB`. |
-| `icons` | `Partial<IconConfig>` |  |  |
-| `defaults` | `ComponentDefaults` |  | Default props for components inside, merged over the parent's. |
-| `tokens` | `TokenOverrides` |  | Raw token overrides: `{ 'color-primary': '#00b96b', 'shape-md': '2px' }`. |
-| `local` | `boolean` |  | Keep these settings out of dialogs opened inside, which follow the next provider up. For the parts of a component, such as smaller buttons in a toolbar. |
-| `as` | `string` | `'div'` | Element to render. It uses `display: contents`, so it adds no box. |
-
-| Slot | Description |
-|---|---|
-| `default` |  |
-
-### Ripple
-
-Hover and press feedback for any interactive surface.
-
-#### MRipple
-
-```ts
-import { MRipple } from '@muz/ui'
-```
-
-Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/ripple/Ripple.vue
-
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `mode` | `'none' \| 'wave' \| 'sweep'` |  | Override the provider's ripple mode for this control. |
-| `disableAnimation` | `boolean` |  | Show plain hover and press states without movement. Inherits from the provider. |
-
-## Other components
-
+The top of a marketing site: the brand, links and mega menus, actions, an announcement above it and a drawer on a phone.
 
 #### MSiteHeader
 
@@ -4714,3 +4666,52 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `announcementClosed` | `[]` |  |
 
 Parts for `ui`: `root`, `announcement`, `bar`, `container`, `brand`, `list`, `trigger`, `link`, `indicator`, `viewport`, `panel`, `panelLink`, `featured`, `footer`, `actions`, `menu`.
+
+## Theming
+
+### Provider
+
+Overrides theme, colour scheme, shape, ripple, icons, default props or tokens for part of the page.
+
+#### MProvider
+
+```ts
+import { MProvider } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/provider/Provider.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `theme` | `'material' \| 'normal'` |  | Switch theme for this subtree. Its CSS must be imported. |
+| `scheme` | `'dark' \| 'light'` |  | Force a colour scheme for this subtree (e.g. a dark sidebar in a light app). |
+| `shape` | `'rounded' \| 'sharp'` |  |  |
+| `ripple` | `'none' \| 'wave' \| 'sweep'` |  |  |
+| `disableAnimation` | `boolean` |  | Turn animations off for everything inside, or back on with `false`. |
+| `locale` | `string` |  | Language tag for numbers inside, such as `tr` or `en-GB`. |
+| `icons` | `Partial<IconConfig>` |  |  |
+| `defaults` | `ComponentDefaults` |  | Default props for components inside, merged over the parent's. |
+| `tokens` | `TokenOverrides` |  | Raw token overrides: `{ 'color-primary': '#00b96b', 'shape-md': '2px' }`. |
+| `local` | `boolean` |  | Keep these settings out of dialogs opened inside, which follow the next provider up. For the parts of a component, such as smaller buttons in a toolbar. |
+| `as` | `string` | `'div'` | Element to render. It uses `display: contents`, so it adds no box. |
+
+| Slot | Description |
+|---|---|
+| `default` |  |
+
+### Ripple
+
+Hover and press feedback for any interactive surface.
+
+#### MRipple
+
+```ts
+import { MRipple } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/ripple/Ripple.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `mode` | `'none' \| 'wave' \| 'sweep'` |  | Override the provider's ripple mode for this control. |
+| `disableAnimation` | `boolean` |  | Show plain hover and press states without movement. Inherits from the provider. |

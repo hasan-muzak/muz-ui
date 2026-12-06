@@ -12,7 +12,7 @@ const looks = [
 
 <template>
   <!-- Each header's menus open over the ones below it. -->
-  <div class="flex w-full flex-col gap-4 pb-[24rem]">
+  <div class="isolate flex w-full flex-col gap-4 pb-[24rem]">
     <div v-for="{ look, page } in looks" :key="look" class="relative focus-within:z-50 hover:z-50">
       <span class="mb-1.5 block font-mono text-[0.6875rem] text-on-surface-variant">{{ look }}</span>
       <div class="h-24 border border-outline-variant" :class="[page]">
