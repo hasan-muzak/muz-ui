@@ -136,8 +136,8 @@ describe('mAlert', () => {
         },
       }),
     })
-    expect(wrapper.find('#a').classes()).toEqual(expect.arrayContaining(['tone-error', 'h-7', 'text-tone']))
-    expect(wrapper.find('#b').classes()).toEqual(expect.arrayContaining(['bg-tone', 'h-10']))
+    expect(wrapper.find('#a').classes()).toEqual(expect.arrayContaining(['tone-error', 'h-9', 'text-tone']))
+    expect(wrapper.find('#b').classes()).toEqual(expect.arrayContaining(['bg-tone', 'h-12']))
   })
 
   it('remaps the accent for contents of a filled alert', () => {

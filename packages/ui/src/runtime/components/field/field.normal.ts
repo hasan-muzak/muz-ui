@@ -93,9 +93,11 @@ export const fieldNormal = tv({
       },
     },
     size: {
-      sm: { container: '[--mz-field-h:1.75rem] [--mz-field-line:1rem] [--mz-field-small:0.6875rem] [--mz-field-tag:0.0625rem] [--mz-field-text:0.75rem] [--mz-field-x:0.625rem] [--mz-icon-size:1rem]', button: 'size-5' },
-      md: { container: '[--mz-field-h:2.625rem] [--mz-field-line:1.25rem] [--mz-field-small:0.6875rem] [--mz-field-tag:0.125rem] [--mz-field-text:0.875rem] [--mz-field-x:0.75rem] [--mz-icon-size:1.125rem]', button: 'size-6' },
-      lg: { container: '[--mz-field-h:3rem] [--mz-field-line:1.25rem] [--mz-field-small:0.75rem] [--mz-field-tag:0.25rem] [--mz-field-text:0.875rem] [--mz-field-x:0.875rem] [--mz-icon-size:1.25rem]', button: 'size-7' },
+      xs: { container: '[--mz-field-h:1.75rem] [--mz-field-line:1rem] [--mz-field-small:0.6875rem] [--mz-field-tag:0.0625rem] [--mz-field-text:0.75rem] [--mz-field-x:0.625rem] [--mz-icon-size:0.875rem]', button: 'size-5' },
+      sm: { container: '[--mz-field-h:2.25rem] [--mz-field-line:1rem] [--mz-field-small:0.6875rem] [--mz-field-tag:0.125rem] [--mz-field-text:0.75rem] [--mz-field-x:0.75rem] [--mz-icon-size:1rem]', button: 'size-6' },
+      md: { container: '[--mz-field-h:2.625rem] [--mz-field-line:1.25rem] [--mz-field-small:0.6875rem] [--mz-field-tag:0.125rem] [--mz-field-text:0.875rem] [--mz-field-x:0.75rem] [--mz-icon-size:1.125rem]', button: 'size-7' },
+      lg: { container: '[--mz-field-h:3rem] [--mz-field-line:1.25rem] [--mz-field-small:0.75rem] [--mz-field-tag:0.25rem] [--mz-field-text:0.875rem] [--mz-field-x:0.875rem] [--mz-icon-size:1.25rem]', button: 'size-8' },
+      xl: { container: '[--mz-field-h:3.5rem] [--mz-field-line:1.5rem] [--mz-field-small:0.75rem] [--mz-field-tag:0.375rem] [--mz-field-text:1rem] [--mz-field-x:1rem] [--mz-icon-size:1.5rem]', button: 'size-9' },
     },
     placement: {
       floating: {
@@ -181,7 +183,7 @@ export const fieldNormal = tv({
     {
       placement: 'floating',
       variant: ['filled', 'underlined'],
-      size: 'sm',
+      size: ['xs', 'sm'],
       class: { container: '[--mz-field-h:2.5rem]' },
     },
     {
@@ -195,6 +197,12 @@ export const fieldNormal = tv({
       variant: ['filled', 'underlined'],
       size: 'lg',
       class: { container: '[--mz-field-h:3.5rem] [--mz-field-top:1rem] [--mz-field-up:0.625rem]' },
+    },
+    {
+      placement: 'floating',
+      variant: ['filled', 'underlined'],
+      size: 'xl',
+      class: { container: '[--mz-field-h:4rem] [--mz-field-top:1.125rem] [--mz-field-up:0.75rem]' },
     },
     // Lower than text would be, to stay clear of the label. The box is a little taller for it.
     {

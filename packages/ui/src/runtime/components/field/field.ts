@@ -3,7 +3,7 @@ import type { Radius } from '../../utils/radius'
 import type { ClassValue } from '../../utils/tv'
 
 export type FieldVariant = 'outlined' | 'filled' | 'underlined' | 'text'
-export type FieldSize = 'sm' | 'md' | 'lg'
+export type FieldSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type FieldLabelPlacement = 'floating' | 'top' | 'start'
 
 /** Named parts that accept extra classes through the `ui` prop. */
@@ -37,7 +37,7 @@ export interface FieldProps {
   surface?: boolean
   /** Accent family, while it has focus. @default 'primary' */
   color?: AccentFamily
-  /** `sm` 28px, `md` 32px, `lg` 40px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px, 44px and 52px. @default 'md' */
+  /** `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px up to `sm`, then 48px, 56px and 64px. @default 'md' */
   size?: FieldSize
   /** Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. */
   label?: string

@@ -162,7 +162,7 @@ describe('mHero', () => {
     })
     expect(wrapper.get('h1').text()).toBe('Ship')
     expect(wrapper.get('a[href="/news"]').text()).toContain('New')
-    expect(wrapper.get('button').classes()).toContain('h-10')
+    expect(wrapper.get('button').classes()).toContain('h-12')
   })
 
   it('is a dark band in contrast, and a dark band above its media in overlap', () => {

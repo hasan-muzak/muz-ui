@@ -24,9 +24,11 @@ export const buttonNormal = tv({
       text: { root: 'text-tone hover:bg-tone/8 active:bg-tone/12' },
     },
     size: {
-      sm: { root: 'h-7 gap-1.5 px-2.5 text-xs [--mz-icon-size:1rem]' },
-      md: { root: 'h-9 gap-1.5 px-3 text-sm [--mz-icon-size:1rem]' },
-      lg: { root: 'h-10 gap-2 px-4 text-sm [--mz-icon-size:1.25rem]' },
+      xs: { root: 'h-7 gap-1 px-2 text-xs [--mz-icon-size:0.875rem]' },
+      sm: { root: 'h-9 gap-1.5 px-2.5 text-xs [--mz-icon-size:1rem]' },
+      md: { root: 'h-10.5 gap-1.5 px-3.5 text-sm [--mz-icon-size:1.125rem]' },
+      lg: { root: 'h-12 gap-2 px-4 text-sm [--mz-icon-size:1.25rem]' },
+      xl: { root: 'h-14 gap-2 px-5 text-base [--mz-icon-size:1.5rem]' },
     },
     /** An icon and no label. */
     iconOnly: {

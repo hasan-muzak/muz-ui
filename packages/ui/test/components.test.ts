@@ -28,7 +28,7 @@ describe('mButton', () => {
       'bg-tone',
       'text-on-tone',
       'tone-primary',
-      'h-9',
+      'h-10.5',
       'text-sm',
     ]))
     expect(wrapper.text()).toBe('Save')
@@ -57,7 +57,7 @@ describe('mButton', () => {
     expect(wrapper.classes()).toEqual(expect.arrayContaining([
       'border',
       'text-tone',
-      'h-10',
+      'h-12',
       'text-sm',
       'tone-error',
     ]))
@@ -163,13 +163,13 @@ describe('mButton', () => {
   it('lets `ui.root` override recipe classes', () => {
     const wrapper = mount(MButton, {
       props: {
-        ui: { root: 'rounded-none h-12' },
+        ui: { root: 'rounded-none h-14' },
       },
       ...withMuz(),
     })
-    expect(wrapper.classes()).toEqual(expect.arrayContaining(['rounded-none', 'h-12']))
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(['rounded-none', 'h-14']))
     expect(wrapper.classes()).not.toContain('rounded-pill')
-    expect(wrapper.classes()).not.toContain('h-9')
+    expect(wrapper.classes()).not.toContain('h-10.5')
   })
 
   it('disables natively and marks the state for styling', () => {
@@ -222,13 +222,13 @@ describe('provider defaults', () => {
       },
     })
     const plain = mount(MButton, options)
-    expect(plain.classes()).toEqual(expect.arrayContaining(['bg-tone-tint', 'h-7']))
+    expect(plain.classes()).toEqual(expect.arrayContaining(['bg-tone-tint', 'h-9']))
     const explicit = mount(MButton, {
       props: { variant: 'text' },
       ...options,
     })
     expect(explicit.classes()).not.toContain('bg-tone-tint')
-    expect(explicit.classes()).toContain('h-7')
+    expect(explicit.classes()).toContain('h-9')
   })
 
   it('nested providers override theme, defaults and ripple for their subtree', () => {

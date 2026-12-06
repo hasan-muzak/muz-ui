@@ -3,7 +3,7 @@ import type { Radius } from '../../utils/radius'
 import type { ClassValue } from '../../utils/tv'
 
 export type ButtonVariant = 'filled' | 'tonal' | 'elevated' | 'outlined' | 'text'
-export type ButtonSize = 'sm' | 'md' | 'lg'
+export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** Named parts of the button that accept extra classes through the `ui` prop. */
 export interface ButtonSlots {
@@ -17,7 +17,7 @@ export interface ButtonProps {
   variant?: ButtonVariant
   /** Accent family. @default 'primary' */
   color?: AccentFamily
-  /** `sm` 28px, `md` 32px, `lg` 40px tall. @default 'md' */
+  /** `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as fields are. @default 'md' */
   size?: ButtonSize
   /** Leading Material Symbols icon name. */
   icon?: string

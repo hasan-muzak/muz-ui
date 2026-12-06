@@ -2,7 +2,7 @@ import { tv } from '../../utils/tv'
 
 /**
  * Material 3 button. Shape, state layers and elevation follow the spec; the
- * size scale is tighter (12px label by default) to suit dense SaaS screens.
+ * label is 14px at `md` and the heights match the fields (42px at `md`).
  */
 export const buttonMaterial = tv({
   slots: {
@@ -23,9 +23,11 @@ export const buttonMaterial = tv({
       text: { root: 'text-tone' },
     },
     size: {
-      sm: { root: 'h-7 gap-1.5 px-3 text-xs [--mz-icon-size:1rem]' },
-      md: { root: 'h-9 gap-2 px-4 text-sm [--mz-icon-size:1.125rem]' },
-      lg: { root: 'h-10 gap-2 px-6 text-sm [--mz-icon-size:1.25rem]' },
+      xs: { root: 'h-7 gap-1 px-2.5 text-xs [--mz-icon-size:0.875rem]' },
+      sm: { root: 'h-9 gap-1.5 px-3 text-xs [--mz-icon-size:1rem]' },
+      md: { root: 'h-10.5 gap-2 px-4 text-sm [--mz-icon-size:1.125rem]' },
+      lg: { root: 'h-12 gap-2 px-6 text-sm [--mz-icon-size:1.25rem]' },
+      xl: { root: 'h-14 gap-2.5 px-8 text-base [--mz-icon-size:1.5rem]' },
     },
     /** An icon and no label. */
     iconOnly: {

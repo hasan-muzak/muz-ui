@@ -205,7 +205,7 @@ describe('mDialog', () => {
     expect(outer.dataset.mzTheme).toBe('normal')
     expect(outer.style.getPropertyValue('--mz-color-primary')).toBe('red')
     expect(outer.parentElement).toBe(document.body)
-    expect(document.querySelector('.inside')!.classList).toContain('h-10')
+    expect(document.querySelector('.inside')!.classList).toContain('h-12')
     const same = panel()
     scheme.value = 'light'
     await nextTick()
