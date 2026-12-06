@@ -4603,6 +4603,180 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 Parts for `ui`: `root`, `frame`, `visual`, `aside`, `pane`, `bar`, `brand`, `actions`, `main`, `card`, `body`, `header`, `mark`, `title`, `description`, `tabs`, `providers`, `form`, `row`, `links`, `link`, `legal`, `footer`.
 
+### Pricing plans
+
+The plans of a pricing page: prices per period with a switch, a recommended plan, lists of what each has, and a usage slider, in five looks.
+
+#### MPricingPlans
+
+```ts
+import { MPricingPlans } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/pricing/PricingPlans.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `plans` (required) | `PricingPlan[]` | `[]` |  |
+| `periods` | `PricingPeriod[]` |  | The ways to pay. Monthly, and yearly at 20% less, when not set. One period hides the switch. |
+| `layout` | `'list' \| 'grid' \| 'spotlight'` | `'grid'` | `grid` is a row of plans, `spotlight` one plan with its list beside it, `list` a compact row per plan. |
+| `columns` | `number` |  | Columns of the grid on a wide container. The number of plans, at most 4, when not set. |
+| `meter` | `PricingUsage` |  | A usage slider above the plans, its steps and label. `v-model:usage` is the chosen amount. |
+| `switchAlign` | `'start' \| 'end' \| 'center'` | `'center'` | Where the switch of periods is. |
+| `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `3` | Level of the plans' names. |
+| `ui` | `PricingPlansSlots` |  | Extra classes per part. |
+| `currency` | `string` | `'USD'` | ISO 4217 code of the prices. |
+| `locale` | `string` |  | Language tag for numbers and prices. Inherits from the provider, never from the browser. |
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks. Inherits from the landing frame around it, else `lined`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family of what is highlighted. |
+| `contrastScheme` | `'dark' \| 'light'` | `'dark'` | The scheme of the dark parts of the `contrast` look. |
+| `messages` | `Partial<PricingMessages>` |  | Words, merged over `PRICING_MESSAGES`. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `period` | `string` |  | The value of the chosen period. The first of `periods` when not bound. |
+| `usage` | `number` |  | The chosen stop of `meter`: one of its steps, or `Infinity` for its custom stop. The first step when not bound. |
+
+| Slot | Description |
+|---|---|
+| `toolbar` | Replaces the row of the switch, such as to add a currency picker beside it. |
+| `badge` | Replaces a plan's badge. |
+| `price` | Replaces a plan's price. |
+| `cta` | Replaces a plan's button. |
+| `feature` | Replaces a line of a plan's list. |
+| `plan-footer` | After a plan's list. |
+| `footer` | A row below the plans, such as a discount for startups. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `select` | `[plan: PricingPlan, period: string \| undefined]` |  |
+| `update:period` | `[value: string \| undefined]` |  |
+| `update:usage` | `[value: number \| undefined]` |  |
+
+Parts for `ui`: `root`, `toolbar`, `switch`, `option`, `optionBadge`, `usage`, `usageLabel`, `usageValue`, `grid`, `plan`, `head`, `intro`, `nameRow`, `badge`, `name`, `description`, `priceBlock`, `price`, `from`, `amount`, `currency`, `unit`, `priceText`, `note`, `includes`, `cta`, `body`, `featuresTitle`, `features`, `feature`, `featureIcon`, `featureLabel`, `info`, `footer`.
+
+### Pricing calculator
+
+Pricing by use: fields for what a customer expects to use, and the cost of it as they move, with volume tiers, credits or any formula.
+
+#### MPricingCalculator
+
+```ts
+import { MPricingCalculator } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/pricing/PricingCalculator.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `fields` (required) | `PricingCalculatorField[]` | `[]` |  |
+| `estimate` | `((values: PricingValues) => PricingEstimate)` |  | Works out the cost from the values. Without it, each field with a `rate` or `tiers` is a line, and `base` is added. |
+| `base` | `number` |  | A fixed amount every month. |
+| `layout` | `'inline' \| 'sidebar'` | `'sidebar'` | `sidebar` puts the summary beside the fields, `inline` the total below them. |
+| `title` | `string` |  | Title above the fields. |
+| `unit` | `string` |  | After the total. `messages.perMonth` when not set. |
+| `yearly` | `boolean` |  | Adds the total for a year below. |
+| `showLines` | `boolean` | `true` | Shows a line per meter in the summary. |
+| `ui` | `PricingCalculatorSlots` |  | Extra classes per part. |
+| `currency` | `string` | `'USD'` | ISO 4217 code of the prices. |
+| `locale` | `string` |  | Language tag for numbers and prices. Inherits from the provider, never from the browser. |
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks. Inherits from the landing frame around it, else `lined`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family of what is highlighted. |
+| `contrastScheme` | `'dark' \| 'light'` | `'dark'` | The scheme of the dark parts of the `contrast` look. |
+| `messages` | `Partial<PricingMessages>` |  | Words, merged over `PRICING_MESSAGES`. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `modelValue` | `PricingValues` |  | The values by `key`. Works without `v-model`; the fields' defaults are then the start. |
+
+| Slot | Description |
+|---|---|
+| `field` | Replaces the control of a field. |
+| `summary` | Replaces the whole summary. |
+| `details` | Below the total, such as a comparison with another provider. |
+| `actions` | Buttons at the end of the summary. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `update:modelValue` | `[value: PricingValues \| undefined]` |  |
+
+Parts for `ui`: `root`, `frame`, `main`, `title`, `fields`, `field`, `fieldHead`, `fieldLabel`, `fieldValue`, `fieldDescription`, `choices`, `choice`, `choiceLabel`, `choiceCheck`, `choiceDetail`, `summary`, `summaryTitle`, `total`, `currency`, `amount`, `unit`, `detail`, `lines`, `line`, `lineLabel`, `lineDetail`, `lineAmount`, `yearly`, `actions`, `info`.
+
+### Pricing table
+
+Every feature of every plan, in sections, with the plans, their prices and buttons at the top while it scrolls, and one plan at a time on a phone.
+
+#### MPricingTable
+
+```ts
+import { MPricingTable } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/pricing/PricingTable.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `plans` (required) | `PricingPlan[]` | `[]` |  |
+| `sections` (required) | `PricingTableSection[]` | `[]` |  |
+| `period` | `string` |  | The period whose prices the header shows. The first of `periods` when not bound. |
+| `periods` | `PricingPeriod[]` |  |  |
+| `title` | `string` |  | Text of the first header cell, such as `Compare plans`. |
+| `sticky` | `boolean` | `true` | The header with the plans stays at the top while the table scrolls by. Its distance from the top is `--mz-pricing-sticky-top`. |
+| `showPrices` | `boolean` | `true` | Prices and buttons in the header. |
+| `collapsible` | `boolean` |  | Sections fold, with a button on their title. |
+| `ui` | `PricingTableSlots` |  | Extra classes per part. |
+| `currency` | `string` | `'USD'` | ISO 4217 code of the prices. |
+| `locale` | `string` |  | Language tag for numbers and prices. Inherits from the provider, never from the browser. |
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks. Inherits from the landing frame around it, else `lined`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family of what is highlighted. |
+| `contrastScheme` | `'dark' \| 'light'` | `'dark'` | The scheme of the dark parts of the `contrast` look. |
+| `messages` | `Partial<PricingMessages>` |  | Words, merged over `PRICING_MESSAGES`. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `shownPlan` | `string` |  | The plan shown on a narrow table, which has room for one. The highlighted plan, else the first, when not bound. |
+
+| Slot | Description |
+|---|---|
+| `corner` | Replaces the text of the first header cell. |
+| `plan` | Replaces what a plan's header cell holds. |
+| `cell` | Replaces the content of a cell. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `select` | `[plan: PricingPlan, period: string \| undefined]` |  |
+| `update:shownPlan` | `[value: string \| undefined]` |  |
+
+Parts for `ui`: `root`, `picker`, `pickerSwitch`, `pickerOption`, `table`, `labelColumn`, `planColumn`, `head`, `corner`, `cornerInner`, `planCell`, `planInner`, `planName`, `planPrice`, `priceFrom`, `priceCurrency`, `priceAmount`, `priceUnit`, `priceText`, `planCta`, `section`, `sectionCell`, `sectionTitle`, `sectionToggle`, `sectionDescription`, `row`, `label`, `labelText`, `description`, `badge`, `cell`, `check`, `minus`, `note`, `info`.
+
+### FAQ
+
+Questions and answers for a landing or pricing page: beside a heading, in one column or two, with structured data for search engines.
+
+#### MFaq
+
+```ts
+import { MFaq } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/faq/Faq.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` (required) | `FaqItem[]` | `[]` |  |
+| `title` | `string` |  | Heading of the block. |
+| `description` | `string` |  |  |
+| `layout` | `'columns' \| 'side' \| 'stack'` | `'side'` | `stack` one column under the heading, `columns` two, `side` the heading beside one. |
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks. Inherits from the landing frame around it, else `lined`. |
+| `multiple` | `boolean` |  | Several answers open at once. |
+| `headingLevel` | `2 \| 3 \| 4 \| 5` | `2` | Level of the title; the questions are one below. |
+| `structuredData` | `boolean` |  | Adds the questions as schema.org `FAQPage` in JSON-LD, which search engines read. Only for questions the page itself answers, as their guidelines ask. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family of the open item. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `FaqSlots` |  | Extra classes per part. |
+
+| Slot | Description |
+|---|---|
+| `title` | Replaces the title. |
+| `aside` | Below the description, such as a button to contact support. |
+| `answer` | Replaces the text of an answer, for markup. |
+
+Parts for `ui`: `root`, `frame`, `header`, `title`, `description`, `aside`, `body`, `accordion`.
+
 ## Theming
 
 ### Provider

@@ -1488,6 +1488,61 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
   - `size` (`sm`, `md`, `lg`) sets the gap, the title and the size of every field and button.
   - Not in version 1: recovery codes, a password strength meter, a "trust this device"
     choice on the code step, and a WebAuthn flow (a `passkey` provider calls the page).
+- **Landing: pricing and FAQ** (**done**): `MPricingPlans`, `MPricingCalculator`,
+  `MPricingTable` and `MFaq`, the blocks of a pricing page. Pricing pages of several SaaS and
+  cloud products were compared for structure and states only; names, words, prices and
+  looks are invented (Acme, Hobby, Pro, Scale, Enterprise). The decisions:
+  - **The look is the page's.** Every landing block takes `look` (`lined`, `plain`, `cards`,
+    `contrast`, `soft`), resolved by `useLandingLook` from `utils/landing.ts`: its own, else
+    the frame's (`LANDING_LOOK`), else `lined`. It is a `look` variant in both recipes, so a
+    page changes style with one word. For plans: `lined` cells between the frame's lines
+    (shadow lines in a clipped grid, as `MCardGroup` joined), `plain` columns without lines,
+    `cards` floating cards with the recommended one raised and ringed, `contrast` the
+    recommended plan (and the calculator's summary, the table's column, a footer band)
+    dark, `soft` tinted boxes with a glow and pill buttons. Lines are
+    `--mz-frame-line` with `outline-variant` as fallback, so they meet the frame's.
+  - **Contrast is always a scheme, never inverted colours.** The dark part is an
+    `MProvider local` with `contrastScheme` (default `dark`), so its buttons, tooltips and
+    text are the real dark tokens. A fixed scheme, because the page's scheme is not known on
+    the server. Inside it every part sets `text-on-surface`: with `light-dark()` tokens an
+    inherited colour is computed outside the provider.
+  - **Soft needs an accent.** Its tints are of the tone; with the default black primary they
+    are grey, so the docs show it with `color="tertiary"`.
+  - **Plans are data, prices are numbers.** A plan has one `price` (monthly, `discount` off
+    per period) or one per period, `priceText` for "Custom", and `tiers` for a price by use.
+    Prices are written by `Intl.NumberFormat` in the provider's `locale` (`formatToParts`,
+    so the sign is small and the number large in the language's order), never the
+    browser's, so server and client agree. A screen reader gets the whole price as one
+    text. Every word is in `messages` (`PRICING_MESSAGES`).
+  - **The period switch is native radios** in a `fieldset`, not tabs: there are no panels,
+    it is one Tab stop with arrows, and it works before hydration. The table's plan picker
+    on a phone is the same. `v-model:period` lets plans and table share one period.
+  - **By use.** `meter` puts a slider of steps (index based, `step="marks"`) above the plans;
+    each plan takes the price of the tier that reaches it, the first that fits is
+    highlighted with "Fits your use", plans that end below are faded, and a `custom` stop
+    beyond the steps (`Infinity`) highlights the plan without tiers.
+  - **Calculator.** Fields are sliders, number fields, choices (native radio cards) or a
+    select. A field with `rate` or `tiers` is a meter over `included`; tiers are
+    `graduated` (each tier at its rate) or `volume` (all at the rate reached), in
+    `tieredCost`, exported. Any other model (GPU hours, credits) is an `estimate` function.
+    The detail of a line must add up to its amount ("1.3M over 250K included, down to
+    $0.30 per 1K"). The total is a polite live region. `sidebar` (sticky summary) or
+    `inline`.
+  - **The comparison is a real `table`**: plans are column headers (sticky, with price and
+    button, under `--mz-pricing-sticky-top`), sections a `th` over their rows, cells
+    `true` (check), `false` (minus) with hidden words, text, or `{ value, note, info }`.
+    Below 42rem of its own width one plan shows, chosen by a switch: hidden cells are
+    `display: none`, so the shown one moves to the first plan column, which a `colgroup`
+    keeps at half the width. Nothing is measured, so the server renders the same.
+  - **FAQ** is an `MAccordion` (answers stay in the DOM for search and find-in-page) with
+    `side` (heading beside, sticky), `columns` (two accordions) or `stack`. `structuredData`
+    renders a schema.org `FAQPage` JSON-LD script on the server, with `<` escaped.
+  - **Info tooltips** are buttons with an `MTooltip`. Reka opens them on hover and keyboard
+    focus, not on a tap, so on touch the text is not reachable; important facts belong in
+    the row's `description` instead.
+  - An enterprise or discount strip is the plans' `footer` slot, not a component.
+  - Not in version 1: a currency switch, prices per seat with a seat stepper on a plan, and
+    a usage slider on a log scale.
 - Still to come: a side panel beside the content, and a ready-made settings layout, when a
   project needs them.
 
@@ -1665,6 +1720,7 @@ The CSS file is the same three imports as above.
 | **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state (**done**), Filters (**done**), table toolbar and bulk actions (**done**), Description list (**done**), Log viewer (**done**, virtual, loads at both ends, live), sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); geo chart with `@muz/ui/geo` (**done**); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |
+| **Landing: pricing** | Pricing plans, usage calculator, comparison table, FAQ, in the five looks of 5.12 (**done**); example page `/examples/pricing` | **Done** |
 | **8. Hardening** | Automatic icon-name detection for subsetting, docs sidebar and search, visual regression tests, CI, first SaaS migration | |
 
 The component list in phases 1–3 covers everything in the Material Web docs

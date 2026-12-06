@@ -521,6 +521,30 @@ export const PAGE_GROUPS: NavGroup[] = [
         description: 'Sign in, sign up, codes, links and new passwords, as one page.',
         icon: 'login',
       },
+      {
+        title: 'Pricing plans',
+        to: '/components/pricing-plans',
+        description: 'Plans with prices per period, a recommended one, lists and a usage slider, in five looks.',
+        icon: 'sell',
+      },
+      {
+        title: 'Pricing calculator',
+        to: '/components/pricing-calculator',
+        description: 'Usage pricing: meters, volume tiers and a live estimate of the monthly cost.',
+        icon: 'calculate',
+      },
+      {
+        title: 'Pricing table',
+        to: '/components/pricing-table',
+        description: 'Every feature of every plan, with the plans at the top while it scrolls.',
+        icon: 'table_chart',
+      },
+      {
+        title: 'FAQ',
+        to: '/components/faq',
+        description: 'Questions and answers beside a heading, in one or two columns, with structured data.',
+        icon: 'quiz',
+      },
     ],
   },
   {

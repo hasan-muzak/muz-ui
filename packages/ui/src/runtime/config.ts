@@ -28,6 +28,7 @@ import type { DividerProps } from './components/divider/divider'
 import type { DrawerProps } from './components/drawer/drawer'
 import type { EmptyStateProps } from './components/empty-state/empty-state'
 import type { FabMenuProps, FabProps } from './components/fab/fab'
+import type { FaqProps } from './components/faq/faq'
 import type { FileFieldProps } from './components/file-field/file-field'
 import type { FileIconProps } from './components/file-icon/file-icon'
 import type { FileUploadProps } from './components/file-upload/file-upload'
@@ -48,6 +49,7 @@ import type { OtpFieldProps } from './components/otp-field/otp-field'
 import type { PageHeaderProps } from './components/page-header/page-header'
 import type { PaginationProps } from './components/pagination/pagination'
 import type { PopoverProps } from './components/popover/popover'
+import type { PricingCalculatorProps, PricingPlansProps, PricingTableProps } from './components/pricing/pricing'
 import type { ProgressBarProps } from './components/progress-bar/progress-bar'
 import type { ProgressCircleProps } from './components/progress-circle/progress-circle'
 import type { RadioGroupProps, RadioProps } from './components/radio/radio'
@@ -194,6 +196,10 @@ export interface ComponentDefaults {
   MTimelineItem?: Partial<TimelineItemProps>
   MTooltip?: Partial<TooltipProps>
   MAuth?: Partial<AuthProps>
+  MPricingPlans?: Partial<PricingPlansProps>
+  MPricingCalculator?: Partial<PricingCalculatorProps>
+  MPricingTable?: Partial<PricingTableProps>
+  MFaq?: Partial<FaqProps>
 }
 
 type ShapeToken = `shape-${'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'}`
