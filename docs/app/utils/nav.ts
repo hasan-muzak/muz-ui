@@ -545,6 +545,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         description: 'The first band of a landing page, in five layouts and five looks.',
         icon: 'featured_video',
       },
+      {
+        title: 'Shader',
+        to: '/components/shader',
+        description: 'A fragment shader behind content, in the theme\'s colours.',
+        icon: 'gradient',
+      },
     ],
   },
   {

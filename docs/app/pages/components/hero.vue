@@ -29,6 +29,13 @@
       <DocsDemo name="hero/Form" />
     </DocsSection>
 
+    <DocsSection title="A shader behind it">
+      <p>
+        <code>shader</code> takes a preset of <code>MShader</code> by name, or <code>{ fragment, uniforms }</code> of your own; <code>shader-props</code> passes the rest (<code>pointer</code>, <code>speed</code>, <code>poster</code>). In <code>lined</code> it fills the band between the rails, under the lines; in the other looks it spans the window. <code>scrim</code> keeps the text readable: <code>fade</code> (the default with a shader) lays the page's colour behind the text, <code>tint</code> a veil over all of it, <code>none</code> nothing. In <code>contrast</code> the band is dark, and so is the shader.
+      </p>
+      <DocsDemo name="hero/Shader" />
+    </DocsSection>
+
     <DocsSection title="Looks">
       <p>
         In <code>contrast</code> the hero is a dark band unless <code>scheme</code> says otherwise; in <code>soft</code> it has a glow of the tone.

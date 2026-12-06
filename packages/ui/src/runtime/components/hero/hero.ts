@@ -4,6 +4,7 @@ import type { LandingLook } from '../../utils/landing'
 import type { ClassValue } from '../../utils/tv'
 import type { LandingLineSpan, LandingMark } from '../landing-frame/landing-frame'
 import type { LandingSectionBackground, LandingSectionDivider, LandingSectionPad } from '../landing-section/landing-section'
+import type { ShaderPreset, ShaderProps, ShaderSource } from '../shader/shader'
 
 /**
  * - `centered`: everything in the middle, the media below.
@@ -15,6 +16,8 @@ import type { LandingSectionBackground, LandingSectionDivider, LandingSectionPad
 export type HeroLayout = 'centered' | 'split' | 'start' | 'overlap' | 'minimal'
 /** How large the title is. It also follows the width of the page. */
 export type HeroSize = 'md' | 'lg' | 'xl'
+/** What lies between a shader or visual and the text. */
+export type HeroScrim = 'none' | 'fade' | 'tint'
 
 /** Named parts that accept extra classes through the `ui` prop. */
 export interface HeroSlots {
@@ -36,6 +39,10 @@ export interface HeroSlots {
   /** The box around the media. */
   media?: string
   logos?: string
+  /** The `MShader` behind it. */
+  shader?: string
+  /** What keeps the text readable over the shader or visual. */
+  scrim?: string
 }
 
 export interface HeroProps {
@@ -70,6 +77,19 @@ export interface HeroProps {
   pad?: LandingSectionPad
   /** Thin column lines behind it, as on a section. */
   guides?: number
+  /**
+   * A shader behind the hero: a built-in one by name (`'mesh'`, `'aurora'` …) or the app's
+   * own `{ fragment, uniforms }`. Between the rails in `lined`, so the lines are over it;
+   * across the window in the other looks. The `visual` slot goes over it.
+   */
+  shader?: ShaderPreset | ShaderSource
+  /** More for the shader: `speed`, `pointer`, `paused`, `dpr`, `poster`, `uniforms`. */
+  shaderProps?: Omit<ShaderProps, 'preset' | 'fragment' | 'class' | 'ui'>
+  /**
+   * What keeps the text readable over a shader or a visual: `fade` is the page's colour
+   * behind the text, fading out; `tint` a veil over all of it. @default 'fade' with a shader, else 'none'
+   */
+  scrim?: HeroScrim
   /** A box around the media: a border, a shadow or a ring, by the look. @default true */
   mediaFrame?: boolean
   /** Accent family of the announcement, the glow and the tinted parts. The frame's or section's, else `primary`. */

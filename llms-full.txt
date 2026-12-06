@@ -4741,6 +4741,9 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `lines` | `'full' \| 'page'` |  | How far its lines go, as on a section. |
 | `pad` | `'none' \| 'sm' \| 'md' \| 'lg'` | `'lg', 'sm' for `minimal`` | Space above and below. |
 | `guides` | `number` |  | Thin column lines behind it, as on a section. |
+| `shader` | `ShaderPreset \| ShaderSource` |  | A shader behind the hero: a built-in one by name (`'mesh'`, `'aurora'` …) or the app's own `{ fragment, uniforms }`. Between the rails in `lined`, so the lines are over it; across the window in the other looks. The `visual` slot goes over it. |
+| `shaderProps` | `Omit<ShaderProps, 'class' \| 'ui' \| 'preset' \| 'fragment'>` |  | More for the shader: `speed`, `pointer`, `paused`, `dpr`, `poster`, `uniforms`. |
+| `scrim` | `'none' \| 'fade' \| 'tint'` | `'fade' with a shader, else 'none'` | What keeps the text readable over a shader or a visual: `fade` is the page's colour behind the text, fading out; `tint` a veil over all of it. |
 | `mediaFrame` | `boolean` | `true` | A box around the media: a border, a shadow or a ring, by the look. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of the announcement, the glow and the tinted parts. The frame's or section's, else `primary`. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
@@ -4757,7 +4760,44 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `logos` | A row of logos at the end. |
 | `visual` | Fills the band behind everything: a picture, a canvas or a shader. |
 
-Parts for `ui`: `root`, `inner`, `text`, `copy`, `announcement`, `title`, `description`, `cta`, `actions`, `form`, `media`, `logos`.
+Parts for `ui`: `root`, `inner`, `text`, `copy`, `announcement`, `title`, `description`, `cta`, `actions`, `form`, `media`, `logos`, `shader`, `scrim`.
+
+### Shader
+
+A fragment shader behind content, in the theme's colours, with a gradient until it draws.
+
+#### MShader
+
+```ts
+import { MShader } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/shader/Shader.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `preset` | `'lines' \| 'dots' \| 'mesh' \| 'aurora' \| 'grain' \| 'plasma'` | `'mesh'` | A built-in shader, used when there is no `fragment`. |
+| `fragment` | `string` |  | A fragment shader of GLSL ES 1.0, or 3.0 when it starts with `#version 300 es` (then WebGL 2 is needed). It is given the uniforms in `SHADER_HEADER` and `uniforms`. |
+| `uniforms` | `ShaderUniforms` |  | Values of the shader's own uniforms. Reactive: a change shows in the next frame. |
+| `speed` | `number` | `1` | How fast `u_time` runs. |
+| `paused` | `boolean` |  | Stops time, and drawing, where it is. |
+| `dpr` | `number` | `2` | Most device pixels per CSS pixel the canvas has. Fewer is cheaper. |
+| `poster` | `string` |  | A picture shown until the shader draws, and where WebGL is missing. Without it a gradient of the tone. |
+| `pointer` | `boolean` |  | Follow the pointer into `u_mouse`, smoothed. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of `u_tone`. The frame's or section's around it, else `primary`. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`): one still frame is drawn. Inherits from the provider; reduced motion does the same. |
+| `ui` | `ShaderSlots` |  | Extra classes per part. |
+
+| Slot | Description |
+|---|---|
+| `default` | Content over the shader. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `error` | `[message: string]` |  |
+| `ready` | `[]` |  |
+
+Parts for `ui`: `root`, `fallback`, `canvas`, `content`.
 
 ## Theming
 

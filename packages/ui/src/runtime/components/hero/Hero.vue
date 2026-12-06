@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ComponentDefaults } from '../../config'
+import type { ShaderProps } from '../shader/shader'
 import type { HeroProps } from './hero'
 import { computed } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
@@ -10,6 +11,7 @@ import { useLandingLook } from '../../utils/landing'
 import MIcon from '../icon/Icon.vue'
 import MLandingSection from '../landing-section/LandingSection.vue'
 import MProvider from '../provider/Provider.vue'
+import MShader from '../shader/Shader.vue'
 import { heroMaterial } from './hero.material'
 import { heroNormal } from './hero.normal'
 
@@ -50,11 +52,24 @@ const minimal = computed(() => props.layout === 'minimal')
 const bandScheme = computed(() => props.scheme ?? (look.value === 'contrast'
   ? 'dark'
   : undefined))
+/** What `MShader` gets: a preset by name, or the app's own fragment and uniforms, over `shaderProps`. */
+const shader = computed<ShaderProps | undefined>(() => {
+  if (!props.shader)
+    return undefined
+  return typeof props.shader === 'string'
+    ? { ...props.shaderProps, preset: props.shader }
+    : { ...props.shaderProps, fragment: props.shader.fragment, uniforms: props.shader.uniforms ?? props.shaderProps?.uniforms }
+})
+/** A shader behind the text gets a fade towards the text by default; a visual of the app's own gets none. */
+const scrim = computed(() => props.scrim ?? (shader.value
+  ? 'fade'
+  : 'none'))
 const ui = computed(() => recipe.value({
   look: look.value,
   layout: props.layout,
   size: props.size ?? (minimal.value ? 'md' : 'lg'),
   mediaFrame: props.mediaFrame,
+  scrim: scrim.value,
 }))
 const part = (name: keyof NonNullable<HeroProps['ui']>) => props.ui?.[name]
 /** The band of `overlap` is drawn wider than the window and cut at its sides. */
@@ -90,14 +105,16 @@ const actionDefaults: ComponentDefaults = {
     :lines="props.lines"
     :guides="props.guides"
     :background="props.background ?? (look === 'soft' ? 'glow' : 'none')"
-    :background-span="$slots.visual || look === 'soft' ? 'full' : 'page'"
+    :background-span="look === 'lined' || !($slots.visual || shader || look === 'soft') ? 'page' : 'full'"
     :scheme="overlap ? undefined : bandScheme"
     :color="props.color"
     :disable-animation="props.disableAnimation"
     :class="rootClass"
   >
-    <template v-if="$slots.visual" #background>
+    <template v-if="$slots.visual || shader" #background>
+      <MShader v-if="shader" v-bind="shader" :disable-animation="props.disableAnimation" :class="ui.shader({ class: part('shader') })" />
       <slot name="visual" />
+      <div v-if="scrim !== 'none'" :class="ui.scrim({ class: part('scrim') })" />
     </template>
     <div :class="ui.inner({ class: part('inner') })">
       <MProvider local :scheme="overlap ? bandScheme ?? 'dark' : undefined">

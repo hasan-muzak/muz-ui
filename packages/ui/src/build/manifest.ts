@@ -83,6 +83,7 @@ export const COMPONENTS = [
   'Ripple',
   'SectionHeader',
   'Select',
+  'Shader',
   'Sidebar',
   'Skeleton',
   'Slider',

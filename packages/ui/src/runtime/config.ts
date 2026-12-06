@@ -57,6 +57,7 @@ import type { RadioGroupProps, RadioProps } from './components/radio/radio'
 import type { RippleProps } from './components/ripple/ripple'
 import type { SectionHeaderProps } from './components/section-header/section-header'
 import type { AutocompleteProps, ComboboxProps, SelectProps } from './components/select/select'
+import type { ShaderProps } from './components/shader/shader'
 import type { SidebarProps } from './components/sidebar/sidebar'
 import type { SkeletonProps } from './components/skeleton/skeleton'
 import type { SliderProps } from './components/slider/slider'
@@ -202,6 +203,7 @@ export interface ComponentDefaults {
   MLandingSection?: Partial<LandingSectionProps>
   MSectionHeader?: Partial<SectionHeaderProps>
   MHero?: Partial<HeroProps>
+  MShader?: Partial<ShaderProps>
 }
 
 type ShapeToken = `shape-${'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'}`

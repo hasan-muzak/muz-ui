@@ -20,6 +20,8 @@ export const heroNormal = tv({
     form: 'w-full max-w-md',
     media: 'relative w-full min-w-0',
     logos: 'w-full min-w-0',
+    shader: 'absolute inset-0',
+    scrim: 'pointer-events-none absolute inset-0',
   },
   variants: {
     look: {
@@ -93,18 +95,23 @@ export const heroNormal = tv({
     mediaFrame: {
       true: {},
     },
+    scrim: {
+      none: { scrim: 'hidden' },
+      fade: {},
+      tint: { scrim: 'bg-background/60' },
+    },
   },
   compoundVariants: [
     // Beside the media the title has half the room.
     {
       layout: 'split',
       size: 'lg',
-      class: { title: 'text-[clamp(2.25rem,5cqi,4rem)]' },
+      class: { title: 'text-[clamp(2.25rem,5cqi,4rem)] leading-[1.04]' },
     },
     {
       layout: 'split',
       size: 'xl',
-      class: { title: 'text-[clamp(2.5rem,6.5cqi,5rem)]' },
+      class: { title: 'text-[clamp(2.5rem,6.5cqi,5rem)] leading-[0.98]' },
     },
     {
       mediaFrame: true,
@@ -130,6 +137,17 @@ export const heroNormal = tv({
       mediaFrame: true,
       look: 'soft',
       class: { media: 'overflow-hidden rounded-4xl bg-surface shadow-elevation-2 ring-8 ring-tone-tint' },
+    },
+    // The page's colour behind the text, fading out towards what is not text.
+    {
+      scrim: 'fade',
+      layout: ['centered', 'overlap', 'minimal'],
+      class: { scrim: 'bg-[radial-gradient(60%_60%_at_50%_42%,color-mix(in_srgb,var(--mz-color-background)_82%,transparent),transparent)]' },
+    },
+    {
+      scrim: 'fade',
+      layout: ['split', 'start'],
+      class: { scrim: 'bg-linear-to-r from-background/85 via-background/45 to-transparent rtl:bg-linear-to-l' },
     },
   ],
   defaultVariants: {

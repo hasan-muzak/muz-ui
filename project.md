@@ -1564,9 +1564,51 @@ nothing of theirs is copied.
   `lg`), so it is large on a desktop and fits a phone without a breakpoint; the text below stays
   `text-sm` to `text-base`. Buttons in `actions` and fields in `form` default to `lg` (a local
   provider): a 32px button under a 76px title looked lost. In `contrast` the hero is a dark band.
+- `MHero` takes `shader` (a preset name or `{ fragment, uniforms }`, with `shaderProps`) in
+  its band's background: between the rails in `lined`, so the lines are drawn over it, across
+  the window in the other looks. `scrim` keeps text readable over it: `fade` (the default
+  with a shader; the page's colour behind the text, radial when centred, from the start side
+  when split), `tint` (a veil of `background/60` over all) or `none`. In `contrast` the band
+  is dark, so the shader is drawn in dark colours with light text over it.
 - Example pages read `?look=`: `/examples/landing` (the structure of the references, with
   dashed places for the site header, logo cloud, features, bento, pricing, CTA and footer that
-  the other landing blocks fill), plus compositions of their own.
+  the other landing blocks fill), `/examples/landing-bold` (contrast, a serif
+  `--mz-font-display`, a dark hero with an aurora, a dark closing band with a shader) and
+  `/examples/landing-soft` (soft, a split hero over a mesh that follows the pointer, tinted
+  cards).
+- A size set by a compound variant must repeat its `leading-*`: twMerge drops a line height
+  when a font size comes after it.
+
+**`MShader`** (**done**) is a fragment shader behind content: in the hero now, and meant for
+the CTA, the auth visual and any section.
+
+- **Plain WebGL, no dependency.** One triangle over the canvas and the program's active
+  uniforms (`gl.ts`, about a hundred lines). A library such as OGL or regl would add
+  more than a background needs. GLSL ES 1.0, or 3.0 when the source starts with
+  `#version 300 es` (then WebGL 2 only).
+- **Uniforms every shader gets** (`SHADER_HEADER`): `u_time` (seconds × `speed`),
+  `u_resolution` (device pixels), `u_dpr`, `u_mouse` (0–1, smoothed, the middle without
+  `pointer`), `u_scheme` (0 light, 1 dark) and `u_tone`, `u_surface`, `u_onSurface`. The
+  colours are read after mounting from the CSS where the shader is, through a hidden probe
+  and a 1×1 2D canvas, so `light-dark()`, `color-mix()` and every colour syntax resolve the way
+  the browser draws them. `u_scheme` comes from the lightness of the surface, so a band of
+  `scheme="dark"` in a light page is dark too. They are read again when the theme, the OS
+  scheme, `color`, or the attributes of `<html>` or the nearest `[data-mz-scheme]` change.
+  Literal colours only come from the app's `uniforms` (a CSS colour string becomes a `vec3`).
+- **Presets** (`SHADER_PRESETS`, `preset`): `mesh`, `aurora`, `grain`, `dots`, `lines`,
+  `plasma`, made only of tone and surface, about a third of the tone at most, and dithered
+  against banding. They sit behind text, so they are quiet.
+- **SSR.** The server and the first client render have only the fallback, a radial gradient
+  of the tone in CSS (or `poster`), and an empty canvas at opacity 0. After mounting the
+  canvas is sized, set up and drawn, and fades in on its first frame (`data-ready`). Nothing
+  reads `window` before then, so hydration matches.
+- **Cost.** At most `dpr` device pixels per pixel (2). It draws only while on screen
+  (IntersectionObserver), the tab is visible and not `paused`; resizing (ResizeObserver)
+  draws again. With `disableAnimation` or reduced motion it draws one still frame, at a
+  fixed time where the presets have something to show, and again only on a change.
+- **Failure.** No WebGL, a lost context, or a shader that does not compile: the fallback
+  stays, `error` is emitted with the reason or the compiler's log, and a warning is
+  printed in development. A restored context is set up again.
 
 ### 5.13 Rules for SSR and SPA
 
@@ -1738,7 +1780,7 @@ The CSS file is the same three imports as above.
 | **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support, **done**: NuxtLink, RouterLink, anchor), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload, Progress, Kbd, Timeline and Card (**done**), IconButton (`MButton` with only an icon), FAB (**done**) | Next |
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle (**done**) | **Done** |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command center (**done**) | |
-| **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header (**done**), ready-made layouts (5.12): auth page (**done**), settings; landing pages (5.12a): frame, section, section header and hero (**done**) | |
+| **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header (**done**), ready-made layouts (5.12): auth page (**done**), settings; landing pages (5.12a): frame, section, section header, hero and shader (**done**) | |
 | **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state (**done**), Filters (**done**), table toolbar and bulk actions (**done**), Description list (**done**), Log viewer (**done**, virtual, loads at both ends, live), sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); geo chart with `@muz/ui/geo` (**done**); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |

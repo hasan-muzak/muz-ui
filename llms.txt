@@ -117,6 +117,7 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 - [Landing section](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/landing-section.vue): A band of a landing page, with lines at its edges, a pattern behind it and an optional grid of cells. `MLandingSection`
 - [Section header](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/section-header.vue): The heading of a landing section: eyebrow, title, description and actions. `MSectionHeader`
 - [Hero](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/hero.vue): The first band of a landing page: an announcement, a large title, calls to action, a form, media and logos. `MHero`
+- [Shader](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/shader.vue): A fragment shader behind content, in the theme's colours, with a gradient until it draws. `MShader`
 
 ## Theming
 
