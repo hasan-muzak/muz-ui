@@ -106,7 +106,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `block` | `boolean` |  | Stretch to the container's width. |
 | `to` | `string \| object` |  | Makes it a link of the app: `NuxtLink` in Nuxt, `RouterLink` in a Vue app with vue-router, an anchor without a router. An address such as `https://…` is an external link. |
 | `href` | `string` |  | Renders an anchor instead of a button. |
-| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | Native button type. |
+| `type` | `'reset' \| 'submit' \| 'button'` | `'button'` | Native button type. |
 | `as` | `string \| object` |  | Element or component to render. Defaults to `button`, or the link that `to` or `href` makes. |
 | `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
@@ -280,7 +280,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `disabled` | `boolean` |  |  |
 | `to` | `string \| object` |  | Makes it a link of the app: `NuxtLink` in Nuxt, `RouterLink` in a Vue app, an anchor without a router. |
 | `href` | `string` |  | Renders an anchor instead of a button. |
-| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | Native button type. |
+| `type` | `'reset' \| 'submit' \| 'button'` | `'button'` | Native button type. |
 | `as` | `string \| object` |  | Element or component to render. Defaults to `button`, or the link that `to` or `href` makes. |
 | `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The size decides when not set. Always square in `sharp` mode. |
 | `elevation` | `0 \| 1 \| 2 \| 3 \| 4 \| 5` | `3` | Shadow depth, from the theme's scale; hover raises it one level. `0` removes it. |
@@ -434,14 +434,14 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
+| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
+| `name` | `string` |  | Name in a submitted form. |
 | `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
-| `labelPlacement` | `'start' \| 'floating' \| 'top'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
+| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
 | `invalid` | `boolean` |  | Marks it as invalid without a message. |
 | `required` | `boolean` |  |  |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
-| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
-| `name` | `string` |  | Name in a submitted form. |
 | `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `modelValue` | `T` |  | Value of the selected option, or `null`. With `multiple` a list of values. |
 | `open` | `boolean` | `false` | Whether the list is shown. Works without `v-model` too. |
@@ -613,14 +613,14 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
+| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
+| `name` | `string` |  | Name in a submitted form. |
 | `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
-| `labelPlacement` | `'start' \| 'floating' \| 'top'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
+| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
 | `invalid` | `boolean` |  | Marks it as invalid without a message. |
 | `required` | `boolean` |  |  |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
-| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
-| `name` | `string` |  | Name in a submitted form. |
 | `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `modelValue` | `T` |  | Value of the selected option, or the text when it is none of them. `null` when empty, and with `multiple` a list. |
 | `open` | `boolean` | `false` | Whether the list is shown. Works without `v-model` too. |
@@ -681,14 +681,14 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
 | `description` | `string` |  | Text below the field. |
+| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
+| `name` | `string` |  | Name in a submitted form. |
 | `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
-| `labelPlacement` | `'start' \| 'floating' \| 'top'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
+| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
 | `invalid` | `boolean` |  | Marks it as invalid without a message. |
 | `required` | `boolean` |  |  |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
-| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
-| `name` | `string` |  | Name in a submitted form. |
 | `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `multiple` | `boolean` |  | More than one file. `v-model` is then a list. |
 | `accept` | `string` |  | Types that are possible, as for a file input: `image/*`, `.pdf,.docx`. Dropped files are checked as well. |
@@ -882,14 +882,14 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
+| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
+| `name` | `string` |  | Name in a submitted form. |
 | `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
-| `labelPlacement` | `'start' \| 'floating' \| 'top'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
+| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
 | `invalid` | `boolean` |  | Marks it as invalid without a message. |
 | `required` | `boolean` |  |  |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
-| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
-| `name` | `string` |  | Name in a submitted form. |
 | `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `placeholder` | `string` |  | Example of what to fill in. With a floating label it shows while the field has focus. |
 | `clearable` | `boolean` |  | Shows a button that empties it. |
@@ -1103,14 +1103,14 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
+| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
+| `name` | `string` |  | Name in a submitted form. |
 | `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
-| `labelPlacement` | `'start' \| 'floating' \| 'top'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
+| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
 | `invalid` | `boolean` |  | Marks it as invalid without a message. |
 | `required` | `boolean` |  |  |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
-| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
-| `name` | `string` |  | Name in a submitted form. |
 | `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `modelValue` | `T` |  | Value of the selected option, or `null`. With `multiple` a list of values. |
 | `open` | `boolean` | `false` | Whether the list is shown. Works without `v-model` too. |
@@ -1271,7 +1271,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `type` | `'text' \| 'search' \| 'email' \| 'password' \| 'tel' \| 'url'` | `'text'` | `password` hides the text and has a button to show it, `search` has an icon and a button to empty it. |
+| `type` | `'text' \| 'password' \| 'email' \| 'search' \| 'tel' \| 'url'` | `'text'` | `password` hides the text and has a button to show it, `search` has an icon and a button to empty it. |
 | `mask` | `TextMask` |  | Pattern for what is filled in: `#` is a digit, `@` a letter, `*` either, and the rest is put in by itself. `!` before one of these makes it an ordinary character. With a list, the shortest that fits is used. A function gets what was filled in and returns a pattern. |
 | `unmasked` | `boolean` |  | With `mask`: the model gets only what was filled in, without the characters of the pattern. |
 | `prefix` | `string` |  | Text before what is filled in, such as `https://`. Not part of the value. |
@@ -1288,7 +1288,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family, while it has focus. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | `sm` 28px, `md` 32px, `lg` 40px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px, 44px and 52px. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
-| `labelPlacement` | `'start' \| 'floating' \| 'top'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
+| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
 | `description` | `string` |  | Text below the field. |
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
 | `invalid` | `boolean` |  | Marks it as invalid without a message. |
@@ -1348,7 +1348,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family, while it has focus. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | `sm` 28px, `md` 32px, `lg` 40px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px, 44px and 52px. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
-| `labelPlacement` | `'start' \| 'floating' \| 'top'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
+| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
 | `description` | `string` |  | Text below the field. |
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
 | `invalid` | `boolean` |  | Marks it as invalid without a message. |
@@ -1520,14 +1520,14 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
+| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
+| `name` | `string` |  | Name in a submitted form. |
 | `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
-| `labelPlacement` | `'start' \| 'floating' \| 'top'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
+| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
 | `invalid` | `boolean` |  | Marks it as invalid without a message. |
 | `required` | `boolean` |  |  |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
-| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
-| `name` | `string` |  | Name in a submitted form. |
 | `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `time` | `boolean` |  | A time as well: the value is `2026-12-05T14:30`. |
 | `clock` | `'columns' \| 'dial'` | `'columns'` | How a time is chosen. |
@@ -1610,14 +1610,14 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
+| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
+| `name` | `string` |  | Name in a submitted form. |
 | `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
-| `labelPlacement` | `'start' \| 'floating' \| 'top'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
+| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
 | `invalid` | `boolean` |  | Marks it as invalid without a message. |
 | `required` | `boolean` |  |  |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
-| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
-| `name` | `string` |  | Name in a submitted form. |
 | `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `split` | `boolean` |  | A field for each end, beside each other. `startLabel` and `endLabel` are then their labels. |
 | `startLabel` | `string` | `'Start'` | Name of the first end. |
@@ -1711,14 +1711,14 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
+| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
+| `name` | `string` |  | Name in a submitted form. |
 | `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
-| `labelPlacement` | `'start' \| 'floating' \| 'top'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
+| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
 | `invalid` | `boolean` |  | Marks it as invalid without a message. |
 | `required` | `boolean` |  |  |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
-| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
-| `name` | `string` |  | Name in a submitted form. |
 | `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `hour12` | `boolean` |  | Twelve hours with AM and PM, or 24. The language decides when not set. |
 | `step` | `number` |  | Minutes from one to the next that is offered. 5 in columns and 1 on a dial when not set. |
@@ -1787,14 +1787,14 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
+| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
+| `name` | `string` |  | Name in a submitted form. |
 | `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
-| `labelPlacement` | `'start' \| 'floating' \| 'top'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
+| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
 | `invalid` | `boolean` |  | Marks it as invalid without a message. |
 | `required` | `boolean` |  |  |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
-| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
-| `name` | `string` |  | Name in a submitted form. |
 | `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `hour12` | `boolean` |  | Twelve hours with AM and PM, or 24. The language decides when not set. |
 | `step` | `number` |  | Minutes from one to the next that is offered. 5 in columns and 1 on a dial when not set. |
@@ -1843,7 +1843,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|---|
 | `stacked` | `ChartStack` |  | Put the series on each other. `percent` shows the share each has. |
 | `fill` | `'gradient' \| 'solid'` | `'gradient'` | What is below the line. `solid` when `stacked`. |
-| `curve` | `'smooth' \| 'linear' \| 'step'` | `'smooth'` | `smooth` never goes past a value. |
+| `curve` | `'step' \| 'smooth' \| 'linear'` | `'smooth'` | `smooth` never goes past a value. |
 | `lineWidth` | `number` | `2` | How thick the lines are, in pixels. A series can have its own `width`. |
 | `points` | `boolean` |  | Show a dot at every value. |
 | `connect` | `boolean` |  | Draw the line on where a value is missing. |
@@ -2006,7 +2006,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `info` | `string` |  | Text of a tooltip on an icon beside the title, to say how it is counted. |
 | `icon` | `string` |  | Material Symbols name before the title. |
 | `chart` | `'line' \| 'area' \| 'bar'` | `'line'` | What the chart is. |
-| `curve` | `'smooth' \| 'linear' \| 'step'` | `'linear'` | Between the values of a line or an area. Straight, as a dashboard has many values that go up and down, and a curve would make waves of them. |
+| `curve` | `'step' \| 'smooth' \| 'linear'` | `'linear'` | Between the values of a line or an area. Straight, as a dashboard has many values that go up and down, and a curve would make waves of them. |
 | `summary` | `false \| ChartCardSummary \| ((values: number[], key: string) => number)` | `'sum'` | What the legend shows beside each name: of all values in `data`, or a function of them. A series with its own `value` keeps it. `false` shows names only. |
 | `total` | `boolean` |  | The legend begins with the sum of all values of all series, such as all requests of a stack. Written with `format`. |
 | `legend` | `ChartLegend` | `'top'` | Where the names are. Unlike a chart alone, also for one series: its total is there. |
@@ -2024,8 +2024,9 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `layout` | `'plain' \| 'layered' \| 'outside'` | `'plain'` | `layered` puts the header and footer on a tray around the content, `outside` has them without a box. |
 | `fill` | `'gradient' \| 'solid'` | `'gradient'` | What is below the line. `solid` when `stacked`. |
 | `stacked` | `ChartStack` |  | Put the series on each other. `percent` shows the share each has. |
-| `label` | `string` |  | Name for screen readers, such as `Requests per day`. |
 | `loading` | `boolean` |  | New values are on their way. What is there stays. |
+| `grid` | `boolean` | `true` | Show the lines behind. |
+| `label` | `string` |  | Name for screen readers, such as `Requests per day`. |
 | `emptyText` | `string` | `'No data'` | Shown without values. |
 | `max` | `number \| 'auto'` |  | Where the values end. A bit above the largest one when not set. |
 | `format` | `ChartFormat` |  | How values are written: options for `Intl.NumberFormat`, or a function. Large numbers are short on the axis: `12.5K`. |
@@ -2042,7 +2043,6 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `ticks` | `number` | `4` | About how many lines there are for the values. |
 | `xAxis` | `boolean` | `true` | Show the axis with the rows. |
 | `yAxis` | `boolean` | `true` | Show the axis with the values. |
-| `grid` | `boolean` | `true` | Show the lines behind. |
 | `tooltip` | `boolean` | `true` | Show the values while pointing at the chart. |
 | `references` | `ChartReference[]` |  | Lines at a value or a row. |
 | `totalLabel` | `string` | `'Total'` | Name of the sum in the tooltip of a stack. |
@@ -2326,7 +2326,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `curve` | `'smooth' \| 'linear' \| 'step'` | `'smooth'` | `smooth` never goes past a value. |
+| `curve` | `'step' \| 'smooth' \| 'linear'` | `'smooth'` | `smooth` never goes past a value. |
 | `lineWidth` | `number` | `2` | How thick the lines are, in pixels. A series can have its own `width`. |
 | `points` | `boolean` |  | Show a dot at every value. |
 | `connect` | `boolean` |  | Draw the line on where a value is missing. |
@@ -2470,8 +2470,8 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `legend` | `ChartLegend` | `shown for more than one series` | Names of the series. Pressing one hides it. |
 | `ui` | `RadarChartSlots` |  | Extra classes per part. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`). Inherits from the provider. |
-| `label` | `string` |  | Name for screen readers, such as `Requests per day`. |
 | `loading` | `boolean` |  | New values are on their way. What is there stays. |
+| `label` | `string` |  | Name for screen readers, such as `Requests per day`. |
 | `emptyText` | `string` | `'No data'` | Shown without values. |
 | `max` | `number \| 'auto'` |  | Where the values end. A bit above the largest one when not set. |
 | `format` | `ChartFormat` |  | How values are written: options for `Intl.NumberFormat`, or a function. Large numbers are short on the axis: `12.5K`. |
@@ -2842,7 +2842,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `as` | `string \| object` |  | Element or component to render when it can be pressed, such as `button`. |
 | `ui` | `AvatarSlots` |  | Extra classes per part. |
 | `variant` | `'outlined' \| 'tonal' \| 'filled'` | `'tonal'` | Emphasis, when there is no picture. `outlined` draws a line around a picture too. |
-| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral' \| 'auto' \| 'inherit'` | `'neutral'` | Accent family, or `neutral` for grey. `auto` gives every name a colour of its own, `inherit` takes that of the text around it. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'auto' \| 'neutral' \| 'inherit'` | `'neutral'` | Accent family, or `neutral` for grey. `auto` gives every name a colour of its own, `inherit` takes that of the text around it. |
 | `size` | `number \| AvatarSize` | `'md'` | `xs` 20px, `sm` 24px, `md` 32px, `lg` 40px, `xl` 56px, or a number (`72` is `4.5rem`). |
 | `fontSize` | `string \| number` |  | Size of the letters and the icon: a number (`12` is `0.75rem`) or any CSS length. Follows `size` when not set. |
 | `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. A circle when not set, also in `sharp` mode. |
@@ -2882,7 +2882,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `overlap` | `'none' \| 'sm' \| 'md' \| 'lg'` | `'md'` | How far they lie over each other. `none` puts them side by side. |
 | `ui` | `AvatarGroupSlots` |  | Extra classes per part of the group. Set the parts of every avatar through the provider's `defaults`. |
 | `variant` | `'outlined' \| 'tonal' \| 'filled'` | `'tonal'` | Emphasis, when there is no picture. `outlined` draws a line around a picture too. |
-| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral' \| 'auto' \| 'inherit'` | `'neutral'` | Accent family, or `neutral` for grey. `auto` gives every name a colour of its own, `inherit` takes that of the text around it. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'auto' \| 'neutral' \| 'inherit'` | `'neutral'` | Accent family, or `neutral` for grey. `auto` gives every name a colour of its own, `inherit` takes that of the text around it. |
 | `size` | `number \| AvatarSize` | `'md'` | `xs` 20px, `sm` 24px, `md` 32px, `lg` 40px, `xl` 56px, or a number (`72` is `4.5rem`). |
 | `fontSize` | `string \| number` |  | Size of the letters and the icon: a number (`12` is `0.75rem`) or any CSS length. Follows `size` when not set. |
 | `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. A circle when not set, also in `sharp` mode. |
@@ -3548,7 +3548,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `title` | `string` |  | What is not there, or what is going on: "No invoices yet", "No files found". |
 | `description` | `string` |  | Why, and what can be done about it. One or two lines. |
 | `icon` | `string` | `'inbox'` | Material Symbols icon in the middle of the picture, and in the row that stands out in `list`. |
-| `scene` | `'none' \| 'icon' \| 'chart' \| 'list'` | `'icon'` | The middle of the picture: `icon` a box with `icon`, `list` rows of which one stands out, `chart` the bars of a chart. `none` leaves the picture out, with the rings and `orbit`. |
+| `scene` | `'none' \| 'icon' \| 'list' \| 'chart'` | `'icon'` | The middle of the picture: `icon` a box with `icon`, `list` rows of which one stands out, `chart` the bars of a chart. `none` leaves the picture out, with the rings and `orbit`. |
 | `orbit` | `EmptyStateOrbitItem[]` |  | Small boxes around the middle, nearest first: names of icons, such as the kinds of a file, or people as `{ name, src }`. Up to eight; those further out are smaller and fainter. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'neutral'` | Accent family of what stands out in the scene. `neutral` keeps it in the text's colour. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | `sm` for inside a card or a table, `md` for a section, `lg` for a whole page. |
@@ -4352,6 +4352,80 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 Parts for `ui`: `root`, `arrow`.
 
+## Pages
+
+### Auth
+
+A whole page to get in: sign in, sign up, codes, links and new passwords, with other accounts and every state.
+
+#### MAuth
+
+```ts
+import { MAuth } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/auth/Auth.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `elevation` | `0 \| 1 \| 2 \| 3 \| 4 \| 5` |  | Shadow depth, from the theme's scale. `0` removes the shadow. The theme decides when not set. |
+| `bordered` | `boolean` |  | Draw a thin line around it, or remove the theme's with `false`. Goes well with `:elevation="0"`. The theme decides when not set. |
+| `step` | `'sign-in' \| 'sign-up' \| 'forgot' \| 'reset' \| 'otp' \| 'magic-link' \| 'check-email' \| 'sso'` | `'sign-in'` | Where to start; `v-model:step` follows it. The screen that is shown. |
+| `layout` | `'plain' \| 'card' \| 'split' \| 'cover'` | `'card'` |  |
+| `visualSide` | `'start' \| 'end'` | `'end'` | With `split`: the side of the visual. |
+| `visualScheme` | `'dark' \| 'auto' \| 'light'` | `'dark'` | The colour scheme of the visual and what is over it. `auto` follows the page. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Fields and buttons: `sm` 28px, `md` 32px, `lg` 40px tall. The title grows with them. |
+| `align` | `'start' \| 'center'` | `'start'` | The title and the links at the start, or in the middle. |
+| `appName` | `string` |  | The name of the app, in the titles and the brand. |
+| `logo` | `string` |  | A picture for the brand, by address. The `brand` slot replaces both. |
+| `providers` | `(string \| AuthProvider)[]` |  | Other accounts to sign in with: names of ours (`google`, `github`, `apple`, `microsoft`, `gitlab`, `bitbucket`, `atlassian`, `slack`, `discord`, `x`, `facebook`, `linkedin`, `twitch`, `figma`, `notion`, `okta`, `auth0`, `zoom`, `sso`, `passkey`), or providers of the app's own. |
+| `providerLayout` | `'auto' \| 'list' \| 'grid'` | `'auto'` |  |
+| `providerPosition` | `'top' \| 'bottom'` | `'top'` | Providers above the form or below it. |
+| `identifier` | `'email' \| 'username'` | `'email'` | What someone signs in with. |
+| `password` | `boolean` | `true` | Signing in takes a password. Without it the sign-in step asks only for the email ("Continue"), as with a code or a link. |
+| `signUp` | `boolean` | `true` | Accounts can be made here: the link to `sign-up`. |
+| `forgotPassword` | `boolean` | `true` | The link to `forgot`. |
+| `magicLink` | `boolean` |  | A button to sign in with a link by email, which opens `magic-link`. |
+| `remember` | `boolean` |  | A "Remember me" checkbox when signing in. |
+| `askName` | `boolean` |  | Signing up asks for a name. |
+| `tabs` | `boolean` |  | Sign in and sign up as two tabs above the form. |
+| `passwordMinLength` | `number` | `8` | Characters a new password needs at least. |
+| `otpLength` | `number` | `6` | Characters of the code. |
+| `otpChannel` | `'email' \| 'app' \| 'sms'` | `'app'` | Where the code comes from. `email` and `sms` can send it again. |
+| `otpAutoSubmit` | `boolean` | `true` | Send the code once it is complete. |
+| `resendCooldown` | `number` | `30` | Seconds before a code or link can be sent again. |
+| `legal` | `AuthLink[]` |  | Links of the legal text below the form: the terms, the privacy policy. |
+| `consent` | `boolean` |  | Signing up needs a checkbox for `legal`, in place of the text. |
+| `routes` | `Partial<Record<AuthStep, string \| object>>` |  | Addresses or routes for steps, which are then links between pages and not buttons: `{ 'sign-up': '/sign-up' }`. |
+| `loading` | `boolean` |  | The page is busy, such as while the app finishes a sign-in with a provider. Nothing can be sent. |
+| `error` | `string` |  | A message above the form, set by the app. A key of `messages.errors` is replaced by its text. |
+| `notice` | `string` |  | A message of success above the form, set by the app. |
+| `messages` | `Partial<AuthMessages>` |  | Texts, over the English ones. |
+| `onSubmit` | `((submit: AuthSubmit) => unknown)` |  | Called with the step and its values once they are valid. While a promise it returns runs, the page is busy. It may return an `AuthResult` with the next step or a message. Bind it as `@submit`. |
+| `onProvider` | `((provider: AuthProvider) => unknown)` |  | Called when a provider without `href` or `step` is pressed. It may return a promise and an `AuthResult`. Bind it as `@provider`. |
+| `onResend` | `((submit: AuthSubmit) => unknown)` |  | Called to send the code or the link again. Bind it as `@resend`. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `AuthSlots` |  | Extra classes per part. |
+| `email` | `string` | `''` | The email, kept from one step to the next. Give it to fill the field in. |
+
+| Slot | Description |
+|---|---|
+| `brand` | Replaces the logo and `appName`. |
+| `actions` | At the end of the bar at the top, such as a link to the website or a language. |
+| `visual` | What is beside the form in `split`, or behind it in `cover`: a picture, a gradient, a canvas. It fills its box; give it `absolute inset-0 size-full`. |
+| `aside` | Text over the visual, at its bottom: a headline, a quote. |
+| `header` | Replaces the title and the description of a step. |
+| `fields` | Fields of the app's own, before the button of a step. Bind them to `values`, and they are sent with the rest. |
+| `legal` | Replaces the legal text below sign in and sign up. |
+| `footer` | Below everything, such as a copyright or links to help. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `update:step` | `[value: AuthStep]` |  |
+| `update:email` | `[value: string]` |  |
+
+Parts for `ui`: `root`, `frame`, `visual`, `aside`, `pane`, `bar`, `brand`, `main`, `card`, `body`, `header`, `mark`, `title`, `description`, `tabs`, `providers`, `form`, `row`, `links`, `link`, `legal`, `footer`.
+
 ## Theming
 
 ### Provider
@@ -4369,7 +4443,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `theme` | `'material' \| 'normal'` |  | Switch theme for this subtree. Its CSS must be imported. |
-| `scheme` | `'light' \| 'dark'` |  | Force a colour scheme for this subtree (e.g. a dark sidebar in a light app). |
+| `scheme` | `'dark' \| 'light'` |  | Force a colour scheme for this subtree (e.g. a dark sidebar in a light app). |
 | `shape` | `'rounded' \| 'sharp'` |  |  |
 | `ripple` | `'none' \| 'wave' \| 'sweep'` |  |  |
 | `disableAnimation` | `boolean` |  | Turn animations off for everything inside, or back on with `false`. |

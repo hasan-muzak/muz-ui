@@ -11,6 +11,7 @@ export const COMPONENTS = [
   'AppBar',
   'AppLayout',
   'AreaChart',
+  'Auth',
   'Autocomplete',
   'Avatar',
   'AvatarGroup',

@@ -4,6 +4,7 @@ import type { AccordionItemProps, AccordionProps } from './components/accordion/
 import type { AlertProps } from './components/alert/alert'
 import type { AppBarProps } from './components/app-bar/app-bar'
 import type { AppLayoutProps } from './components/app-layout/app-layout'
+import type { AuthProps } from './components/auth/auth'
 import type { AvatarGroupProps, AvatarProps } from './components/avatar/avatar'
 import type { BadgeProps } from './components/badge/badge'
 import type { BarListProps } from './components/bar-list/bar-list'
@@ -189,6 +190,7 @@ export interface ComponentDefaults {
   MTimeline?: Partial<TimelineProps>
   MTimelineItem?: Partial<TimelineItemProps>
   MTooltip?: Partial<TooltipProps>
+  MAuth?: Partial<AuthProps>
 }
 
 type ShapeToken = `shape-${'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'}`

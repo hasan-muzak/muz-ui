@@ -108,6 +108,10 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 - [Popover](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/popover.vue): A small panel next to the button that opens it. `MPopover`
 - [Tooltip](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/tooltip.vue): A few words about an element, shown on hover and keyboard focus. `MTooltip`
 
+## Pages
+
+- [Auth](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/auth.vue): A whole page to get in: sign in, sign up, codes, links and new passwords, with other accounts and every state. `MAuth`
+
 ## Theming
 
 - [Provider](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/provider.vue): Overrides theme, colour scheme, shape, ripple, icons, default props or tokens for part of the page. `MProvider`

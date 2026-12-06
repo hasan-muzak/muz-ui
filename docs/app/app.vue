@@ -7,7 +7,9 @@ watch(() => route.path, () => {
 </script>
 
 <template>
-  <div class="min-h-dvh bg-background text-on-surface">
+  <!-- A page with `bare` in its meta is a whole page of an example, without the docs around it. -->
+  <NuxtPage v-if="route.meta.bare" />
+  <div v-else class="min-h-dvh bg-background text-on-surface">
     <header class="sticky top-0 z-10 flex h-14 items-center gap-2 border-b border-outline-variant bg-app/90 px-4 backdrop-blur">
       <MDrawer v-model:open="isMenuOpen" side="left" size="sm" title="@muz/ui">
         <template #trigger>
