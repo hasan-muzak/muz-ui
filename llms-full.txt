@@ -428,7 +428,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `disabled` | `boolean` |  |  |
 | `variant` | `'outlined' \| 'text' \| 'filled' \| 'underlined'` | `'outlined'` | `outlined` has a line around it, `filled` a background, `underlined` a line below. `text` has nothing until the pointer or focus is there, for editing in place. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family, while it has focus. |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px up to `sm`, then 48px, 56px and 64px. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px (`xs`), 44px, 48px, 56px and 64px (`xl`). |
 | `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode, and when `underlined`. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
@@ -607,7 +607,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `disabled` | `boolean` |  |  |
 | `variant` | `'outlined' \| 'text' \| 'filled' \| 'underlined'` | `'outlined'` | `outlined` has a line around it, `filled` a background, `underlined` a line below. `text` has nothing until the pointer or focus is there, for editing in place. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family, while it has focus. |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px up to `sm`, then 48px, 56px and 64px. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px (`xs`), 44px, 48px, 56px and 64px (`xl`). |
 | `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode, and when `underlined`. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
@@ -676,7 +676,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `disabled` | `boolean` |  |  |
 | `variant` | `'outlined' \| 'text' \| 'filled' \| 'underlined'` | `'outlined'` | `outlined` has a line around it, `filled` a background, `underlined` a line below. `text` has nothing until the pointer or focus is there, for editing in place. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family, while it has focus. |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px up to `sm`, then 48px, 56px and 64px. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px (`xs`), 44px, 48px, 56px and 64px (`xl`). |
 | `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode, and when `underlined`. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
@@ -876,7 +876,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `disabled` | `boolean` |  |  |
 | `variant` | `'outlined' \| 'text' \| 'filled' \| 'underlined'` | `'outlined'` | `outlined` has a line around it, `filled` a background, `underlined` a line below. `text` has nothing until the pointer or focus is there, for editing in place. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family, while it has focus. |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px up to `sm`, then 48px, 56px and 64px. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px (`xs`), 44px, 48px, 56px and 64px (`xl`). |
 | `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode, and when `underlined`. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
@@ -1097,7 +1097,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `disabled` | `boolean` |  |  |
 | `variant` | `'outlined' \| 'text' \| 'filled' \| 'underlined'` | `'outlined'` | `outlined` has a line around it, `filled` a background, `underlined` a line below. `text` has nothing until the pointer or focus is there, for editing in place. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family, while it has focus. |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px up to `sm`, then 48px, 56px and 64px. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px (`xs`), 44px, 48px, 56px and 64px (`xl`). |
 | `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode, and when `underlined`. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
@@ -1286,7 +1286,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `variant` | `'outlined' \| 'text' \| 'filled' \| 'underlined'` | `'outlined'` | `outlined` has a line around it, `filled` a background, `underlined` a line below. `text` has nothing until the pointer or focus is there, for editing in place. |
 | `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family, while it has focus. |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px up to `sm`, then 48px, 56px and 64px. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px (`xs`), 44px, 48px, 56px and 64px (`xl`). |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
 | `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
 | `description` | `string` |  | Text below the field. |
@@ -1346,7 +1346,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `variant` | `'outlined' \| 'text' \| 'filled' \| 'underlined'` | `'outlined'` | `outlined` has a line around it, `filled` a background, `underlined` a line below. `text` has nothing until the pointer or focus is there, for editing in place. |
 | `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family, while it has focus. |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px up to `sm`, then 48px, 56px and 64px. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px (`xs`), 44px, 48px, 56px and 64px (`xl`). |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
 | `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
 | `description` | `string` |  | Text below the field. |
@@ -1514,7 +1514,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `disabled` | `boolean` |  |  |
 | `variant` | `'outlined' \| 'text' \| 'filled' \| 'underlined'` | `'outlined'` | `outlined` has a line around it, `filled` a background, `underlined` a line below. `text` has nothing until the pointer or focus is there, for editing in place. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family, while it has focus. |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px up to `sm`, then 48px, 56px and 64px. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px (`xs`), 44px, 48px, 56px and 64px (`xl`). |
 | `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode, and when `underlined`. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
@@ -1604,7 +1604,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `disabled` | `boolean` |  |  |
 | `variant` | `'outlined' \| 'text' \| 'filled' \| 'underlined'` | `'outlined'` | `outlined` has a line around it, `filled` a background, `underlined` a line below. `text` has nothing until the pointer or focus is there, for editing in place. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family, while it has focus. |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px up to `sm`, then 48px, 56px and 64px. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px (`xs`), 44px, 48px, 56px and 64px (`xl`). |
 | `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode, and when `underlined`. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
@@ -1705,7 +1705,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `disabled` | `boolean` |  |  |
 | `variant` | `'outlined' \| 'text' \| 'filled' \| 'underlined'` | `'outlined'` | `outlined` has a line around it, `filled` a background, `underlined` a line below. `text` has nothing until the pointer or focus is there, for editing in place. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family, while it has focus. |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px up to `sm`, then 48px, 56px and 64px. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px (`xs`), 44px, 48px, 56px and 64px (`xl`). |
 | `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode, and when `underlined`. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
@@ -1781,7 +1781,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `disabled` | `boolean` |  |  |
 | `variant` | `'outlined' \| 'text' \| 'filled' \| 'underlined'` | `'outlined'` | `outlined` has a line around it, `filled` a background, `underlined` a line below. `text` has nothing until the pointer or focus is there, for editing in place. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family, while it has focus. |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px up to `sm`, then 48px, 56px and 64px. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px (`xs`), 44px, 48px, 56px and 64px (`xl`). |
 | `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode, and when `underlined`. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
@@ -4099,6 +4099,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `items` | `ListEntry[]` |  | The rows, when there are no sections: rows, groups and dividers, as in `MList`. |
 | `sections` | `SidebarSection[]` |  | Parts of the app, each with its rows. Chosen in a rail beside them. |
 | `variant` | `'bordered' \| 'filled' \| 'plain'` | `'plain'` | `plain` is part of what it is on, `bordered` has a line at its end, `filled` its own colour. |
+| `railBorder` | `boolean` |  | A line between the rail and the rows, with any `variant`; `false` takes the one of `bordered` away. Follows `variant` when not set. |
 | `account` | `NavigationAccount` |  | Who is signed in, at the very bottom: an avatar in the rail, or a row with the name without one. Its `items` are a menu. |
 | `collapsible` | `boolean` | `true` | Can be folded to its icons. |
 | `width` | `string \| number` | `'16rem'` | Of the rows when it is open: a number or any CSS length. |

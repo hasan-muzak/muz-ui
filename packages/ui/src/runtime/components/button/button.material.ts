@@ -24,7 +24,7 @@ export const buttonMaterial = tv({
     },
     size: {
       xs: { root: 'h-7 gap-1 px-2.5 text-xs [--mz-icon-size:0.875rem]' },
-      sm: { root: 'h-9 gap-1.5 px-3 text-xs [--mz-icon-size:1rem]' },
+      sm: { root: 'h-9 gap-1.5 px-3 text-sm [--mz-icon-size:1rem]' },
       md: { root: 'h-10.5 gap-2 px-4 text-sm [--mz-icon-size:1.125rem]' },
       lg: { root: 'h-12 gap-2 px-6 text-sm [--mz-icon-size:1.25rem]' },
       xl: { root: 'h-14 gap-2.5 px-8 text-base [--mz-icon-size:1.5rem]' },

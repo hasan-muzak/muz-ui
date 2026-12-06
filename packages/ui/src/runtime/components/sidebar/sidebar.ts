@@ -52,6 +52,8 @@ export interface SidebarProps {
   sections?: SidebarSection[]
   /** `plain` is part of what it is on, `bordered` has a line at its end, `filled` its own colour. @default 'plain' */
   variant?: SidebarVariant
+  /** A line between the rail and the rows, with any `variant`; `false` takes the one of `bordered` away. Follows `variant` when not set. */
+  railBorder?: boolean
   /** Who is signed in, at the very bottom: an avatar in the rail, or a row with the name without one. Its `items` are a menu. */
   account?: NavigationAccount
   /** Can be folded to its icons. @default true */

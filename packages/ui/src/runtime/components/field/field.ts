@@ -37,7 +37,7 @@ export interface FieldProps {
   surface?: boolean
   /** Accent family, while it has focus. @default 'primary' */
   color?: AccentFamily
-  /** `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px up to `sm`, then 48px, 56px and 64px. @default 'md' */
+  /** `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. With a floating label inside, `filled` and `underlined` are 40px (`xs`), 44px, 48px, 56px and 64px (`xl`). @default 'md' */
   size?: FieldSize
   /** Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. */
   label?: string

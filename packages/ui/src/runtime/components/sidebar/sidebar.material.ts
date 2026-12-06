@@ -25,6 +25,11 @@ export const sidebarMaterial = tv({
       bordered: { root: 'border-e border-outline-variant', rail: 'border-e border-outline-variant' },
       filled: { root: 'bg-surface-container-low [--mz-card-bg:var(--mz-color-surface-container-low)]' },
     },
+    /** The line between the rail and the rows, on its own. Unset, it follows `variant`. */
+    railBorder: {
+      true: { rail: 'border-e border-outline-variant' },
+      false: { rail: 'border-e-0' },
+    },
     collapsed: {
       true: { header: 'flex-col justify-center px-0', footer: 'items-center px-0', account: 'flex justify-center px-0' },
     },
@@ -43,7 +48,6 @@ export const sidebarMaterial = tv({
   compoundVariants: [
     // Without the drawer the line between it and the rail would be beside the one at the end.
     {
-      variant: 'bordered',
       hidden: true,
       class: { rail: 'border-e-0' },
     },

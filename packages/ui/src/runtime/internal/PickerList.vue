@@ -41,14 +41,23 @@ const MANY = 100
 const context = useMuzContext()
 const list = useThemeRecipe({ material: listMaterial, normal: listNormal })
 const select = useThemeRecipe({ material: selectMaterial, normal: selectNormal })
+/** The rows are a step up from the field below `md`, so they are not smaller than the box that opened them. */
+const ROW_SIZE = {
+  xs: 'sm',
+  sm: 'md',
+  md: 'md',
+  lg: 'lg',
+  xl: 'xl',
+} as const
+const rowSize = computed(() => ROW_SIZE[settings.size ?? 'md'])
 const ui = computed(() => list.value({
   kind: 'menu',
   variant: context.theme.value === 'material'
     ? 'flush'
     : 'inset',
-  size: settings.size,
+  size: rowSize.value,
 }))
-const parts = computed(() => select.value({ size: settings.size }))
+const parts = computed(() => select.value({ size: rowSize.value }))
 const { rows, activeIndex, activeBy, chosen, allState, found } = picker
 
 const viewport = useTemplateRef<HTMLElement>('viewport')
@@ -63,7 +72,7 @@ const HEIGHTS = {
 function estimate(row: PickerRow): number {
   if (row.type === 'divider')
     return 9
-  return HEIGHTS[settings.size ?? 'md'] + (row.type === 'option' && row.option.description
+  return HEIGHTS[rowSize.value] + (row.type === 'option' && row.option.description
     ? 16
     : 0)
 }

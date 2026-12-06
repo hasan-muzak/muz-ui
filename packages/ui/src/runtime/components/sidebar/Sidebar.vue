@@ -18,6 +18,7 @@ import { sidebarNormal } from './sidebar.normal'
 
 const _props = withDefaults(defineProps<SidebarProps>(), {
   variant: 'plain',
+  railBorder: undefined,
   collapsible: true,
   width: '16rem',
   size: 'md',
@@ -77,6 +78,7 @@ const hasSections = computed(() => !!props.sections?.length)
 const isFolded = computed(() => canFold.value && collapsed.value)
 const ui = computed(() => recipe.value({
   variant: props.variant,
+  railBorder: props.railBorder,
   collapsed: isFolded.value,
   hidden: hasSections.value && isFolded.value,
   sized: props.fontSize !== undefined,

@@ -10,7 +10,7 @@ const range = ref('7d')
   <div class="h-[40rem] w-full overflow-hidden rounded-md border border-outline-variant">
     <MAppLayout variant="inset" persist="docs-inset" breakpoint="md" class="h-full">
       <template #navigation>
-        <MSidebar v-model="page" :sections="sections" :account="account" />
+        <MSidebar v-model="page" :sections="sections" :account="account" rail-border />
       </template>
       <template #header>
         <MAppBar>
