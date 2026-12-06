@@ -54,6 +54,13 @@ const trend = Array.from({ length: 24 }, (_, hour) => ({
       <DocsDemo name="metric/Charts" />
     </DocsSection>
 
+    <DocsSection title="Sparkline">
+      <p>
+        The chart takes the settings of a chart that matter for a small one: <code>line-width</code>, <code>curve</code>, <code>fill</code>, <code>points</code> and <code>dashed</code> for a line or an area, <code>bar-width</code> and <code>bar-radius</code> for bars. <code>chart-min="auto"</code> starts the scale close to the smallest value, so small changes show.
+      </p>
+      <DocsDemo name="metric/Sparkline" />
+    </DocsSection>
+
     <DocsSection title="Limits">
       <p>
         <code>max</code> is for what a plan allows. The bar turns orange at 80% and red when it is reached.

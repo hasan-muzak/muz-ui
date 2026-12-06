@@ -1,7 +1,8 @@
 import type { MetricBetter, MetricChangeMode, MetricFormat } from '../../utils/metric'
+import type { Radius } from '../../utils/radius'
 import type { ClassValue } from '../../utils/tv'
 import type { CardHeadingLevel, CardLookProps } from '../card/card'
-import type { ChartColor, ChartRow } from '../chart/chart'
+import type { ChartColor, ChartCurve, ChartFill, ChartRow } from '../chart/chart'
 
 export type { MetricBetter, MetricChangeMode, MetricFormat }
 export type MetricChart = 'area' | 'line' | 'bar'
@@ -65,6 +66,26 @@ export interface MetricProps extends Omit<CardLookProps, 'layout' | 'titleVarian
   chart?: MetricChart
   /** Of the chart: a number or any CSS length. @default 48 */
   chartHeight?: number | string
+  /** How thick the line of `line` and `area` is, in pixels, from 1 to 4. @default 2 */
+  lineWidth?: number
+  /** How the line of `line` and `area` goes from value to value. `smooth` never goes past one. @default 'smooth' */
+  curve?: ChartCurve
+  /** What is below the line of `area`. @default 'gradient' */
+  fill?: ChartFill
+  /** A dot at every value of `line` and `area`. */
+  points?: boolean
+  /** A broken line, such as for a forecast. */
+  dashed?: boolean
+  /** Draw the line on where a value is missing. */
+  connect?: boolean
+  /** Where the chart's values begin. `auto` is close to the smallest, so small changes show. @default 0 */
+  chartMin?: number | 'auto'
+  /** Where the chart's values end. A bit above the largest when not set. */
+  chartMax?: number | 'auto'
+  /** Widest a bar of `bar` gets: a number or any CSS length. @default 32 */
+  barWidth?: number | string
+  /** Corners at the end of a bar of `bar`, from the theme's shape scale. The theme decides when not set. */
+  barRadius?: Radius
   /** Of the chart and the bar of `max`. @default 'primary' */
   color?: ChartColor
   /** New values are on their way. See `loader`. */

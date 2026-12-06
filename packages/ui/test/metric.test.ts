@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
 import { h } from 'vue'
-import { MCardGroup, metricChange, MMetric } from '../src/runtime'
+import { MAreaChart, MBarChart, MCardGroup, metricChange, MLineChart, MMetric } from '../src/runtime'
 import { ghostLine } from '../src/runtime/utils/chart'
 import { withMuz } from './overlay-utils'
 
@@ -120,5 +120,44 @@ describe('mCardGroup columns', () => {
     expect(style).toContain('--mz-columns-2xl: 4')
     expect(style).not.toContain('grid-template-columns')
     expect(wrapper.classes()).toContain('lg:[--mz-columns:var(--mz-columns-lg)]')
+  })
+})
+
+describe('sparkline of a metric', () => {
+  const trend = [3, 5, 4, 8, 6]
+  it('hands the line settings to the chart', () => {
+    const chart = create({
+      trend,
+      lineWidth: 3,
+      curve: 'linear',
+      fill: 'solid',
+      points: true,
+      chartMin: 'auto',
+    }).findComponent(MAreaChart)
+    expect(chart.props()).toMatchObject({
+      lineWidth: 3,
+      curve: 'linear',
+      fill: 'solid',
+      points: true,
+      min: 'auto',
+      sparkline: true,
+    })
+  })
+  it('breaks the line with dashed', () => {
+    const chart = create({ trend, chart: 'line', dashed: true }).findComponent(MLineChart)
+    expect(chart.props('series')).toEqual([
+      expect.objectContaining({ dashed: true }),
+    ])
+  })
+  it('gives bars only what bars take', () => {
+    const chart = create({
+      trend,
+      chart: 'bar',
+      barWidth: 6,
+      barRadius: 'full',
+      lineWidth: 3,
+    }).findComponent(MBarChart)
+    expect(chart.props()).toMatchObject({ barWidth: 6, radius: 'full' })
+    expect(chart.attributes('linewidth')).toBeUndefined()
   })
 })

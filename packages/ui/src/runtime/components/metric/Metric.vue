@@ -104,6 +104,22 @@ const rows = computed<ChartRow[]>(() => isPlain.value
   ? (props.trend ?? []).map((value, index) => ({ [props.x]: index, [props.y]: value }))
   : props.trend as ChartRow[])
 const chartIs = computed(() => ({ area: MAreaChart, line: MLineChart, bar: MBarChart })[props.chart])
+/** What the chosen chart takes: a bar chart has no line, a line chart no bars. */
+const chartOptions = computed(() => {
+  const range = { min: props.chartMin, max: props.chartMax }
+  if (props.chart === 'bar')
+    return { ...range, barWidth: props.barWidth, radius: props.barRadius }
+  const line = {
+    ...range,
+    lineWidth: props.lineWidth,
+    curve: props.curve,
+    points: props.points,
+    connect: props.connect,
+  }
+  return props.chart === 'area'
+    ? { ...line, fill: props.fill }
+    : line
+})
 const chartFormat = computed(() => (value: number) => write.value(value))
 
 /** In place of the numbers, which are not there yet. */
@@ -203,7 +219,8 @@ const part = (name: keyof NonNullable<MetricProps['ui']>): string | undefined =>
           :data="isSkeleton ? [] : rows"
           :x="props.x"
           :x-type="isPlain ? 'number' : undefined"
-          :series="[{ key: props.y, name: props.title, color: props.color }]"
+          :series="[{ key: props.y, name: props.title, color: props.color, dashed: props.dashed }]"
+          v-bind="chartOptions"
           :label="props.title"
           :height="props.chartHeight"
           :format="chartFormat"
