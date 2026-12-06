@@ -33,6 +33,10 @@
     "./code": {
       "types": "./dist/runtime/code/index.d.ts",
       "import": "./dist/runtime/code/index.js"
+    },
+    "./geo": {
+      "types": "./dist/runtime/geo/index.d.ts",
+      "import": "./dist/runtime/geo/index.js"
     }
   },
   "files": [
@@ -41,6 +45,7 @@
   "scripts": {
     "build": "nuxt-module-build build",
     "gen:tokens": "jiti scripts/gen-tokens.ts",
+    "gen:world": "jiti scripts/gen-world.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "vue-tsc --noEmit"
@@ -67,6 +72,7 @@
     "@vueuse/core": "catalog:",
     "@vueuse/nuxt": "catalog:",
     "d3-array": "catalog:",
+    "d3-geo": "catalog:",
     "d3-shape": "catalog:",
     "defu": "catalog:",
     "fontless": "catalog:",
@@ -82,6 +88,7 @@
     "@nuxt/module-builder": "catalog:",
     "@nuxt/schema": "catalog:",
     "@types/d3-array": "catalog:",
+    "@types/d3-geo": "catalog:",
     "@types/d3-shape": "catalog:",
     "@types/node": "catalog:",
     "@vitejs/plugin-vue": "catalog:",
