@@ -1566,7 +1566,8 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
     after mount (`useResizeObserver`) and draws small squares where lines cross, in an
     overlay beside the grid so the grid's clip does not cut them. The server renders an
     empty overlay, so the first client render matches; marks appear after hydration.
-    Colour `--mz-frame-mark` (else `outline`), fill `--mz-card-bg`.
+    They are the frame's marks (`frame-mark-*` of the frame's `mark`, a hollow square without
+    one), placed at the cell's edge unrounded so they snap to the same pixel as the line.
   - **Marquee.** `internal/Marquee.vue` is a CSS animation (`animate-marquee-x` and `-y`,
     keyframes in `css/index.css`, registered in `tv.ts`) over two copies of the content.
     The copy is `aria-hidden` and `inert`, so screen readers and Tab meet each logo once.
@@ -1657,11 +1658,15 @@ nothing of theirs is copied.
   placed at the corner of the crossing pixel and centred by a negative margin, not a
   transform, which would be drawn between pixels. Hollow marks are filled with
   `--mz-frame-bg` to cut the lines. Checked in Chrome at 1440 and 390, at 1x and 2x.
-- **One kind of mark on a page.** The default in `lined` and `contrast` is the hollow
-  `square` in `--mz-frame-mark`, the mark the landing blocks draw where the cells of their
-  grids meet (0.5rem there, the nearest odd pixel size here). `plus`, `dot` and `circle` are
-  for a page that wants another. Cells divide with `--mz-cell-line`, falling back to
-  `--mz-frame-line`, as the blocks' grids do.
+- **One kind of mark on a page, drawn one way.** The default in `lined` and `contrast` is the
+  hollow `square` in `--mz-frame-mark`. `plus`, `dot` and `circle` are for a page that wants
+  another. The section's marks, the site header's and those the blocks measure in their grids
+  (`FrameMarks.vue`) are all the same utility of the frame's `mark`, filled with
+  `--mz-frame-bg`. Before, the blocks drew an 8px square filled with `--mz-card-bg` and
+  centred by a transform, so it sat half a pixel off the line, and was rounded to whole
+  pixels where a row of `auto` height ends between two, a pixel off; the header's was 7px in
+  rem. A block on a surface of its own (a card) sets `--mz-frame-bg` to it. Cells divide with
+  `--mz-cell-line`, falling back to `--mz-frame-line`, as the blocks' grids do.
 - **Lines are drawn by the section**, in a layer over its content (`z-1`, no pointer events),
   in the section's own scheme, so a dark band has dark lines. The frame's rails behind are
   for what is not in a section; where both are, the same opaque pixel is drawn twice.
