@@ -76,7 +76,9 @@ const bento: FeatureItem[] = [
       </template>
     </MSiteHeader>
 
+    <!-- The site header draws the line under itself. -->
     <MHero
+      divider="none"
       announcement="Acme 4.0 is here: previews for every branch"
       announcement-href="#news"
       description="Acme builds, deploys and watches your web app on a network close to every visitor. Connect a repository and the next push is live."
