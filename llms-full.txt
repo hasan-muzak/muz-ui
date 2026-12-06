@@ -2402,6 +2402,16 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `y` | `string` | `'value'` | Field of a row of `trend` with the value. |
 | `chart` | `'line' \| 'area' \| 'bar'` | `'area'` | What the chart is. |
 | `chartHeight` | `string \| number` | `48` | Of the chart: a number or any CSS length. |
+| `lineWidth` | `number` | `2` | How thick the line of `line` and `area` is, in pixels, from 1 to 4. |
+| `curve` | `'smooth' \| 'linear' \| 'step'` | `'smooth'` | How the line of `line` and `area` goes from value to value. `smooth` never goes past one. |
+| `fill` | `'gradient' \| 'solid'` | `'gradient'` | What is below the line of `area`. |
+| `points` | `boolean` |  | A dot at every value of `line` and `area`. |
+| `dashed` | `boolean` |  | A broken line, such as for a forecast. |
+| `connect` | `boolean` |  | Draw the line on where a value is missing. |
+| `chartMin` | `number \| 'auto'` | `0` | Where the chart's values begin. `auto` is close to the smallest, so small changes show. |
+| `chartMax` | `number \| 'auto'` |  | Where the chart's values end. A bit above the largest when not set. |
+| `barWidth` | `string \| number` | `32` | Widest a bar of `bar` gets: a number or any CSS length. |
+| `barRadius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corners at the end of a bar of `bar`, from the theme's shape scale. The theme decides when not set. |
 | `color` | `ChartColor` | `'primary'` | Of the chart and the bar of `max`. |
 | `loading` | `boolean` |  | New values are on their way. See `loader`. |
 | `loader` | `'progress' \| 'skeleton'` | `'skeleton'` | How `loading` looks. |
