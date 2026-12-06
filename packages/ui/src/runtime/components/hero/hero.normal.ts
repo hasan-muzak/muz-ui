@@ -12,7 +12,9 @@ export const heroNormal = tv({
     inner: 'relative flex min-w-0 flex-col gap-12',
     text: 'relative flex min-w-0 flex-col gap-8',
     copy: 'flex min-w-0 flex-col gap-5',
-    announcement: 'group inline-flex max-w-full items-center gap-2 text-xs focus-ring transition-colors motion-150 ease-standard [--mz-icon-size:0.875rem]',
+    // Its own text colour: inherited, it would be the page's colour of the scheme outside the
+    // dark band of `overlap` (dark text on the dark pill of `cards` and `lined`).
+    announcement: 'group inline-flex max-w-full items-center gap-2 text-xs text-on-surface focus-ring transition-colors motion-150 ease-standard [--mz-icon-size:0.875rem]',
     title: 'max-w-5xl font-(family-name:--mz-font-display) text-balance text-on-surface',
     description: 'max-w-xl text-sm/6 text-pretty text-on-surface-variant @xl/section:text-base/7',
     cta: 'flex min-w-0 flex-col gap-4',
