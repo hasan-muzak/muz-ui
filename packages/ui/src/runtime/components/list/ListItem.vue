@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Component, FunctionalComponent } from 'vue'
+import type { AvatarSlots } from '../avatar/avatar'
 import type { ListItemProps } from './list'
 import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger, DropdownMenuItem, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from 'reka-ui'
 import { computed, getCurrentInstance, h, inject, mergeProps, onMounted, provide, ref, useAttrs, useId, useTemplateRef, watch } from 'vue'
@@ -11,6 +12,7 @@ import Spinner from '../../internal/Spinner.vue'
 import { useLink } from '../../internal/useLink'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { TONE_CLASS } from '../../utils/tone'
+import { forwardUi, mergeUi } from '../../utils/ui'
 import { partAvatarProps } from '../avatar/avatar'
 import MAvatar from '../avatar/Avatar.vue'
 import MIcon from '../icon/Icon.vue'
@@ -59,6 +61,9 @@ const props = useDefaults(_props, 'MListItem')
 const attrs = useAttrs()
 const id = useId()
 const list = useList('MListItem')
+/** What the list gives every row (`itemTitle` and so on), then its own `ui`. */
+const parts = computed(() => mergeUi(list.ui?.value.item, props.ui))
+const avatarUi = computed(() => forwardUi<AvatarSlots>(parts.value, 'avatar'))
 const { menu } = list
 const parent = inject(LIST_PARENT, undefined)
 const selection = inject(LIST_SELECTION, undefined)
@@ -262,7 +267,7 @@ const shell = computed<{ is: string | Component, attrs: Record<string, unknown> 
       : { is: Nothing, attrs: {} }
   }
   const item = {
-    class: ui.value.item({ class: props.ui?.item }),
+    class: ui.value.item({ class: parts.value?.item }),
   }
   return folds.value
     ? {
@@ -335,52 +340,52 @@ const hasLeading = computed(() => !!(slots.leading || props.icon || props.avatar
   <component :is="shell.is" v-bind="shell.attrs">
     <div
       ref="row"
-      :class="ui.row({ class: [TONE_CLASS[props.color ?? list.look.value.color ?? 'primary'], radius && RADIUS_CLASS[radius], props.ui?.row, props.class] })"
+      :class="ui.row({ class: [TONE_CLASS[props.color ?? list.look.value.color ?? 'primary'], radius && RADIUS_CLASS[radius], parts?.row, props.class] })"
       :style="$attrs.style as string"
       :data-active="active ? '' : undefined"
       :data-disabled="inactive ? '' : undefined"
       :data-mz-motion="motionAttr"
     >
       <component :is="wrapper.is" v-bind="wrapper.attrs">
-        <component :is="tag" v-bind="actionAttrs" :class="ui.action({ class: props.ui?.action })">
+        <component :is="tag" v-bind="actionAttrs" :class="ui.action({ class: parts?.action })">
           <MRipple v-if="!inactive" :disable-animation="still" />
-          <span v-if="hasLeading" :class="ui.leading({ class: props.ui?.leading })">
+          <span v-if="hasLeading" :class="ui.leading({ class: parts?.leading })">
             <Spinner v-if="props.loading" :still="still" />
             <slot v-else name="leading">
-              <MAvatar v-if="props.avatar" v-bind="partAvatarProps(props.avatar, props.title)" :class="ui.avatar({ class: props.ui?.avatar })" />
-              <MIcon v-else-if="props.icon" :name="props.icon" :class="ui.icon({ class: props.ui?.icon })" />
+              <MAvatar v-if="props.avatar" v-bind="partAvatarProps(props.avatar, props.title)" :class="ui.avatar({ class: parts?.avatar })" :ui="avatarUi" />
+              <MIcon v-else-if="props.icon" :name="props.icon" :class="ui.icon({ class: parts?.icon })" />
             </slot>
           </span>
           <!-- Something to see in a rail. The name is read from the text. -->
-          <span v-else-if="inRail" aria-hidden="true" :class="ui.leading({ class: ['uppercase', props.ui?.leading] })">{{ props.title?.charAt(0) }}</span>
-          <span :class="ui.text({ class: props.ui?.text })">
-            <span :id="`${id}-title`" ref="text" :class="ui.title({ class: props.ui?.title })"><slot>{{ props.title }}</slot></span>
-            <span v-if="$slots.description || props.description" :class="ui.description({ class: props.ui?.description })">
+          <span v-else-if="inRail" aria-hidden="true" :class="ui.leading({ class: ['uppercase', parts?.leading] })">{{ props.title?.charAt(0) }}</span>
+          <span :class="ui.text({ class: parts?.text })">
+            <span :id="`${id}-title`" ref="text" :class="ui.title({ class: parts?.title })"><slot>{{ props.title }}</slot></span>
+            <span v-if="$slots.description || props.description" :class="ui.description({ class: parts?.description })">
               <slot name="description">{{ props.description }}</slot>
             </span>
           </span>
           <template v-if="!inRail">
-            <span v-if="$slots.trailing || props.trailing !== undefined" :class="ui.trailing({ class: props.ui?.trailing })">
+            <span v-if="$slots.trailing || props.trailing !== undefined" :class="ui.trailing({ class: parts?.trailing })">
               <slot name="trailing">{{ props.trailing }}</slot>
             </span>
-            <span v-if="checkable" :class="ui.check({ class: props.ui?.check })">
+            <span v-if="checkable" :class="ui.check({ class: parts?.check })">
               <MIcon v-if="checked" name="check" />
             </span>
-            <MIcon v-if="hasItems && !splits" :name="menu ? 'chevron_right' : 'expand_more'" :class="ui.arrow({ class: [folds && isOpen && 'rotate-180', props.ui?.arrow] })" />
+            <MIcon v-if="hasItems && !splits" :name="menu ? 'chevron_right' : 'expand_more'" :class="ui.arrow({ class: [folds && isOpen && 'rotate-180', parts?.arrow] })" />
           </template>
         </component>
       </component>
-      <div v-if="!menu && !inRail && ($slots.actions || splits)" :class="ui.actions({ class: props.ui?.actions })">
+      <div v-if="!menu && !inRail && ($slots.actions || splits)" :class="ui.actions({ class: parts?.actions })">
         <slot name="actions" />
-        <CollapsibleTrigger v-if="splits" :aria-labelledby="`${id}-title`" :class="ui.toggle()">
+        <CollapsibleTrigger v-if="splits" :aria-labelledby="`${id}-title`" :class="ui.toggle({ class: parts?.toggle })">
           <MRipple :disable-animation="still" />
-          <MIcon name="expand_more" :class="ui.arrow({ class: [isOpen && 'rotate-180', props.ui?.arrow] })" />
+          <MIcon name="expand_more" :class="ui.arrow({ class: [isOpen && 'rotate-180', parts?.arrow] })" />
         </CollapsibleTrigger>
       </div>
     </div>
 
-    <CollapsibleContent v-if="folds" :class="ui.panel({ animated: !still })">
-      <ul role="list" :aria-labelledby="`${id}-title`" :class="ui.items({ class: props.ui?.items })" :style="{ '--mz-list-level': (parent?.level ?? 0) + 1 }">
+    <CollapsibleContent v-if="folds" :class="ui.panel({ animated: !still, class: parts?.panel })">
+      <ul role="list" :aria-labelledby="`${id}-title`" :class="ui.items({ class: parts?.items })" :style="{ '--mz-list-level': (parent?.level ?? 0) + 1 }">
         <slot name="items">
           <ListEntries :items="props.items" />
         </slot>

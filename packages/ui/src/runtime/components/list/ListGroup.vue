@@ -6,6 +6,7 @@ import { computed, inject, provide, useId } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
+import { mergeUi } from '../../utils/ui'
 import MIcon from '../icon/Icon.vue'
 import { containsActive, LIST, LIST_SELECTION, provideSelection, useList } from './context'
 import { listMaterial } from './list.material'
@@ -26,6 +27,8 @@ const open = defineModel<boolean>('open', { default: true })
 
 const props = useDefaults(_props, 'MListGroup')
 const list = useList('MListGroup')
+/** What the list gives every group (`groupTitle` and so on), then its own `ui`. */
+const parts = computed(() => mergeUi(list.ui?.value.group, props.ui))
 const isList = list.kind === 'list'
 const id = useId()
 const { motionAttr } = useMotionSetting(props)
@@ -56,16 +59,16 @@ const ui = computed(() => recipe.value({
   <component
     :is="folds ? CollapsibleRoot : isList ? 'li' : 'div'"
     v-bind="folds ? { 'as': 'li', 'unmountOnHide': false, 'open': open, 'onUpdate:open': (value: boolean) => { open = value } } : {}"
-    :class="ui.group({ class: [folds && 'group/fold', props.ui?.root, props.class] })"
+    :class="ui.group({ class: [folds && 'group/fold', parts?.root, props.class] })"
     :data-mz-motion="motionAttr"
   >
-    <CollapsibleTrigger v-if="folds && ($slots.label || props.label)" :id="id" :class="ui.groupLabel({ class: [ui.groupToggle(), props.ui?.label] })">
+    <CollapsibleTrigger v-if="folds && ($slots.label || props.label)" :id="id" :class="ui.groupLabel({ class: [ui.groupToggle(), parts?.label] })">
       <slot name="label">
         {{ props.label }}
       </slot>
-      <MIcon name="arrow_drop_down" :class="ui.groupArrow({ class: props.ui?.arrow })" />
+      <MIcon name="arrow_drop_down" :class="ui.groupArrow({ class: parts?.arrow })" />
     </CollapsibleTrigger>
-    <div v-else-if="$slots.label || props.label" :id="id" :class="ui.groupLabel({ class: props.ui?.label })">
+    <div v-else-if="$slots.label || props.label" :id="id" :class="ui.groupLabel({ class: parts?.label })">
       <slot name="label">
         {{ props.label }}
       </slot>
@@ -75,14 +78,14 @@ const ui = computed(() => recipe.value({
         :is="isList ? 'ul' : 'div'"
         :role="isList ? 'list' : 'group'"
         :aria-labelledby="$slots.label || props.label ? id : undefined"
-        :class="ui.groupItems({ class: props.ui?.items })"
+        :class="ui.groupItems({ class: parts?.items })"
       >
         <slot>
           <ListEntries :items="props.items" />
         </slot>
       </component>
     </DefineRows>
-    <CollapsibleContent v-if="folds" :class="ui.panel({ animated: !list.still.value })">
+    <CollapsibleContent v-if="folds" :class="ui.panel({ animated: !list.still.value, class: parts?.panel })">
       <Rows />
     </CollapsibleContent>
     <Rows v-else />

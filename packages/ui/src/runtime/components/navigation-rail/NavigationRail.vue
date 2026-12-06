@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import type { FunctionalComponent, VNode } from 'vue'
+import type { BadgeSlots } from '../badge/badge'
+import type { IconSlots } from '../icon/icon'
 import type { ListValue } from '../list/list'
-import type { NavigationRailItem, NavigationRailProps } from './navigation-rail'
+import type { MenuSlots } from '../menu/menu'
+import type { AccountSlots, NavigationRailItem, NavigationRailProps } from './navigation-rail'
 import { createReusableTemplate } from '@vueuse/core'
 import { computed, h, inject, watch } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
@@ -9,8 +12,8 @@ import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import Account from '../../internal/Account.vue'
 import { useLinkResolver } from '../../internal/useLink'
-import { toLength } from '../../utils/length'
 import { TONE_CLASS } from '../../utils/tone'
+import { forwardUi } from '../../utils/ui'
 import { APP_LAYOUT } from '../app-layout/context'
 import MBadge from '../badge/Badge.vue'
 import MIcon from '../icon/Icon.vue'
@@ -45,6 +48,21 @@ const { animationDisabled, motionAttr } = useMotionSetting(props)
 const recipe = useThemeRecipe({ material: navigationRailMaterial, normal: navigationRailNormal })
 const ui = computed(() => recipe.value({ align: props.align }))
 const part = (name: keyof NonNullable<NavigationRailProps['ui']>) => props.ui?.[name]
+// Their roots are this one's `icon` and `badge` parts, given as their class.
+const iconUi = computed(() => ({
+  ...forwardUi<IconSlots>(props.ui, 'icon'),
+  root: undefined,
+}))
+const badgeUi = computed(() => ({
+  ...forwardUi<BadgeSlots>(props.ui, 'badge'),
+  root: undefined,
+}))
+const menuUi = computed(() => forwardUi<MenuSlots>(props.ui, 'menu'))
+// Its root is the box around it here, `account`.
+const accountUi = computed(() => ({
+  ...forwardUi<AccountSlots>(props.ui, 'account'),
+  root: undefined,
+}))
 
 /** The places at the top, and those at the bottom, such as settings. */
 const top = computed(() => (props.items ?? []).filter(item => !item.end))
@@ -117,11 +135,6 @@ const Destination: FunctionalComponent<{ item: NavigationRailItem }> = ({ item }
       'class': ui.value.indicator({
         class: part('indicator'),
       }),
-      'style': props.iconSize === undefined
-        ? undefined
-        : {
-            '--mz-icon-size': toLength(props.iconSize),
-          },
     }, [
       (slots.icon?.({ item, active }) as VNode[] | undefined) ?? h(MIcon, {
         name: item.icon,
@@ -129,6 +142,7 @@ const Destination: FunctionalComponent<{ item: NavigationRailItem }> = ({ item }
         class: ui.value.icon({
           class: part('icon'),
         }),
+        ui: iconUi.value,
       }),
       item.badge !== undefined && item.badge !== false && h(MBadge, {
         dot: item.badge === true,
@@ -138,17 +152,13 @@ const Destination: FunctionalComponent<{ item: NavigationRailItem }> = ({ item }
         class: ui.value.badge({
           class: part('badge'),
         }),
+        ui: badgeUi.value,
       }),
     ]),
     h('span', {
       class: ui.value.label({
         class: part('label'),
       }),
-      style: props.fontSize === undefined
-        ? undefined
-        : {
-            fontSize: toLength(props.fontSize),
-          },
     }, item.label),
   ]
   const own = {
@@ -176,8 +186,8 @@ Destination.props = ['item']
       <slot name="header" />
     </div>
     <DefinePlaces v-slot="{ places, end }">
-      <ul :class="end ? ui.end({ class: part('items') }) : ui.items({ class: part('items') })">
-        <li v-for="(item, index) in places" :key="item.value === undefined ? index : String(item.value)" class="flex w-full justify-center">
+      <ul :class="end ? ui.end({ class: part('end') }) : ui.items({ class: part('items') })">
+        <li v-for="(item, index) in places" :key="item.value === undefined ? index : String(item.value)" :class="ui.place({ class: part('place') })">
           <!-- Its rows are a menu beside it, as in a list that is a rail. -->
           <MMenu
             v-if="item.items?.length && !item.disabled"
@@ -187,6 +197,7 @@ Destination.props = ['item']
             :offset="4"
             :color="props.color"
             :disable-animation="animationDisabled"
+            :ui="menuUi"
             :model-value="selected"
             @update:model-value="selected = $event"
           >
@@ -203,7 +214,7 @@ Destination.props = ['item']
       <Places v-if="bottom.length" :places="bottom" end />
       <slot name="footer" />
       <div v-if="props.account" :class="ui.account({ class: part('account') })">
-        <Account :account="props.account" :color="props.color" :still="animationDisabled" />
+        <Account :account="props.account" :color="props.color" :still="animationDisabled" :ui="accountUi" />
       </div>
     </div>
   </nav>

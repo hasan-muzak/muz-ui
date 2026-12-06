@@ -211,16 +211,48 @@ describe('mSidebar', () => {
     expect(wrapper.get('aside > div').attributes('style')).toContain('width: 16rem')
   })
 
-  it('sets the size of the text of the rows and of the rail', () => {
-    const wrapper = sidebar({ fontSize: 15, railFontSize: 13 })
-    expect(wrapper.get('aside > div ul').element.closest('[style*="--mz-sidebar-font"]')!.getAttribute('style')).toContain('0.9375rem')
-    expect(wrapper.get('nav li button > span:last-child').attributes('style')).toContain('font-size: 0.8125rem')
+  it('reaches the parts of its rail and its rows through ui, under their prefixes', () => {
+    const wrapper = sidebar({
+      ui: {
+        rail: 'border-e',
+        railPlace: 'rail-place',
+        railIndicator: '[--mz-icon-size:1.125rem]',
+        railLabel: 'text-xs',
+        railIcon: 'rail-icon',
+        listItemTitle: 'row-title',
+        listItemIcon: 'row-icon',
+        headerContent: 'header-content',
+      },
+    })
+    expect(wrapper.get('nav').classes()).toContain('border-e')
+    expect(wrapper.get('nav li').classes()).toContain('rail-place')
+    expect(wrapper.get('nav li [data-mz-indicator]').classes()).toContain('[--mz-icon-size:1.125rem]')
+    expect(wrapper.get('nav li button > span:last-child').classes()).toContain('text-xs')
+    expect(wrapper.get('nav li [data-mz-icon]').classes()).toContain('rail-icon')
+    expect(wrapper.findAll('aside > div ul li [id$="-title"]').every(title => title.classes().includes('row-title'))).toBe(true)
+    expect(wrapper.get('aside > div ul li [data-mz-icon]').classes()).toContain('row-icon')
   })
 
-  it('sets the size of the icons of the rows and of the rail', () => {
-    const wrapper = sidebar({ iconSize: 20, railIconSize: 18 })
-    expect(wrapper.get('[style*="--mz-sidebar-icon"]').attributes('style')).toContain('--mz-sidebar-icon: 1.25rem')
-    expect(wrapper.get('nav li [data-mz-indicator]').attributes('style')).toContain('--mz-icon-size: 1.125rem')
+  it('leaves a row\'s own ui after the list\'s', () => {
+    const wrapper = mount(MList, {
+      props: {
+        ui: { itemTitle: 'font-medium' },
+      },
+      slots: {
+        default: () => [
+          h(MListItem, {
+            title: 'A',
+            ui: { title: 'font-bold' },
+          }),
+          h(MListItem, { title: 'B' }),
+        ],
+      },
+      ...withMuz(),
+    })
+    const titles = wrapper.findAll('[id$="-title"]')
+    expect(titles[0]!.classes()).toContain('font-bold')
+    expect(titles[0]!.classes()).not.toContain('font-medium')
+    expect(titles[1]!.classes()).toContain('font-medium')
   })
 })
 

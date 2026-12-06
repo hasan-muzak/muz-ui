@@ -40,6 +40,13 @@
       <DocsDemo name="badge/Radius" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>root</code>, <code>dot</code>, <code>icon</code> and <code>label</code>.
+      </p>
+      <DocsDemo name="badge/Styling" />
+    </DocsSection>
+
     <DocsSection title="Customisation">
       <DocsDemo name="badge/Customization" />
     </DocsSection>

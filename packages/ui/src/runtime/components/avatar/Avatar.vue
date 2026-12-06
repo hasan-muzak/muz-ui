@@ -130,11 +130,11 @@ const ui = computed(() => recipe.value({
           :aria-hidden="label ? undefined : 'true'"
           translate="no"
           :class="ui.initials({ class: props.ui?.initials })"
-        >{{ letters[0] }}<span v-if="letters[1]" class="@max-[1.375rem]:hidden">{{ letters[1] }}</span></span>
+        >{{ letters[0] }}<span v-if="letters[1]" :class="ui.secondInitial({ class: props.ui?.secondInitial })">{{ letters[1] }}</span></span>
         <MIcon v-else :name="props.icon ?? 'person'" :label="label || undefined" :class="ui.icon({ class: props.ui?.icon })" />
       </slot>
     </span>
-    <MRipple v-if="isPressable" class="mask-(image:--mz-avatar-cut)" />
+    <MRipple v-if="isPressable" :class="ui.ripple({ class: props.ui?.ripple })" />
     <span v-if="$slots.badge" :class="ui.badge({ class: props.ui?.badge })"><slot name="badge" /></span>
     <span
       v-else-if="props.status"

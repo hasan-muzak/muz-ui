@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import type { ListEntry, ListValue } from '../list/list'
-import type { NavigationRailItem } from '../navigation-rail/navigation-rail'
+import type { ButtonSlots } from '../button/button'
+import type { ListEntry, ListSlots, ListValue } from '../list/list'
+import type { AccountSlots, NavigationRailItem, NavigationRailSlots } from '../navigation-rail/navigation-rail'
 import type { SidebarProps, SidebarSection } from './sidebar'
 import { computed, inject, provide, watch } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
@@ -9,6 +10,7 @@ import { useMuzContext } from '../../composables/useMuz'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import Account from '../../internal/Account.vue'
 import { toLength } from '../../utils/length'
+import { forwardUi } from '../../utils/ui'
 import { APP_LAYOUT } from '../app-layout/context'
 import MButton from '../button/Button.vue'
 import MList from '../list/List.vue'
@@ -18,7 +20,6 @@ import { sidebarNormal } from './sidebar.normal'
 
 const _props = withDefaults(defineProps<SidebarProps>(), {
   variant: 'plain',
-  railBorder: undefined,
   collapsible: true,
   width: '16rem',
   size: 'md',
@@ -75,14 +76,28 @@ function onSelect(): void {
 provide(APP_LAYOUT, null)
 
 const hasSections = computed(() => !!props.sections?.length)
+// The rail's, the rows', the button's and the account's parts, under their prefixes. Their roots are this one's parts.
+const railUi = computed(() => ({
+  ...forwardUi<NavigationRailSlots>(props.ui, 'rail'),
+  root: undefined,
+}))
+const listUi = computed(() => ({
+  ...forwardUi<ListSlots>(props.ui, 'list'),
+  root: undefined,
+}))
+const toggleUi = computed(() => ({
+  ...forwardUi<ButtonSlots>(props.ui, 'toggle'),
+  root: undefined,
+}))
+const accountUi = computed(() => ({
+  ...forwardUi<AccountSlots>(props.ui, 'account'),
+  root: undefined,
+}))
 const isFolded = computed(() => canFold.value && collapsed.value)
 const ui = computed(() => recipe.value({
   variant: props.variant,
-  railBorder: props.railBorder,
   collapsed: isFolded.value,
   hidden: hasSections.value && isFolded.value,
-  sized: props.fontSize !== undefined,
-  iconSized: props.iconSize !== undefined,
 }))
 
 // ── Sections ─────────────────────────────────────────────────────────────────────────────
@@ -167,8 +182,7 @@ function toggle() {
       :items="railItems"
       :color="props.color"
       :account="props.account"
-      :font-size="props.railFontSize"
-      :icon-size="props.railIconSize"
+      :ui="railUi"
       :disable-animation="animationDisabled"
       :class="ui.rail({ class: part('rail') })"
       @update:model-value="section = $event"
@@ -181,6 +195,7 @@ function toggle() {
           :aria-label="toggleLabel"
           :aria-expanded="!isFolded"
           :class="ui.toggle({ class: part('toggle') })"
+          :ui="toggleUi"
           @click="toggle"
         />
         <slot name="railHeader" />
@@ -196,7 +211,7 @@ function toggle() {
       :inert="hasSections && isFolded"
     >
       <div v-if="$slots.header || (hasToggle && !hasSections)" :class="ui.header({ class: part('header') })">
-        <div v-if="$slots.header" class="flex min-w-0 grow items-center">
+        <div v-if="$slots.header" :class="ui.headerContent({ class: part('headerContent') })">
           <slot name="header" :collapsed="isFolded" />
         </div>
         <MButton
@@ -206,6 +221,7 @@ function toggle() {
           :aria-label="toggleLabel"
           :aria-expanded="!isFolded"
           :class="ui.toggle({ class: ['shrink-0', !$slots.header && !isFolded && 'ms-auto', part('toggle')] })"
+          :ui="toggleUi"
           @click="toggle"
         />
       </div>
@@ -225,7 +241,7 @@ function toggle() {
           navigation
           :disable-animation="animationDisabled"
           :class="ui.list({ class: part('list') })"
-          :style="{ '--mz-sidebar-font': toLength(props.fontSize), '--mz-sidebar-icon': toLength(props.iconSize) }"
+          :ui="listUi"
           @select="onSelect"
         />
       </div>
@@ -234,7 +250,7 @@ function toggle() {
         <slot name="footer" :collapsed="isFolded" />
       </div>
       <div v-if="props.account && !hasSections" :class="ui.account({ class: part('account') })">
-        <Account :account="props.account" :row="!isFolded" :color="props.color" :still="animationDisabled" />
+        <Account :account="props.account" :row="!isFolded" :color="props.color" :still="animationDisabled" :ui="accountUi" />
       </div>
     </div>
   </aside>

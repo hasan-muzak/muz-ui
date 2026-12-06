@@ -7,6 +7,7 @@ export const sidebarNormal = tv({
     rail: '',
     panel: 'flex min-h-0 min-w-0 shrink-0 flex-col overflow-hidden transition-[width] motion-300 ease-standard',
     header: 'flex min-h-14 shrink-0 items-center gap-2 px-3 pt-2',
+    headerContent: 'flex min-w-0 grow items-center',
     // Its arrow points to where it goes.
     toggle: 'rtl:[&_[data-mz-icon]]:-scale-x-100',
     title: 'truncate px-5 pt-3 pb-1 text-sm/5 font-medium text-muted',
@@ -21,20 +22,8 @@ export const sidebarNormal = tv({
       bordered: { root: 'border-e border-outline-variant', rail: 'border-e border-outline-variant' },
       filled: { root: 'bg-surface-container-low [--mz-card-bg:var(--mz-color-surface-container-low)]' },
     },
-    /** The line between the rail and the rows, on its own. Unset, it follows `variant`. */
-    railBorder: {
-      true: { rail: 'border-e border-outline-variant' },
-      false: { rail: 'border-e-0' },
-    },
     collapsed: {
       true: { header: 'flex-col justify-center px-0', footer: 'items-center px-0', account: 'flex justify-center px-0' },
-    },
-    // A size of their own for the text of the rows, through `fontSize`.
-    sized: {
-      true: { list: '[&_[data-mz-action]]:text-(length:--mz-sidebar-font) [&_[data-mz-action]]:leading-[1.4]' },
-    },
-    iconSized: {
-      true: { list: '[&_[data-mz-action]]:[--mz-icon-size:var(--mz-sidebar-icon)]' },
     },
     /** With a rail, folded is without the drawer. */
     hidden: {

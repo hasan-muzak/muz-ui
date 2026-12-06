@@ -128,7 +128,7 @@ export { default as MHighlight } from './components/highlight/Highlight.vue'
 export type { HistogramApi, HistogramBar, HistogramControlsProps, HistogramProps, HistogramRange, HistogramSeries, HistogramSlots, HistogramTime, HistogramTooltipScope } from './components/histogram/histogram'
 export { default as MHistogram } from './components/histogram/Histogram.vue'
 export { default as MHistogramControls } from './components/histogram/HistogramControls.vue'
-export type { IconProps } from './components/icon/icon'
+export type { IconProps, IconSlots } from './components/icon/icon'
 export { default as MIcon } from './components/icon/Icon.vue'
 export type { KbdProps, KbdSize, KbdSlots, KbdVariant } from './components/kbd/kbd'
 export { default as MKbd } from './components/kbd/Kbd.vue'
@@ -157,7 +157,7 @@ export type { MenuCloseEvent, MenuCloseReason, MenuProps, MenuSlots } from './co
 export { default as MMenu } from './components/menu/Menu.vue'
 export type { MetricBetter, MetricChangeMode, MetricChart, MetricFormat, MetricLoader, MetricProps, MetricSlots } from './components/metric/metric'
 export { default as MMetric } from './components/metric/Metric.vue'
-export type { NavigationAccount, NavigationRailItem, NavigationRailProps, NavigationRailSlots } from './components/navigation-rail/navigation-rail'
+export type { AccountSlots, NavigationAccount, NavigationRailItem, NavigationRailProps, NavigationRailSlots } from './components/navigation-rail/navigation-rail'
 export { default as MNavigationRail } from './components/navigation-rail/NavigationRail.vue'
 export type { NotificationAction, NotificationItem, NotificationsProps, NotificationsSlots } from './components/notifications/notifications'
 export { default as MNotifications } from './components/notifications/Notifications.vue'
@@ -306,10 +306,12 @@ export type { Elevation, SurfaceProps } from './utils/surface'
 export { cellValue, compareValues, sortRows } from './utils/table'
 export { TONE_CLASS } from './utils/tone'
 export type { LabelColor } from './utils/tone'
+export { tv } from './utils/tv'
+export type { ClassValue, VariantProps } from './utils/tv'
 
 /** Identity helper for a shared config file used by both the app and the build. */
 export function defineMuzConfig<T extends import('./config').MuzConfig>(config: T): T {
   return config
 }
-export { tv } from './utils/tv'
-export type { ClassValue, VariantProps } from './utils/tv'
+export type { PrefixedSlots, UiClasses } from './utils/ui'
+export { forwardUi, mergeUi } from './utils/ui'

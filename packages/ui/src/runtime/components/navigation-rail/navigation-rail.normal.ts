@@ -11,6 +11,7 @@ export const navigationRailNormal = tv({
     items: 'm-0 flex w-full list-none flex-col items-center gap-3 p-0',
     /** Places at the bottom, such as settings. */
     end: 'm-0 flex w-full list-none flex-col items-center gap-3 p-0',
+    place: 'flex w-full justify-center',
     item: [
       'group/rail relative flex w-full cursor-pointer flex-col items-center gap-1 rounded-sm px-1 pb-0.5 text-center outline-none select-none',
       'data-disabled:pointer-events-none data-disabled:text-on-surface/38 forced-colors:data-disabled:text-[GrayText]',

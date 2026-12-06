@@ -464,6 +464,26 @@ Rules:
    conflict resolution, so `class="rounded-none"` replaces the recipe's
    `rounded-pill`. `class` must be declared as a prop for this; an undeclared
    class would fall through and merely sit next to the recipe's classes.
+   **`ui` reaches every element** (the user's rule, 2026-12-07), as in Nuxt UI:
+   - Every element a component renders has a part name, a slot in both recipes, and a
+     key in its `*Slots` interface with JSDoc. No class list in a template that `ui` cannot
+     add to (a bare `<li class="…">` becomes a recipe slot). Text that is only for screen readers
+     (`sr-only`) is the one exception.
+   - The parts of a component it renders inside (an `MBadge` in a rail, an `MList` in a
+     sidebar, the `Account` box) come under a prefix, flat: `rail` is the rail's root,
+     `railItemIcon` its items' icons. The slots interface adds them with
+     `PrefixedSlots<'rail', NavigationRailSlots>`; the template passes
+     `:ui="forwardUi(props.ui, 'rail')"` (`utils/ui.ts`). It goes through any depth,
+     because each level forwards in turn.
+   - A collection hands its rows' parts down through the context it already gives them
+     (`ListLookProps` and the like): `MList`'s `itemTitle` reaches every `MListItem`, which
+     merges it before its own `ui`.
+   - A prop whose only work is a class on one part goes: `ui` does it (`railBorder`,
+     `fontSize`, `iconSize` of the sidebar went this way). Props that a theme reads
+     (`variant`, `size`, `color`, `radius`, surfaces), behaviour, and shortcuts such as
+     `disableAnimation` stay.
+   - Every component's docs page has a **Styling** demo that changes a few parts through
+     `ui`, among them one of a component inside it.
 4. State is exposed as `data-*` attributes (`data-disabled`, `data-loading`,
    `data-selected`) and styled with Tailwind's `data-*:` variants.
 5. Colour comes from a `color` prop mapped through `TONE_CLASS`, corners from

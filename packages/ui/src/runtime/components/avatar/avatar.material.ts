@@ -23,6 +23,9 @@ export const avatarMaterial = tv({
     ],
     icon: 'me-[calc(var(--mz-avatar-hidden,0)*100cqw)] [--mz-icon-size:var(--mz-avatar-font,62cqw)]',
     badge: '',
+    // The second letter goes where two would be too small to read.
+    secondInitial: '@max-[1.375rem]:hidden',
+    ripple: 'mask-(image:--mz-avatar-cut)',
   },
   variants: {
     variant: {
@@ -94,6 +97,10 @@ export const avatarGroupMaterial = tv({
     more: 'w-auto min-w-(--mz-avatar)',
     count: '[text-box:trim-both_cap_alphabetic] not-supports-[text-box:trim-both_cap_alphabetic]:pt-[0.1em]',
     popover: '',
+    list: 'm-0 flex list-none flex-col gap-2 p-0',
+    listItem: 'flex min-w-0 items-center gap-2',
+    name: 'truncate',
+    rest: 'text-on-surface-variant',
   },
   variants: {
     overlap: {

@@ -89,6 +89,13 @@
       <DocsDemo name="avatar/Inside" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>box</code>, <code>image</code>, <code>initials</code>, <code>icon</code>, <code>badge</code>. A group passes parts to its avatars under <code>avatar</code> (<code>avatarBox</code>), to the <code>+3</code> under <code>more</code>, and to its popover under <code>popover</code>.
+      </p>
+      <DocsDemo name="avatar/Styling" />
+    </DocsSection>
+
     <DocsSection title="Customisation">
       <p>
         Letters and icons follow the size, also one from a class. The default slot takes an image component such as <code>NuxtImg</code>, or a few characters.

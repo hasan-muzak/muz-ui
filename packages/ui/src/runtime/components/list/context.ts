@@ -1,6 +1,7 @@
 import type { ComputedRef, InjectionKey, Ref } from 'vue'
-import type { ListEntry, ListLookProps, ListValue } from './list'
+import type { ListEntry, ListGroupSlots, ListItemSlots, ListLookProps, ListValue } from './list'
 import { getCurrentInstance, inject, provide } from 'vue'
+import { forwardUi } from '../../utils/ui'
 
 /** What a row learns from the list or menu it is in. */
 export interface ListContext {
@@ -10,6 +11,8 @@ export interface ListContext {
   rail: ComputedRef<boolean>
   guides: ComputedRef<boolean>
   navigation: ComputedRef<boolean>
+  /** Classes the list or menu gives every row and group, from its `ui` (`itemTitle`, `groupLabel`). */
+  ui?: ComputedRef<{ item?: ListItemSlots, group?: ListGroupSlots }>
   /** Values of the items that show what is inside them, when the list was given them. */
   opened?: Ref<ListValue[] | undefined>
   /** Of a menu: how its submenus look, and what a choice does to it. */
@@ -21,6 +24,24 @@ export interface ListContext {
   }
 }
 export const LIST: InjectionKey<ListContext> = Symbol('muz.list')
+
+/**
+ * The parts a list or menu gives its rows and groups, out of its `ui`. A row has no root of
+ * its own: `item` alone is the row, as `class` on an `MListItem` is.
+ */
+export function rowsUi(ui: object | undefined): { item?: ListItemSlots, group?: ListGroupSlots } {
+  const item = forwardUi<ListItemSlots & { root?: string }>(ui, 'item')
+  if (item?.root) {
+    item.row = item.row
+      ? `${item.root} ${item.row}`
+      : item.root
+    delete item.root
+  }
+  return {
+    item,
+    group: forwardUi<ListGroupSlots>(ui, 'group'),
+  }
+}
 
 /** An item that has this one inside it. */
 export interface ListParent {

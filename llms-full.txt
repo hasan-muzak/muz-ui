@@ -392,7 +392,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:modelValue` | `[value: T \| undefined]` |  |
 | `update:open` | `[value: boolean]` |  |
 
-Parts for `ui`: `root`, `header`, `viewport`, `footer`.
+Parts for `ui`: `root`, `header`, `viewport`, `footer`, `itemItems`, `itemText`, `itemTitle`, `itemDescription`, `itemIcon`, `itemAvatar`, `itemActions`, `itemArrow`, `itemAvatarIcon`, `itemAvatarInitials`, `itemAvatarBox`, `itemAvatarImage`, `itemAvatarBadge`, `itemAvatarSecondInitial`, `itemAvatarRipple`, `itemCheck`, `itemAction`, `itemRow`, `itemItem`, `itemLeading`, `itemTrailing`, `itemToggle`, `itemPanel`, `groupItems`, `groupLabel`, `group`, `groupArrow`, `groupPanel`.
 
 ## Forms
 
@@ -2917,7 +2917,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `default` | Replaces the picture, for an image component such as `NuxtImg`, or a few characters. |
 | `badge` | Something at the corner, such as an icon or a small avatar. It is made to fit. |
 
-Parts for `ui`: `root`, `box`, `image`, `initials`, `icon`, `badge`.
+Parts for `ui`: `root`, `box`, `image`, `initials`, `icon`, `badge`, `secondInitial`, `ripple`.
 
 #### MAvatarGroup
 
@@ -2948,7 +2948,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `avatar` | Replaces each avatar, to put a tooltip around it for example. `avatar` is the entry. |
 | `more` | Replaces the avatar with the number and its popover. Receives how many are hidden, and those that are known. |
 
-Parts for `ui`: `root`, `more`, `popover`.
+Parts for `ui`: `root`, `count`, `list`, `listItem`, `name`, `rest`, `avatarIcon`, `avatarInitials`, `avatar`, `avatarBox`, `avatarImage`, `avatarBadge`, `avatarSecondInitial`, `avatarRipple`, `moreIcon`, `moreInitials`, `more`, `moreBox`, `moreImage`, `moreBadge`, `moreSecondInitial`, `moreRipple`, `popoverText`, `popoverTitle`, `popoverDescription`, `popoverIcon`, `popoverClose`, `popover`, `popoverInner`, `popoverHeader`, `popoverBody`, `popoverActions`, `popoverArrow`.
 
 ### Badge
 
@@ -3120,6 +3120,9 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `variant` | `'outlined' \| 'rounded' \| 'sharp'` |  | Symbol family for this icon only. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component. Inherits from the provider. |
 | `label` | `string` |  | Accessible name. Without it the icon is decorative and hidden from assistive tech. |
+| `ui` | `IconSlots` |  | Extra classes per part. |
+
+Parts for `ui`: `root`.
 
 ### Kbd
 
@@ -3199,7 +3202,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:modelValue` | `[value: T \| undefined]` |  |
 | `update:opened` | `[value: ListValue[] \| undefined]` |  |
 
-Parts for `ui`: `root`.
+Parts for `ui`: `root`, `itemItems`, `itemText`, `itemTitle`, `itemDescription`, `itemIcon`, `itemAvatar`, `itemActions`, `itemArrow`, `itemAvatarIcon`, `itemAvatarInitials`, `itemAvatarBox`, `itemAvatarImage`, `itemAvatarBadge`, `itemAvatarSecondInitial`, `itemAvatarRipple`, `itemCheck`, `itemAction`, `itemRow`, `itemItem`, `itemLeading`, `itemTrailing`, `itemToggle`, `itemPanel`, `groupItems`, `groupLabel`, `group`, `groupArrow`, `groupPanel`.
 
 #### MListItem
 
@@ -3247,7 +3250,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:modelValue` | `[value: boolean \| undefined]` |  |
 | `update:open` | `[value: boolean \| undefined]` |  |
 
-Parts for `ui`: `item`, `row`, `action`, `leading`, `icon`, `avatar`, `text`, `title`, `description`, `trailing`, `check`, `arrow`, `actions`, `items`.
+Parts for `ui`: `item`, `row`, `action`, `leading`, `icon`, `avatar`, `text`, `title`, `description`, `trailing`, `check`, `arrow`, `actions`, `toggle`, `panel`, `items`, `avatarIcon`, `avatarInitials`, `avatarBox`, `avatarImage`, `avatarBadge`, `avatarSecondInitial`, `avatarRipple`.
 
 #### MListGroup
 
@@ -3278,7 +3281,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:modelValue` | `[value: T \| undefined]` |  |
 | `update:open` | `[value: boolean]` |  |
 
-Parts for `ui`: `root`, `label`, `arrow`, `items`.
+Parts for `ui`: `root`, `label`, `arrow`, `items`, `panel`.
 
 ### Log viewer
 
@@ -3878,7 +3881,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `shape` | `'text' \| 'circle' \| 'box'` | `'text'` | `text` is as tall as a line of the text around it, so nothing moves when the text arrives. Give a `box` and a `circle` their size with classes. |
+| `shape` | `'text' \| 'box' \| 'circle'` | `'text'` | `text` is as tall as a line of the text around it, so nothing moves when the text arrives. Give a `box` and a `circle` their size with classes. |
 | `lines` | `number` | `1` | Number of lines of `text`. The last one is shorter. |
 | `animation` | `'none' \| 'wave' \| 'pulse'` | `'none'` | `pulse` fades in and out, `wave` sends a light across. Still by default: a page with a lot of them would flicker. |
 | `loading` | `boolean` | `true` | With something in the slot: cover it, as large as it is. With `false` only the slot is there. |
@@ -3978,7 +3981,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `items` | `BreadcrumbItem[]` |  | The pages from the top to the current one, which is last. |
-| `separator` | `'dot' \| 'arrow' \| 'slash'` | `'arrow'` | What is between them. |
+| `separator` | `'arrow' \| 'dot' \| 'slash'` | `'arrow'` | What is between them. |
 | `max` | `number` |  | Show this many, at least two: the first and the last ones. The others are in a menu behind `…`. |
 | `moreLabel` | `string` | `'Show more'` | Accessible name of the button with that menu. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` and `sm` 11px, `md` and `lg` 14px, `xl` 16px text; the gaps and icons grow at every step. |
@@ -4009,8 +4012,6 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|---|
 | `items` | `NavigationRailItem[]` |  | The destinations, from top to bottom. Three to seven read well. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'secondary'` | Accent family of the indicator. |
-| `fontSize` | `string \| number` | `12` | Of the labels: a number (`13` is `0.8125rem`) or any CSS length. |
-| `iconSize` | `string \| number` | `24` | Of the icons: a number or any CSS length. The pill grows with it. |
 | `account` | `NavigationAccount` |  | Who is signed in, at the very bottom: an avatar that opens a menu. |
 | `align` | `'start' \| 'center'` | `'start'` | Where the destinations are: at the top, below the header, or in the middle. |
 | `label` | `string` |  | Name for screen readers, such as `Main`. |
@@ -4031,7 +4032,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `select` | `[item: NavigationRailItem]` |  |
 | `update:selected` | `[value: ListValue \| undefined]` |  |
 
-Parts for `ui`: `root`, `header`, `items`, `item`, `indicator`, `icon`, `label`, `badge`, `footer`, `end`, `account`.
+Parts for `ui`: `root`, `header`, `items`, `place`, `item`, `indicator`, `label`, `footer`, `end`, `icon`, `badgeIcon`, `badgeLabel`, `badge`, `badgeDot`, `menu`, `menuHeader`, `menuGroup`, `menuItemItems`, `menuItemText`, `menuItemTitle`, `menuItemDescription`, `menuItemIcon`, `menuItemAvatar`, `menuItemActions`, `menuItemArrow`, `menuItemAvatarIcon`, `menuItemAvatarInitials`, `menuItemAvatarBox`, `menuItemAvatarImage`, `menuItemAvatarBadge`, `menuItemAvatarSecondInitial`, `menuItemAvatarRipple`, `menuItemCheck`, `menuItemAction`, `menuItemRow`, `menuItemItem`, `menuItemLeading`, `menuItemTrailing`, `menuItemToggle`, `menuItemPanel`, `menuGroupItems`, `menuGroupLabel`, `menuGroupArrow`, `menuGroupPanel`, `menuViewport`, `menuFooter`, `accountText`, `accountDescription`, `accountIcon`, `accountName`, `accountAvatar`, `account`, `accountAvatarIcon`, `accountAvatarInitials`, `accountAvatarBox`, `accountAvatarImage`, `accountAvatarBadge`, `accountAvatarSecondInitial`, `accountAvatarRipple`, `accountMenu`, `accountMenuHeader`, `accountMenuGroup`, `accountMenuItemItems`, `accountMenuItemText`, `accountMenuItemTitle`, `accountMenuItemDescription`, `accountMenuItemIcon`, `accountMenuItemAvatar`, `accountMenuItemActions`, `accountMenuItemArrow`, `accountMenuItemAvatarIcon`, `accountMenuItemAvatarInitials`, `accountMenuItemAvatarBox`, `accountMenuItemAvatarImage`, `accountMenuItemAvatarBadge`, `accountMenuItemAvatarSecondInitial`, `accountMenuItemAvatarRipple`, `accountMenuItemCheck`, `accountMenuItemAction`, `accountMenuItemRow`, `accountMenuItemItem`, `accountMenuItemLeading`, `accountMenuItemTrailing`, `accountMenuItemToggle`, `accountMenuItemPanel`, `accountMenuGroupItems`, `accountMenuGroupLabel`, `accountMenuGroupArrow`, `accountMenuGroupPanel`, `accountMenuViewport`, `accountMenuFooter`, `accountHeading`.
 
 ### Pagination
 
@@ -4099,15 +4100,10 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `items` | `ListEntry[]` |  | The rows, when there are no sections: rows, groups and dividers, as in `MList`. |
 | `sections` | `SidebarSection[]` |  | Parts of the app, each with its rows. Chosen in a rail beside them. |
 | `variant` | `'bordered' \| 'filled' \| 'plain'` | `'plain'` | `plain` is part of what it is on, `bordered` has a line at its end, `filled` its own colour. |
-| `railBorder` | `boolean` |  | A line between the rail and the rows, with any `variant`; `false` takes the one of `bordered` away. Follows `variant` when not set. |
 | `account` | `NavigationAccount` |  | Who is signed in, at the very bottom: an avatar in the rail, or a row with the name without one. Its `items` are a menu. |
 | `collapsible` | `boolean` | `true` | Can be folded to its icons. |
 | `width` | `string \| number` | `'16rem'` | Of the rows when it is open: a number or any CSS length. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Of the rows, as a list's: `xs` 24px, `sm` 28px, `md` and `lg` 44px, `xl` 56px. |
-| `fontSize` | `string \| number` |  | Of the text of the rows: a number (`15` is `0.9375rem`) or any CSS length. Follows `size` when not set. |
-| `railFontSize` | `string \| number` | `12` | Of the names in the rail: a number or any CSS length. |
-| `iconSize` | `string \| number` |  | Of the icons of the rows: a number or any CSS length. Follows `size` when not set. |
-| `railIconSize` | `string \| number` | `24` | Of the icons in the rail: a number or any CSS length. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'secondary'` | Accent family of what is selected. |
 | `itemRadius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corners of the rows. Pills in Material, as in the spec. |
 | `label` | `string` | `'Main'` | Name for screen readers. |
@@ -4132,7 +4128,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:collapsed` | `[value: boolean \| undefined]` |  |
 | `update:section` | `[value: ListValue \| undefined]` |  |
 
-Parts for `ui`: `root`, `rail`, `panel`, `header`, `toggle`, `title`, `body`, `list`, `footer`, `account`.
+Parts for `ui`: `root`, `panel`, `header`, `headerContent`, `toggle`, `title`, `body`, `list`, `footer`, `account`, `railItems`, `railIndicator`, `railEnd`, `railIcon`, `railLabel`, `rail`, `railBadge`, `railHeader`, `railItem`, `railAccount`, `railMenu`, `railFooter`, `railMenuHeader`, `railMenuGroup`, `railMenuItemItems`, `railMenuItemText`, `railMenuItemTitle`, `railMenuItemDescription`, `railMenuItemIcon`, `railMenuItemAvatar`, `railMenuItemActions`, `railMenuItemArrow`, `railMenuItemAvatarIcon`, `railMenuItemAvatarInitials`, `railMenuItemAvatarBox`, `railMenuItemAvatarImage`, `railMenuItemAvatarBadge`, `railMenuItemAvatarSecondInitial`, `railMenuItemAvatarRipple`, `railMenuItemCheck`, `railMenuItemAction`, `railMenuItemRow`, `railMenuItemItem`, `railMenuItemLeading`, `railMenuItemTrailing`, `railMenuItemToggle`, `railMenuItemPanel`, `railMenuGroupItems`, `railMenuGroupLabel`, `railMenuGroupArrow`, `railMenuGroupPanel`, `railMenuViewport`, `railMenuFooter`, `railBadgeIcon`, `railBadgeLabel`, `railBadgeDot`, `railAccountText`, `railAccountDescription`, `railAccountIcon`, `railAccountName`, `railAccountAvatar`, `railAccountAvatarIcon`, `railAccountAvatarInitials`, `railAccountAvatarBox`, `railAccountAvatarImage`, `railAccountAvatarBadge`, `railAccountAvatarSecondInitial`, `railAccountAvatarRipple`, `railAccountMenu`, `railAccountMenuHeader`, `railAccountMenuGroup`, `railAccountMenuItemItems`, `railAccountMenuItemText`, `railAccountMenuItemTitle`, `railAccountMenuItemDescription`, `railAccountMenuItemIcon`, `railAccountMenuItemAvatar`, `railAccountMenuItemActions`, `railAccountMenuItemArrow`, `railAccountMenuItemAvatarIcon`, `railAccountMenuItemAvatarInitials`, `railAccountMenuItemAvatarBox`, `railAccountMenuItemAvatarImage`, `railAccountMenuItemAvatarBadge`, `railAccountMenuItemAvatarSecondInitial`, `railAccountMenuItemAvatarRipple`, `railAccountMenuItemCheck`, `railAccountMenuItemAction`, `railAccountMenuItemRow`, `railAccountMenuItemItem`, `railAccountMenuItemLeading`, `railAccountMenuItemTrailing`, `railAccountMenuItemToggle`, `railAccountMenuItemPanel`, `railAccountMenuGroupItems`, `railAccountMenuGroupLabel`, `railAccountMenuGroupArrow`, `railAccountMenuGroupPanel`, `railAccountMenuViewport`, `railAccountMenuFooter`, `railAccountHeading`, `railPlace`, `listGroup`, `listItemItems`, `listItemText`, `listItemTitle`, `listItemDescription`, `listItemIcon`, `listItemAvatar`, `listItemActions`, `listItemArrow`, `listItemAvatarIcon`, `listItemAvatarInitials`, `listItemAvatarBox`, `listItemAvatarImage`, `listItemAvatarBadge`, `listItemAvatarSecondInitial`, `listItemAvatarRipple`, `listItemCheck`, `listItemAction`, `listItemRow`, `listItemItem`, `listItemLeading`, `listItemTrailing`, `listItemToggle`, `listItemPanel`, `listGroupItems`, `listGroupLabel`, `listGroupArrow`, `listGroupPanel`, `toggleIcon`, `toggleLabel`, `accountText`, `accountDescription`, `accountIcon`, `accountName`, `accountAvatar`, `accountAvatarIcon`, `accountAvatarInitials`, `accountAvatarBox`, `accountAvatarImage`, `accountAvatarBadge`, `accountAvatarSecondInitial`, `accountAvatarRipple`, `accountMenu`, `accountMenuHeader`, `accountMenuGroup`, `accountMenuItemItems`, `accountMenuItemText`, `accountMenuItemTitle`, `accountMenuItemDescription`, `accountMenuItemIcon`, `accountMenuItemAvatar`, `accountMenuItemActions`, `accountMenuItemArrow`, `accountMenuItemAvatarIcon`, `accountMenuItemAvatarInitials`, `accountMenuItemAvatarBox`, `accountMenuItemAvatarImage`, `accountMenuItemAvatarBadge`, `accountMenuItemAvatarSecondInitial`, `accountMenuItemAvatarRipple`, `accountMenuItemCheck`, `accountMenuItemAction`, `accountMenuItemRow`, `accountMenuItemItem`, `accountMenuItemLeading`, `accountMenuItemTrailing`, `accountMenuItemToggle`, `accountMenuItemPanel`, `accountMenuGroupItems`, `accountMenuGroupLabel`, `accountMenuGroupArrow`, `accountMenuGroupPanel`, `accountMenuViewport`, `accountMenuFooter`, `accountHeading`.
 
 ### Stepper
 

@@ -1,29 +1,59 @@
 import type { AccentFamily } from '../../color/roles'
 import type { ClassValue } from '../../utils/tv'
-import type { AvatarContentProps } from '../avatar/avatar'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { AvatarContentProps, AvatarSlots } from '../avatar/avatar'
+import type { BadgeSlots } from '../badge/badge'
+import type { IconSlots } from '../icon/icon'
 import type { ListEntry, ListValue } from '../list/list'
+import type { MenuSlots } from '../menu/menu'
 
 /** Named parts of a navigation rail that accept extra classes through the `ui` prop. */
-export interface NavigationRailSlots {
+/** Named parts of a rail that accept extra classes through the `ui` prop. */
+export type NavigationRailSlots = {
   root?: string
   /** Above the destinations, such as a menu button or a logo. */
   header?: string
   /** The destinations together. */
   items?: string
+  /** Around one destination in the list. */
+  place?: string
   /** One destination: its button or link. */
   item?: string
-  /** The pill behind the icon, which marks the current one. */
+  /** The pill behind the icon, which marks the current one. `[--mz-icon-size:2rem]` makes icon and pill larger. */
   indicator?: string
-  icon?: string
+  /** The name below the icon, such as `text-sm`. */
   label?: string
-  badge?: string
   /** Below the destinations, at the bottom. */
   footer?: string
   /** The places at the bottom. */
   end?: string
-  /** The avatar of who is signed in. */
-  account?: string
 }
+/** The icon of every destination: `icon` is the glyph. */
+& PrefixedSlots<'icon', IconSlots>
+/** The count or dot of a destination: `badge`, `badgeLabel`. */
+& PrefixedSlots<'badge', BadgeSlots>
+/** The menu of a destination with rows: `menu` is its panel. */
+& PrefixedSlots<'menu', MenuSlots>
+/** Who is signed in: `account` is its box, `accountAvatar`, `accountName`, `accountMenu`… */
+& PrefixedSlots<'account', AccountSlots>
+
+/** Named parts of the account box at the bottom of a rail or a sidebar. */
+export type AccountSlots = {
+  /** The box: the avatar, or the row with the name. */
+  root?: string
+  /** The name and the description, in a row. */
+  text?: string
+  name?: string
+  description?: string
+  /** The arrows at the end of a row. */
+  icon?: string
+  /** Name and description at the top of the menu. */
+  heading?: string
+}
+/** The avatar: `avatar` is its root, `avatarBox` its shape. */
+& PrefixedSlots<'avatar', AvatarSlots>
+/** The menu it opens: `menu` is its panel. */
+& PrefixedSlots<'menu', MenuSlots>
 
 /** A destination of a rail. */
 export interface NavigationRailItem {
@@ -64,10 +94,6 @@ export interface NavigationRailProps {
   items?: NavigationRailItem[]
   /** Accent family of the indicator. @default 'secondary' */
   color?: AccentFamily
-  /** Of the labels: a number (`13` is `0.8125rem`) or any CSS length. @default 12 */
-  fontSize?: number | string
-  /** Of the icons: a number or any CSS length. The pill grows with it. @default 24 */
-  iconSize?: number | string
   /** Who is signed in, at the very bottom: an avatar that opens a menu. */
   account?: NavigationAccount
   /** Where the destinations are: at the top, below the header, or in the middle. @default 'start' */

@@ -151,6 +151,13 @@
       <DocsDemo name="list/Customization" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        A list's <code>ui</code> reaches every row and group in it: <code>itemTitle</code>, <code>itemIcon</code>, <code>itemAvatarBox</code>, <code>groupLabel</code>. A row's own <code>ui</code> comes after, so it wins.
+      </p>
+      <DocsDemo name="list/Styling" />
+    </DocsSection>
+
     <DocsSection title="Accessibility">
       <p>
         A list is a list for screen readers, and every row a button or link that Tab reaches. A selected row has <code>aria-current</code>; with <code>multiple</code> the rows are checkboxes.

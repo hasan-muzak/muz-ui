@@ -49,6 +49,13 @@
       <DocsDemo name="icon/Inherit" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>class</code> and <code>ui.root</code> are merged over the icon's own classes, so <code>text-3xl</code> replaces its size.
+      </p>
+      <DocsDemo name="icon/Styling" />
+    </DocsSection>
+
     <DocsSection title="Accessibility">
       <p>
         Icons are decorative by default. Add <code>label</code> when the icon carries meaning on its own.

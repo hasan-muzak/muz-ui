@@ -1,4 +1,11 @@
 import type { IconStyle } from '../../config'
+import type { ClassValue } from '../../utils/tv'
+
+/** Named parts of an icon that accept extra classes through the `ui` prop. */
+export interface IconSlots {
+  /** The glyph. `class` goes here too. */
+  root?: string
+}
 
 export interface IconProps {
   /** Material Symbols name in snake_case, e.g. `home`, `arrow_forward`. */
@@ -17,4 +24,8 @@ export interface IconProps {
   disableAnimation?: boolean
   /** Accessible name. Without it the icon is decorative and hidden from assistive tech. */
   label?: string
+  /** Extra classes for the glyph. Merged over its own, so a conflicting class wins. */
+  class?: ClassValue
+  /** Extra classes per part. */
+  ui?: IconSlots
 }

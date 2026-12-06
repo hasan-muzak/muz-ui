@@ -64,11 +64,11 @@ const sections = [
       <DocsDemo name="sidebar/Variants" />
     </DocsSection>
 
-    <DocsSection title="Text size">
+    <DocsSection title="Styling">
       <p>
-        <code>font-size</code> and <code>icon-size</code> are the text and the icons of the rows, <code>rail-font-size</code> and <code>rail-icon-size</code> those of the rail, whose pill grows with its icon. A number is pixels at the usual root size, written in <code>rem</code>. Without them the rows follow <code>size</code> and the rail is 12 and 24, as in the spec.
+        <code>ui</code> reaches every part, also those of the rail, the rows, the button and the account inside it, under their names: <code>rail</code> is the rail, <code>railIcon</code> its icons and <code>railLabel</code> their names, <code>listItemTitle</code> the titles of the rows, <code>accountName</code> the name at the bottom. A line beside the rail is <code>rail: 'border-e border-outline-variant'</code>; larger icons in the rail are <code>[--mz-icon-size:…]</code> on <code>railIndicator</code>, whose pill grows with them.
       </p>
-      <DocsDemo name="sidebar/Text" />
+      <DocsDemo name="sidebar/Styling" />
     </DocsSection>
 
     <DocsSection title="Header and footer">

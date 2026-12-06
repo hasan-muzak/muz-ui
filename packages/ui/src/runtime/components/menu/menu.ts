@@ -2,7 +2,8 @@ import type { OverlayCloseEvent } from '../../internal/useOverlay'
 import type { Radius } from '../../utils/radius'
 import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
-import type { ListEntry, ListLookProps } from '../list/list'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { ListEntry, ListGroupSlots, ListItemSlots, ListLookProps } from '../list/list'
 import type { PopoverAlign, PopoverAnchor, PopoverSide } from '../popover/popover'
 
 /**
@@ -18,7 +19,7 @@ export type MenuCloseReason = 'select' | 'escape' | 'outside' | 'trigger'
 export type MenuCloseEvent = OverlayCloseEvent<MenuCloseReason>
 
 /** Named parts of the menu that accept extra classes through the `ui` prop. */
-export interface MenuSlots {
+export type MenuSlots = {
   /** The panel, and that of every submenu. */
   root?: string
   header?: string
@@ -26,6 +27,10 @@ export interface MenuSlots {
   viewport?: string
   footer?: string
 }
+/** Every row in it: `item`, `itemTitle`, `itemIcon`… */
+& PrefixedSlots<'item', ListItemSlots>
+/** Every group in it: `group`, `groupLabel`… */
+& PrefixedSlots<'group', ListGroupSlots>
 
 export interface MenuProps extends ListLookProps, SurfaceProps {
   /** The rows, when they come from data. Otherwise put `MListItem`s in the default slot. */

@@ -7,7 +7,7 @@ import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { surfaceClass } from '../../utils/surface'
-import { LIST, LIST_PARENT, provideSelection } from './context'
+import { LIST, LIST_PARENT, provideSelection, rowsUi } from './context'
 import { listMaterial } from './list.material'
 import { listNormal } from './list.normal'
 import ListEntries from './ListEntries'
@@ -55,6 +55,7 @@ provide(LIST, {
   rail,
   guides: computed(() => !!props.guides),
   navigation: computed(() => !!props.navigation),
+  ui: computed(() => rowsUi(props.ui)),
   opened: 'opened' in (getCurrentInstance()!.vnode.props ?? {})
     ? opened
     : undefined,

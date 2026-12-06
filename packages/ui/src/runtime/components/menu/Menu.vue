@@ -13,7 +13,7 @@ import { useDirection } from '../../internal/useDirection'
 import { useOverlay } from '../../internal/useOverlay'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { surfaceClass } from '../../utils/surface'
-import { LIST, LIST_PARENT, provideSelection } from '../list/context'
+import { LIST, LIST_PARENT, provideSelection, rowsUi } from '../list/context'
 import ListEntries from '../list/ListEntries'
 import { menuMaterial } from './menu.material'
 import { menuNormal } from './menu.normal'
@@ -120,6 +120,7 @@ provide(LIST, {
   rail: computed(() => false),
   guides: computed(() => false),
   navigation: computed(() => false),
+  ui: computed(() => rowsUi(props.ui)),
   menu: {
     root: computed(() => submenu.value.root({ class: panel.value })),
     viewport: computed(() => submenu.value.viewport({ class: props.ui?.viewport })),

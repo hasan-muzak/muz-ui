@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import type { AvatarData, AvatarGroupProps } from './avatar'
+import type { PopoverSlots } from '../popover/popover'
+import type { AvatarData, AvatarGroupProps, AvatarSlots } from './avatar'
 import { computed } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useMuzContext } from '../../composables/useMuz'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { lookDefaults } from '../../internal/useChoiceGroup'
+import { forwardUi } from '../../utils/ui'
 import MPopover from '../popover/Popover.vue'
 import MProvider from '../provider/Provider.vue'
 import { avatarProps } from './avatar'
@@ -48,6 +50,17 @@ const ui = computed(() => recipe.value({
   overlap: props.overlap,
   round: !radius.value || (radius.value === 'full' && context.shape.value !== 'sharp'),
 }))
+const avatarUi = computed(() => forwardUi<AvatarSlots>(props.ui, 'avatar'))
+const popoverUi = computed(() => forwardUi<PopoverSlots>(props.ui, 'popover'))
+// Its own root is `more`, through `class`; the box makes room for a number.
+const moreUi = computed(() => {
+  const own = forwardUi<AvatarSlots>(props.ui, 'more')
+  return {
+    ...own,
+    root: undefined,
+    box: ['px-[0.35em]', own?.box].filter(Boolean).join(' '),
+  }
+})
 
 const entries = computed(() => {
   const seen = new Map<string, number>()
@@ -79,31 +92,31 @@ const short = computed(() => new Intl.NumberFormat(context.locale.value, { notat
       <slot>
         <template v-for="entry in shown" :key="entry.key">
           <slot name="avatar" :avatar="entry.avatar" :index="entry.index">
-            <MAvatar v-bind="avatarProps(entry.avatar)" />
+            <MAvatar v-bind="avatarProps(entry.avatar)" :ui="avatarUi" />
           </slot>
         </template>
       </slot>
       <slot v-if="count > 0 && !$slots.default" name="more" :count="count" :hidden="hidden.map(entry => entry.avatar)">
-        <MPopover v-if="hidden.length" :ui="{ root: ui.popover({ class: props.ui?.popover }) }">
+        <MPopover v-if="hidden.length" :ui="{ ...popoverUi, root: ui.popover({ class: props.ui?.popover }) }">
           <template #trigger>
-            <MAvatar as="button" color="neutral" :class="ui.more({ class: props.ui?.more })" :ui="{ box: 'px-[0.35em]' }">
-              <span aria-hidden="true" dir="ltr" :class="ui.count()">+{{ short.format(count) }}</span><span class="sr-only">{{ exact.format(count) }} {{ props.moreLabel }}</span>
+            <MAvatar as="button" color="neutral" :class="ui.more({ class: props.ui?.more })" :ui="moreUi">
+              <span aria-hidden="true" dir="ltr" :class="ui.count({ class: props.ui?.count })">+{{ short.format(count) }}</span><span class="sr-only">{{ exact.format(count) }} {{ props.moreLabel }}</span>
             </MAvatar>
           </template>
           <MProvider local :defaults="defaults">
-            <ul role="list" class="m-0 flex list-none flex-col gap-2 p-0">
-              <li v-for="entry in hidden" :key="entry.key" class="flex min-w-0 items-center gap-2">
-                <MAvatar v-bind="avatarProps(entry.avatar)" size="sm" :alt="entry.avatar.to || entry.avatar.href ? undefined : ''" />
-                <span class="truncate" :aria-hidden="entry.avatar.to || entry.avatar.href ? 'true' : undefined">{{ entry.avatar.name }}</span>
+            <ul role="list" :class="ui.list({ class: props.ui?.list })">
+              <li v-for="entry in hidden" :key="entry.key" :class="ui.listItem({ class: props.ui?.listItem })">
+                <MAvatar v-bind="avatarProps(entry.avatar)" size="sm" :ui="avatarUi" :alt="entry.avatar.to || entry.avatar.href ? undefined : ''" />
+                <span :class="ui.name({ class: props.ui?.name })" :aria-hidden="entry.avatar.to || entry.avatar.href ? 'true' : undefined">{{ entry.avatar.name }}</span>
               </li>
-              <li v-if="count > hidden.length" class="text-on-surface-variant">
+              <li v-if="count > hidden.length" :class="ui.rest({ class: props.ui?.rest })">
                 +{{ exact.format(count - hidden.length) }} {{ props.moreLabel }}
               </li>
             </ul>
           </MProvider>
         </MPopover>
-        <MAvatar v-else color="neutral" :class="ui.more({ class: props.ui?.more })" :ui="{ box: 'px-[0.35em]' }">
-          <span aria-hidden="true" dir="ltr" :class="ui.count()">+{{ short.format(count) }}</span><span class="sr-only">{{ exact.format(count) }} {{ props.moreLabel }}</span>
+        <MAvatar v-else color="neutral" :class="ui.more({ class: props.ui?.more })" :ui="moreUi">
+          <span aria-hidden="true" dir="ltr" :class="ui.count({ class: props.ui?.count })">+{{ short.format(count) }}</span><span class="sr-only">{{ exact.format(count) }} {{ props.moreLabel }}</span>
         </MAvatar>
       </slot>
     </div>

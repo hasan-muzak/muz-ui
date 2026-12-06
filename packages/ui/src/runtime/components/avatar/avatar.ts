@@ -1,6 +1,8 @@
 import type { Radius } from '../../utils/radius'
 import type { LabelColor } from '../../utils/tone'
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { PopoverSlots } from '../popover/popover'
 
 export type AvatarVariant = 'tonal' | 'outlined' | 'filled'
 /** `auto` gives every name a colour of its own, `inherit` takes the one of the text around it. */
@@ -17,6 +19,10 @@ export interface AvatarSlots {
   icon?: string
   /** The dot, or what is in the `badge` slot. */
   badge?: string
+  /** The second of the initials, hidden when the avatar is too small for two. */
+  secondInitial?: string
+  /** The ripple of an avatar that is a button or a link. */
+  ripple?: string
 }
 
 /** Settings a group hands to everything in it. */
@@ -80,13 +86,25 @@ export interface AvatarData extends AvatarContentProps {
 /** How far avatars in a group lie over each other. */
 export type AvatarOverlap = 'none' | 'sm' | 'md' | 'lg'
 
-export interface AvatarGroupSlots {
+export type AvatarGroupSlots = {
   root?: string
-  /** The avatar that says how many more there are. */
-  more?: string
-  /** The popover with the rest. */
-  popover?: string
+  /** The `+3` in the avatar that says how many more there are. */
+  count?: string
+  /** The list of the rest, in the popover. */
+  list?: string
+  /** One of the rest: its avatar and name. */
+  listItem?: string
+  /** The name of one of the rest. */
+  name?: string
+  /** How many more there are beyond those in the list. */
+  rest?: string
 }
+/** Every avatar in it, and the avatars in the popover: `avatarBox`, `avatarImage`. */
+& PrefixedSlots<'avatar', AvatarSlots>
+/** The avatar that says how many more there are: `more` is its root, `moreBox` its shape. */
+& PrefixedSlots<'more', AvatarSlots>
+/** The popover with the rest: `popover` is its panel. */
+& PrefixedSlots<'popover', PopoverSlots>
 
 export interface AvatarGroupProps extends AvatarLookProps {
   /** Who is in it. Or put `MAvatar`s in the default slot. */

@@ -35,6 +35,13 @@ const items = [
       <DocsDemo name="navigation-rail/Menus" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>item</code>, <code>indicator</code>, <code>label</code>, and the parts of what is inside it under their names, such as <code>badgeLabel</code>, <code>menuItemTitle</code> or <code>accountAvatar</code>. Larger icons are <code>[--mz-icon-size:…]</code> on <code>indicator</code>, whose pill grows with them.
+      </p>
+      <DocsDemo name="navigation-rail/Styling" />
+    </DocsSection>
+
     <DocsApi component="MNavigationRail" />
   </DocsPage>
 </template>

@@ -6,10 +6,18 @@ import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useMuzContext } from '../../composables/useMuz'
 import { toLength } from '../../utils/length'
+import { tv } from '../../utils/tv'
 
 // `fill: undefined` stops Vue from casting an absent boolean prop to `false`,
 // so "not set" can inherit from the provider.
 const _props = withDefaults(defineProps<IconProps>(), { fill: undefined, disableAnimation: undefined })
+
+const recipe = tv({
+  slots: {
+    root: 'icon-symbols inline-block size-[1em] shrink-0 overflow-hidden text-[length:var(--mz-icon-size,1.25em)] transition-[font-variation-settings] motion-200 ease-standard select-none',
+  },
+})
+
 const props = useDefaults(_props, 'MIcon')
 const { icons } = useMuzContext()
 const { motionAttr } = useMotionSetting(props)
@@ -35,7 +43,7 @@ const style = computed(() => {
 
 <template>
   <span
-    class="icon-symbols inline-block size-[1em] shrink-0 overflow-hidden text-[length:var(--mz-icon-size,1.25em)] transition-[font-variation-settings] motion-200 ease-standard select-none"
+    :class="recipe().root({ class: [props.ui?.root, props.class] })"
     :data-mz-icon="props.variant ?? icons.style"
     :data-mz-motion="motionAttr"
     :style="style"

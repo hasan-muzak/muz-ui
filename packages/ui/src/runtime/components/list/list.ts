@@ -2,16 +2,21 @@ import type { AccentFamily } from '../../color/roles'
 import type { Radius } from '../../utils/radius'
 import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
-import type { AvatarData } from '../avatar/avatar'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { AvatarData, AvatarSlots } from '../avatar/avatar'
 
 export type ListValue = string | number | boolean
 export type ListSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type ListVariant = 'inset' | 'flush'
 
 /** Named parts of a list that accept extra classes through the `ui` prop. */
-export interface ListSlots {
+export type ListSlots = {
   root?: string
 }
+/** Every row in it: `item` is the row, `itemTitle` its title, `itemAvatarBox` its avatar's shape. */
+& PrefixedSlots<'item', ListItemSlots>
+/** Every group in it: `group`, `groupLabel`, `groupItems`. */
+& PrefixedSlots<'group', ListGroupSlots>
 
 /** Named parts of a group that accept extra classes through the `ui` prop. */
 export interface ListGroupSlots {
@@ -21,10 +26,12 @@ export interface ListGroupSlots {
   arrow?: string
   /** The list of its items. */
   items?: string
+  /** What folds away under a `collapsible` heading. */
+  panel?: string
 }
 
 /** Named parts of an item that accept extra classes through the `ui` prop. */
-export interface ListItemSlots {
+export type ListItemSlots = {
   /** The list item around the row and the items inside it. Not there in a menu. */
   item?: string
   /** What you see as one row. `class` goes here too. */
@@ -44,9 +51,15 @@ export interface ListItemSlots {
   /** The arrow of an item with items inside. */
   arrow?: string
   actions?: string
+  /** The button that shows what is inside, beside a row that is a link. */
+  toggle?: string
+  /** What folds away: the list inside it. */
+  panel?: string
   /** The list inside it. */
   items?: string
 }
+/** The avatar of the row: `avatar` is its root, `avatarBox` its shape, `avatarInitials` the letters. */
+& PrefixedSlots<'avatar', AvatarSlots>
 
 /** Settings a list or menu hands to every row in it. */
 export interface ListLookProps {
