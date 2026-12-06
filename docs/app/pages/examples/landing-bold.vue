@@ -67,9 +67,7 @@ const quote: TestimonialItem[] = [
       </template>
     </MSiteHeader>
 
-    <!-- The site header draws the line under itself. -->
     <MHero
-      divider="none"
       layout="start"
       size="xl"
       shader="aurora"

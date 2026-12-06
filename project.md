@@ -1770,13 +1770,23 @@ the CTA, the auth visual and any section.
     header inside an `MLanding…` frame matches it. `lined` sits on the frame's lines
     (`--mz-frame-line`) with marks at the corners and panels drawn as cells; `plain` has no
     lines; `cards` and `soft` float as a detached box with a soft shadow, `soft` tinted
-    glass with pill items in the page's tone (`tertiary` without one, as every block); `contrast` is a dark band, an
-    `MProvider scheme="dark"` around the bar and its panels (`scheme` changes it). The
-    viewport's offset under the bar is per look.
+    glass with pill items in the page's tone (`tertiary` without one, as every block);
+    `contrast` is a dark band, an `MProvider scheme="dark"` around the bar and its panels
+    (`scheme` changes it). The viewport's offset under the bar is per look.
+  - **In a frame the line under the bar is the section's.** The bar's own line sat 1px above
+    the first section's, two lines, and the examples hid the hero's to get one. Inside an
+    `MLandingFrame` (`LANDING_FRAME`) a `lined` or `contrast` bar draws no line at the top of
+    the page; the section below draws it with its marks. Once the page moves the bar draws a
+    1px shadow below itself, on the pixel where the section's line was, so nothing shifts.
+    The marks stay the bar's, of the frame's kind (`frame-mark-*`): the sticky bar is above
+    the section and covered the upper half of the section's own. In `contrast` the frame's
+    rails go on through the dark bar.
   - **Layouts.** `center` (brand, items in the middle, actions), `start` (items after the
     brand), `split` (brand in the middle, items in two halves) and `pill` (the whole bar
     is one rounded box). The width and the gutter are `--mz-page-width` and
-    `--mz-page-gutter`, the frame's.
+    `--mz-page-gutter`, the frame's. A bar that is not detached is the frame's column box
+    (`--mz-page-margin` from the window, the page's width plus 2px for the rails): before, its
+    rails were 1px inside the frame's on a wide page and at the window's edge on a phone.
   - **Narrow.** `collapse` (`sm` to `xl`) is a container query on the header itself, so the
     server sends the right bar for its own width. Below it the items go into an `MDrawer`:
     menus as `MAccordion` sections, plain links as rows, and the `actions` slot again at
