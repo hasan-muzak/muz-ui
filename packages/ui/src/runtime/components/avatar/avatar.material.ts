@@ -58,9 +58,10 @@ export const avatarMaterial = tv({
           'rtl:mask-[radial-gradient(19%_19%_at_calc(100%-var(--mz-avatar-side,var(--mz-avatar-at)))_var(--mz-avatar-at),transparent_calc(100%-0.5px),black_100%),var(--mz-avatar-cut,linear-gradient(black,black))]',
         ],
         badge: [
-          'pointer-events-none absolute inset-0 forced-color-adjust-none forced-colors:[--mz-tone:CanvasText]',
-          'bg-[radial-gradient(13%_13%_at_var(--mz-avatar-side,var(--mz-avatar-at))_var(--mz-avatar-at),var(--mz-tone)_calc(100%-0.5px),transparent_100%)]',
-          'rtl:bg-[radial-gradient(13%_13%_at_calc(100%-var(--mz-avatar-side,var(--mz-avatar-at)))_var(--mz-avatar-at),var(--mz-tone)_calc(100%-0.5px),transparent_100%)]',
+          // A quarter larger on every side: a dot at the corner of a square sticks out of the box, and a gradient is cut at its own.
+          'pointer-events-none absolute -inset-1/4 forced-color-adjust-none forced-colors:[--mz-tone:CanvasText]',
+          'bg-[radial-gradient(calc(13%/1.5)_calc(13%/1.5)_at_calc((var(--mz-avatar-side,var(--mz-avatar-at))_+_25%)/1.5)_calc((var(--mz-avatar-at)_+_25%)/1.5),var(--mz-tone)_calc(100%-0.5px),transparent_100%)]',
+          'rtl:bg-[radial-gradient(calc(13%/1.5)_calc(13%/1.5)_at_calc((125%_-_var(--mz-avatar-side,var(--mz-avatar-at)))/1.5)_calc((var(--mz-avatar-at)_+_25%)/1.5),var(--mz-tone)_calc(100%-0.5px),transparent_100%)]',
         ],
       },
       slot: {
