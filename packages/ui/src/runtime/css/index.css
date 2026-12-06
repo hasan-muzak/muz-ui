@@ -797,6 +797,27 @@
   animation: mz-empty-wave 3.2s var(--mz-ease-standard-decelerate) infinite;
 }
 
+/*
+ * A marquee: a track of two copies moves by one copy and starts again, so the loop has no seam.
+ * Not scaled: without animations the marquee is a still, wrapped row instead.
+ */
+@keyframes mz-marquee-x {
+  to {
+    translate: calc(-50% * var(--mz-marquee-sign, 1)) 0;
+  }
+}
+@keyframes mz-marquee-y {
+  to {
+    translate: 0 -50%;
+  }
+}
+@utility animate-marquee-x {
+  animation: mz-marquee-x var(--mz-marquee-duration, 40s) linear infinite;
+}
+@utility animate-marquee-y {
+  animation: mz-marquee-y var(--mz-marquee-duration, 40s) linear infinite;
+}
+
 @utility animate-snackbar-in {
   animation: mz-snackbar-in calc(250ms * var(--mz-motion-scale)) var(--mz-ease-emphasized-decelerate);
 }

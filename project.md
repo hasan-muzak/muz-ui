@@ -1543,6 +1543,57 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
   - An enterprise or discount strip is the plans' `footer` slot, not a component.
   - Not in version 1: a currency switch, prices per seat with a seat stepper on a plan, and
     a usage slider on a log scale.
+- **Landing blocks: features, logos, stats, testimonials, CTA and footer.** `MFeatureGrid`,
+  `MLogoCloud`, `MStats`, `MTestimonials`, `MCta` and `MSiteFooter` are the sections a
+  landing page repeats; the page frame, section header, hero, site header and pricing are
+  separate blocks.
+  - **One look axis.** Every block has `look` (`lined`, `plain`, `cards`, `contrast`,
+    `soft`), resolved by `useLandingLook` from `utils/landing.ts`: its own prop, else the
+    frame's `LANDING_LOOK`, else `lined`. It is a `look` variant in both recipes, with the
+    same slots. `contrast` wraps the block in a local `MProvider` with `scheme="dark"`, so
+    a dark band needs no `dark:`; a `featured` cell is `data-mz-scheme="dark"` (light inside
+    the band). Big headings and figures use `--mz-font-display`, falling back to the sans.
+  - **Alignment with the frame.** Blocks never draw the page's outer rails. Lines are 1px
+    of `--mz-frame-line` (else `outline-variant`), kept in a local `--mz-cell-line`. Cells
+    are divided as in `MCardGroup joined`: a 1px shadow after and below every cell, clipped
+    by the grid, so any count of cells, spans included, has no doubled or stray line.
+    Cells are `z-1` and a featured cell `z-0`, so its fill does not cover its neighbour's
+    line. `bordered` adds the outer box for a block used outside a frame.
+  - **Intersection marks are measured.** `internal/FrameMarks.vue` reads the cells' corners
+    after mount (`useResizeObserver`) and draws small squares where lines cross, in an
+    overlay beside the grid so the grid's clip does not cut them. The server renders an
+    empty overlay, so the first client render matches; marks appear after hydration.
+    Colour `--mz-frame-mark` (else `outline`), fill `--mz-card-bg`.
+  - **Marquee.** `internal/Marquee.vue` is a CSS animation (`animate-marquee-x` and `-y`,
+    keyframes in `css/index.css`, registered in `tv.ts`) over two copies of the content.
+    The copy is `aria-hidden` and `inert`, so screen readers and Tab meet each logo once.
+    It pauses on hover and on focus within, has a fade mask at the ends, and in RTL runs
+    the other way. `motion-reduce:` hides the copy and wraps the track before any script;
+    `disableAnimation` (through `useMotionSetting`) renders one still, wrapped row.
+    The brand marquee is `MLogoCloud marquee`, not its own component: logos, label,
+    monochrome and looks are the same, so one API is simpler. `rows` deals the logos
+    among rows that alternate direction at slightly different speeds.
+  - **Logos.** A logo is SVG markup, a name we ship (the auth page's `logos` set, plus
+    YouTube and Bluesky from the same CC0 set) or an `AuthLogoArt`. They are drawn
+    `aria-hidden` with the name in `sr-only` text, grey until hovered (`monochrome`). The
+    docs' wordmarks (Acme, Globex, Initech and so on) are invented.
+  - **Testimonials.** Each quote is a `figure` with a `blockquote` and its author in the
+    `figcaption`; one with a `platform` is a post (author on top, platform logo, date in
+    `time`, "Posted on X" for screen readers, no quotation marks). Stars are `role="img"`
+    labelled "4.5 out of 5". The carousel is a snap scroller (swipe works), with named
+    arrow and dot buttons; slides out of view are `inert`; `v-model:current`. The marquee
+    deals quotes into vertical columns; on a narrow container only the first shows.
+  - **CTA and footer forms.** `MCta input` and `MSiteFooter newsletter` share
+    `internal/SubscribeForm.vue`: an email field and a button of one height, busy while the
+    page's promise runs; a string it returns replaces the thank you, a throw shows the
+    error, both in a `role="status"` line that is always in the DOM. The CTA's pattern
+    follows the look (dots, grid lines, a glow, none); the `pattern` slot takes a canvas.
+  - **Footer.** Columns, one row (`simple`, links without column titles) or `centered`.
+    The status pill maps `operational`, `degraded`, `outage` and `maintenance` to tones.
+    `scheme-switch` is three buttons with `aria-pressed` on `useColorScheme`. `wordmark` is
+    the brand in giant letters sized in `cqw`, cut off by the bottom edge, `aria-hidden`.
+  - Not in version 1: a feature section with tabs and a window frame around screenshots
+    (`MFeatureTabs`, `MWindowFrame`); the six blocks came first.
 - Still to come: a side panel beside the content, and a ready-made settings layout, when a
   project needs them.
 
@@ -1766,6 +1817,7 @@ The CSS file is the same three imports as above.
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle (**done**) | **Done** |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command center (**done**) | |
 | **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header (**done**), ready-made layouts (5.12): auth page (**done**), settings; landing components (5.12): site header with mega menus (**done**) | |
+| **4b. Landing blocks** | Feature grid with bento, logo cloud with marquee, stats, testimonials, call to action and site footer, in five looks (5.12) (**done**); feature tabs and window frame | |
 | **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state (**done**), Filters (**done**), table toolbar and bulk actions (**done**), Description list (**done**), Log viewer (**done**, virtual, loads at both ends, live), sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); geo chart with `@muz/ui/geo` (**done**); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |

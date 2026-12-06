@@ -81,6 +81,10 @@ export type { CommandCenterProps, CommandCenterSlots, CommandFilters, CommandGro
 export { default as MCommandCenter } from './components/command-center/CommandCenter.vue'
 export type { CopyButtonProps, CopyButtonSlots } from './components/copy-button/copy-button'
 export { default as MCopyButton } from './components/copy-button/CopyButton.vue'
+// Landing pages: blocks that a frame of sections holds
+export type { CtaAction, CtaLayout, CtaMessages, CtaPattern, CtaProps, CtaSlots } from './components/cta/cta'
+export { CTA_MESSAGES } from './components/cta/cta'
+export { default as MCta } from './components/cta/Cta.vue'
 export type { DateFieldProps, DateFieldSlots, DateFooter, DateInputProps, DateMessages, DateRangeFieldProps, DateTimeOptions, RangeInputProps } from './components/date-field/date-field'
 export { default as MDateField } from './components/date-field/DateField.vue'
 export { default as MDateRangeField } from './components/date-field/DateRangeField.vue'
@@ -114,6 +118,8 @@ export { default as MFabMenu } from './components/fab/FabMenu.vue'
 export type { FaqItem, FaqLayout, FaqProps, FaqSlots } from './components/faq/faq'
 export { faqStructuredData } from './components/faq/faq'
 export { default as MFaq } from './components/faq/Faq.vue'
+export type { FeatureGridLayout, FeatureGridProps, FeatureGridSlots, FeatureItem } from './components/feature-grid/feature-grid'
+export { default as MFeatureGrid } from './components/feature-grid/FeatureGrid.vue'
 export type { FieldLabelPlacement, FieldProps, FieldSize, FieldSlots, FieldVariant, TextProps } from './components/field/field'
 export type { FileFieldProps, FileFieldSlots } from './components/file-field/file-field'
 export { default as MFileField } from './components/file-field/FileField.vue'
@@ -156,6 +162,8 @@ export { default as MListGroup } from './components/list/ListGroup.vue'
 export { default as MListItem } from './components/list/ListItem.vue'
 export type { LogColumn, LogEntry, LogKey, LogSeverity, LogTime, LogViewerProps, LogViewerSize, LogViewerSlots, LogViewerStart } from './components/log-viewer/log-viewer'
 export { default as MLogViewer } from './components/log-viewer/LogViewer.vue'
+export type { LogoCloudItem, LogoCloudLayout, LogoCloudProps, LogoCloudSlots } from './components/logo-cloud/logo-cloud'
+export { default as MLogoCloud } from './components/logo-cloud/LogoCloud.vue'
 export type { MenuCloseEvent, MenuCloseReason, MenuProps, MenuSlots } from './components/menu/menu'
 export { default as MMenu } from './components/menu/Menu.vue'
 export type { MetricBetter, MetricChangeMode, MetricChart, MetricFormat, MetricLoader, MetricProps, MetricSlots } from './components/metric/metric'
@@ -232,6 +240,9 @@ export type { AutocompleteProps, ComboboxProps, SelectDivider, SelectEntry, Sele
 export { default as MSelect } from './components/select/Select.vue'
 export type { SidebarProps, SidebarSection, SidebarSlots, SidebarVariant } from './components/sidebar/sidebar'
 export { default as MSidebar } from './components/sidebar/Sidebar.vue'
+export type { SiteFooterColumn, SiteFooterLayout, SiteFooterMessages, SiteFooterProps, SiteFooterSlots, SiteFooterSocial, SiteFooterState, SiteFooterStatus } from './components/site-footer/site-footer'
+export { SITE_FOOTER_MESSAGES } from './components/site-footer/site-footer'
+export { default as MSiteFooter } from './components/site-footer/SiteFooter.vue'
 export type { SiteHeaderAnnouncement, SiteHeaderCollapse, SiteHeaderLayout, SiteHeaderProps, SiteHeaderSize, SiteHeaderSlots, SiteNavFeatured, SiteNavFooter, SiteNavGroup, SiteNavItem, SiteNavLink, SiteNavPanelLayout } from './components/site-header/site-header'
 export { default as MSiteHeader } from './components/site-header/SiteHeader.vue'
 export type { SkeletonAnimation, SkeletonProps, SkeletonShape } from './components/skeleton/skeleton'
@@ -253,6 +264,8 @@ export type {
 } from './components/snackbar/snackbar'
 export { default as MSnackbar } from './components/snackbar/Snackbar.vue'
 export { default as MSnackbarHost } from './components/snackbar/SnackbarHost.vue'
+export type { StatItem, StatsLayout, StatsProps, StatsSlots } from './components/stats/stats'
+export { default as MStats } from './components/stats/Stats.vue'
 export type { StepData, StepPanelScope, StepperMount, StepperOrientation, StepperProps, StepperSize, StepperSlots, StepperVariant, StepState, StepValue } from './components/stepper/stepper'
 export { default as MStepper } from './components/stepper/Stepper.vue'
 export type { SwitchProps, SwitchTrack } from './components/switch/switch'
@@ -279,6 +292,9 @@ export { default as MTabs } from './components/tabs/Tabs.vue'
 export type { TagData, TagGroupProps, TagGroupSlots, TagLookProps, TagProps, TagSize, TagSlots, TagVariant } from './components/tag/tag'
 export { default as MTag } from './components/tag/Tag.vue'
 export { default as MTagGroup } from './components/tag/TagGroup.vue'
+export type { TestimonialItem, TestimonialsLayout, TestimonialsMessages, TestimonialsProps, TestimonialsSlots } from './components/testimonials/testimonials'
+export { TESTIMONIALS_MESSAGES } from './components/testimonials/testimonials'
+export { default as MTestimonials } from './components/testimonials/Testimonials.vue'
 export type { TextFieldProps, TextFieldType } from './components/text-field/text-field'
 export { default as MTextField } from './components/text-field/TextField.vue'
 export type { TextareaProps, TextareaResize } from './components/textarea/textarea'
@@ -299,7 +315,6 @@ export type {
 export { default as MTooltip } from './components/tooltip/Tooltip.vue'
 // Composables
 export { useColorScheme, useDefaults, useMotionSetting, useMuzConfig, useMuzContext, useSnackbar, useThemeRecipe } from './composables'
-
 // Configuration
 export type {
   ColorSchemeController,
@@ -316,9 +331,12 @@ export type {
   ThemeName,
   TokenOverrides,
 } from './config'
-
+export type { HeadingLevel, LandingBlockProps, LandingLink, LandingLogo } from './internal/landing'
+export { BRAND_LOGOS } from './internal/landing'
 export { createMuz, localStorageAdapter } from './plugin'
+
 export type { Muz, MuzPluginOptions } from './plugin'
+
 export { cohortHeat, cohortMeans, cohortShown } from './utils/cohort'
 export { addToDate, endOfDate, formatDate, formatDateRange, formatTime, startOfDate, todayDate } from './utils/date'
 export type { DateRange, DateUnit } from './utils/date'
@@ -327,10 +345,12 @@ export type { FilterQuery } from './utils/filters'
 export type { GeoArea, GeoColorScale, GeoFeature, GeoFeatureCollection, GeoFeatureField, GeoGeometry, GeoKey, GeoProjectionLike, GeoProjectionName, GeoScale, GeoScaleOptions, GeoShape, GeoShapes } from './utils/geo'
 export { geoAreas, geoScale, geoShapes } from './utils/geo'
 export type { HeatmapCell, HeatmapGrid, HeatmapKey, HeatmapScaleOptions } from './utils/heatmap'
-
 export { heatmapGrid, heatmapScale } from './utils/heatmap'
 export { histogramInterval } from './utils/histogram'
+
 export type { KeyName, KeyPlatform } from './utils/keys'
+export { LANDING_LOOK, useLandingLook } from './utils/landing'
+export type { LandingLook } from './utils/landing'
 export { formatLogTime, LOG_SEVERITIES, logSeverity, severityRank } from './utils/log'
 export type { TextMask } from './utils/mask'
 export { metricChange } from './utils/metric'
