@@ -111,6 +111,9 @@ export { default as MEmptyState } from './components/empty-state/EmptyState.vue'
 export type { FabMenuCloseReason, FabMenuItem, FabMenuProps, FabMenuSlots, FabPosition, FabProps, FabScroll, FabSize, FabSlots, FabVariant } from './components/fab/fab'
 export { default as MFab } from './components/fab/Fab.vue'
 export { default as MFabMenu } from './components/fab/FabMenu.vue'
+export type { FaqItem, FaqLayout, FaqProps, FaqSlots } from './components/faq/faq'
+export { faqStructuredData } from './components/faq/faq'
+export { default as MFaq } from './components/faq/Faq.vue'
 export type { FieldLabelPlacement, FieldProps, FieldSize, FieldSlots, FieldVariant, TextProps } from './components/field/field'
 export type { FileFieldProps, FileFieldSlots } from './components/file-field/file-field'
 export { default as MFileField } from './components/file-field/FileField.vue'
@@ -180,6 +183,40 @@ export type {
   PopoverSlots,
 } from './components/popover/popover'
 export { default as MPopover } from './components/popover/Popover.vue'
+export type {
+  PricingBaseProps,
+  PricingCalculatorField,
+  PricingCalculatorLayout,
+  PricingCalculatorProps,
+  PricingCalculatorSlots,
+  PricingCell,
+  PricingCta,
+  PricingEstimate,
+  PricingEstimateLine,
+  PricingFeature,
+  PricingMessages,
+  PricingOption,
+  PricingPeriod,
+  PricingPlan,
+  PricingPlansLayout,
+  PricingPlansProps,
+  PricingPlansSlots,
+  PricingPlanTier,
+  PricingPrice,
+  PricingTableProps,
+  PricingTableRow,
+  PricingTableSection,
+  PricingTableSlots,
+  PricingTier,
+  PricingTierMode,
+  PricingUsage,
+  PricingValues,
+  ResolvedPrice,
+} from './components/pricing/pricing'
+export { PRICING_MESSAGES } from './components/pricing/pricing'
+export { default as MPricingCalculator } from './components/pricing/PricingCalculator.vue'
+export { default as MPricingPlans } from './components/pricing/PricingPlans.vue'
+export { default as MPricingTable } from './components/pricing/PricingTable.vue'
 export type { ProgressBarProps, ProgressBarSize, ProgressBarSlots } from './components/progress-bar/progress-bar'
 export { default as MProgressBar } from './components/progress-bar/ProgressBar.vue'
 export type { ProgressCircleProps, ProgressCircleSize, ProgressCircleSlots } from './components/progress-circle/progress-circle'
@@ -297,6 +334,7 @@ export type { TextMask } from './utils/mask'
 export { metricChange } from './utils/metric'
 export type { MetricChange } from './utils/metric'
 export { pageCount, pageItems } from './utils/pagination'
+export { DEFAULT_PERIODS, formatMoney, priceFor, resolvePrice, tieredCost } from './utils/pricing'
 // Authoring helpers (for building your own components on the same system)
 export { RADIUS_CLASS } from './utils/radius'
 export type { Radius } from './utils/radius'
