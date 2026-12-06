@@ -60,6 +60,10 @@ export const landingSectionNormal = tv({
     rails: {
       true: { rails: 'border-(--mz-frame-line)' },
     },
+    /** A block with lines of its own: in `lined` they reach the rails. */
+    flush: {
+      true: {},
+    },
     /** The content is a box of its own: `cards`, without a grid. */
     panel: {
       true: { body: 'rounded-3xl bg-surface shadow-elevation-1 @3xl/section:px-12' },
@@ -81,6 +85,12 @@ export const landingSectionNormal = tv({
     },
   },
   compoundVariants: [
+    {
+      flush: true,
+      look: 'lined',
+      lined: true,
+      class: { body: 'px-0' },
+    },
     // Cells that touch, with a line after and below each, drawn as a 1px shadow into the gap.
     // A mark at the top-left and the bottom-right corner of every cell reaches every crossing,
     // spans included; the frame's own marks cover the two corners left.

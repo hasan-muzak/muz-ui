@@ -68,6 +68,12 @@ export interface LandingSectionProps {
   bleed?: boolean
   /** Only the content: no lines, no marks, no card. For a header or a band that draws itself. */
   bare?: boolean
+  /**
+   * For a block that draws lines of its own, such as a feature grid, stats or pricing plans:
+   * in `lined` the content reaches the rails so its lines meet them; in the other looks it
+   * keeps the gutter and gets no card around it, as the block draws its own.
+   */
+  flush?: boolean
   /** A band in this colour scheme, with its own background, such as a dark band in a light page. */
   scheme?: ResolvedScheme
   /** Accent family of `glow` and the tinted cells of `soft`. The frame's or section's, else `primary`. */

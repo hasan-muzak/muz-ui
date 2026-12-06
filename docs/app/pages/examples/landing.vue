@@ -1,7 +1,14 @@
 <script setup lang="ts">
-import type { LandingLook } from '@muz/ui'
+import type { FeatureItem, LandingLook } from '@muz/ui'
+import { brands } from '../../demos/logo-cloud/brands'
+import { faq, plans } from '../../demos/pricing/data'
+import { acmeLogo, columns, legal, social } from '../../demos/site-footer/site'
+import { items } from '../../demos/site-header/items'
+import { figures } from '../../demos/stats/figures'
+import { quotes } from '../../demos/testimonials/people'
 
-// A whole landing page, without the docs around it. `?look=` shows it in each look.
+// A whole landing page made of the landing blocks, without the docs around it. `?look=` shows
+// it in each look; the frame passes the look to every block.
 definePageMeta({ bare: true })
 
 const route = useRoute()
@@ -15,35 +22,59 @@ const looks: LandingLook[] = [
 const look = computed<LandingLook>(() => looks.includes(route.query.look as LandingLook)
   ? route.query.look as LandingLook
   : 'lined')
+/** The accent of this palette is near black; soft is a tint of it, so it gets a colour. */
+const color = computed(() => look.value === 'soft'
+  ? 'info'
+  : 'primary')
 const url = ref('https://example.com')
+const period = ref('year')
 
-const features = [
+const platform = [
   { icon: 'bolt', title: 'Deploys in seconds', text: 'Push to main and the new version serves traffic before the build log scrolls away.' },
   { icon: 'undo', title: 'Rollbacks by themselves', text: 'When errors rise after a deploy, Acme goes back to the last good one and tells you why.' },
   { icon: 'public', title: 'Close to everyone', text: 'Forty regions answer from the one nearest the visitor, with no setting to choose.' },
 ]
+const bento: FeatureItem[] = [
+  {
+    icon: 'preview',
+    title: 'A link for every branch',
+    description: 'Each pull request gets its own address, with the comments of the team on the page itself.',
+    colSpan: 2,
+    rowSpan: 2,
+  },
+  { icon: 'monitoring', title: 'Logs that read like a story', description: 'Every request, build and rollback in one timeline you can search.' },
+  {
+    icon: 'lock',
+    title: 'Secrets stay secret',
+    description: 'Keys are encrypted at rest and rotated for you.',
+    featured: true,
+  },
+  {
+    icon: 'terminal',
+    title: 'From the terminal',
+    description: 'Deploy, roll back and tail logs with one command.',
+    colSpan: 2,
+  },
+]
 </script>
 
 <template>
-  <MLandingFrame :look="look">
-    <!-- B: site header -->
-    <MLandingSection bare pad="none">
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 py-4">
-        <span class="flex items-center gap-2 text-sm font-medium">
-          <MIcon name="deployed_code" />
-          Acme
-        </span>
-        <span class="me-auto font-mono text-[0.6875rem] text-muted">B: site header</span>
-        <nav class="flex flex-wrap gap-1" aria-label="Looks">
-          <MButton v-for="name in looks" :key="name" :to="`/examples/landing?look=${name}`" :variant="name === look ? 'tonal' : 'text'" size="sm">
-            {{ name }}
-          </MButton>
-        </nav>
+  <MLandingFrame :look="look" :color="color">
+    <MSiteHeader :items="items" brand="Acme" logo="deployed_code">
+      <template #actions>
         <MButton variant="text" size="sm" icon="arrow_back" to="/components/landing-frame">
           Docs
         </MButton>
-      </div>
-    </MLandingSection>
+        <MButton size="sm" href="#start">
+          Start for free
+        </MButton>
+      </template>
+      <template #narrow-actions>
+        <MButton size="sm" href="#start">
+          Start
+        </MButton>
+      </template>
+    </MSiteHeader>
 
     <MHero
       announcement="Acme 4.0 is here: previews for every branch"
@@ -64,7 +95,7 @@ const features = [
         </MButton>
       </template>
       <template #form>
-        <form class="flex gap-2" @submit.prevent>
+        <form class="flex w-full max-w-md gap-2" @submit.prevent>
           <MTextField v-model="url" aria-label="Address of your site" leading-icon="link" class="grow" />
           <MButton type="submit" variant="tonal">
             Try it
@@ -76,12 +107,11 @@ const features = [
       </template>
     </MHero>
 
-    <!-- D: logo cloud -->
     <MLandingSection pad="sm">
-      <DocsLandingSlot label="D: logo cloud" />
+      <MLogoCloud label="Trusted by teams at" :items="brands" marquee />
     </MLandingSection>
 
-    <MLandingSection pad="md">
+    <MLandingSection>
       <MSectionHeader
         eyebrow="Platform"
         title="Everything between git push and a page that loads"
@@ -96,9 +126,9 @@ const features = [
       </MSectionHeader>
     </MLandingSection>
 
-    <!-- D: feature grid -->
+    <!-- The section's own grid of cells. -->
     <MLandingSection :columns="3">
-      <div v-for="feature in features" :key="feature.title" class="flex flex-col gap-3">
+      <div v-for="feature in platform" :key="feature.title" class="flex flex-col gap-3">
         <MIcon :name="feature.icon" class="text-tone [--mz-icon-size:1.25rem]" />
         <h3 class="text-sm font-medium">
           {{ feature.title }}
@@ -109,53 +139,66 @@ const features = [
       </div>
     </MLandingSection>
 
-    <MLandingSection pad="sm" background="hatch" />
+    <MLandingSection v-if="look === 'lined' || look === 'contrast'" pad="sm" background="hatch" />
 
-    <!-- D: bento -->
-    <MLandingSection :columns="4">
-      <div class="flex min-h-64 flex-col justify-between gap-6 @2xl/section:col-span-2 @2xl/section:row-span-2">
-        <MSectionHeader eyebrow="Previews" title="A link for every branch" size="sm" description="Each pull request gets its own address, with the comments of the team on the page itself." />
-        <div class="overflow-hidden rounded-md border border-(--mz-frame-line)">
-          <DocsLandingScreen compact />
-        </div>
-      </div>
-      <div class="flex flex-col gap-2">
-        <span class="text-3xl font-medium tracking-tight">40</span>
-        <span class="text-sm text-on-surface-variant">regions</span>
-      </div>
-      <div class="flex flex-col gap-2">
-        <span class="text-3xl font-medium tracking-tight">99.99%</span>
-        <span class="text-sm text-on-surface-variant">uptime last year</span>
-      </div>
-      <div class="flex flex-col gap-2 @2xl/section:col-span-2">
-        <span class="text-sm font-medium">Logs that read like a story</span>
-        <span class="text-sm/6 text-on-surface-variant">Every request, build and rollback in one timeline you can search.</span>
-      </div>
-    </MLandingSection>
-
-    <!-- C: pricing -->
-    <MLandingSection>
-      <MSectionHeader eyebrow="Pricing" title="Free until it matters" description="Start on the free plan and pay for what you use once your app grows." align="center" />
-      <DocsLandingSlot label="C: pricing" class="mt-12" />
-    </MLandingSection>
-
-    <!-- D: CTA -->
-    <MLandingSection scheme="dark" background="grid">
-      <MSectionHeader title="Your next deploy could be on Acme" description="Connect a repository in a minute. No card needed." align="center" size="lg">
-        <template #actions>
-          <MButton icon="rocket_launch">
-            Start for free
-          </MButton>
-          <MButton variant="text">
-            Talk to us
-          </MButton>
+    <MLandingSection flush>
+      <MFeatureGrid layout="bento" :items="bento" title="Built for the busy path" description="The parts of the platform teams use every day.">
+        <template #media="{ index }">
+          <div v-if="index === 0" class="px-6 pb-6">
+            <DocsLandingScreen compact />
+          </div>
         </template>
-      </MSectionHeader>
+      </MFeatureGrid>
     </MLandingSection>
 
-    <!-- D: footer -->
-    <MLandingSection pad="sm" divider="both">
-      <DocsLandingSlot label="D: footer" />
+    <MLandingSection flush>
+      <MStats :items="figures" title="Numbers we are proud of" />
     </MLandingSection>
+
+    <MLandingSection flush>
+      <MTestimonials :items="quotes" title="Loved by teams that ship" :ui="{ header: 'px-(--mz-page-gutter)' }" />
+    </MLandingSection>
+
+    <MLandingSection id="pricing" pad="sm">
+      <MSectionHeader eyebrow="Pricing" title="Free until it matters" description="Start on the free plan and pay for what you use once your app grows." align="center" />
+    </MLandingSection>
+
+    <MLandingSection flush pad="sm" divider="none">
+      <MPricingPlans v-model:period="period" :plans="plans" />
+    </MLandingSection>
+
+    <MLandingSection>
+      <MFaq title="Questions" description="The short answers." :items="faq" />
+    </MLandingSection>
+
+    <MLandingSection id="start">
+      <MCta
+        title="Your next deploy could be on Acme"
+        description="Connect a repository in a minute. No card needed."
+        :actions="[
+          { label: 'Start for free', href: '#start', trailingIcon: 'arrow_forward' },
+          { label: 'Talk to us', href: '#start' },
+        ]"
+      />
+    </MLandingSection>
+
+    <MLandingSection pad="none" divider="top">
+      <MSiteFooter
+        brand="Acme"
+        :logo="acmeLogo"
+        description="The platform for teams that ship. Deploy, observe and scale from one place."
+        :columns="columns"
+        :social="social"
+        copyright="© 2026 Acme, Inc."
+        :legal="legal"
+      />
+    </MLandingSection>
+
+    <!-- Only for this page: the looks to compare. -->
+    <nav class="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 gap-1 rounded-full border border-outline-variant bg-surface p-1 shadow-elevation-2" aria-label="Looks">
+      <MButton v-for="name in looks" :key="name" :to="`/examples/landing?look=${name}`" :variant="name === look ? 'tonal' : 'text'" size="sm" radius="full">
+        {{ name }}
+      </MButton>
+    </nav>
   </MLandingFrame>
 </template>

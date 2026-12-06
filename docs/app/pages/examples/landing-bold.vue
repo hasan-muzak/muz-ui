@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import type { LandingLook } from '@muz/ui'
+import type { LandingLook, StatItem, TestimonialItem } from '@muz/ui'
+import { brands } from '../../demos/logo-cloud/brands'
+import { plans } from '../../demos/pricing/data'
+import { acmeLogo, columns, legal, social } from '../../demos/site-footer/site'
+import { items } from '../../demos/site-header/items'
 
 // A bold, editorial landing page: contrast look, a serif display face, a dark hero with a
 // shader and a dark closing band. `?look=` shows the same page in another look.
@@ -16,40 +20,52 @@ const looks: LandingLook[] = [
 const look = computed<LandingLook>(() => looks.includes(route.query.look as LandingLook)
   ? route.query.look as LandingLook
   : 'contrast')
+const period = ref('year')
 
-const stats = [
-  { value: '12 ms', label: 'median answer from the nearest region' },
-  { value: '40', label: 'regions, chosen for you' },
-  { value: '0', label: 'servers to keep up to date' },
-  { value: '3 min', label: 'from sign-up to the first request' },
+const stats: StatItem[] = [
+  {
+    value: '12',
+    unit: 'ms',
+    label: 'Median answer',
+    description: 'From the region nearest the caller.',
+  },
+  { value: '40', label: 'Regions', description: 'Chosen for you, per request.' },
+  { value: '0', label: 'Servers', description: 'Nothing to keep up to date.' },
+  {
+    value: '3',
+    unit: 'min',
+    label: 'To the first request',
+    description: 'From sign-up, with the CLI.',
+  },
 ]
 const steps = [
   { title: 'Bring a model', text: 'Upload weights or pick one from the catalogue. Acme packs it for every region.' },
   { title: 'Call one address', text: 'One endpoint answers from the region nearest the caller, with the same key everywhere.' },
   { title: 'Watch it work', text: 'Latency, cost and errors per region, as they happen, with alerts you set in a sentence.' },
 ]
+const quote: TestimonialItem[] = [
+  {
+    quote: 'We moved our assistant to Acme Edge on a Friday and our users in Asia noticed on Saturday.',
+    name: 'Grace Hopper',
+    role: 'Platform lead',
+    company: 'Example Labs',
+    metric: { value: '4x', label: 'faster answers in Asia' },
+  },
+]
 </script>
 
 <template>
   <MLandingFrame :look="look" color="tertiary" class="[--mz-font-display:ui-serif,Georgia,Cambria,serif]">
-    <!-- B: site header -->
-    <MLandingSection bare pad="none">
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 py-4">
-        <span class="flex items-center gap-2 font-(family-name:--mz-font-display) text-lg">
-          <MIcon name="deployed_code" />
-          Acme Edge
-        </span>
-        <span class="me-auto font-mono text-[0.6875rem] text-muted">B: site header</span>
-        <nav class="flex flex-wrap gap-1" aria-label="Looks">
-          <MButton v-for="name in looks" :key="name" :to="`/examples/landing-bold?look=${name}`" :variant="name === look ? 'tonal' : 'text'" size="sm">
-            {{ name }}
-          </MButton>
-        </nav>
+    <MSiteHeader :items="items" brand="Acme Edge" logo="deployed_code">
+      <template #actions>
         <MButton variant="text" size="sm" icon="arrow_back" to="/components/landing-frame">
           Docs
         </MButton>
-      </div>
-    </MLandingSection>
+        <MButton size="sm" href="#start">
+          Start building
+        </MButton>
+      </template>
+    </MSiteHeader>
 
     <MHero
       layout="start"
@@ -70,16 +86,12 @@ const steps = [
         </MButton>
       </template>
       <template #logos>
-        <DocsLandingSlot label="D: logo cloud" />
+        <MLogoCloud label="Running in production at" :items="brands.slice(0, 6)" />
       </template>
     </MHero>
 
-    <!-- D: stats -->
-    <MLandingSection :columns="4" pad="none">
-      <div v-for="stat in stats" :key="stat.value" class="flex flex-col gap-2 py-4">
-        <span class="font-(family-name:--mz-font-display) text-5xl tracking-tight">{{ stat.value }}</span>
-        <span class="text-sm text-on-surface-variant">{{ stat.label }}</span>
-      </div>
+    <MLandingSection flush pad="sm">
+      <MStats :items="stats" />
     </MLandingSection>
 
     <MLandingSection>
@@ -92,7 +104,7 @@ const steps = [
       />
     </MLandingSection>
 
-    <!-- D: feature grid -->
+    <!-- The section's own grid of cells. -->
     <MLandingSection :columns="3">
       <div v-for="(step, i) in steps" :key="step.title" class="flex flex-col gap-3">
         <span class="font-mono text-xs text-tone">0{{ i + 1 }}</span>
@@ -105,45 +117,46 @@ const steps = [
       </div>
     </MLandingSection>
 
-    <!-- D: testimonials -->
-    <MLandingSection pad="lg">
-      <figure class="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
-        <blockquote class="font-(family-name:--mz-font-display) text-3xl/tight text-balance @3xl/section:text-4xl/tight">
-          “We moved our assistant to Acme Edge on a Friday and our users in Asia noticed on Saturday.”
-        </blockquote>
-        <figcaption class="text-sm text-on-surface-variant">
-          Grace Hopper, platform lead at Example Labs
-        </figcaption>
-      </figure>
+    <MLandingSection flush>
+      <MTestimonials layout="single" :items="quote" />
     </MLandingSection>
 
-    <!-- C: pricing -->
-    <MLandingSection>
-      <DocsLandingSlot label="C: pricing" />
+    <MLandingSection flush>
+      <MPricingPlans v-model:period="period" :plans="plans" />
     </MLandingSection>
 
-    <!-- D: CTA -->
-    <MLandingSection scheme="dark" pad="none" :background-span="look === 'lined' ? 'page' : 'full'">
-      <template #background>
-        <MShader preset="lines" class="absolute inset-0" />
-      </template>
-      <div class="py-(--mz-section-pad)">
-        <MSectionHeader title="Put a model next to every user" align="center" size="lg">
-          <template #actions>
-            <MButton icon="bolt">
-              Start building
-            </MButton>
-            <MButton variant="outlined">
-              Talk to us
-            </MButton>
-          </template>
-        </MSectionHeader>
-      </div>
+    <MLandingSection id="start" pad="sm">
+      <MCta
+        title="Put a model next to every user"
+        description="The first million tokens each month are on us."
+        :actions="[
+          { label: 'Start building', href: '#start', trailingIcon: 'arrow_forward' },
+          { label: 'Talk to us', href: '#start' },
+        ]"
+      >
+        <template #pattern>
+          <MShader preset="lines" class="absolute inset-0" />
+        </template>
+      </MCta>
     </MLandingSection>
 
-    <!-- D: footer -->
-    <MLandingSection pad="sm" divider="both">
-      <DocsLandingSlot label="D: footer" />
+    <MLandingSection pad="none" divider="top">
+      <MSiteFooter
+        brand="Acme Edge"
+        :logo="acmeLogo"
+        description="Inference in every region, from one address."
+        :columns="columns"
+        :social="social"
+        copyright="© 2026 Acme, Inc."
+        :legal="legal"
+      />
     </MLandingSection>
+
+    <!-- Only for this page: the looks to compare. -->
+    <nav class="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 gap-1 rounded-full border border-outline-variant bg-surface p-1 shadow-elevation-2" aria-label="Looks">
+      <MButton v-for="name in looks" :key="name" :to="`/examples/landing-bold?look=${name}`" :variant="name === look ? 'tonal' : 'text'" size="sm" radius="full">
+        {{ name }}
+      </MButton>
+    </nav>
   </MLandingFrame>
 </template>

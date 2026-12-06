@@ -64,6 +64,17 @@ describe('mLandingFrame and mLandingSection', () => {
     expect(cards.get('.grid').classes()).not.toContain('cell:before:frame-mark-square')
   })
 
+  it('lets a flush block reach the rails in lined, and keeps the gutter and no card elsewhere', () => {
+    const body = (look: 'lined' | 'cards' | 'contrast') => mount(() => h(MLandingFrame, { look }, () => h(MLandingSection, { flush: true }, () => h('div', { id: 'block' }))), withMuz())
+      .get('#block')
+      .element
+      .parentElement!
+      .className
+    expect(body('lined')).toContain('px-0')
+    expect(body('contrast')).toContain('px-(--mz-page-gutter)')
+    expect(body('cards')).not.toContain('shadow-elevation-1')
+  })
+
   it('puts a band in its own scheme, and draws nothing when bare', () => {
     const band = mount(() => h(MLandingSection, { scheme: 'dark' }, () => 'x'), withMuz())
     expect(band.get('[data-mz-scheme="dark"] > section').classes()).toContain('bg-background')

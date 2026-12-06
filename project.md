@@ -1660,6 +1660,11 @@ nothing of theirs is copied.
   reach the children through the `cell:` variant (`:where(.x) > *`), without specificity, so
   a class on the cell itself wins. In `cards` and `soft` the cells are cards, in `plain` only
   space.
+- **A block in a section.** Blocks with lines of their own (feature grid, stats,
+  testimonials, pricing plans) go in a `flush` section: in `lined` the section drops its
+  gutter so the block's lines meet the rails, as the pricing page did by hand; in the other
+  looks the gutter stays and `cards` puts no panel around it, as the block draws its own
+  cards. The site header goes straight in the frame, before the hero.
 - `guides` draws thin column lines behind the content with marks on the section's lines, at
   `calc(i * (100% - (n-1)px) / n + (i-1)px)`: where the gaps of a grid of `n` columns are, so
   a guide and the line between two cells are one line. Hidden under 64rem of section.
