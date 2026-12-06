@@ -195,6 +195,8 @@ export type { AutocompleteProps, ComboboxProps, SelectDivider, SelectEntry, Sele
 export { default as MSelect } from './components/select/Select.vue'
 export type { SidebarProps, SidebarSection, SidebarSlots, SidebarVariant } from './components/sidebar/sidebar'
 export { default as MSidebar } from './components/sidebar/Sidebar.vue'
+export type { SiteHeaderAnnouncement, SiteHeaderCollapse, SiteHeaderLayout, SiteHeaderProps, SiteHeaderSize, SiteHeaderSlots, SiteNavFeatured, SiteNavFooter, SiteNavGroup, SiteNavItem, SiteNavLink, SiteNavPanelLayout } from './components/site-header/site-header'
+export { default as MSiteHeader } from './components/site-header/SiteHeader.vue'
 export type { SkeletonAnimation, SkeletonProps, SkeletonShape } from './components/skeleton/skeleton'
 export { default as MSkeleton } from './components/skeleton/Skeleton.vue'
 export type { SliderMark, SliderOrientation, SliderProps, SliderSize, SliderSlots, SliderValue, SliderValueLabel, SliderValuePlacement, SliderVariant } from './components/slider/slider'

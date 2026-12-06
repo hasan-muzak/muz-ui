@@ -80,6 +80,7 @@ export const COMPONENTS = [
   'Ripple',
   'Select',
   'Sidebar',
+  'SiteHeader',
   'Skeleton',
   'Slider',
   'Snackbar',

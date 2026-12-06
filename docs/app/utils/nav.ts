@@ -521,6 +521,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         description: 'Sign in, sign up, codes, links and new passwords, as one page.',
         icon: 'login',
       },
+      {
+        title: 'Site header',
+        to: '/components/site-header',
+        description: 'The top of a marketing site: links, mega menus, a drawer on a phone and an announcement.',
+        icon: 'web_asset',
+      },
     ],
   },
   {
