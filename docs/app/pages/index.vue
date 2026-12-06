@@ -10,6 +10,9 @@ useHead({ title: '@muz/ui' })
     <p class="mt-2 max-w-prose text-body-lg text-on-surface-variant">
       Every page has a playground for props and slots, live examples whose code you can edit, and an API table generated from the source. The switches in the header change theme, colour scheme, shape and ripple for the whole site.
     </p>
+    <p class="mt-2 max-w-prose text-body-md text-on-surface-variant">
+      Building a marketing site? The <NuxtLink to="/examples/landing-studio" class="rounded-xs text-primary outline-primary hover:underline focus-visible:outline-2">landing studio</NuxtLink> is a whole landing page made of the landing blocks, with every prop in a panel beside it.
+    </p>
     <section v-for="group in PAGE_GROUPS" :key="group.title" class="mt-10">
       <h2 class="text-title-lg">
         {{ group.title }}

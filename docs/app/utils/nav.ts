@@ -516,6 +516,12 @@ export const PAGE_GROUPS: NavGroup[] = [
     icon: 'web',
     pages: [
       {
+        title: 'Landing studio',
+        to: '/examples/landing-studio',
+        description: 'A whole landing page of the landing blocks, full screen, with every prop, the order of the blocks and five presets in a panel.',
+        icon: 'design_services',
+      },
+      {
         title: 'Auth',
         to: '/components/auth',
         description: 'Sign in, sign up, codes, links and new passwords, as one page.',

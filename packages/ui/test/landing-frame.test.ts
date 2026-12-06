@@ -178,6 +178,29 @@ describe('mHero', () => {
     expect(overlap.get('[data-mz-scheme="dark"] h1').text()).toBe('x')
     expect(overlap.find('[data-mz-scheme="dark"] img').exists()).toBe(false)
   })
+
+  it('colours its announcement itself, so it reads in the dark band of overlap in every look', () => {
+    for (const look of [
+      'lined',
+      'plain',
+      'cards',
+      'contrast',
+      'soft',
+    ] as const) {
+      const wrapper = mount(MHero, {
+        props: {
+          title: 'x',
+          layout: 'overlap',
+          look,
+          announcement: 'New',
+        },
+        ...withMuz(),
+      })
+      const pill = wrapper.get('[data-mz-scheme="dark"] h1').element.parentElement!.parentElement!.querySelector('span')!
+      // A text colour of its own: one of the scheme's roles, never left to inherit.
+      expect(pill.className, look).toMatch(/\btext-(?:on-surface|on-surface-variant|tone|inverse-on-surface)\b/)
+    }
+  })
 })
 
 describe('landing on the server', () => {

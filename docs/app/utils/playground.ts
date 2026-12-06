@@ -28,7 +28,7 @@ function literal(value: unknown): string {
 }
 
 /** One attribute as it would be written in a template, or nothing when it equals the default. */
-function attribute(prop: PropMeta, value: unknown): string | undefined {
+export function attribute(prop: PropMeta, value: unknown): string | undefined {
   if (value === undefined || value === null || value === '')
     return undefined
   if (value === parseDefault(prop.default))
@@ -86,4 +86,26 @@ export function generateCode(
     ? indent(content.trim(), '  ')
     : `  <template #${name}>\n${indent(content.trim(), '    ')}\n  </template>`)
   return `${open}>\n${body.join('\n')}\n</${tag}>`
+}
+
+/**
+ * What is passed to a component for the values of its controls: unset fields dropped, and digits
+ * turned into numbers where the prop takes both.
+ */
+export function resolveProps(props: PropMeta[], values: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(props.flatMap((prop) => {
+    const value = values[prop.name]
+    // An unchecked boolean without a default means "not set", so it can inherit.
+    if (value === undefined || value === '' || (value === false && prop.default === undefined && prop.control.kind === 'boolean'))
+      return []
+    const numeric = prop.control.kind === 'text' && prop.control.numeric && /^-?\d+(?:\.\d+)?$/.test(String(value))
+    return [
+      [
+        prop.name,
+        numeric
+          ? Number(value)
+          : value,
+      ],
+    ]
+  }))
 }
