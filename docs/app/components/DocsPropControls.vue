@@ -4,8 +4,8 @@ import type { Option, PropMeta, SlotMeta } from '~~/shared/meta'
 /**
  * One control per prop, chosen by its type: a union of names is a select, or segmented buttons
  * when it has three names or fewer and a default; a boolean a switch; a number a slider when it
- * has a range, else a number field; anything else a text field. The playground and the landing
- * studio both render their props with it.
+ * has a range, else a number field; anything else a text field. The playground renders its
+ * props with it.
  */
 const props = withDefaults(defineProps<{
   /** The props to edit, with the control each gets. */

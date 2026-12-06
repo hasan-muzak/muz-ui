@@ -4,7 +4,7 @@ import { FocusScope } from 'reka-ui'
 
 /**
  * A preview that fills the window, with its controls in a panel beside it: the full screen of
- * the playground, and the landing studio. The panel docks on either side or floats over the
+ * the playground. The panel docks on either side or floats over the
  * preview, can be resized by its edge (pointer or arrow keys) and folded away. The code is a
  * sheet under the preview, closed until asked for. `phone` shows the preview 390px wide.
  *

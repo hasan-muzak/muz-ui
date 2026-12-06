@@ -21,7 +21,6 @@ import type { CodeBlockProps } from './components/code-block/code-block'
 import type { CohortTableProps } from './components/cohort-table/cohort-table'
 import type { CommandCenterProps } from './components/command-center/command-center'
 import type { CopyButtonProps } from './components/copy-button/copy-button'
-import type { CtaProps } from './components/cta/cta'
 import type { DateFieldProps, DateRangeFieldProps } from './components/date-field/date-field'
 import type { DescriptionListProps } from './components/description-list/description-list'
 import type { DialogProps } from './components/dialog/dialog'
@@ -29,23 +28,17 @@ import type { DividerProps } from './components/divider/divider'
 import type { DrawerProps } from './components/drawer/drawer'
 import type { EmptyStateProps } from './components/empty-state/empty-state'
 import type { FabMenuProps, FabProps } from './components/fab/fab'
-import type { FaqProps } from './components/faq/faq'
-import type { FeatureGridProps } from './components/feature-grid/feature-grid'
 import type { FileFieldProps } from './components/file-field/file-field'
 import type { FileIconProps } from './components/file-icon/file-icon'
 import type { FileUploadProps } from './components/file-upload/file-upload'
 import type { FiltersProps } from './components/filters/filters'
 import type { FormFieldProps, FormProps } from './components/form/form'
-import type { HeroProps } from './components/hero/hero'
 import type { HighlightProps } from './components/highlight/highlight'
 import type { HistogramControlsProps, HistogramProps } from './components/histogram/histogram'
 import type { IconProps } from './components/icon/icon'
 import type { KbdProps } from './components/kbd/kbd'
-import type { LandingFrameProps } from './components/landing-frame/landing-frame'
-import type { LandingSectionProps } from './components/landing-section/landing-section'
 import type { ListGroupProps, ListItemProps, ListProps } from './components/list/list'
 import type { LogViewerProps } from './components/log-viewer/log-viewer'
-import type { LogoCloudProps } from './components/logo-cloud/logo-cloud'
 import type { MenuProps } from './components/menu/menu'
 import type { MetricProps } from './components/metric/metric'
 import type { NavigationRailProps } from './components/navigation-rail/navigation-rail'
@@ -55,28 +48,21 @@ import type { OtpFieldProps } from './components/otp-field/otp-field'
 import type { PageHeaderProps } from './components/page-header/page-header'
 import type { PaginationProps } from './components/pagination/pagination'
 import type { PopoverProps } from './components/popover/popover'
-import type { PricingCalculatorProps, PricingPlansProps, PricingTableProps } from './components/pricing/pricing'
 import type { ProgressBarProps } from './components/progress-bar/progress-bar'
 import type { ProgressCircleProps } from './components/progress-circle/progress-circle'
 import type { RadioGroupProps, RadioProps } from './components/radio/radio'
 import type { RippleProps } from './components/ripple/ripple'
-import type { SectionHeaderProps } from './components/section-header/section-header'
 import type { AutocompleteProps, ComboboxProps, SelectProps } from './components/select/select'
-import type { ShaderProps } from './components/shader/shader'
 import type { SidebarProps } from './components/sidebar/sidebar'
-import type { SiteFooterProps } from './components/site-footer/site-footer'
-import type { SiteHeaderProps } from './components/site-header/site-header'
 import type { SkeletonProps } from './components/skeleton/skeleton'
 import type { SliderProps } from './components/slider/slider'
 import type { SnackbarQueue } from './components/snackbar/queue'
 import type { SnackbarHostProps, SnackbarProps } from './components/snackbar/snackbar'
-import type { StatsProps } from './components/stats/stats'
 import type { StepperProps } from './components/stepper/stepper'
 import type { SwitchProps } from './components/switch/switch'
 import type { TableProps } from './components/table/table'
 import type { TabPanelProps, TabProps, TabsProps } from './components/tabs/tabs'
 import type { TagGroupProps, TagProps } from './components/tag/tag'
-import type { TestimonialsProps } from './components/testimonials/testimonials'
 import type { TextFieldProps } from './components/text-field/text-field'
 import type { TextareaProps } from './components/textarea/textarea'
 import type { TimeFieldProps, TimeRangeFieldProps } from './components/time-field/time-field'
@@ -208,22 +194,6 @@ export interface ComponentDefaults {
   MTimelineItem?: Partial<TimelineItemProps>
   MTooltip?: Partial<TooltipProps>
   MAuth?: Partial<AuthProps>
-  MLandingFrame?: Partial<LandingFrameProps>
-  MLandingSection?: Partial<LandingSectionProps>
-  MSectionHeader?: Partial<SectionHeaderProps>
-  MHero?: Partial<HeroProps>
-  MShader?: Partial<ShaderProps>
-  MPricingPlans?: Partial<PricingPlansProps>
-  MPricingCalculator?: Partial<PricingCalculatorProps>
-  MPricingTable?: Partial<PricingTableProps>
-  MFaq?: Partial<FaqProps>
-  MSiteHeader?: Partial<SiteHeaderProps>
-  MCta?: Partial<CtaProps>
-  MFeatureGrid?: Partial<FeatureGridProps>
-  MLogoCloud?: Partial<LogoCloudProps>
-  MSiteFooter?: Partial<SiteFooterProps>
-  MStats?: Partial<StatsProps>
-  MTestimonials?: Partial<TestimonialsProps>
 }
 
 type ShapeToken = `shape-${'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'}`
