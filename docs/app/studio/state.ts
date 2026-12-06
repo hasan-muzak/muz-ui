@@ -281,6 +281,7 @@ const FRAME_FIELDS = [
   'lines',
   'rails',
   'guides',
+  'edge',
 ]
 
 /** The page: theme and scheme (a provider), the display font, and the frame's props. */
@@ -288,6 +289,9 @@ export const PAGE_FIELDS: PropMeta[] = [
   own('theme', ['material', 'normal'], 'material', 'The theme of the page.'),
   own('scheme', ['light', 'dark'], 'light', 'The colour scheme of the page.'),
   own('font', ['sans', 'serif', 'mono'], 'sans', 'The display font of the headlines: `--mz-font-display`.'),
+  own('palette', ['default', 'paper'], 'default', 'The page\'s own colours, as `tokens` of the provider: `paper` is warm paper, ink and a copper accent.'),
+  own('shape', ['rounded', 'sharp'], 'rounded', 'The corners of everything on the page: the provider\'s `shape`.'),
+  own('density', ['default', 'compact'], 'default', 'The room above and below a section: `--mz-section-pad`.'),
   ...FRAME_FIELDS.map((name) => {
     const prop = meta.MLandingFrame!.props.find(candidate => candidate.name === name)!
     if (name === 'width') {
@@ -369,6 +373,8 @@ export interface StudioState {
 export interface Preset {
   name: string
   description: string
+  /** The blocks in another order. */
+  order?: SectionId[]
   page?: Values
   hidden?: SectionId[]
   props?: Partial<Record<SectionId, Partial<Record<Part, Values>>>>
@@ -515,7 +521,8 @@ function defaultsOf(id: SectionId, part: Part): Values {
   }
 }
 
-export function baseState(): StudioState {
+/** The page before a preset: every block with the studio's starting values. */
+function rawState(): StudioState {
   return {
     page: {
       ...Object.fromEntries(PAGE_FIELDS.map(prop => [
@@ -537,7 +544,116 @@ export function baseState(): StudioState {
   }
 }
 
+/** A heading of the editorial page: no label above it, at the start, the accent in italics. */
+const EDITORIAL_HEADING = { eyebrow: undefined, align: 'start', layout: 'stack' }
+
 export const PRESETS: Preset[] = [
+  {
+    name: 'Editorial (paper, serif)',
+    description: 'Paper and ink, a serif, square corners, a print screen at the edges, features as a showcase.',
+    page: {
+      look: 'lined',
+      color: 'tertiary',
+      width: '75rem',
+      mark: 'diamond',
+      edge: 'dots',
+      font: 'serif',
+      palette: 'paper',
+      shape: 'sharp',
+      density: 'compact',
+    },
+    order: [
+      'header',
+      'hero',
+      'logos',
+      'rows',
+      'bento',
+      'testimonials',
+      'grid',
+      'stats',
+      'pricing',
+      'calculator',
+      'compare',
+      'faq',
+      'cta',
+      'footer',
+    ],
+    hidden: ['stats', 'calculator', 'compare'],
+    props: {
+      header: {
+        block: { layout: 'start', size: 'sm' },
+      },
+      hero: {
+        block: {
+          layout: 'split',
+          size: 'md',
+          shader: undefined,
+          pad: 'sm',
+          mediaFrame: false,
+        },
+      },
+      logos: {
+        block: { marquee: false, bordered: true, label: 'Trusted by the teams of tomorrow' },
+        section: {
+          pad: 'sm',
+          flush: false,
+          band: false,
+          divider: 'none',
+        },
+      },
+      rows: {
+        block: { layout: 'showcase' },
+        heading: EDITORIAL_HEADING,
+        section: { flush: false, pad: 'sm', divider: 'none' },
+      },
+      bento: {
+        block: {
+          layout: 'bento',
+          columns: 6,
+          mediaPlacement: 'between',
+          itemSize: 'lg',
+          bordered: true,
+        },
+        heading: EDITORIAL_HEADING,
+        section: { flush: false, pad: 'sm', divider: 'none' },
+      },
+      testimonials: {
+        block: { layout: 'carousel' },
+        heading: EDITORIAL_HEADING,
+        section: { flush: false, pad: 'sm', divider: 'none' },
+      },
+      grid: {
+        block: {
+          layout: 'grid',
+          columns: 3,
+          itemSize: 'lg',
+          bordered: true,
+        },
+        heading: EDITORIAL_HEADING,
+        section: { flush: false, pad: 'sm', divider: 'none' },
+      },
+      pricing: {
+        heading: EDITORIAL_HEADING,
+      },
+      faq: {
+        block: { layout: 'columns' },
+        heading: EDITORIAL_HEADING,
+      },
+      cta: {
+        block: {
+          look: 'contrast',
+          layout: 'split',
+          input: true,
+          placeholder: 'What\'s your work email?',
+        },
+        section: { band: true, scheme: 'dark', pad: 'lg' },
+      },
+      footer: {
+        block: { look: 'contrast' },
+        section: { pad: 'none', band: true, scheme: 'dark' },
+      },
+    },
+  },
   {
     name: 'Lined (dev tool)',
     description: 'Rails with marks, a centred hero over a halftone, an accent in every headline.',
@@ -684,8 +800,10 @@ export const PRESETS: Preset[] = [
 
 /** The state of a preset, keeping the theme that was chosen. */
 export function presetState(preset: Preset, theme: unknown): StudioState {
-  const state = baseState()
+  const state = rawState()
   Object.assign(state.page, preset.page, { theme })
+  if (preset.order)
+    state.order = [...preset.order]
   if (preset.hidden)
     state.hidden = [...preset.hidden]
   for (const [id, parts] of Object.entries(preset.props ?? {})) {
@@ -693,6 +811,11 @@ export function presetState(preset: Preset, theme: unknown): StudioState {
       Object.assign(state.props[id as SectionId][part as Part], values)
   }
   return state
+}
+
+/** The page the studio opens with, and what the address is the difference from: the first preset. */
+export function baseState(): StudioState {
+  return presetState(PRESETS[0]!, 'material')
 }
 
 // ── Query ───────────────────────────────────────────────────────────────────────────────
@@ -838,8 +961,42 @@ export function frameProps(state: StudioState): Values {
 /** `--mz-font-display` for the font chosen, as a class. */
 export const FONT_CLASS: Record<string, string> = {
   sans: '',
-  serif: '[--mz-font-display:ui-serif,Georgia,Cambria,serif]',
+  serif: '[--mz-font-display:Iowan_Old_Style,Palatino_Linotype,ui-serif,Georgia,serif]',
   mono: '[--mz-font-display:var(--font-mono)]',
+}
+
+/** The page's own colours, each a pair: light and dark. */
+export const PALETTES: Record<string, Record<string, readonly [string, string]> | undefined> = {
+  default: undefined,
+  paper: {
+    'color-background': ['#f9f8f6', '#12110f'],
+    'color-surface': ['#fffdf9', '#1a1815'],
+    'color-surface-container-low': ['#f4f1ea', '#1d1b17'],
+    'color-surface-container': ['#efebe2', '#22201b'],
+    'color-surface-container-high': ['#e7e2d6', '#2b2822'],
+    'color-on-surface': ['#111111', '#f7f3ea'],
+    'color-on-surface-variant': ['#4e4e4b', '#b5b0a4'],
+    'color-outline-variant': ['#d8d2c4', '#33312b'],
+    'color-primary': ['#111111', '#f7f3ea'],
+    'color-on-primary': ['#f9f8f6', '#12110f'],
+    'color-tertiary': ['#b0612d', '#e5b064'],
+    'color-on-tertiary': ['#ffffff', '#1c1206'],
+    'color-tertiary-container': ['#ecc98a', '#5a3d16'],
+    'color-on-tertiary-container': ['#2b1a08', '#f5e3c2'],
+  },
+}
+
+/** The provider's `tokens` for the page's palette and density. */
+export function pageTokens(state: StudioState): Record<string, string | readonly [string, string]> | undefined {
+  const tokens = {
+    ...PALETTES[state.page.palette as string],
+    ...(state.page.density === 'compact'
+      ? { 'section-pad': '3.5rem' }
+      : {}),
+  }
+  return Object.keys(tokens).length
+    ? tokens
+    : undefined
 }
 
 // ── Code ────────────────────────────────────────────────────────────────────────────────
@@ -879,7 +1036,8 @@ function dataAttributes(section: SectionDef): string[] {
 
 /** The main buttons are of the page's colour, when it has one. */
 function colored(state: StudioState): string {
-  return state.page.color
+  // On paper the buttons are ink, as the studio's are.
+  return state.page.color && state.page.palette !== 'paper'
     ? ` color="${String(state.page.color)}"`
     : ''
 }
@@ -1007,9 +1165,24 @@ export function generateStudioCode(state: StudioState): string {
       used.add(name)
   }
   // Theme and scheme are the app's settings; a provider sets them for this page alone.
-  const provider = state.page.theme !== 'material' || state.page.scheme !== 'light'
-    ? element('MProvider', [`theme="${String(state.page.theme)}"`, `scheme="${String(state.page.scheme)}"`], frame)
+  const tokens = pageTokens(state)
+  const providerAttributes = [
+    ...(state.page.theme !== 'material' || state.page.scheme !== 'light'
+      ? [`theme="${String(state.page.theme)}"`, `scheme="${String(state.page.scheme)}"`]
+      : []),
+    ...(state.page.shape === 'sharp'
+      ? ['shape="sharp"']
+      : []),
+    ...(tokens
+      ? [':tokens="tokens"']
+      : []),
+  ]
+  const provider = providerAttributes.length
+    ? element('MProvider', providerAttributes, frame)
     : frame
+  const tokensCode = tokens
+    ? `\n// The page's own colours, light and dark, and the room between its sections.\nconst tokens = ${JSON.stringify(tokens, null, 2).replace(/"/g, '\'')}\n`
+    : ''
 
   return `<script setup lang="ts">
 // Acme Flow's content is in docs/app/studio/content.ts of @muz/ui's docs. ProductShot,
@@ -1017,7 +1190,7 @@ export function generateStudioCode(state: StudioState): string {
 import { ${[...used].sort().join(', ')} } from './content'
 
 const period = ref('year')
-</script>
+${tokensCode}</script>
 
 <template>
 ${indent(provider, '  ')}

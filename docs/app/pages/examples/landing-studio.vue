@@ -2,8 +2,10 @@
 import type { AccentFamily, ThemeName } from '@muz/ui'
 import type { Part, SectionId } from '../../studio/state'
 import { watchDebounced } from '@vueuse/core'
+import EditorialCurve from '../../demos/landing-editorial/EditorialCurve.vue'
+import EditorialPortrait from '../../demos/landing-editorial/EditorialPortrait.vue'
 import { acmeMark, bento, brands, compare, cta, faq, footer, grid, meters, nav, plans, rows, stats, testimonials } from '../../studio/content'
-import { bound, fieldsOf, FONT_CLASS, frameProps, fromQuery, generateStudioCode, HEADED, INHERITED, PAGE_FIELDS, PRESETS, presetState, SECTION_BY_ID, SECTIONS, toQuery } from '../../studio/state'
+import { bound, fieldsOf, FONT_CLASS, frameProps, fromQuery, generateStudioCode, HEADED, INHERITED, PAGE_FIELDS, pageTokens, PRESETS, presetState, SECTION_BY_ID, SECTIONS, toQuery } from '../../studio/state'
 import StudioMedia from '../../studio/StudioMedia.vue'
 import StudioProductShot from '../../studio/StudioProductShot.vue'
 
@@ -47,9 +49,35 @@ watchDebounced(query, (next) => {
 const visible = computed(() => state.order.filter(id => !state.hidden.includes(id)))
 const theme = computed(() => state.page.theme as ThemeName)
 const scheme = computed(() => state.page.scheme as 'light' | 'dark')
+const shape = computed(() => state.page.shape as 'rounded' | 'sharp')
+const tokens = computed(() => pageTokens(state))
 const code = computed(() => generateStudioCode(state))
+
+/** A bento of six columns is two wide cells above three: the content's spans are for three columns. */
+const bentoItems = computed(() => Number(state.props.bento.block.columns) > 4
+  ? bento.slice(0, 5).map((item, index) => ({
+      ...item,
+      featured: false,
+      rowSpan: undefined,
+      colSpan: index < 2
+        ? 3 as const
+        : 2 as const,
+    }))
+  : bento)
+/** One quote at a time is a dark panel with the person beside it. */
+const spotlight = computed(() => state.props.testimonials.block.layout === 'carousel' && state.page.palette !== 'default')
+const quoteItems = computed(() => spotlight.value
+  ? testimonials.map(item => ({
+      ...item,
+      featured: true,
+      rating: undefined,
+      metric: undefined,
+    }))
+  : testimonials)
 /** The main buttons are in the page's colour, as its headlines' accents are. */
-const accent = computed(() => state.page.color as AccentFamily | undefined)
+const accent = computed(() => state.page.palette === 'paper'
+  ? undefined
+  : state.page.color as AccentFamily | undefined)
 
 /** The preset the page is in, if nothing was changed since. */
 const activePreset = computed(() => {
@@ -105,7 +133,7 @@ const THEMES = ['material', 'normal'] as const
 </script>
 
 <template>
-  <MProvider :theme="theme" :scheme="scheme">
+  <MProvider :theme="theme" :scheme="scheme" :shape="shape" :tokens="tokens">
     <DocsWorkbench v-model:phone="phone" title="Landing studio" panel-title="Studio" :code="code" code-lang="vue">
       <template #start>
         <MButton size="sm" variant="text" color="secondary" icon="arrow_back" to="/components/landing-frame" aria-label="Back to the docs" title="Back to the docs" />
@@ -232,7 +260,9 @@ const THEMES = ['material', 'normal'] as const
               </MButton>
             </template>
             <template #media>
-              <StudioProductShot />
+              <!-- Without a frame the hero has a picture, with one a shot of the product. -->
+              <EditorialCurve v-if="state.props.hero.block.mediaFrame === false" class="w-full" />
+              <StudioProductShot v-else />
             </template>
           </MHero>
 
@@ -243,11 +273,11 @@ const THEMES = ['material', 'normal'] as const
             </MLandingSection>
 
             <MLandingSection :id="id" v-bind="bound(state, id, 'section')" :ui="SECTION_BY_ID[id].heading ? HEADED : undefined">
-              <MLogoCloud v-if="id === 'logos'" v-bind="bound(state, id, 'block')" :items="brands" />
+              <MLogoCloud v-if="id === 'logos'" v-bind="bound(state, id, 'block')" :items="state.props.logos.block.marquee ? brands : brands.slice(0, 6)" />
               <MStats v-else-if="id === 'stats'" v-bind="bound(state, id, 'block')" :items="stats" />
-              <MFeatureGrid v-else-if="id === 'bento'" v-bind="bound(state, id, 'block')" :items="bento">
+              <MFeatureGrid v-else-if="id === 'bento'" v-bind="bound(state, id, 'block')" :items="bentoItems">
                 <template #media="{ index }">
-                  <StudioMedia kind="bento" :index="index" />
+                  <StudioMedia v-if="bentoItems === bento || index < 2" kind="bento" :index="index" />
                 </template>
               </MFeatureGrid>
               <MFeatureGrid v-else-if="id === 'rows'" v-bind="bound(state, id, 'block')" :items="rows">
@@ -256,7 +286,11 @@ const THEMES = ['material', 'normal'] as const
                 </template>
               </MFeatureGrid>
               <MFeatureGrid v-else-if="id === 'grid'" v-bind="bound(state, id, 'block')" :items="grid" />
-              <MTestimonials v-else-if="id === 'testimonials'" v-bind="bound(state, id, 'block')" :items="testimonials" />
+              <MTestimonials v-else-if="id === 'testimonials'" v-bind="bound(state, id, 'block')" :items="quoteItems">
+                <template v-if="spotlight" #media="{ item }">
+                  <EditorialPortrait :name="item.name" />
+                </template>
+              </MTestimonials>
               <MPricingPlans v-else-if="id === 'pricing'" v-bind="bound(state, id, 'block')" v-model:period="period" :plans="plans">
                 <template #footer>
                   <span>Companies younger than two years get a year of Pro for free.</span>
@@ -276,7 +310,10 @@ const THEMES = ['material', 'normal'] as const
               <MFaq v-else-if="id === 'faq'" v-bind="bound(state, id, 'block')" :items="faq" />
               <MCta v-else-if="id === 'cta'" v-bind="bound(state, id, 'block')" :actions="cta.actions">
                 <!-- The hero's halftone again at the end of the page, clear in the middle for the words. -->
-                <template v-if="state.props.hero.block.shader === 'halftone'" #pattern>
+                <template v-if="state.props.cta.block.look === 'contrast'" #pattern>
+                  <MShader preset="halftone" class="absolute inset-y-0 right-0 w-2/5 [mask-image:linear-gradient(to_right,transparent,black_70%)]" />
+                </template>
+                <template v-else-if="state.props.hero.block.shader === 'halftone'" #pattern>
                   <MShader preset="halftone" class="absolute inset-y-0 left-0 w-1/2 -scale-x-100" />
                   <MShader preset="halftone" class="absolute inset-y-0 right-0 w-1/2" />
                   <span class="absolute inset-0 bg-radial from-background from-25% to-transparent to-70%" />

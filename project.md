@@ -2004,6 +2004,16 @@ How the parts work:
     both columns.
   - Sections that are one of a kind (the two cards of people) are `MCard`, `MAvatar` and
     `MDescriptionList` in a section's grid: a landing page always has some, and that is fine.
+- **The studio opens with the editorial page** ("Editorial (paper, serif)", the first
+  preset), because the user still found the studio unrelated to the references after the
+  example page existed. `baseState()` is now `presetState(PRESETS[0])`: the address is the
+  difference from the first preset, and every preset is built from `rawState()`. The old
+  first page is the second preset, "Lined (dev tool)". A preset may give an `order`.
+  The page has three fields that are not the frame's: `palette` (`PALETTES`, pairs of
+  tokens), `shape` and `density` (`--mz-section-pad`), all through the provider, and the
+  copied code writes them. On paper the buttons are ink, not the accent. `rows` as a
+  showcase, a bento of six (the page maps the content's spans), quotes as a dark panel
+  with a portrait when the layout is `carousel` on a palette.
 - `/examples/landing`, `-bold` and `-soft` use `highlight`; the first has the frame's colour,
   the halftone and an `md` title, as the studio's first preset. It has a site header with mega menus, an announcement and a drawer;
   a hero with a shader and a screenshot made of our components (table, chart, badges); logos
