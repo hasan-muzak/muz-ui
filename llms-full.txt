@@ -435,13 +435,13 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
 | `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
-| `name` | `string` |  | Name in a submitted form. |
-| `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
-| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
-| `invalid` | `boolean` |  | Marks it as invalid without a message. |
-| `required` | `boolean` |  |  |
+| `name` | `string` |  | Name in a submitted form. |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
+| `invalid` | `boolean` |  | Marks it as invalid without a message. |
+| `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
+| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
+| `required` | `boolean` |  |  |
 | `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `modelValue` | `T` |  | Value of the selected option, or `null`. With `multiple` a list of values. |
 | `open` | `boolean` | `false` | Whether the list is shown. Works without `v-model` too. |
@@ -614,13 +614,13 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
 | `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
-| `name` | `string` |  | Name in a submitted form. |
-| `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
-| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
-| `invalid` | `boolean` |  | Marks it as invalid without a message. |
-| `required` | `boolean` |  |  |
+| `name` | `string` |  | Name in a submitted form. |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
+| `invalid` | `boolean` |  | Marks it as invalid without a message. |
+| `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
+| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
+| `required` | `boolean` |  |  |
 | `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `modelValue` | `T` |  | Value of the selected option, or the text when it is none of them. `null` when empty, and with `multiple` a list. |
 | `open` | `boolean` | `false` | Whether the list is shown. Works without `v-model` too. |
@@ -682,13 +682,13 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
 | `description` | `string` |  | Text below the field. |
 | `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
-| `name` | `string` |  | Name in a submitted form. |
-| `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
-| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
-| `invalid` | `boolean` |  | Marks it as invalid without a message. |
-| `required` | `boolean` |  |  |
+| `name` | `string` |  | Name in a submitted form. |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
+| `invalid` | `boolean` |  | Marks it as invalid without a message. |
+| `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
+| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
+| `required` | `boolean` |  |  |
 | `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `multiple` | `boolean` |  | More than one file. `v-model` is then a list. |
 | `accept` | `string` |  | Types that are possible, as for a file input: `image/*`, `.pdf,.docx`. Dropped files are checked as well. |
@@ -883,13 +883,13 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
 | `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
-| `name` | `string` |  | Name in a submitted form. |
-| `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
-| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
-| `invalid` | `boolean` |  | Marks it as invalid without a message. |
-| `required` | `boolean` |  |  |
+| `name` | `string` |  | Name in a submitted form. |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
+| `invalid` | `boolean` |  | Marks it as invalid without a message. |
+| `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
+| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
+| `required` | `boolean` |  |  |
 | `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `placeholder` | `string` |  | Example of what to fill in. With a floating label it shows while the field has focus. |
 | `clearable` | `boolean` |  | Shows a button that empties it. |
@@ -1104,13 +1104,13 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
 | `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
-| `name` | `string` |  | Name in a submitted form. |
-| `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
-| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
-| `invalid` | `boolean` |  | Marks it as invalid without a message. |
-| `required` | `boolean` |  |  |
+| `name` | `string` |  | Name in a submitted form. |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
+| `invalid` | `boolean` |  | Marks it as invalid without a message. |
+| `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
+| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
+| `required` | `boolean` |  |  |
 | `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `modelValue` | `T` |  | Value of the selected option, or `null`. With `multiple` a list of values. |
 | `open` | `boolean` | `false` | Whether the list is shown. Works without `v-model` too. |
@@ -1521,13 +1521,13 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
 | `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
-| `name` | `string` |  | Name in a submitted form. |
-| `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
-| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
-| `invalid` | `boolean` |  | Marks it as invalid without a message. |
-| `required` | `boolean` |  |  |
+| `name` | `string` |  | Name in a submitted form. |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
+| `invalid` | `boolean` |  | Marks it as invalid without a message. |
+| `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
+| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
+| `required` | `boolean` |  |  |
 | `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `time` | `boolean` |  | A time as well: the value is `2026-12-05T14:30`. |
 | `clock` | `'columns' \| 'dial'` | `'columns'` | How a time is chosen. |
@@ -1611,13 +1611,13 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
 | `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
-| `name` | `string` |  | Name in a submitted form. |
-| `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
-| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
-| `invalid` | `boolean` |  | Marks it as invalid without a message. |
-| `required` | `boolean` |  |  |
+| `name` | `string` |  | Name in a submitted form. |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
+| `invalid` | `boolean` |  | Marks it as invalid without a message. |
+| `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
+| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
+| `required` | `boolean` |  |  |
 | `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `split` | `boolean` |  | A field for each end, beside each other. `startLabel` and `endLabel` are then their labels. |
 | `startLabel` | `string` | `'Start'` | Name of the first end. |
@@ -1712,13 +1712,13 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
 | `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
-| `name` | `string` |  | Name in a submitted form. |
-| `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
-| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
-| `invalid` | `boolean` |  | Marks it as invalid without a message. |
-| `required` | `boolean` |  |  |
+| `name` | `string` |  | Name in a submitted form. |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
+| `invalid` | `boolean` |  | Marks it as invalid without a message. |
+| `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
+| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
+| `required` | `boolean` |  |  |
 | `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `hour12` | `boolean` |  | Twelve hours with AM and PM, or 24. The language decides when not set. |
 | `step` | `number` |  | Minutes from one to the next that is offered. 5 in columns and 1 on a dial when not set. |
@@ -1788,13 +1788,13 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
 | `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
-| `name` | `string` |  | Name in a submitted form. |
-| `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
-| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
-| `invalid` | `boolean` |  | Marks it as invalid without a message. |
-| `required` | `boolean` |  |  |
+| `name` | `string` |  | Name in a submitted form. |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
+| `invalid` | `boolean` |  | Marks it as invalid without a message. |
+| `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
+| `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
+| `required` | `boolean` |  |  |
 | `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `hour12` | `boolean` |  | Twelve hours with AM and PM, or 24. The language decides when not set. |
 | `step` | `number` |  | Minutes from one to the next that is offered. 5 in columns and 1 on a dial when not set. |
@@ -4567,6 +4567,10 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `loading` | `boolean` |  | The page is busy, such as while the app finishes a sign-in with a provider. Nothing can be sent. |
 | `error` | `string` |  | A message above the form, set by the app. A key of `messages.errors` is replaced by its text. |
 | `notice` | `string` |  | A message of success above the form, set by the app. |
+| `fieldProps` | `Partial<Omit<TextFieldProps, 'error' \| 'type' \| 'label' \| 'name' \| 'readonly' \| 'invalid'>>` |  | Props of every text field of the page, such as `{ variant: 'filled', radius: 'lg' }`. Fields in the `fields` slot get them too. What a field is for (its label, name, type) stays the page's. |
+| `otpProps` | `Partial<Omit<OtpFieldProps, 'length' \| 'name' \| 'readonly'>>` |  | Props of the code field, such as `{ variant: 'outlined' }`. |
+| `buttonProps` | `Partial<Omit<ButtonProps, 'disabled' \| 'type' \| 'loading' \| 'to' \| 'href' \| 'as'>>` |  | Props of the main button of each step, such as `{ color: 'tertiary', radius: 'md' }`. |
+| `providerProps` | `Partial<Omit<ButtonProps, 'disabled' \| 'type' \| 'loading' \| 'to' \| 'href' \| 'as'>>` | `{ variant: 'outlined' }` | Props of the buttons of the providers, such as `{ variant: 'tonal' }`. |
 | `messages` | `Partial<AuthMessages>` |  | Texts, over the English ones. |
 | `onSubmit` | `((submit: AuthSubmit) => unknown)` |  | Called with the step and its values once they are valid. While a promise it returns runs, the page is busy. It may return an `AuthResult` with the next step or a message. Bind it as `@submit`. |
 | `onProvider` | `((provider: AuthProvider) => unknown)` |  | Called when a provider without `href` or `step` is pressed. It may return a promise and an `AuthResult`. Bind it as `@provider`. |
@@ -4578,7 +4582,8 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | Slot | Description |
 |---|---|
 | `brand` | Replaces the logo and `appName`. |
-| `actions` | At the end of the bar at the top, such as a link to the website or a language. |
+| `actions` | At the end of the header, such as a link to the website or a language. |
+| `bar` | Replaces all of the header: the brand and the actions. It is never centred by `align`. |
 | `visual` | What is beside the form in `split`, or behind it in `cover`: a picture, a gradient, a canvas. It fills its box; give it `absolute inset-0 size-full`. |
 | `aside` | Text over the visual, at its bottom: a headline, a quote. |
 | `header` | Replaces the title and the description of a step. |
@@ -4591,7 +4596,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:step` | `[value: AuthStep]` |  |
 | `update:email` | `[value: string]` |  |
 
-Parts for `ui`: `root`, `frame`, `visual`, `aside`, `pane`, `bar`, `brand`, `main`, `card`, `body`, `header`, `mark`, `title`, `description`, `tabs`, `providers`, `form`, `row`, `links`, `link`, `legal`, `footer`.
+Parts for `ui`: `root`, `frame`, `visual`, `aside`, `pane`, `bar`, `brand`, `actions`, `main`, `card`, `body`, `header`, `mark`, `title`, `description`, `tabs`, `providers`, `form`, `row`, `links`, `link`, `legal`, `footer`.
 
 ## Theming
 

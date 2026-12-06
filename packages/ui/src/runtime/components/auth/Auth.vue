@@ -55,8 +55,10 @@ const _props = withDefaults(defineProps<AuthProps>(), {
 const slots = defineSlots<{
   /** Replaces the logo and `appName`. */
   brand?: () => unknown
-  /** At the end of the bar at the top, such as a link to the website or a language. */
+  /** At the end of the header, such as a link to the website or a language. */
   actions?: () => unknown
+  /** Replaces all of the header: the brand and the actions. It is never centred by `align`. */
+  bar?: () => unknown
   /** What is beside the form in `split`, or behind it in `cover`: a picture, a gradient, a canvas. It fills its box; give it `absolute inset-0 size-full`. */
   visual?: () => unknown
   /** Text over the visual, at its bottom: a headline, a quote. */
@@ -598,10 +600,15 @@ const legalLink = (link: AuthLink) => resolveLink(link.to, link.href) ?? { is: '
 /* ── What is around the form ── */
 
 const hasBrand = computed(() => !!slots.brand || !!props.appName || !!props.logo)
-const hasBar = computed(() => hasBrand.value || !!slots.actions)
+const hasBar = computed(() => !!slots.bar || hasBrand.value || !!slots.actions)
 /** In `cover` and `plain` the bar and the footer are in the box: around it is the visual, or the app. */
-const inBox = computed(() => props.layout === 'cover' || props.layout === 'plain')
+/** Only a page in a box keeps its bar inside the box; the others have a header across the top. */
+const inBox = computed(() => props.layout === 'plain')
 const hasVisual = computed(() => props.layout === 'split' || props.layout === 'cover')
+/** Over the visual of `cover`, the header takes its scheme, so it can be read on it. */
+const barScheme = computed(() => props.layout === 'cover' && hasVisual.value && props.visualScheme !== 'auto'
+  ? props.visualScheme
+  : undefined)
 const level = computed(() => props.layout === 'plain'
   ? 'h2'
   : 'h1')
@@ -609,13 +616,18 @@ const level = computed(() => props.layout === 'plain'
 /** Fields and buttons take the page's size, and wait while it is busy. */
 const defaults = computed<ComponentDefaults>(() => ({
   MButton: { size: props.size },
-  MTextField: { size: props.size, readonly: busy.value || undefined },
+  MTextField: {
+    size: props.size,
+    ...props.fieldProps,
+    readonly: busy.value || undefined,
+  },
   MOtpField: {
     size: props.size === 'sm'
       ? 'sm'
       : props.size === 'lg'
         ? 'lg'
         : 'md',
+    ...props.otpProps,
     readonly: busy.value || undefined,
   },
   MCheckbox: { size: props.size },
@@ -660,13 +672,14 @@ const Providers: FunctionalComponent = () => h('div', {
     'key': provider.id,
     'variant': 'outlined',
     'block': true,
+    ...props.providerProps,
     'href': provider.href,
     'loading': isLeaving,
     'disabled': provider.disabled || (busy.value && !isLeaving),
     'aria-label': providerLayout.value === 'grid'
       ? fill(messages.value.continueWith, { provider: name })
       : undefined,
-    'class': ui.value.provider(),
+    'class': ui.value.provider({ class: props.providerProps?.class }),
     'data-provider': provider.id,
     'onClick': (event: MouseEvent) => onProvider(provider, event),
   }, {
@@ -720,20 +733,26 @@ defineExpose({
     <MProvider local :defaults="defaults">
       <div :class="ui.frame({ class: props.ui?.frame })">
         <div :class="ui.pane({ class: props.ui?.pane })">
-          <div v-if="hasBar && !inBox" :class="ui.bar({ class: props.ui?.bar })">
-            <Brand v-if="hasBrand" />
-            <div v-if="$slots.actions" class="ms-auto flex items-center gap-2">
-              <slot name="actions" />
-            </div>
-          </div>
+          <MProvider v-if="hasBar && !inBox" local :scheme="barScheme">
+            <header :class="ui.bar({ class: props.ui?.bar })">
+              <slot name="bar">
+                <Brand v-if="hasBrand" />
+                <div v-if="$slots.actions" :class="ui.actions({ class: props.ui?.actions })">
+                  <slot name="actions" />
+                </div>
+              </slot>
+            </header>
+          </MProvider>
 
           <component :is="props.layout === 'plain' ? 'div' : 'main'" :class="ui.main({ class: props.ui?.main })">
             <div :class="ui.card({ class: [inBox || props.layout === 'card' ? surfaceClass(props) : undefined, props.ui?.card] })">
               <div v-if="hasBar && inBox" :class="ui.bar({ class: props.ui?.bar })">
-                <Brand v-if="hasBrand" />
-                <div v-if="$slots.actions" class="ms-auto flex items-center gap-2">
-                  <slot name="actions" />
-                </div>
+                <slot name="bar">
+                  <Brand v-if="hasBrand" />
+                  <div v-if="$slots.actions" :class="ui.actions({ class: props.ui?.actions })">
+                    <slot name="actions" />
+                  </div>
+                </slot>
               </div>
 
               <Tabbed>
@@ -859,7 +878,7 @@ defineExpose({
                           </MCheckbox>
                         </MFormField>
 
-                        <MButton type="submit" block :loading="props.loading || undefined" :disabled="retryWait.left.value > 0 || undefined">
+                        <MButton v-bind="props.buttonProps" type="submit" block :loading="props.loading || undefined" :disabled="retryWait.left.value > 0 || undefined">
                           {{ sending ? submitLabels[1] : submitLabels[0] }}
                         </MButton>
 
@@ -917,9 +936,11 @@ defineExpose({
             </div>
           </component>
 
-          <div v-if="!inBox && $slots.footer" :class="ui.footer({ class: props.ui?.footer })">
-            <slot name="footer" />
-          </div>
+          <MProvider v-if="!inBox && $slots.footer" local :scheme="barScheme">
+            <footer :class="ui.footer({ class: props.ui?.footer })">
+              <slot name="footer" />
+            </footer>
+          </MProvider>
         </div>
 
         <MProvider v-if="hasVisual" local :scheme="props.visualScheme === 'auto' ? undefined : props.visualScheme">

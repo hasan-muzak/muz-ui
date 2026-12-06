@@ -1432,6 +1432,18 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
     Up to three are a list of "Continue with X", four or more a grid of names.
     `providerPosition` puts them above or below the form. `passkey` and `sso` are built in
     with icons.
+  - **The header** (the user's call) is a `<header>` across the top of the page with the
+    brand at the start and `actions` at the end, also in `cover`, where it is over the
+    visual in the visual's scheme. `align="center"` centres the form, never the header: a
+    logo and a back link in the middle of the top looked lost. Only `plain`, a page in a
+    box, keeps it in the box. The `bar` slot replaces all of it. The visual has a ground
+    of its own (`surface-container-lowest` in its scheme), so a visual of only colour and
+    the text over it can be read.
+  - **Props of the parts as objects** (the user's call): `fieldProps` for every text field,
+    also those of the `fields` slot (through the provider's defaults), `otpProps`,
+    `buttonProps` for the main button and `providerProps` for the providers. What a part
+    is for (label, name, type, loading, disabled) stays the page's and is left out of
+    their types.
   - **Logos.** Real SVGs from Iconify's `logos` set by Gil Barbara (svglogos.dev), copied
     into `auth/logos.ts` for google, apple, microsoft, github, gitlab, bitbucket, atlassian,
     slack, discord, x, facebook, linkedin, twitch, figma, notion, okta, auth0 and zoom.

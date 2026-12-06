@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createSSRApp, h, nextTick } from 'vue'
 import { renderToString } from 'vue/server-renderer'
-import { AUTH_LOGOS, createMuz, MAuth } from '../src/runtime'
+import { AUTH_LOGOS, createMuz, MAuth, MButton, MTextField } from '../src/runtime'
 import { button, settle, withMuz } from './overlay-utils'
 
 afterEach(() => {
@@ -365,5 +365,36 @@ describe('mAuth', () => {
     expect(material.get('main > div').classes()).toEqual(expect.arrayContaining(['rounded-2xl', 'shadow-elevation-3']))
     const normal = auth({}, { theme: 'normal' })
     expect(normal.get('main > div').classes()).toEqual(expect.arrayContaining(['rounded-lg', 'border']))
+  })
+
+  it('hands its props objects to the fields and buttons, and keeps what they are for', async () => {
+    const wrapper = auth({
+      appName: 'Acme',
+      providers: ['google'],
+      fieldProps: { variant: 'filled', radius: 'lg' },
+      buttonProps: { color: 'tertiary' },
+      providerProps: { variant: 'tonal', class: 'extra' },
+    })
+    const fields = wrapper.findAllComponents(MTextField)
+    expect(fields.length).toBeGreaterThan(1)
+    for (const field of fields)
+      expect(field.find('[data-variant]').attributes('data-variant')).toBe('filled')
+    expect(input('password').getAttribute('autocomplete')).toBe('current-password')
+    const buttons = wrapper.findAllComponents(MButton)
+    const submit = buttons.find(b => b.attributes('type') === 'submit')!
+    expect(submit.classes()).toContain('tone-tertiary')
+    const provider = buttons.find(b => b.attributes('data-provider') === 'google')!
+    expect(provider.props('variant')).toBe('tonal')
+    expect(provider.classes()).toContain('extra')
+  })
+
+  it('has a header that align does not centre, in the visual\'s scheme over a cover', () => {
+    const wrapper = auth({ appName: 'Acme', layout: 'cover', align: 'center' }, {})
+    const header = wrapper.get('header')
+    expect(header.text()).toContain('Acme')
+    expect(header.classes()).not.toContain('justify-center')
+    expect(header.element.closest('[data-mz-scheme]')?.getAttribute('data-mz-scheme')).toBe('dark')
+    const plain = auth({ appName: 'Acme', layout: 'plain' })
+    expect(plain.find('header').exists()).toBe(false)
   })
 })

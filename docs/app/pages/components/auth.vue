@@ -76,6 +76,19 @@
       </p>
     </DocsSection>
 
+    <DocsSection title="Fields and buttons">
+      <p>
+        <code>field-props</code> goes to every text field, also the ones in the <code>fields</code> slot, <code>otp-props</code> to the code field, <code>button-props</code> to the main button of a step and <code>provider-props</code> to the buttons of the providers. What they are for (label, name, type, loading) stays the page's.
+      </p>
+      <DocsDemo name="auth/Look" />
+    </DocsSection>
+
+    <DocsSection title="The header">
+      <p>
+        The brand and the <code>actions</code> slot are a header across the top of the page, and over the visual of <code>cover</code> in its colours. <code>align="center"</code> centres the form, never the header. The <code>bar</code> slot replaces all of it, for a back button or a menu of your own.
+      </p>
+    </DocsSection>
+
     <DocsSection title="Your own texts and fields">
       <p>
         <code>messages</code> has every text, over the English ones; <code>{app}</code>, <code>{email}</code>, <code>{provider}</code>, <code>{seconds}</code>, <code>{length}</code>, <code>{min}</code> and <code>{links}</code> are filled in. The legal links are joined as the provider's <code>locale</code> joins a list. With <code>consent</code> signing up needs a checkbox for them instead. The <code>fields</code> slot adds fields of your own before the button; bind them to its <code>values</code> and they are sent with the rest.

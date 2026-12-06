@@ -9,7 +9,8 @@ export const authNormal = tv({
     root: '@container/auth relative isolate flex w-full flex-col text-start text-on-surface',
     // The layout's own box: the root is the container its queries ask about, so it cannot be the grid.
     frame: 'flex min-h-0 flex-1 flex-col',
-    visual: 'overflow-hidden text-on-surface',
+    // Its own ground in its own scheme, so a visual of only colour, and the header over it, can be read.
+    visual: 'overflow-hidden bg-surface-container-lowest text-on-surface',
     art: [
       'absolute inset-0 bg-surface-container-lowest',
       'bg-[radial-gradient(70%_55%_at_15%_10%,color-mix(in_srgb,var(--mz-color-tertiary)_38%,transparent),transparent),radial-gradient(60%_60%_at_90%_85%,color-mix(in_srgb,var(--mz-color-primary)_30%,transparent),transparent),radial-gradient(45%_40%_at_70%_20%,color-mix(in_srgb,var(--mz-color-info)_22%,transparent),transparent)]',
@@ -17,6 +18,7 @@ export const authNormal = tv({
     aside: 'relative flex max-w-[30rem] flex-col gap-2 p-10 text-sm text-on-surface-variant',
     pane: 'flex min-w-0 flex-col',
     bar: 'flex shrink-0 items-center justify-between gap-4',
+    actions: 'ms-auto flex items-center gap-2',
     brand: 'flex min-w-0 items-center gap-2 text-sm font-semibold text-on-surface',
     brandLogo: 'h-6 w-auto shrink-0',
     main: 'flex min-w-0 flex-1 flex-col items-center justify-center',
@@ -65,7 +67,8 @@ export const authNormal = tv({
         pane: 'flex-1',
         main: 'px-4 py-10',
         card: 'max-w-[24rem] rounded-lg border border-outline-variant bg-surface p-8 shadow-elevation-3 @max-md/auth:p-6',
-        footer: 'text-center',
+        bar: 'h-16 px-6',
+        footer: 'px-6 py-5 text-center',
       },
       plain: {
         root: '',
@@ -88,7 +91,6 @@ export const authNormal = tv({
         header: 'items-center text-center',
         links: 'items-center text-center',
         legal: 'text-center',
-        bar: 'justify-center',
       },
     },
     providerLayout: {

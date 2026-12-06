@@ -10,6 +10,9 @@ const layouts: AuthLayout[] = ['card', 'split', 'cover']
 const layout = computed<AuthLayout>(() => layouts.includes(route.query.layout as AuthLayout)
   ? route.query.layout as AuthLayout
   : 'card')
+const align = computed(() => route.query.align === 'center'
+  ? 'center'
+  : 'start')
 const legal = [
   { label: 'Terms of Service', href: '#terms' },
   { label: 'Privacy Policy', href: '#privacy' },
@@ -19,6 +22,7 @@ const legal = [
 <template>
   <MAuth
     :layout="layout"
+    :align="align"
     app-name="Acme"
     :providers="['google', 'github', 'apple', 'sso']"
     :legal="legal"

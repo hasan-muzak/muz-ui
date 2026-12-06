@@ -1,7 +1,17 @@
 import type { ResolvedScheme } from '../../config'
 import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
+import type { ButtonProps } from '../button/button'
+import type { OtpFieldProps } from '../otp-field/otp-field'
+import type { TextFieldProps } from '../text-field/text-field'
 import type { AuthLogoArt } from './logos'
+
+/** What can be given to the text fields of an auth page. What a field is for is the page's. */
+export type AuthFieldProps = Partial<Omit<TextFieldProps, 'label' | 'name' | 'type' | 'readonly' | 'error' | 'invalid'>>
+/** What can be given to the code field of an auth page. */
+export type AuthOtpProps = Partial<Omit<OtpFieldProps, 'length' | 'name' | 'readonly'>>
+/** What can be given to the buttons of an auth page. What they do is the page's. */
+export type AuthButtonProps = Partial<Omit<ButtonProps, 'type' | 'to' | 'href' | 'as' | 'loading' | 'disabled'>>
 
 /**
  * The screens of the page. `otp` is a code from an app, an email or a text (two-factor, or
@@ -180,9 +190,11 @@ export interface AuthSlots {
   aside?: string
   /** The side of the form. */
   pane?: string
-  /** Brand and actions at the top. */
+  /** The header at the top: brand and actions. `align` does not move it. */
   bar?: string
   brand?: string
+  /** The actions at the end of the header. */
+  actions?: string
   /** What holds the form in the middle of the pane. */
   main?: string
   /** The box of `card` and `cover`; the column of the others. */
@@ -273,6 +285,14 @@ export interface AuthProps extends SurfaceProps {
   error?: string
   /** A message of success above the form, set by the app. */
   notice?: string
+  /** Props of every text field of the page, such as `{ variant: 'filled', radius: 'lg' }`. Fields in the `fields` slot get them too. What a field is for (its label, name, type) stays the page's. */
+  fieldProps?: AuthFieldProps
+  /** Props of the code field, such as `{ variant: 'outlined' }`. */
+  otpProps?: AuthOtpProps
+  /** Props of the main button of each step, such as `{ color: 'tertiary', radius: 'md' }`. */
+  buttonProps?: AuthButtonProps
+  /** Props of the buttons of the providers, such as `{ variant: 'tonal' }`. @default { variant: 'outlined' } */
+  providerProps?: AuthButtonProps
   /** Texts, over the English ones. */
   messages?: Partial<AuthMessages>
   /**
