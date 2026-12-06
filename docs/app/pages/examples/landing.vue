@@ -180,7 +180,7 @@ const bento: FeatureItem[] = [
       />
     </MLandingSection>
 
-    <MLandingSection pad="none" divider="top">
+    <MLandingSection pad="none">
       <MSiteFooter
         brand="Acme"
         :logo="acmeLogo"

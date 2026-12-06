@@ -63,7 +63,7 @@ export const landingSectionMaterial = tv({
     flush: {
       true: {},
     },
-    /** The content is a box of its own: `cards`, without a grid. */
+    /** The content is one card: `panel` in `cards`, without a grid. */
     panel: {
       true: { body: 'rounded-3xl bg-surface shadow-elevation-1 @3xl/section:px-12' },
     },

@@ -63,7 +63,7 @@ const ui = computed(() => recipe.value({
   columns: props.columns,
   lined: lined.value,
   rails: rails.value,
-  panel: look.value === 'cards' && !props.columns && !props.bare && !props.bleed && !props.flush,
+  panel: !!props.panel && look.value === 'cards' && !props.columns && !props.bare && !props.bleed,
   flush: props.flush,
   mark: mark.value,
   bleed: props.bleed,

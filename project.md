@@ -1676,8 +1676,15 @@ nothing of theirs is copied.
 - **A block in a section.** Blocks with lines of their own (feature grid, stats,
   testimonials, pricing plans) go in a `flush` section: in `lined` the section drops its
   gutter so the block's lines meet the rails, as the pricing page did by hand; in the other
-  looks the gutter stays and `cards` puts no panel around it, as the block draws its own
-  cards. The site header goes straight in the frame, before the hero.
+  looks the gutter stays. The site header goes straight in the frame, before the hero.
+- **In `cards` the blocks are the cards, never the section** (the user found sections drawn as
+  big cards around blocks that draw their own: a CTA card, a footer card and FAQ cards each in
+  a card). A section is a band of space on the muted page; what is in it draws the cards: the
+  cells of `columns`, the hero's media, plans, quotes, the FAQ's items, the CTA, the footer. A
+  section header and the hero's text sit on the page. A section knows nothing of what its slot
+  holds before it renders (a block telling it in setup would change the server's HTML after it
+  was sent), so the rule is fixed, not detected. `panel` makes a section one card for content
+  of the page's own (text, a picture, a form); leave it off around a block.
 - `guides` draws thin column lines behind the content with marks on the section's lines, at
   `calc(i * (100% - (n-1)px) / n + (i-1)px)`: where the gaps of a grid of `n` columns are, so
   a guide and the line between two cells are one line. Hidden under 64rem of section.

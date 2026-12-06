@@ -75,6 +75,16 @@ describe('mLandingFrame and mLandingSection', () => {
     expect(body('cards')).not.toContain('shadow-elevation-1')
   })
 
+  it('is a card in cards only with panel, so a block that draws its own cards is not nested in one', () => {
+    const body = (panel: boolean) => mount(() => h(MLandingFrame, { look: 'cards' }, () => h(MLandingSection, { panel }, () => h('div', { id: 'block' }))), withMuz())
+      .get('#block')
+      .element
+      .parentElement!
+      .className
+    expect(body(false)).not.toContain('shadow-elevation-1')
+    expect(body(true)).toContain('shadow-elevation-1')
+  })
+
   it('puts a band in its own scheme, and draws nothing when bare', () => {
     const band = mount(() => h(MLandingSection, { scheme: 'dark' }, () => 'x'), withMuz())
     expect(band.get('[data-mz-scheme="dark"] > section').classes()).toContain('bg-background')
