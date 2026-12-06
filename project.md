@@ -1716,7 +1716,10 @@ nothing of theirs is copied.
   the other landing blocks fill), `/examples/landing-bold` (contrast, a serif
   `--mz-font-display`, a dark hero with an aurora, a dark closing band with a shader) and
   `/examples/landing-soft` (soft, a split hero over a mesh that follows the pointer, tinted
-  cards).
+  cards). `/examples/pricing` and `/examples/site-header` (`?look=`, and `?layout=` for the
+  header) are frames too: the site header straight in the frame, each block in a section of
+  its own (a heading and its block share one). They had drawn their own ground and rails, which
+  drifted from the frame's (a different muted colour in `cards`, rails without marks).
 - A size set by a compound variant must repeat its `leading-*`: twMerge drops a line height
   when a font size comes after it.
 
