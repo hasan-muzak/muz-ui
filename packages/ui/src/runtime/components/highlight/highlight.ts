@@ -12,7 +12,7 @@ export interface HighlightProps {
   text: string
   /** What to look for. Capitals and accents do not matter, and the words can be anywhere. */
   query?: string
-  /** Accent family of the mark. That of what it is in when not set. */
+  /** Accent family of the mark. A marker's yellow, as a search result reads, on any surface and in both schemes. @default 'warning' */
   color?: AccentFamily
   /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */
   class?: ClassValue

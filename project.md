@@ -958,7 +958,9 @@ Select and the others will use too. `internal/useTextControl.ts` is the model.
   the browser would scroll back.
 - Search ignores capitals and accents, with Turkish `ı` and `İ` (`utils/search.ts`).
   Every word must be there, and better matches come first. `MHighlight` marks them
-  and is exported, for rows and search results of an app.
+  and is exported, for rows and search results of an app. Its mark is the `warning` container by
+  default, a marker's yellow: it took the tone of what it was in, and on a page without
+  one it had none (the user saw nothing). Another `color` gives that family's container.
 - An autocomplete highlights the first match, so Enter takes it. A combobox does
   not: there Enter means the text.
 - A hidden native `<select>` with only the chosen values gives the form its data,

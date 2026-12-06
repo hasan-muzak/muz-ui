@@ -8,7 +8,9 @@ import { TONE_CLASS } from '../../utils/tone'
 import { highlightMaterial } from './highlight.material'
 import { highlightNormal } from './highlight.normal'
 
-const _props = defineProps<HighlightProps>()
+const _props = withDefaults(defineProps<HighlightProps>(), {
+  color: 'warning',
+})
 const props = useDefaults(_props, 'MHighlight')
 const recipe = useThemeRecipe({ material: highlightMaterial, normal: highlightNormal })
 const ui = computed(() => recipe.value())

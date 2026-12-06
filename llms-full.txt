@@ -3093,7 +3093,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|---|
 | `text` (required) | `string` |  |  |
 | `query` | `string` |  | What to look for. Capitals and accents do not matter, and the words can be anywhere. |
-| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of the mark. That of what it is in when not set. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'warning'` | Accent family of the mark. A marker's yellow, as a search result reads, on any surface and in both schemes. |
 | `ui` | `HighlightSlots` |  | Extra classes per part. |
 
 Parts for `ui`: `root`, `mark`.
