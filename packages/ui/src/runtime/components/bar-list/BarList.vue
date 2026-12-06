@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type { BarListItem, BarListProps } from './bar-list'
-import { computed, getCurrentInstance, inject, resolveDynamicComponent } from 'vue'
+import { computed, getCurrentInstance, inject } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useMuzContext } from '../../composables/useMuz'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
+import { useLinkResolver } from '../../internal/useLink'
 import { metricText } from '../../utils/metric'
 import { TONE_CLASS } from '../../utils/tone'
 import { CARD } from '../card/context'
@@ -42,7 +43,7 @@ const ui = computed(() => recipe.value({ size: props.size ?? card?.size.value ??
 const part = (name: keyof NonNullable<BarListProps['ui']>): string | undefined => props.ui?.[name]
 
 const instance = getCurrentInstance()
-const RouterLink = resolveDynamicComponent('RouterLink')
+const linkTo = useLinkResolver()
 const write = computed(() => metricText(props.format, locale.value))
 
 const rows = computed(() => {
@@ -54,24 +55,7 @@ const rows = computed(() => {
     const share = whole > 0
       ? Math.min(1, Math.max(0, item.value / whole))
       : 0
-    const link = item.to !== undefined
-      ? typeof RouterLink === 'string'
-        ? {
-            is: 'a',
-            attrs: {
-              href: String(item.to),
-            },
-          }
-        : {
-            is: RouterLink,
-            attrs: { to: item.to },
-          }
-      : item.href !== undefined
-        ? {
-            is: 'a',
-            attrs: { href: item.href },
-          }
-        : undefined
+    const link = linkTo(item.to, item.href)
     return {
       item,
       index,

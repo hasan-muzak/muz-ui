@@ -77,7 +77,7 @@
 
     <DocsSection title="Links and routing">
       <p>
-        <code>href</code> renders an anchor. <code>as</code> renders any element or component, which is how a router link is used.
+        <code>to</code> makes a link of the app: <code>NuxtLink</code> in Nuxt, <code>RouterLink</code> in a Vue app with vue-router, and an anchor without a router. An address outside the app works too. <code>href</code> is always a plain anchor, and <code>as</code> renders any other element or component. A disabled or loading link goes nowhere.
       </p>
       <DocsDemo name="button/Links" />
     </DocsSection>

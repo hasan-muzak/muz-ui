@@ -1,15 +1,16 @@
-<script setup lang="ts">
-import { NuxtLink } from '#components'
-</script>
-
 <template>
-  <!-- `href` renders an anchor. -->
-  <MButton href="https://m3.material.io" target="_blank" rel="noopener" trailing-icon="open_in_new">
-    Anchor
+  <!-- `to` is a link of the app: NuxtLink here, RouterLink in a Vue app. -->
+  <MButton to="/components/icon" variant="tonal" trailing-icon="arrow_forward">
+    Icon page
   </MButton>
 
-  <!-- `as` renders any element or component; unknown props such as `to` pass through. -->
-  <MButton :as="NuxtLink" to="/components/icon" variant="tonal" trailing-icon="arrow_forward">
-    Router link
+  <!-- An address outside the app works with `to` too. -->
+  <MButton to="https://m3.material.io" target="_blank" variant="outlined" trailing-icon="open_in_new">
+    Material 3
+  </MButton>
+
+  <!-- `href` is always a plain anchor. -->
+  <MButton href="#links-and-routing" variant="text">
+    Anchor
   </MButton>
 </template>

@@ -5,6 +5,7 @@ import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import Spinner from '../../internal/Spinner.vue'
+import { useLink } from '../../internal/useLink'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { TONE_CLASS } from '../../utils/tone'
 import MIcon from '../icon/Icon.vue'
@@ -34,9 +35,21 @@ const { animationDisabled, motionAttr } = useMotionSetting(props)
 const slots = useSlots()
 const recipe = useThemeRecipe({ material: buttonMaterial, normal: buttonNormal })
 
-const tag = computed(() => props.as ?? (props.href ? 'a' : 'button'))
-const isNativeButton = computed(() => tag.value === 'button')
+const link = useLink(props)
 const inactive = computed(() => props.disabled || props.loading)
+/** A link that cannot be used is an anchor without an address, so that nothing navigates. */
+const tag = computed(() => props.as ?? (link.value
+  ? (inactive.value ? 'a' : link.value.is)
+  : 'button'))
+const isNativeButton = computed(() => tag.value === 'button')
+/** With `as`, `to` and `href` go to that element as they are. */
+const linkAttrs = computed(() => {
+  if (inactive.value)
+    return undefined
+  return props.as
+    ? { to: props.to, href: props.href }
+    : link.value?.attrs
+})
 
 const ui = computed(() => recipe.value({
   variant: props.variant,
@@ -52,7 +65,7 @@ const ui = computed(() => recipe.value({
     :is="tag"
     :class="ui.root({ class: [TONE_CLASS[props.color ?? 'primary'], props.radius && RADIUS_CLASS[props.radius], props.ui?.root, props.class] })"
     :type="isNativeButton ? props.type : undefined"
-    :href="!inactive ? props.href : undefined"
+    v-bind="linkAttrs"
     :disabled="isNativeButton && inactive ? true : undefined"
     :aria-disabled="!isNativeButton && inactive ? 'true' : undefined"
     :aria-busy="props.loading ? 'true' : undefined"

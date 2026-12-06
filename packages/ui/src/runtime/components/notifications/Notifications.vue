@@ -204,7 +204,6 @@ const [DefineLeading, Leading] = createReusableTemplate<{ item: NotificationItem
                 :color="current.color && current.color !== 'neutral' ? current.color : props.color"
                 :icon="action.icon"
                 :href="action.href"
-                :as="action.to === undefined ? undefined : 'RouterLink'"
                 :to="action.to"
                 @click="emit('action', action, current)"
               >

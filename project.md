@@ -621,7 +621,15 @@ one row, `MListItem`, and what is around it decides what it is:
 - Tabs on a line are square. `radius` rounds the corners away from it.
 - `useDirection` gives Reka the page's direction, which it otherwise takes to be
   left to right. Anything on Reka with arrow keys to the side needs it.
-- `useLink` turns `to` and `href` into an element, for tabs and list rows.
+- `useLink` turns `to` and `href` into an element; `useLinkResolver` does the same for
+  rows of items (breadcrumb, rail, bar list, command center). Every `to` in the library goes
+  through it. In Nuxt it is `NuxtLink`, which prefetches and treats `https://…` as external; the
+  module marks `NuxtLink` global, because a component looks it up by name at runtime and Nuxt
+  otherwise imports it only into templates that name it. In a Vue app it is vue-router's
+  `RouterLink`, except for an address outside the app, which RouterLink cannot take and which
+  becomes a plain anchor. Without a router every `to` is an anchor. `href` is always an anchor.
+- `MButton` takes `to` (the user's call: a link button should be the app's link, not
+  `as="NuxtLink"`). A disabled or loading link is an anchor without an address.
 
 **Command center.** `MCommandCenter` opens with ⌘K or Ctrl+K and searches everything the
 app can do or go to. Material has no command palette, so it is Material's search view: a
@@ -1364,7 +1372,7 @@ The CSS file is the same three imports as above.
 |---|---|---|
 | **Docs** | Documentation site with playground, editable examples and generated API tables (5.15). Every new component gets a page in the same step. | **Done** for every existing component |
 | **0. Foundation** | Workspace, colour contract and generator, Tailwind bridge, both themes' tokens, `createMuz`, `MProvider`, `MIcon`, `MRipple`, `MButton`, Nuxt module, Vite plugin, fonts, playgrounds, tests | **Done** |
-| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload, Progress, Kbd, Timeline and Card (**done**), IconButton, FAB | Next |
+| **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support, **done**: NuxtLink, RouterLink, anchor), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload, Progress, Kbd, Timeline and Card (**done**), IconButton, FAB | Next |
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle (**done**) | **Done** |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command center (**done**) | |
 | **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header (**done**), ready-made layouts (5.12) | |

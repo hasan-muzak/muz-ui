@@ -28,11 +28,16 @@ export interface ButtonProps {
   disabled?: boolean
   /** Stretch to the container's width. */
   block?: boolean
+  /**
+   * Makes it a link of the app: `NuxtLink` in Nuxt, `RouterLink` in a Vue app with vue-router,
+   * an anchor without a router. An address such as `https://…` is an external link.
+   */
+  to?: string | object
   /** Renders an anchor instead of a button. */
   href?: string
   /** Native button type. @default 'button' */
   type?: 'button' | 'submit' | 'reset'
-  /** Element or component to render. Defaults to `button`, or `a` when `href` is set. */
+  /** Element or component to render. Defaults to `button`, or the link that `to` or `href` makes. */
   as?: string | object
   /** Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode. */
   radius?: Radius

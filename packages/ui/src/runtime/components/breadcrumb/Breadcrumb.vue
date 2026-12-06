@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { BreadcrumbItem, BreadcrumbProps } from './breadcrumb'
-import { computed, resolveDynamicComponent } from 'vue'
+import { computed } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
+import { useLinkResolver } from '../../internal/useLink'
 import MIcon from '../icon/Icon.vue'
 import MMenu from '../menu/Menu.vue'
 import MRipple from '../ripple/Ripple.vue'
@@ -30,7 +31,7 @@ const { motionAttr } = useMotionSetting(props)
 const recipe = useThemeRecipe({ material: breadcrumbMaterial, normal: breadcrumbNormal })
 const ui = computed(() => recipe.value({ size: props.size }))
 
-const RouterLink = resolveDynamicComponent('RouterLink')
+const linkTo = useLinkResolver()
 
 const entries = computed(() => {
   const items = props.items ?? []
@@ -54,18 +55,13 @@ const entries = computed(() => {
 function linkOf(item: BreadcrumbItem, current: boolean): { is: string | object, [key: string]: unknown } {
   if (current)
     return { 'is': 'span', 'aria-current': 'page' }
-  if (item.to !== undefined) {
-    return typeof RouterLink === 'string'
-      ? {
-          is: 'a',
-          href: String(item.to),
-        }
-      // It would say that it is the current page as well, on a page below it.
-      : { is: RouterLink as object, to: item.to, ariaCurrentValue: 'false' }
-  }
-  return item.href === undefined
-    ? { is: 'span' }
-    : { is: 'a', href: item.href }
+  const link = linkTo(item.to, item.href)
+  if (!link)
+    return { is: 'span' }
+  // A router would say that it is the current page as well, on a page below it.
+  return link.router
+    ? { is: link.is, ...link.attrs, ariaCurrentValue: 'false' }
+    : { is: link.is, ...link.attrs }
 }
 </script>
 

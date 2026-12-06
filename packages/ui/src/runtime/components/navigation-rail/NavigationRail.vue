@@ -3,11 +3,12 @@ import type { FunctionalComponent, VNode } from 'vue'
 import type { ListValue } from '../list/list'
 import type { NavigationRailItem, NavigationRailProps } from './navigation-rail'
 import { createReusableTemplate } from '@vueuse/core'
-import { computed, h, inject, resolveDynamicComponent, watch } from 'vue'
+import { computed, h, inject, watch } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import Account from '../../internal/Account.vue'
+import { useLinkResolver } from '../../internal/useLink'
 import { toLength } from '../../utils/length'
 import { TONE_CLASS } from '../../utils/tone'
 import { APP_LAYOUT } from '../app-layout/context'
@@ -52,7 +53,7 @@ const [DefinePlaces, Places] = createReusableTemplate<{ places: NavigationRailIt
 
 const isActive = (item: NavigationRailItem): boolean => !!item.active || (item.value !== undefined && model.value === item.value)
 
-const RouterLink = resolveDynamicComponent('RouterLink')
+const linkTo = useLinkResolver()
 /** The element of a destination: a router link, a link, or a button. Without a router a `to` is an address. */
 function tagOf(item: NavigationRailItem): string | object {
   if (item.disabled) {
@@ -60,14 +61,7 @@ function tagOf(item: NavigationRailItem): string | object {
       ? 'a'
       : 'button'
   }
-  if (item.to !== undefined) {
-    return typeof RouterLink === 'string'
-      ? 'a'
-      : RouterLink as object
-  }
-  return item.href === undefined
-    ? 'button'
-    : 'a'
+  return linkTo(item.to, item.href)?.is ?? 'button'
 }
 function attrsOf(item: NavigationRailItem): Record<string, unknown> {
   const active = isActive(item)
@@ -82,15 +76,7 @@ function attrsOf(item: NavigationRailItem): Record<string, unknown> {
             ? { disabled: true, type: 'button' }
             : {}),
         }
-      : to !== undefined
-        ? (typeof RouterLink === 'string'
-            ? {
-                href: String(to),
-              }
-            : { to })
-        : href === undefined
-          ? { type: 'button' }
-          : { href }),
+      : linkTo(to, href)?.attrs ?? { type: 'button' }),
     // A router link sets its own; a button in a rail is a page all the same.
     ...(active
       ? { 'aria-current': 'page', 'data-active': '' }

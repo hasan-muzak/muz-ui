@@ -104,9 +104,10 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `loading` | `boolean` |  | Shows a spinner (a still hourglass when animations are off) and blocks interaction. |
 | `disabled` | `boolean` |  |  |
 | `block` | `boolean` |  | Stretch to the container's width. |
+| `to` | `string \| object` |  | Makes it a link of the app: `NuxtLink` in Nuxt, `RouterLink` in a Vue app with vue-router, an anchor without a router. An address such as `https://…` is an external link. |
 | `href` | `string` |  | Renders an anchor instead of a button. |
 | `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | Native button type. |
-| `as` | `string \| object` |  | Element or component to render. Defaults to `button`, or `a` when `href` is set. |
+| `as` | `string \| object` |  | Element or component to render. Defaults to `button`, or the link that `to` or `href` makes. |
 | `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `ui` | `ButtonSlots` |  | Extra classes per part. |

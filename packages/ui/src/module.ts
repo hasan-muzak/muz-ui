@@ -65,6 +65,14 @@ export default defineNuxtModule<ModuleOptions>({
       extensions: ['vue'],
     })
 
+    // Components with `to` look `NuxtLink` up by name at runtime, as they do `RouterLink` in a
+    // Vue app; Nuxt only imports it into templates that name it, so it is made global.
+    nuxt.hook('components:extend', (components) => {
+      const link = components.find(component => component.pascalName === 'NuxtLink')
+      if (link && !link.global)
+        link.global = true
+    })
+
     addImports(COMPOSABLES.map(name => ({
       name,
       from: resolve('./runtime/composables/index'),

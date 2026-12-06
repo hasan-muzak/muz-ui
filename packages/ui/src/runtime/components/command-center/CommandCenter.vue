@@ -3,10 +3,11 @@ import type { CommandEntry } from '../../utils/command'
 import type { DialogCloseEvent } from '../dialog/dialog'
 import type { CommandCenterProps, CommandGroup, CommandItem, CommandValue } from './command-center'
 import { createReusableTemplate, useEventListener } from '@vueuse/core'
-import { computed, nextTick, ref, resolveDynamicComponent, useId, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
+import { useLinkResolver } from '../../internal/useLink'
 import { commandCounts, commandSections, filterOf, pageGroups } from '../../utils/command'
 import { toLength } from '../../utils/length'
 import { TONE_CLASS } from '../../utils/tone'
@@ -279,20 +280,12 @@ watch(open, (isOpen) => {
   }
 })
 
-const RouterLink = resolveDynamicComponent('RouterLink')
+const linkTo = useLinkResolver()
 function tagOf(item: CommandItem): string | object {
-  if (!isLink(item))
-    return 'div'
-  return item.to !== undefined && typeof RouterLink !== 'string'
-    ? RouterLink as object
-    : 'a'
+  return (isLink(item) && linkTo(item.to, item.href)?.is) || 'div'
 }
 function linkOf(item: CommandItem): Record<string, unknown> {
-  if (!isLink(item))
-    return {}
-  return item.to !== undefined && typeof RouterLink !== 'string'
-    ? { to: item.to }
-    : { href: item.href ?? String(item.to) }
+  return (isLink(item) && linkTo(item.to, item.href)?.attrs) || {}
 }
 
 // ── Shortcut ──────────────────────────────────────────────────────────────────────────────

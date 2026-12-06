@@ -64,6 +64,69 @@ describe('mButton', () => {
     expect(wrapper.classes()).not.toContain('bg-tone')
   })
 
+  describe('with `to`', () => {
+    /** A link of a router, which says what it is. */
+    const routerLink = (name: string) => ({
+      props: ['to'],
+      setup(props: { to: string }, { slots }: any) {
+        return () => h('a', { 'href': `/app${props.to}`, 'data-link': name }, slots.default?.())
+      },
+    })
+    const link = (props: object, components: Record<string, object> = {}) => mount(MButton, {
+      props,
+      slots: { default: 'Open' },
+      global: {
+        plugins: [
+          createMuz({ syncRoot: false }),
+        ],
+        components,
+      },
+    })
+
+    it('is an anchor without a router', () => {
+      const wrapper = link({ to: '/invoices' })
+      expect(wrapper.element.tagName).toBe('A')
+      expect(wrapper.attributes('href')).toBe('/invoices')
+      expect(wrapper.attributes('type')).toBeUndefined()
+    })
+
+    it('goes through RouterLink, and NuxtLink before it', () => {
+      expect(link({ to: '/invoices' }, {
+        RouterLink: routerLink('router'),
+      }).attributes()).toMatchObject({
+        'href': '/app/invoices',
+        'data-link': 'router',
+      })
+      expect(link({ to: '/invoices' }, {
+        RouterLink: routerLink('router'),
+        NuxtLink: routerLink('nuxt'),
+      }).attributes('data-link')).toBe('nuxt')
+    })
+
+    it('leaves an address outside the app to a plain anchor when RouterLink would take it', () => {
+      const wrapper = link({ to: 'https://example.com' }, {
+        RouterLink: routerLink('router'),
+      })
+      expect(wrapper.attributes('href')).toBe('https://example.com')
+      expect(wrapper.attributes('data-link')).toBeUndefined()
+    })
+
+    it('goes nowhere while disabled or loading', () => {
+      for (const state of [
+        { disabled: true },
+        { loading: true },
+      ]) {
+        const wrapper = link({ to: '/invoices', ...state }, {
+          RouterLink: routerLink('router'),
+        })
+        expect(wrapper.element.tagName).toBe('A')
+        expect(wrapper.attributes('href')).toBeUndefined()
+        expect(wrapper.attributes('aria-disabled')).toBe('true')
+        expect(wrapper.attributes('tabindex')).toBe('-1')
+      }
+    })
+  })
+
   it('merges `class` over recipe classes instead of appending it', () => {
     const wrapper = mount(MButton, {
       props: { class: 'absolute rounded-none' },
