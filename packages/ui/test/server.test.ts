@@ -34,6 +34,26 @@ const PROPS: Record<string, object> = {
     expanded: [1],
   },
   AccordionItem: { value: 'a' },
+  FeatureGrid: {
+    items: [
+      { title: 'x' },
+    ],
+  },
+  LogoCloud: {
+    items: [
+      { name: 'x' },
+    ],
+  },
+  Stats: {
+    items: [
+      { value: 1, label: 'x' },
+    ],
+  },
+  Testimonials: {
+    items: [
+      { quote: 'x', name: 'y' },
+    ],
+  },
   Tab: { value: 'a' },
   TabPanel: { value: 'a' },
 }

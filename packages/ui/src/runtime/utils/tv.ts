@@ -46,6 +46,8 @@ export const twMergeConfig = {
         'pop-in',
         'pop-out',
         'rise-in',
+        'shift-in',
+        'shift-out',
         'snackbar-in',
         'snackbar-out',
         'spinner-turn',
@@ -60,6 +62,8 @@ export const twMergeConfig = {
         'skeleton-wave',
         'empty-pop',
         'empty-wave',
+        'marquee-x',
+        'marquee-y',
       ],
       shadow: [
         'elevation-1',

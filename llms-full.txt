@@ -1272,7 +1272,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `type` | `'text' \| 'password' \| 'email' \| 'search' \| 'tel' \| 'url'` | `'text'` | `password` hides the text and has a button to show it, `search` has an icon and a button to empty it. |
+| `type` | `'text' \| 'password' \| 'email' \| 'search' \| 'url' \| 'tel'` | `'text'` | `password` hides the text and has a button to show it, `search` has an icon and a button to empty it. |
 | `mask` | `TextMask` |  | Pattern for what is filled in: `#` is a digit, `@` a letter, `*` either, and the rest is put in by itself. `!` before one of these makes it an ordinary character. With a list, the shortest that fits is used. A function gets what was filled in and returns a pattern. |
 | `unmasked` | `boolean` |  | With `mask`: the model gets only what was filled in, without the characters of the pattern. |
 | `prefix` | `string` |  | Text before what is filled in, such as `https://`. Not part of the value. |
@@ -4621,7 +4621,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` | `'lined'` | How every block inside looks: `lined` (rails, lines and marks), `plain` (no lines, much space), `cards` (floating cards on a muted page), `contrast` (strong lines, dark bands, heavy type) or `soft` (tinted surfaces from `color`, round shapes). A block's own `look` wins. |
 | `width` | `string \| number` | `'75rem'` | Width of the page between the rails (`--mz-page-width`). A number is px, written in rem. |
 | `gutter` | `string \| number` | `'1.5rem', '1rem' on a phone` | Space inside the rails (`--mz-page-gutter`). A number is px, written in rem. |
-| `mark` | `'none' \| 'dot' \| 'circle' \| 'plus' \| 'square'` |  | Mark where a section's line crosses a rail. Sections take it unless they have their own. `plus` in `lined`, `square` in `contrast`. |
+| `mark` | `'none' \| 'dot' \| 'circle' \| 'plus' \| 'square'` |  | Mark where a section's line crosses a rail. Sections take it unless they have their own. `square` in `lined` and `contrast`. |
 | `lines` | `'full' \| 'page'` | `'full'` | How far the lines between sections go. Sections take it unless they have their own. |
 | `rails` | `boolean` |  | The two vertical lines at the page's edges. On in `lined` and `contrast`. |
 | `guides` | `number` |  | Thin column lines inside every section, as many columns as this, with marks where they cross a section's lines. |
@@ -4658,7 +4658,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `mark` | `'none' \| 'dot' \| 'circle' \| 'plus' \| 'square'` |  | Mark where a line crosses a rail. Takes the frame's, else `plus` in `lined`, `square` in `contrast`, none in the others. |
 | `rails` | `boolean` |  | The rails along this band. Takes the frame's, else on in `lined` and `contrast`. |
 | `guides` | `number` |  | Thin column lines through the band, as many columns as this, with marks where they meet its lines. Takes the frame's. Hidden on narrow pages. |
-| `background` | `'none' \| 'grid' \| 'dots' \| 'hatch' \| 'glow'` | `'none'` | A pattern behind the content. |
+| `background` | `'none' \| 'grid' \| 'dots' \| 'glow' \| 'hatch'` | `'none'` | A pattern behind the content. |
 | `backgroundSpan` | `'full' \| 'page'` | `'page'` | How far the background goes: between the rails, or the whole window. |
 | `columns` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` |  | Makes the content a grid with this many columns, and each child a cell. In `lined` and `contrast` the cells touch and have lines between them with marks at their corners; in the other looks they are apart, and cards in `cards` and `soft`. A cell takes `col-span-2` and `row-span-2` for a bento. The cells' `::before` and `::after` are the marks. |
 | `bleed` | `boolean` |  | The content as wide as the window, past the rails, such as a picture from edge to edge. |
@@ -4735,7 +4735,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` | Level of the title's heading. One page has one `h1`. |
 | `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How it looks. Takes the frame's, else `lined`. `contrast` makes it a dark band unless `scheme` says otherwise. |
 | `scheme` | `'dark' \| 'light'` |  | Colour scheme of the band; of the upper band in `overlap` (dark by default there). |
-| `background` | `'none' \| 'grid' \| 'dots' \| 'hatch' \| 'glow'` |  | A pattern behind it. `glow` in `soft`, else none. |
+| `background` | `'none' \| 'grid' \| 'dots' \| 'glow' \| 'hatch'` |  | A pattern behind it. `glow` in `soft`, else none. |
 | `divider` | `'none' \| 'top' \| 'bottom' \| 'both'` |  | Lines at its edges, as on a section. |
 | `mark` | `'none' \| 'dot' \| 'circle' \| 'plus' \| 'square'` |  | Mark where its lines cross the rails, as on a section. |
 | `lines` | `'full' \| 'page'` |  | How far its lines go, as on a section. |
@@ -4776,7 +4776,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `preset` | `'lines' \| 'dots' \| 'mesh' \| 'aurora' \| 'grain' \| 'plasma'` | `'mesh'` | A built-in shader, used when there is no `fragment`. |
+| `preset` | `'dots' \| 'lines' \| 'mesh' \| 'aurora' \| 'grain' \| 'plasma'` | `'mesh'` | A built-in shader, used when there is no `fragment`. |
 | `fragment` | `string` |  | A fragment shader of GLSL ES 1.0, or 3.0 when it starts with `#version 300 es` (then WebGL 2 is needed). It is given the uniforms in `SHADER_HEADER` and `uniforms`. |
 | `uniforms` | `ShaderUniforms` |  | Values of the shader's own uniforms. Reactive: a change shows in the next frame. |
 | `speed` | `number` | `1` | How fast `u_time` runs. |
@@ -4798,6 +4798,496 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `ready` | `[]` |  |
 
 Parts for `ui`: `root`, `fallback`, `canvas`, `content`.
+
+### Pricing plans
+
+The plans of a pricing page: prices per period with a switch, a recommended plan, lists of what each has, and a usage slider, in five looks.
+
+#### MPricingPlans
+
+```ts
+import { MPricingPlans } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/pricing/PricingPlans.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `plans` (required) | `PricingPlan[]` | `[]` |  |
+| `periods` | `PricingPeriod[]` |  | The ways to pay. Monthly, and yearly at 20% less, when not set. One period hides the switch. |
+| `layout` | `'list' \| 'grid' \| 'spotlight'` | `'grid'` | `grid` is a row of plans, `spotlight` one plan with its list beside it, `list` a compact row per plan. |
+| `columns` | `number` |  | Columns of the grid on a wide container. The number of plans, at most 4, when not set. |
+| `meter` | `PricingUsage` |  | A usage slider above the plans, its steps and label. `v-model:usage` is the chosen amount. |
+| `switchAlign` | `'start' \| 'end' \| 'center'` | `'center'` | Where the switch of periods is. |
+| `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `3` | Level of the plans' names. |
+| `ui` | `PricingPlansSlots` |  | Extra classes per part. |
+| `currency` | `string` | `'USD'` | ISO 4217 code of the prices. |
+| `locale` | `string` |  | Language tag for numbers and prices. Inherits from the provider, never from the browser. |
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks. Inherits from the landing frame around it, else `lined`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family of what is highlighted. |
+| `contrastScheme` | `'dark' \| 'light'` | `'dark'` | The scheme of the dark parts of the `contrast` look. |
+| `messages` | `Partial<PricingMessages>` |  | Words, merged over `PRICING_MESSAGES`. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `period` | `string` |  | The value of the chosen period. The first of `periods` when not bound. |
+| `usage` | `number` |  | The chosen stop of `meter`: one of its steps, or `Infinity` for its custom stop. The first step when not bound. |
+
+| Slot | Description |
+|---|---|
+| `toolbar` | Replaces the row of the switch, such as to add a currency picker beside it. |
+| `badge` | Replaces a plan's badge. |
+| `price` | Replaces a plan's price. |
+| `cta` | Replaces a plan's button. |
+| `feature` | Replaces a line of a plan's list. |
+| `plan-footer` | After a plan's list. |
+| `footer` | A row below the plans, such as a discount for startups. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `select` | `[plan: PricingPlan, period: string \| undefined]` |  |
+| `update:period` | `[value: string \| undefined]` |  |
+| `update:usage` | `[value: number \| undefined]` |  |
+
+Parts for `ui`: `root`, `toolbar`, `switch`, `option`, `optionBadge`, `usage`, `usageLabel`, `usageValue`, `grid`, `plan`, `head`, `intro`, `nameRow`, `badge`, `name`, `description`, `priceBlock`, `price`, `from`, `amount`, `currency`, `unit`, `priceText`, `note`, `includes`, `cta`, `body`, `featuresTitle`, `features`, `feature`, `featureIcon`, `featureLabel`, `info`, `footer`.
+
+### Pricing calculator
+
+Pricing by use: fields for what a customer expects to use, and the cost of it as they move, with volume tiers, credits or any formula.
+
+#### MPricingCalculator
+
+```ts
+import { MPricingCalculator } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/pricing/PricingCalculator.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `fields` (required) | `PricingCalculatorField[]` | `[]` |  |
+| `estimate` | `((values: PricingValues) => PricingEstimate)` |  | Works out the cost from the values. Without it, each field with a `rate` or `tiers` is a line, and `base` is added. |
+| `base` | `number` |  | A fixed amount every month. |
+| `layout` | `'inline' \| 'sidebar'` | `'sidebar'` | `sidebar` puts the summary beside the fields, `inline` the total below them. |
+| `title` | `string` |  | Title above the fields. |
+| `unit` | `string` |  | After the total. `messages.perMonth` when not set. |
+| `yearly` | `boolean` |  | Adds the total for a year below. |
+| `showLines` | `boolean` | `true` | Shows a line per meter in the summary. |
+| `ui` | `PricingCalculatorSlots` |  | Extra classes per part. |
+| `currency` | `string` | `'USD'` | ISO 4217 code of the prices. |
+| `locale` | `string` |  | Language tag for numbers and prices. Inherits from the provider, never from the browser. |
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks. Inherits from the landing frame around it, else `lined`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family of what is highlighted. |
+| `contrastScheme` | `'dark' \| 'light'` | `'dark'` | The scheme of the dark parts of the `contrast` look. |
+| `messages` | `Partial<PricingMessages>` |  | Words, merged over `PRICING_MESSAGES`. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `modelValue` | `PricingValues` |  | The values by `key`. Works without `v-model`; the fields' defaults are then the start. |
+
+| Slot | Description |
+|---|---|
+| `field` | Replaces the control of a field. |
+| `summary` | Replaces the whole summary. |
+| `details` | Below the total, such as a comparison with another provider. |
+| `actions` | Buttons at the end of the summary. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `update:modelValue` | `[value: PricingValues \| undefined]` |  |
+
+Parts for `ui`: `root`, `frame`, `main`, `title`, `fields`, `field`, `fieldHead`, `fieldLabel`, `fieldValue`, `fieldDescription`, `choices`, `choice`, `choiceLabel`, `choiceCheck`, `choiceDetail`, `summary`, `summaryTitle`, `total`, `currency`, `amount`, `unit`, `detail`, `lines`, `line`, `lineLabel`, `lineDetail`, `lineAmount`, `yearly`, `actions`, `info`.
+
+### Pricing table
+
+Every feature of every plan, in sections, with the plans, their prices and buttons at the top while it scrolls, and one plan at a time on a phone.
+
+#### MPricingTable
+
+```ts
+import { MPricingTable } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/pricing/PricingTable.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `plans` (required) | `PricingPlan[]` | `[]` |  |
+| `sections` (required) | `PricingTableSection[]` | `[]` |  |
+| `period` | `string` |  | The period whose prices the header shows. The first of `periods` when not bound. |
+| `periods` | `PricingPeriod[]` |  |  |
+| `title` | `string` |  | Text of the first header cell, such as `Compare plans`. |
+| `sticky` | `boolean` | `true` | The header with the plans stays at the top while the table scrolls by. Its distance from the top is `--mz-pricing-sticky-top`. |
+| `showPrices` | `boolean` | `true` | Prices and buttons in the header. |
+| `collapsible` | `boolean` |  | Sections fold, with a button on their title. |
+| `ui` | `PricingTableSlots` |  | Extra classes per part. |
+| `currency` | `string` | `'USD'` | ISO 4217 code of the prices. |
+| `locale` | `string` |  | Language tag for numbers and prices. Inherits from the provider, never from the browser. |
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks. Inherits from the landing frame around it, else `lined`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family of what is highlighted. |
+| `contrastScheme` | `'dark' \| 'light'` | `'dark'` | The scheme of the dark parts of the `contrast` look. |
+| `messages` | `Partial<PricingMessages>` |  | Words, merged over `PRICING_MESSAGES`. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `shownPlan` | `string` |  | The plan shown on a narrow table, which has room for one. The highlighted plan, else the first, when not bound. |
+
+| Slot | Description |
+|---|---|
+| `corner` | Replaces the text of the first header cell. |
+| `plan` | Replaces what a plan's header cell holds. |
+| `cell` | Replaces the content of a cell. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `select` | `[plan: PricingPlan, period: string \| undefined]` |  |
+| `update:shownPlan` | `[value: string \| undefined]` |  |
+
+Parts for `ui`: `root`, `picker`, `pickerSwitch`, `pickerOption`, `table`, `labelColumn`, `planColumn`, `head`, `corner`, `cornerInner`, `planCell`, `planInner`, `planName`, `planPrice`, `priceFrom`, `priceCurrency`, `priceAmount`, `priceUnit`, `priceText`, `planCta`, `section`, `sectionCell`, `sectionTitle`, `sectionToggle`, `sectionDescription`, `row`, `label`, `labelText`, `description`, `badge`, `cell`, `check`, `minus`, `note`, `info`.
+
+### FAQ
+
+Questions and answers for a landing or pricing page: beside a heading, in one column or two, with structured data for search engines.
+
+#### MFaq
+
+```ts
+import { MFaq } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/faq/Faq.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` (required) | `FaqItem[]` | `[]` |  |
+| `title` | `string` |  | Heading of the block. |
+| `description` | `string` |  |  |
+| `layout` | `'columns' \| 'side' \| 'stack'` | `'side'` | `stack` one column under the heading, `columns` two, `side` the heading beside one. |
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks. Inherits from the landing frame around it, else `lined`. |
+| `multiple` | `boolean` |  | Several answers open at once. |
+| `headingLevel` | `2 \| 3 \| 4 \| 5` | `2` | Level of the title; the questions are one below. |
+| `structuredData` | `boolean` |  | Adds the questions as schema.org `FAQPage` in JSON-LD, which search engines read. Only for questions the page itself answers, as their guidelines ask. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family of the open item. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `FaqSlots` |  | Extra classes per part. |
+
+| Slot | Description |
+|---|---|
+| `title` | Replaces the title. |
+| `aside` | Below the description, such as a button to contact support. |
+| `answer` | Replaces the text of an answer, for markup. |
+
+Parts for `ui`: `root`, `frame`, `header`, `title`, `description`, `aside`, `body`, `accordion`.
+
+### Site header
+
+The top of a marketing site: the brand, links and mega menus, actions, an announcement above it and a drawer on a phone.
+
+#### MSiteHeader
+
+```ts
+import { MSiteHeader } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/site-header/SiteHeader.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `SiteNavItem[]` |  | The entries of the header, and of its drawer on a narrow screen. |
+| `brand` | `string` |  | The name of the site, beside the logo. Replaced by the `brand` slot. |
+| `logo` | `string` |  | Material Symbols name of the logo. |
+| `brandTo` | `string \| object` | `'/'` | Where the brand goes. |
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How it looks. The landing frame around it decides when not set, else `lined`. |
+| `layout` | `'start' \| 'split' \| 'center' \| 'pill'` | `'center'` | Where the brand, the items and the actions are. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |  |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family of the `soft` look's tint and of badges. `tertiary` in the `soft` look, else `primary`, when not set. |
+| `scheme` | `'dark' \| 'light'` |  | The scheme of the bar and its menus, such as a dark bar on a light page. `contrast` is `dark` when not set. |
+| `sticky` | `boolean` | `true` | Stays at the top of the page while it scrolls. |
+| `transparent` | `boolean` | `true` | No background while the page is at the top; a surface (and a line) once it scrolls. |
+| `blur` | `boolean` | `true` | Blurs what scrolls under the bar. |
+| `hideOnScroll` | `boolean` |  | Slides away while the page goes down, and comes back when it goes up. |
+| `scrollTarget` | `string \| HTMLElement` |  | What scrolls, as an element or a selector. The nearest box that scrolls, else the window. |
+| `collapse` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'lg'` | Below this width of the header, the items move into a drawer. |
+| `hover` | `boolean` | `true` | Opens a menu when the pointer rests on its item, after `openDelay` ms. With `false` only a press opens it. |
+| `openDelay` | `number` | `150` | Milliseconds the pointer rests on an item before its menu opens. |
+| `skipDelay` | `number` | `300` | Milliseconds after leaving one item in which the next opens at once. |
+| `announcement` | `string \| SiteHeaderAnnouncement` |  | The bar above the header. Replaced by the `announcement` slot. |
+| `announcementDismissible` | `boolean` | `true` | The announcement has a close button. |
+| `announcementCloseLabel` | `string` | `'Dismiss'` | Accessible name of the announcement's close button. |
+| `label` | `string` | `'Main'` | Accessible name of the navigation. |
+| `menuLabel` | `string` | `'Open menu'` | Accessible name of the button that opens the drawer. |
+| `drawerProps` | `Partial<Omit<DrawerProps, 'title'>>` |  | Props of the drawer on a narrow screen, such as `side` or `size`. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `SiteHeaderSlots` |  | Extra classes per part. |
+| `value` | `string` | `''` | The value of the open menu, `''` when none is. |
+| `menuOpen` | `boolean` | `false` | The drawer of a narrow screen is open. |
+| `announcementOpen` | `boolean` | `true` | The announcement is shown. It closes with its close button. |
+
+| Slot | Description |
+|---|---|
+| `brand` | Replaces the logo and the name. It is inside the link to `brandTo`. |
+| `actions` | At the end of the bar on a wide screen, such as Sign in and a main button. Also at the bottom of the drawer, full width, unless `drawer-actions` is given. |
+| `narrow-actions` | Beside the menu button on a narrow screen, such as one main button. |
+| `drawer-actions` | Replaces the actions at the bottom of the drawer. |
+| `drawer` | Replaces the list of items in the drawer. |
+| `announcement` | Replaces what the announcement says. |
+| `featured` | Replaces the featured card of every menu. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `update:value` | `[value: string]` |  |
+| `update:menuOpen` | `[value: boolean]` |  |
+| `update:announcementOpen` | `[value: boolean]` |  |
+| `announcementClose` | `[event: Event]` |  |
+| `announcementClosed` | `[]` |  |
+
+Parts for `ui`: `root`, `announcement`, `bar`, `container`, `brand`, `list`, `trigger`, `link`, `indicator`, `viewport`, `panel`, `panelLink`, `featured`, `footer`, `actions`, `menu`.
+
+### Feature grid
+
+What a product does, in cells: a grid, a bento of cells that span, rows with media beside them, or a list with icons. Five looks, from lines to tinted cards.
+
+#### MFeatureGrid
+
+```ts
+import { MFeatureGrid } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/feature-grid/FeatureGrid.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `bordered` | `boolean` |  | A line around the grid, for a block that is not inside a frame (`lined` and `contrast`). |
+| `items` (required) | `FeatureItem[]` |  |  |
+| `layout` | `'list' \| 'grid' \| 'rows' \| 'bento'` | `'grid'` |  |
+| `columns` | `2 \| 3 \| 4` | `3` | Columns on a wide container (not in `rows`). |
+| `inline` | `boolean` |  | The title runs into the description, in its colour, as one paragraph. |
+| `centered` | `boolean` |  | Centre the heading and the text of each cell (`grid` only). |
+| `itemLevel` | `2 \| 3 \| 4 \| 5 \| 6` |  | Level of the titles of the features. One below `level` when not set. |
+| `marks` | `boolean` | `true` | Marks where the lines between cells cross (`lined` and `contrast`), measured after mounting. |
+| `ui` | `FeatureGridSlots` |  | Extra classes per part. |
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks: `lined` cells between frame lines, `plain` whitespace only, `cards` floating cards, `contrast` a dark band, `soft` tinted cards and pills. Inherits from the frame it is in, else `lined`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'primary'` | Accent of icons, tints and pills. |
+| `title` | `string` |  | Heading above the block. Replace it with the `header` slot, or leave it to a section header. |
+| `description` | `string` |  | A line or two below the title. |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Level of the heading. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+
+| Slot | Description |
+|---|---|
+| `header` | Replaces the title and description, such as with a section header. |
+| `media` | The media of a feature: a picture, a chart, a code block, a demo. Without it, `image`. |
+| `body` | Replaces the text of a cell; the media stays. |
+| `item` | Replaces a whole cell. |
+
+Parts for `ui`: `root`, `header`, `title`, `description`, `grid`, `item`, `body`, `icon`, `label`, `itemTitle`, `itemDescription`, `link`, `media`.
+
+### Logo cloud
+
+Customers, partners and backers: a row after a label, cells, case studies, or a marquee that never ends. Grey until the pointer is on a logo.
+
+#### MLogoCloud
+
+```ts
+import { MLogoCloud } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/logo-cloud/LogoCloud.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `bordered` | `boolean` |  | A line around the logos, for a block that is not inside a frame (`lined` and `contrast`). |
+| `items` (required) | `LogoCloudItem[]` |  |  |
+| `layout` | `'list' \| 'grid' \| 'row'` | `'row'` |  |
+| `label` | `string` |  | A few words before or above the logos: "Trusted by teams at". |
+| `columns` | `2 \| 3 \| 4 \| 5 \| 6` | `5 for `grid`, 3 for `list`` | Columns of `grid` and `list` on a wide container. |
+| `marquee` | `boolean` |  | The logos move in a loop. They stop under the pointer and while focus is inside, and stand still in a wrapped row with `disableAnimation` or when the reader asked for less motion. |
+| `rows` | `number` | `1` | Rows of the marquee. Logos are dealt among them, and every other row moves the other way. |
+| `duration` | `number` | `40` | Seconds for the logos of a row to pass once. |
+| `gap` | `string \| number` |  | Space between logos of the marquee in px (written in rem), or any length. 0 between cells of `lined`. |
+| `fade` | `boolean` | `true` | Fade the marquee out at both ends. |
+| `monochrome` | `boolean` | `true` | Logos are grey until the pointer is on them. |
+| `logoHeight` | `number` | `28` | Height of the logos in px, written in rem. |
+| `marks` | `boolean` | `true` | Marks where the lines between cells cross (`lined` and `contrast`), measured after mounting. |
+| `ui` | `LogoCloudSlots` |  | Extra classes per part. |
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks: `lined` cells between frame lines, `plain` whitespace only, `cards` floating cards, `contrast` a dark band, `soft` tinted cards and pills. Inherits from the frame it is in, else `lined`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'primary'` | Accent of icons, tints and pills. |
+| `title` | `string` |  | Heading above the block. Replace it with the `header` slot, or leave it to a section header. |
+| `description` | `string` |  | A line or two below the title. |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Level of the heading. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+
+| Slot | Description |
+|---|---|
+| `header` | Replaces the title and description, such as with a section header. |
+| `label` | Replaces the label. |
+| `item` | Replaces what is in a cell. |
+| `after` | One more cell after the logos (not in the marquee): "Your logo here". |
+
+Parts for `ui`: `root`, `header`, `title`, `description`, `label`, `grid`, `item`, `logo`, `name`, `note`.
+
+### Stats
+
+Big figures with what they count, in a row of cells or beside a heading.
+
+#### MStats
+
+```ts
+import { MStats } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/stats/Stats.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `bordered` | `boolean` |  | A line around the grid, for a block that is not inside a frame (`lined` only). |
+| `items` (required) | `StatItem[]` |  |  |
+| `layout` | `'row' \| 'aside'` | `'row'` | `row` cells under the heading, `aside` the heading beside the figures. |
+| `columns` | `1 \| 2 \| 3 \| 4` |  | Columns on a wide container. As many as there are figures, up to 4, when not set. |
+| `centered` | `boolean` |  | Centre the text of each cell. |
+| `marks` | `boolean` | `true` | Marks where the lines between cells cross (`lined` only), measured after mounting. |
+| `ui` | `StatsSlots` |  | Extra classes per part. |
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks: `lined` cells between frame lines, `plain` whitespace only, `cards` floating cards, `contrast` a dark band, `soft` tinted cards and pills. Inherits from the frame it is in, else `lined`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'primary'` | Accent of icons, tints and pills. |
+| `title` | `string` |  | Heading above the block. Replace it with the `header` slot, or leave it to a section header. |
+| `description` | `string` |  | A line or two below the title. |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Level of the heading. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+
+| Slot | Description |
+|---|---|
+| `header` | Replaces the title and description, such as with a section header. |
+| `value` | Replaces the figure of an item. |
+| `item` | Replaces a whole cell. |
+
+Parts for `ui`: `root`, `header`, `title`, `description`, `grid`, `item`, `icon`, `value`, `unit`, `label`, `note`.
+
+### Testimonials
+
+What customers say: a grid, a wall of love, one big quote, posts from other sites, a carousel, or columns that move.
+
+#### MTestimonials
+
+```ts
+import { MTestimonials } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/testimonials/Testimonials.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `bordered` | `boolean` |  | A line around the grid, for a block that is not inside a frame (`lined` and `contrast`). |
+| `items` (required) | `TestimonialItem[]` |  |  |
+| `layout` | `'grid' \| 'single' \| 'marquee' \| 'masonry' \| 'carousel'` | `'grid'` |  |
+| `columns` | `2 \| 3 \| 4` | `3` | Columns of `grid`, `masonry` and `marquee` on a wide container. |
+| `duration` | `number` | `50` | Seconds for a column of the marquee to pass once; the others are a little slower. |
+| `height` | `string \| number` | `576` | Height of the marquee's columns, in px (written in rem) or any length. |
+| `marks` | `boolean` | `true` | Marks where the lines between cells cross (`lined` and `contrast`), measured after mounting. |
+| `messages` | `Partial<TestimonialsMessages>` |  | Every text, over the English ones. |
+| `ui` | `TestimonialsSlots` |  | Extra classes per part. |
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks: `lined` cells between frame lines, `plain` whitespace only, `cards` floating cards, `contrast` a dark band, `soft` tinted cards and pills. Inherits from the frame it is in, else `lined`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'primary'` | Accent of icons, tints and pills. |
+| `title` | `string` |  | Heading above the block. Replace it with the `header` slot, or leave it to a section header. |
+| `description` | `string` |  | A line or two below the title. |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Level of the heading. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `current` | `number` | `0` | The quote shown by the carousel, from 0. |
+
+| Slot | Description |
+|---|---|
+| `header` | Replaces the title and description, such as with a section header. |
+| `media` | Media of a quote, such as the thumbnail of a video. Beside the quote in `single` and `carousel`, above it elsewhere. Render nothing for a quote without. |
+| `author` | Replaces the author of a quote. |
+| `item` | Replaces a whole quote. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `update:current` | `[value: number]` |  |
+
+Parts for `ui`: `root`, `header`, `title`, `description`, `grid`, `item`, `quote`, `author`, `name`, `role`, `logo`, `metric`, `media`, `controls`.
+
+### Call to action
+
+The band that closes a landing page: a title, a line, buttons or a field, on a pattern of the look.
+
+#### MCta
+
+```ts
+import { MCta } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/cta/Cta.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `layout` | `'inline' \| 'split' \| 'centered'` | `'centered'` |  |
+| `actions` | `CtaAction[]` |  | Buttons: the first is the main one. |
+| `input` | `boolean` |  | A field and a button instead of buttons, such as for an email. The block calls `onSubmit` with what was typed. |
+| `inputType` | `'text' \| 'email' \| 'url'` | `'email'` | Type of the field. |
+| `placeholder` | `string` |  |  |
+| `onSubmit` | `((value: string) => unknown)` |  | Called with what was typed. The button is busy until a promise is done. Return a text to show it instead of the thank you, throw to show the error. |
+| `note` | `string` |  | A small line below the buttons: "No credit card needed". |
+| `pattern` | `'none' \| 'grid' \| 'dots' \| 'glow'` |  | What is behind the band. Each look has its own when not set. |
+| `messages` | `Partial<CtaMessages>` |  | Every text, over the English ones. |
+| `ui` | `CtaSlots` |  | Extra classes per part. |
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the block looks: `lined` cells between frame lines, `plain` whitespace only, `cards` floating cards, `contrast` a dark band, `soft` tinted cards and pills. Inherits from the frame it is in, else `lined`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'primary'` | Accent of icons, tints and pills. |
+| `title` | `string` |  | Heading above the block. Replace it with the `header` slot, or leave it to a section header. |
+| `description` | `string` |  | A line or two below the title. |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Level of the heading. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+
+| Slot | Description |
+|---|---|
+| `header` | Replaces the title and description. |
+| `actions` | Replaces the buttons or the field. |
+| `aside` | Beside the text in `split`: a picture, a code block, a panel with a figure. |
+| `pattern` | Behind everything, in place of `pattern`: a picture, a canvas, a shader. |
+| `note` | Replaces the note. |
+
+Parts for `ui`: `root`, `pattern`, `content`, `text`, `title`, `description`, `actions`, `form`, `note`, `aside`.
+
+### Site footer
+
+The bottom of a website: brand, newsletter, columns of links, profiles, how the systems are, the legal row, and the brand in giant letters.
+
+#### MSiteFooter
+
+```ts
+import { MSiteFooter } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/site-footer/SiteFooter.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `look` | `'plain' \| 'lined' \| 'cards' \| 'contrast' \| 'soft'` |  | How the footer looks: `lined` lines between its parts, `plain` whitespace only, `cards` a floating card, `contrast` a dark band, `soft` a tinted band. Inherits from the frame it is in, else `lined`. |
+| `layout` | `'columns' \| 'centered' \| 'simple'` | `'columns'` |  |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'primary'` | Accent of the soft look and the newsletter button. |
+| `brand` | `string` |  | The product's name, beside its logo. |
+| `logo` | `LandingLogo` |  | The product's logo: an SVG as markup, `{ viewBox, body }`, or a logo we ship by name. |
+| `logoSrc` | `string` |  | A picture of the logo instead. |
+| `brandTo` | `string \| object` | `'/'` | Where the brand leads. |
+| `description` | `string` |  | A line or two about the product, below the brand. |
+| `columns` | `SiteFooterColumn[]` |  |  |
+| `social` | `SiteFooterSocial[]` |  |  |
+| `newsletter` | `boolean` |  | A field to subscribe, below the brand. The footer calls `onSubscribe` with the email. |
+| `onSubscribe` | `((email: string) => unknown)` |  | Called with the email. Busy until a promise is done; return a text to show it, throw to show the error. |
+| `status` | `SiteFooterStatus` |  | A pill with how the systems are, such as "All systems normal", leading to the status page. |
+| `legal` | `LandingLink[]` |  | Links on the last row: terms, privacy, cookies. |
+| `copyright` | `string` |  | "© 2026 Acme, Inc." |
+| `schemeSwitch` | `boolean` |  | Light, system and dark buttons on the last row, for the page's scheme (`useColorScheme`). |
+| `wordmark` | `string \| boolean` |  | The brand in giant letters at the very bottom, or other words. |
+| `messages` | `Partial<SiteFooterMessages>` |  | Every text, over the English ones. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `SiteFooterSlots` |  | Extra classes per part. |
+
+| Slot | Description |
+|---|---|
+| `brand` | Replaces the brand: logo and name. |
+| `about` | Below the brand, after the description: badges, an address, a "backed by". |
+| `newsletter` | Replaces the newsletter. |
+| `column` | Replaces a column of links. |
+| `social` | Replaces the profiles. |
+| `status` | Replaces the status pill. |
+| `settings` | At the end of the last row, before the scheme switch: a language menu, a region. |
+| `wordmark` | Replaces the giant letters at the bottom. |
+
+Parts for `ui`: `root`, `top`, `brand`, `logo`, `name`, `description`, `newsletter`, `columns`, `column`, `columnTitle`, `links`, `link`, `social`, `bottom`, `status`, `copyright`, `legal`, `wordmark`.
 
 ## Theming
 

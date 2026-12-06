@@ -118,6 +118,17 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 - [Section header](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/section-header.vue): The heading of a landing section: eyebrow, title, description and actions. `MSectionHeader`
 - [Hero](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/hero.vue): The first band of a landing page: an announcement, a large title, calls to action, a form, media and logos. `MHero`
 - [Shader](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/shader.vue): A fragment shader behind content, in the theme's colours, with a gradient until it draws. `MShader`
+- [Pricing plans](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/pricing-plans.vue): The plans of a pricing page: prices per period with a switch, a recommended plan, lists of what each has, and a usage slider, in five looks. `MPricingPlans`
+- [Pricing calculator](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/pricing-calculator.vue): Pricing by use: fields for what a customer expects to use, and the cost of it as they move, with volume tiers, credits or any formula. `MPricingCalculator`
+- [Pricing table](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/pricing-table.vue): Every feature of every plan, in sections, with the plans, their prices and buttons at the top while it scrolls, and one plan at a time on a phone. `MPricingTable`
+- [FAQ](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/faq.vue): Questions and answers for a landing or pricing page: beside a heading, in one column or two, with structured data for search engines. `MFaq`
+- [Site header](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/site-header.vue): The top of a marketing site: the brand, links and mega menus, actions, an announcement above it and a drawer on a phone. `MSiteHeader`
+- [Feature grid](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/feature-grid.vue): What a product does, in cells: a grid, a bento of cells that span, rows with media beside them, or a list with icons. Five looks, from lines to tinted cards. `MFeatureGrid`
+- [Logo cloud](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/logo-cloud.vue): Customers, partners and backers: a row after a label, cells, case studies, or a marquee that never ends. Grey until the pointer is on a logo. `MLogoCloud`
+- [Stats](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/stats.vue): Big figures with what they count, in a row of cells or beside a heading. `MStats`
+- [Testimonials](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/testimonials.vue): What customers say: a grid, a wall of love, one big quote, posts from other sites, a carousel, or columns that move. `MTestimonials`
+- [Call to action](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/cta.vue): The band that closes a landing page: a title, a line, buttons or a field, on a pattern of the look. `MCta`
+- [Site footer](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/site-footer.vue): The bottom of a website: brand, newsletter, columns of links, profiles, how the systems are, the legal row, and the brand in giant letters. `MSiteFooter`
 
 ## Theming
 

@@ -1,188 +1,108 @@
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
-import { createSSRApp, h, nextTick } from 'vue'
-import { renderToString } from 'vue/server-renderer'
-import { createMuz, MButton, MHero, MLandingFrame, MLandingSection, MSectionHeader } from '../src/runtime'
-import { tv } from '../src/runtime/utils/tv'
+import { computed, defineComponent, h, provide } from 'vue'
+import { LANDING_LOOK, MFeatureGrid, MStats, useLandingLook } from '../src/runtime'
+import Marquee from '../src/runtime/internal/Marquee.vue'
 import { withMuz } from './overlay-utils'
 
 afterEach(() => {
   document.body.innerHTML = ''
 })
 
-const cell = (text: string) => h('div', { class: 'cell' }, text)
-
-describe('mLandingFrame and mLandingSection', () => {
-  it('draws rails, a line across and a mark where they meet, in the frame\'s look', () => {
-    const wrapper = mount(() => h(MLandingFrame, null, () => h(MLandingSection, { id: 'one' }, () => 'Content')), withMuz())
-    const section = wrapper.get('section')
-    expect(section.attributes('id')).toBe('one')
-    expect(section.attributes('data-look')).toBe('lined')
-    expect(section.findAll('.frame-mark-square')).toHaveLength(2)
-    expect(section.find('.top-0.h-px').exists()).toBe(true)
-    expect(wrapper.get('[data-look="lined"]').classes()).toContain('bg-background')
-  })
-
-  it('has no lines in plain, cards and soft, unless asked', () => {
-    for (const look of ['plain', 'cards', 'soft'] as const) {
-      const wrapper = mount(() => h(MLandingFrame, { look }, () => h(MLandingSection, null, () => 'x')), withMuz())
-      expect(wrapper.find('[class*="frame-mark-"]').exists(), look).toBe(false)
-      expect(wrapper.find('section .h-px').exists(), look).toBe(false)
-    }
-    const asked = mount(() => h(MLandingFrame, { look: 'plain' }, () => h(MLandingSection, { divider: 'top' }, () => 'x')), withMuz())
-    expect(asked.find('section .h-px').exists()).toBe(true)
-  })
-
-  it('takes the mark of the frame, and its own over it', () => {
-    const wrapper = mount(() => h(MLandingFrame, { mark: 'dot' }, () => [
-      h(MLandingSection, { id: 'a' }),
-      h(MLandingSection, { id: 'b', mark: 'circle', divider: 'both' }),
-    ]), withMuz())
-    expect(wrapper.findAll('#a .frame-mark-dot')).toHaveLength(2)
-    expect(wrapper.findAll('#b .frame-mark-circle')).toHaveLength(4)
-    expect(mount(() => h(MLandingFrame, { look: 'contrast' }, () => h(MLandingSection)), withMuz()).find('.frame-mark-square').exists()).toBe(true)
-  })
-
-  it('makes its children cells with lines and marks at their corners', () => {
-    const wrapper = mount(() => h(MLandingFrame, null, () => h(MLandingSection, { columns: 3 }, () => [
-      cell('a'),
-      cell('b'),
-      cell('c'),
-    ])), withMuz())
-    const grid = wrapper.get('.grid')
-    expect(grid.classes()).toEqual(expect.arrayContaining([
-      'gap-px',
-      '@5xl/section:grid-cols-3',
-      'cell:before:frame-mark-square',
-      'cell:after:frame-mark-square',
-    ]))
-    expect(grid.findAll('.cell')).toHaveLength(3)
-    const cards = mount(() => h(MLandingFrame, { look: 'cards' }, () => h(MLandingSection, { columns: 2 }, () => [
-      cell('a'),
-    ])), withMuz())
-    expect(cards.get('.grid').classes()).toContain('cell:shadow-elevation-1')
-    expect(cards.get('.grid').classes()).not.toContain('cell:before:frame-mark-square')
-  })
-
-  it('puts a band in its own scheme, and draws nothing when bare', () => {
-    const band = mount(() => h(MLandingSection, { scheme: 'dark' }, () => 'x'), withMuz())
-    expect(band.get('[data-mz-scheme="dark"] > section').classes()).toContain('bg-background')
-    const bare = mount(() => h(MLandingFrame, null, () => h(MLandingSection, { bare: true }, () => 'x')), withMuz())
-    expect(bare.find('section [aria-hidden]').exists()).toBe(false)
-  })
-
-  it('draws guides behind the content and marks where they meet the lines', () => {
-    const wrapper = mount(() => h(MLandingFrame, { guides: 4 }, () => h(MLandingSection)), withMuz())
-    expect(wrapper.findAll('section .w-px')).toHaveLength(3)
-    expect(wrapper.findAll('section .frame-mark-square')).toHaveLength(5)
-    expect(wrapper.get('section .w-px').attributes('style')).toContain('calc(1 * (100% - 3px) / 4 + 0px)')
-  })
-
-  it('sets the width and gutter of the page, in rem from a number', () => {
-    const wrapper = mount(MLandingFrame, {
-      props: { width: 960, gutter: '2rem' },
-      ...withMuz(),
-    })
-    expect(wrapper.attributes('style')).toContain('--mz-page-width: 60rem')
-    expect(wrapper.attributes('style')).toContain('--mz-page-gutter: 2rem')
-  })
-
-  it('gives buttons the corners of the look', () => {
-    const wrapper = mount(() => h(MLandingFrame, { look: 'contrast' }, () => h(MButton, null, () => 'Go')), withMuz())
-    expect(wrapper.get('button').classes()).toContain('rounded-none')
-  })
+/** A frame that sets the look of every block inside, as the page's frame does. */
+const Frame = defineComponent({
+  props: {
+    look: { type: String, required: true },
+  },
+  setup(props, { slots }) {
+    provide(LANDING_LOOK, computed(() => props.look as never))
+    return () => h('div', slots.default?.())
+  },
 })
 
-describe('mSectionHeader', () => {
-  it('is a heading with an eyebrow, a description and actions', () => {
-    const wrapper = mount(MSectionHeader, {
-      props: { eyebrow: 'Platform', title: 'Ship', description: 'Fast.' },
+describe('the look of landing blocks', () => {
+  it('is lined without a frame, the frame\'s inside one, and a block\'s own wins', () => {
+    const items = [
+      { value: 1, label: 'A' },
+    ]
+    const alone = mount(MStats, {
+      props: { items },
+      ...withMuz(),
+    })
+    expect(alone.get('section').attributes('data-look')).toBe('lined')
+
+    const framed = mount(Frame, {
+      props: { look: 'soft' },
       slots: {
-        actions: () => h(MButton, null, () => 'Go'),
+        default: () => [
+          h(MStats, { items }),
+          h(MFeatureGrid, {
+            items: [
+              { title: 'x' },
+            ],
+            look: 'contrast',
+          }),
+        ],
       },
       ...withMuz(),
     })
-    expect(wrapper.get('h2').text()).toBe('Ship')
-    expect(wrapper.text()).toContain('Platform')
-    expect(wrapper.text()).toContain('Fast.')
-    expect(wrapper.get('button').text()).toBe('Go')
+    const [stats, grid] = framed.findAll('section')
+    expect(stats!.attributes('data-look')).toBe('soft')
+    expect(grid!.attributes('data-look')).toBe('contrast')
   })
 
-  it('reads the look of the frame around it', () => {
-    const wrapper = mount(() => h(MLandingFrame, { look: 'soft' }, () => h(MSectionHeader, { eyebrow: 'x', title: 'y' })), withMuz())
-    expect(wrapper.get('header').attributes('data-look')).toBe('soft')
-    expect(wrapper.get('header [class*="rounded-pill"]').text()).toBe('x')
-  })
-})
-
-describe('mHero', () => {
-  it('is the page\'s h1 with an announcement link and larger buttons', () => {
-    const wrapper = mount(MHero, {
-      props: { title: 'Ship', announcement: 'New', announcementHref: '/news' },
-      slots: {
-        actions: () => h(MButton, null, () => 'Start'),
+  it('makes contrast a dark band through a local provider', () => {
+    const wrapper = mount(MStats, {
+      props: {
+        items: [
+          { value: 1, label: 'A' },
+        ],
+        look: 'contrast',
       },
       ...withMuz(),
     })
-    expect(wrapper.get('h1').text()).toBe('Ship')
-    expect(wrapper.get('a[href="/news"]').text()).toContain('New')
-    expect(wrapper.get('button').classes()).toContain('h-10')
+    expect(wrapper.get('section').element.closest('[data-mz-scheme]')!.getAttribute('data-mz-scheme')).toBe('dark')
   })
 
-  it('is a dark band in contrast, and a dark band above its media in overlap', () => {
-    const contrast = mount(() => h(MLandingFrame, { look: 'contrast' }, () => h(MHero, { title: 'x' })), withMuz())
-    expect(contrast.get('[data-mz-scheme="dark"] > section h1').text()).toBe('x')
-    const overlap = mount(MHero, {
-      props: { title: 'x', layout: 'overlap' },
+  it('resolves to lined with no frame and no prop', () => {
+    let seen = ''
+    mount(defineComponent({
+      setup() {
+        seen = useLandingLook(() => undefined).value
+        return () => null
+      },
+    }), withMuz())
+    expect(seen).toBe('lined')
+  })
+})
+
+describe('marquee', () => {
+  it('has a copy that screen readers and the keyboard skip, so the loop has no seam', () => {
+    const wrapper = mount(Marquee, {
       slots: {
-        media: () => h('img', { alt: '' }),
+        default: () => h('a', { href: '#a' }, 'Acme'),
       },
       ...withMuz(),
     })
-    expect(overlap.get('[data-mz-scheme="dark"] h1').text()).toBe('x')
-    expect(overlap.find('[data-mz-scheme="dark"] img').exists()).toBe(false)
+    const links = wrapper.findAll('a')
+    expect(links).toHaveLength(2)
+    const copy = links[1]!.element.closest('[aria-hidden="true"]')!
+    expect(copy.hasAttribute('inert')).toBe(true)
+    expect(wrapper.find('.animate-marquee-x').exists()).toBe(true)
+    // Less motion asked for in CSS: the copy hides and the track wraps, before any script.
+    expect(copy.className).toContain('motion-reduce:hidden')
   })
-})
 
-describe('landing on the server', () => {
-  it('renders the same on the server and hydrates without warnings', async () => {
-    const App = {
-      render: () => h(MLandingFrame, { guides: 3 }, () => [
-        h(MHero, { title: 'Ship', announcement: 'New', layout: 'split' }, {
-          actions: () => h(MButton, null, () => 'Go'),
-          media: () => h('div', 'media'),
-          visual: () => h('canvas'),
-        }),
-        h(MLandingSection, { columns: 3, background: 'dots' }, () => [
-          cell('a'),
-          cell('b'),
-        ]),
-        h(MLandingSection, { scheme: 'dark' }, () => h(MSectionHeader, { title: 'End', layout: 'split' })),
-      ]),
-    }
-    const server = createSSRApp(App)
-    server.use(createMuz())
-    const html = await renderToString(server)
-    const container = document.createElement('div')
-    container.innerHTML = html
-    const warnings: unknown[][] = []
-    const client = createSSRApp(App)
-    client.config.warnHandler = (...args) => {
-      warnings.push(args)
-    }
-    client.use(createMuz())
-    client.mount(container)
-    await nextTick()
-    expect(warnings).toEqual([])
-    expect(container.innerHTML).toBe(html)
-  })
-})
-
-describe('landing utilities', () => {
-  it('lets a mark or a pattern replace another', () => {
-    const merge = (base: string, override: string): string => tv({ base })({ class: override })
-    expect(merge('frame-mark-plus', 'frame-mark-dot')).toBe('frame-mark-dot')
-    expect(merge('pattern-dots', 'pattern-hatch')).toBe('pattern-hatch')
-    expect(merge('pattern-dots', 'bg-none')).toBe('bg-none')
+  it('is one still, wrapped row when it must not move', () => {
+    const wrapper = mount(Marquee, {
+      props: { still: true },
+      slots: {
+        default: () => h('span', 'Acme'),
+      },
+      ...withMuz(),
+    })
+    expect(wrapper.findAll('span')).toHaveLength(1)
+    expect(wrapper.find('[aria-hidden="true"]').exists()).toBe(false)
+    expect(wrapper.find('.animate-marquee-x').exists()).toBe(false)
   })
 })

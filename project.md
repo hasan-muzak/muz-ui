@@ -1488,6 +1488,112 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
   - `size` (`sm`, `md`, `lg`) sets the gap, the title and the size of every field and button.
   - Not in version 1: recovery codes, a password strength meter, a "trust this device"
     choice on the code step, and a WebAuthn flow (a `passkey` provider calls the page).
+- **Landing: pricing and FAQ** (**done**): `MPricingPlans`, `MPricingCalculator`,
+  `MPricingTable` and `MFaq`, the blocks of a pricing page. Pricing pages of several SaaS and
+  cloud products were compared for structure and states only; names, words, prices and
+  looks are invented (Acme, Hobby, Pro, Scale, Enterprise). The decisions:
+  - **The look is the page's.** Every landing block takes `look` (`lined`, `plain`, `cards`,
+    `contrast`, `soft`), resolved by `useLandingLook` from `utils/landing.ts`: its own, else
+    the frame's (`LANDING_LOOK`), else `lined`. It is a `look` variant in both recipes, so a
+    page changes style with one word. For plans: `lined` cells between the frame's lines
+    (shadow lines in a clipped grid, as `MCardGroup` joined), `plain` columns without lines,
+    `cards` floating cards with the recommended one raised and ringed, `contrast` the
+    recommended plan (and the calculator's summary, the table's column, a footer band)
+    dark, `soft` tinted boxes with a glow and pill buttons. Lines are
+    `--mz-frame-line` with `outline-variant` as fallback, so they meet the frame's.
+  - **Contrast is always a scheme, never inverted colours.** The dark part is an
+    `MProvider local` with `contrastScheme` (default `dark`), so its buttons, tooltips and
+    text are the real dark tokens. A fixed scheme, because the page's scheme is not known on
+    the server. Inside it every part sets `text-on-surface`: with `light-dark()` tokens an
+    inherited colour is computed outside the provider.
+  - **Soft needs an accent.** Its tints are of the tone; with the default black primary they
+    are grey, so the docs show it with `color="tertiary"`.
+  - **Plans are data, prices are numbers.** A plan has one `price` (monthly, `discount` off
+    per period) or one per period, `priceText` for "Custom", and `tiers` for a price by use.
+    Prices are written by `Intl.NumberFormat` in the provider's `locale` (`formatToParts`,
+    so the sign is small and the number large in the language's order), never the
+    browser's, so server and client agree. A screen reader gets the whole price as one
+    text. Every word is in `messages` (`PRICING_MESSAGES`).
+  - **The period switch is native radios** in a `fieldset`, not tabs: there are no panels,
+    it is one Tab stop with arrows, and it works before hydration. The table's plan picker
+    on a phone is the same. `v-model:period` lets plans and table share one period.
+  - **By use.** `meter` puts a slider of steps (index based, `step="marks"`) above the plans;
+    each plan takes the price of the tier that reaches it, the first that fits is
+    highlighted with "Fits your use", plans that end below are faded, and a `custom` stop
+    beyond the steps (`Infinity`) highlights the plan without tiers.
+  - **Calculator.** Fields are sliders, number fields, choices (native radio cards) or a
+    select. A field with `rate` or `tiers` is a meter over `included`; tiers are
+    `graduated` (each tier at its rate) or `volume` (all at the rate reached), in
+    `tieredCost`, exported. Any other model (GPU hours, credits) is an `estimate` function.
+    The detail of a line must add up to its amount ("1.3M over 250K included, down to
+    $0.30 per 1K"). The total is a polite live region. `sidebar` (sticky summary) or
+    `inline`.
+  - **The comparison is a real `table`**: plans are column headers (sticky, with price and
+    button, under `--mz-pricing-sticky-top`), sections a `th` over their rows, cells
+    `true` (check), `false` (minus) with hidden words, text, or `{ value, note, info }`.
+    Below 42rem of its own width one plan shows, chosen by a switch: hidden cells are
+    `display: none`, so the shown one moves to the first plan column, which a `colgroup`
+    keeps at half the width. Nothing is measured, so the server renders the same.
+  - **FAQ** is an `MAccordion` (answers stay in the DOM for search and find-in-page) with
+    `side` (heading beside, sticky), `columns` (two accordions) or `stack`. `structuredData`
+    renders a schema.org `FAQPage` JSON-LD script on the server, with `<` escaped.
+  - **Info tooltips** are buttons with an `MTooltip`. Reka opens them on hover and keyboard
+    focus, not on a tap, so on touch the text is not reachable; important facts belong in
+    the row's `description` instead.
+  - An enterprise or discount strip is the plans' `footer` slot, not a component.
+  - Not in version 1: a currency switch, prices per seat with a seat stepper on a plan, and
+    a usage slider on a log scale.
+- **Landing blocks: features, logos, stats, testimonials, CTA and footer.** `MFeatureGrid`,
+  `MLogoCloud`, `MStats`, `MTestimonials`, `MCta` and `MSiteFooter` are the sections a
+  landing page repeats; the page frame, section header, hero, site header and pricing are
+  separate blocks.
+  - **One look axis.** Every block has `look` (`lined`, `plain`, `cards`, `contrast`,
+    `soft`), resolved by `useLandingLook` from `utils/landing.ts`: its own prop, else the
+    frame's `LANDING_LOOK`, else `lined`. It is a `look` variant in both recipes, with the
+    same slots. `contrast` wraps the block in a local `MProvider` with `scheme="dark"`, so
+    a dark band needs no `dark:`; a `featured` cell is `data-mz-scheme="dark"` (light inside
+    the band). Big headings and figures use `--mz-font-display`, falling back to the sans.
+  - **Alignment with the frame.** Blocks never draw the page's outer rails. Lines are 1px
+    of `--mz-frame-line` (else `outline-variant`), kept in a local `--mz-cell-line`. Cells
+    are divided as in `MCardGroup joined`: a 1px shadow after and below every cell, clipped
+    by the grid, so any count of cells, spans included, has no doubled or stray line.
+    Cells are `z-1` and a featured cell `z-0`, so its fill does not cover its neighbour's
+    line. `bordered` adds the outer box for a block used outside a frame.
+  - **Intersection marks are measured.** `internal/FrameMarks.vue` reads the cells' corners
+    after mount (`useResizeObserver`) and draws small squares where lines cross, in an
+    overlay beside the grid so the grid's clip does not cut them. The server renders an
+    empty overlay, so the first client render matches; marks appear after hydration.
+    Colour `--mz-frame-mark` (else `outline`), fill `--mz-card-bg`.
+  - **Marquee.** `internal/Marquee.vue` is a CSS animation (`animate-marquee-x` and `-y`,
+    keyframes in `css/index.css`, registered in `tv.ts`) over two copies of the content.
+    The copy is `aria-hidden` and `inert`, so screen readers and Tab meet each logo once.
+    It pauses on hover and on focus within, has a fade mask at the ends, and in RTL runs
+    the other way. `motion-reduce:` hides the copy and wraps the track before any script;
+    `disableAnimation` (through `useMotionSetting`) renders one still, wrapped row.
+    The brand marquee is `MLogoCloud marquee`, not its own component: logos, label,
+    monochrome and looks are the same, so one API is simpler. `rows` deals the logos
+    among rows that alternate direction at slightly different speeds.
+  - **Logos.** A logo is SVG markup, a name we ship (the auth page's `logos` set, plus
+    YouTube and Bluesky from the same CC0 set) or an `AuthLogoArt`. They are drawn
+    `aria-hidden` with the name in `sr-only` text, grey until hovered (`monochrome`). The
+    docs' wordmarks (Acme, Globex, Initech and so on) are invented.
+  - **Testimonials.** Each quote is a `figure` with a `blockquote` and its author in the
+    `figcaption`; one with a `platform` is a post (author on top, platform logo, date in
+    `time`, "Posted on X" for screen readers, no quotation marks). Stars are `role="img"`
+    labelled "4.5 out of 5". The carousel is a snap scroller (swipe works), with named
+    arrow and dot buttons; slides out of view are `inert`; `v-model:current`. The marquee
+    deals quotes into vertical columns; on a narrow container only the first shows.
+  - **CTA and footer forms.** `MCta input` and `MSiteFooter newsletter` share
+    `internal/SubscribeForm.vue`: an email field and a button of one height, busy while the
+    page's promise runs; a string it returns replaces the thank you, a throw shows the
+    error, both in a `role="status"` line that is always in the DOM. The CTA's pattern
+    follows the look (dots, grid lines, a glow, none); the `pattern` slot takes a canvas.
+  - **Footer.** Columns, one row (`simple`, links without column titles) or `centered`.
+    The status pill maps `operational`, `degraded`, `outage` and `maintenance` to tones.
+    `scheme-switch` is three buttons with `aria-pressed` on `useColorScheme`. `wordmark` is
+    the brand in giant letters sized in `cqw`, cut off by the bottom edge, `aria-hidden`.
+  - Not in version 1: a feature section with tabs and a window frame around screenshots
+    (`MFeatureTabs`, `MWindowFrame`); the six blocks came first.
 - Still to come: a side panel beside the content, and a ready-made settings layout, when a
   project needs them.
 
@@ -1614,6 +1720,55 @@ the CTA, the auth visual and any section.
 - **Failure.** No WebGL, a lost context, or a shader that does not compile: the fallback
   stays, `error` is emitted with the reason or the compiler's log, and a warning is
   printed in development. A restored context is set up again.
+
+#### Landing components
+
+- **`MSiteHeader`** is the top of a marketing site: brand, nav items with mega menus,
+  actions, an announcement bar, and a drawer on a phone. It is not `MAppBar` (the bar of
+  an app, inside `MAppLayout`) nor `MPageHeader` (the title of one page).
+  - **Reka `NavigationMenu`** does the menus: hover intent (`openDelay`, `skipDelay`),
+    click, the keyboard (Enter or Space opens, the down arrow goes in, the side arrows move
+    between items over both lists of `split`, Escape returns to the item) and one
+    `NavigationMenuViewport` that takes the size of the open panel and moves under it, so
+    going from one item to the next morphs one box instead of closing and opening two.
+    Panels slide in from the side of the item before (`animate-shift-in/out`, through
+    `--mz-shift-x`). Hidden panels are unmounted (Reka's default): a `:unmount-on-hide=false`
+    keeps the links in the HTML but makes the down arrow land on the panel's first link even
+    after Escape, which breaks the keyboard; a site that wants the links crawled lists them
+    in its footer.
+  - **Items are data.** `SiteNavItem` is a link (`to`, `href`), a short list (`links`), or a
+    mega menu (`groups`, `featured`, `footer`). `layout` picks the panel: `columns` (a
+    column per group), `featured` (the card beside one list) or `grid` (every link as a
+    tile). Every link goes through `useLink`. `panel-<value>` replaces a whole panel and
+    gets `close`; `featured` replaces the card.
+  - **Looks.** `look` comes from `useLandingLook` (the frame's look, else `lined`), so a
+    header inside an `MLanding…` frame matches it. `lined` sits on the frame's lines
+    (`--mz-frame-line`) with marks at the corners and panels drawn as cells; `plain` has no
+    lines; `cards` and `soft` float as a detached box with a soft shadow, `soft` tinted
+    glass with pill items and `tertiary` by default; `contrast` is a dark band, an
+    `MProvider scheme="dark"` around the bar and its panels (`scheme` changes it). The
+    viewport's offset under the bar is per look.
+  - **Layouts.** `center` (brand, items in the middle, actions), `start` (items after the
+    brand), `split` (brand in the middle, items in two halves) and `pill` (the whole bar
+    is one rounded box). The width and the gutter are `--mz-page-width` and
+    `--mz-page-gutter`, the frame's.
+  - **Narrow.** `collapse` (`sm` to `xl`) is a container query on the header itself, so the
+    server sends the right bar for its own width. Below it the items go into an `MDrawer`:
+    menus as `MAccordion` sections, plain links as rows, and the `actions` slot again at
+    full width, filled and `lg`, through a local `MProvider` (`drawer-actions` replaces it).
+    The drawer locks the page's scroll and closes on a link or when the header grows past
+    `collapse`.
+  - **Scroll.** The scroller is the nearest scrolling box or the window (`scrollTarget`
+    overrides it), as in `MFab`. `transparent` keeps the bar clear until the page moves,
+    then it gets the look's surface, `blur` and its line. `hideOnScroll` slides it away
+    going down and back going up, never while a menu, the drawer or focus is inside it.
+    Nothing is read before mount, so the server always renders the top of the page.
+  - **Announcement.** A bar above the header that scrolls away with the page (the sticky
+    offset is its measured height in `--mz-site-announcement`). `announcementClose` can
+    be cancelled; whether it stays closed between visits is the app's (`announcementOpen`
+    is a model).
+- Not in version 1: a search field in the bar, a language picker, and keeping the
+  announcement closed by itself.
 
 ### 5.13 Rules for SSR and SPA
 
@@ -1785,10 +1940,12 @@ The CSS file is the same three imports as above.
 | **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support, **done**: NuxtLink, RouterLink, anchor), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload, Progress, Kbd, Timeline and Card (**done**), IconButton (`MButton` with only an icon), FAB (**done**) | Next |
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle (**done**) | **Done** |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command center (**done**) | |
-| **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header (**done**), ready-made layouts (5.12): auth page (**done**), settings; landing pages (5.12a): frame, section, section header, hero and shader (**done**) | |
+| **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header (**done**), ready-made layouts (5.12): auth page (**done**), settings; landing pages (5.12a): frame, section, section header, hero and shader (**done**); landing components (5.12): site header with mega menus (**done**) | |
+| **4b. Landing blocks** | Feature grid with bento, logo cloud with marquee, stats, testimonials, call to action and site footer, in five looks (5.12) (**done**); feature tabs and window frame | |
 | **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state (**done**), Filters (**done**), table toolbar and bulk actions (**done**), Description list (**done**), Log viewer (**done**, virtual, loads at both ends, live), sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); geo chart with `@muz/ui/geo` (**done**); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |
+| **Landing: pricing** | Pricing plans, usage calculator, comparison table, FAQ, in the five looks of 5.12 (**done**); example page `/examples/pricing` | **Done** |
 | **8. Hardening** | Automatic icon-name detection for subsetting, docs sidebar and search, visual regression tests, CI, first SaaS migration | |
 
 The component list in phases 1–3 covers everything in the Material Web docs
