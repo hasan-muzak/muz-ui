@@ -33,7 +33,7 @@ export const avatarNormal = tv({
     size: {
       xs: { root: '[--mz-avatar:1.25rem]' },
       sm: { root: '[--mz-avatar:1.5rem]' },
-      md: { root: '[--mz-avatar:2rem]' },
+      md: { root: '[--mz-avatar:2.25rem]' },
       lg: { root: '[--mz-avatar:2.5rem]' },
       xl: { root: '[--mz-avatar:3.5rem]' },
     },
