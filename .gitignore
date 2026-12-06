@@ -13,3 +13,6 @@ coverage
 !.env.example
 *.tsbuildinfo
 .eslintcache
+
+# Worktrees of agents working beside the main checkout.
+.claude/worktrees/
