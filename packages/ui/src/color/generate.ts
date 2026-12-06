@@ -61,7 +61,7 @@ const NEUTRAL: Record<'light' | 'dark', NeutralRoles> = {
     'inverse-on-surface': '#f5f5f5',
     'inverse-primary': '#e3e4e6',
     'scrim': '#000000',
-    'shadow': '#000000',
+    'shadow': '#11111a',
     'primary': '#1f1f21',
     'on-primary': '#ffffff',
     'primary-container': '#e9e9ea',

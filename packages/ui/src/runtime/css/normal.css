@@ -26,36 +26,44 @@
     --mz-shape-4xl: 32px;
     --mz-shape-full: 9999px;
 
-    --mz-elevation-1: 0 1px 2px 0 color-mix(in srgb, var(--mz-color-shadow) 6%, transparent);
+    /*
+     * Elevation levels 1–5: a near shadow that draws the edge, and a wide, soft one that
+     * lifts. The user's call: Material's were too heavy, and a softer try too faint. The same
+     * in both themes. In dark the shadows are darker, or they would not show on a dark page.
+     */
+    --mz-elevation-1:
+      0 1px 2px 0 color-mix(in srgb, var(--mz-shadow-near) 80%, transparent),
+      0 1px 6px 0 color-mix(in srgb, var(--mz-shadow-far) 50%, transparent);
     --mz-elevation-2:
-      0 1px 3px 0 color-mix(in srgb, var(--mz-color-shadow) 10%, transparent),
-      0 1px 2px -1px color-mix(in srgb, var(--mz-color-shadow) 10%, transparent);
+      0 1px 3px 0 color-mix(in srgb, var(--mz-shadow-near) 90%, transparent),
+      0 3px 10px 0 color-mix(in srgb, var(--mz-shadow-far) 65%, transparent);
     --mz-elevation-3:
-      0 4px 6px -1px color-mix(in srgb, var(--mz-color-shadow) 10%, transparent),
-      0 2px 4px -2px color-mix(in srgb, var(--mz-color-shadow) 10%, transparent);
+      0 2px 5px 0 var(--mz-shadow-near),
+      0 6px 18px 0 color-mix(in srgb, var(--mz-shadow-far) 80%, transparent);
     --mz-elevation-4:
-      0 10px 15px -3px color-mix(in srgb, var(--mz-color-shadow) 10%, transparent),
-      0 4px 6px -4px color-mix(in srgb, var(--mz-color-shadow) 10%, transparent);
+      0 3px 8px 0 var(--mz-shadow-near),
+      0 10px 28px 0 color-mix(in srgb, var(--mz-shadow-far) 90%, transparent);
     --mz-elevation-5:
-      0 20px 25px -5px color-mix(in srgb, var(--mz-color-shadow) 10%, transparent),
-      0 8px 10px -6px color-mix(in srgb, var(--mz-color-shadow) 10%, transparent);
+      0 4px 12px 0 var(--mz-shadow-near),
+      0 14px 40px 0 var(--mz-shadow-far);
 
     /* The same shadows for a shape a box shadow cannot follow: a panel with an arrow.
-       Filters have no spread and blur twice as much per pixel; these are fitted to look the same. */
+       A filter's blur is half a box shadow's, and neither of these has a spread. */
     --mz-elevation-drop-1:
-      drop-shadow(0 1px 1px color-mix(in srgb, var(--mz-color-shadow) 6%, transparent));
+      drop-shadow(0 1px 1px color-mix(in srgb, var(--mz-shadow-near) 80%, transparent))
+      drop-shadow(0 1px 3px color-mix(in srgb, var(--mz-shadow-far) 50%, transparent));
     --mz-elevation-drop-2:
-      drop-shadow(0 1px 1.5px color-mix(in srgb, var(--mz-color-shadow) 10%, transparent))
-      drop-shadow(0 1px 0.5px color-mix(in srgb, var(--mz-color-shadow) 4%, transparent));
+      drop-shadow(0 1px 1.5px color-mix(in srgb, var(--mz-shadow-near) 90%, transparent))
+      drop-shadow(0 3px 5px color-mix(in srgb, var(--mz-shadow-far) 65%, transparent));
     --mz-elevation-drop-3:
-      drop-shadow(0 3.5px 2.5px color-mix(in srgb, var(--mz-color-shadow) 9%, transparent))
-      drop-shadow(0 1.5px 0.5px color-mix(in srgb, var(--mz-color-shadow) 4%, transparent));
+      drop-shadow(0 2px 2.5px var(--mz-shadow-near))
+      drop-shadow(0 6px 9px color-mix(in srgb, var(--mz-shadow-far) 80%, transparent));
     --mz-elevation-drop-4:
-      drop-shadow(0 9.5px 5.25px color-mix(in srgb, var(--mz-color-shadow) 8%, transparent))
-      drop-shadow(0 2.5px 0.75px color-mix(in srgb, var(--mz-color-shadow) 4%, transparent));
+      drop-shadow(0 3px 4px var(--mz-shadow-near))
+      drop-shadow(0 10px 14px color-mix(in srgb, var(--mz-shadow-far) 90%, transparent));
     --mz-elevation-drop-5:
-      drop-shadow(0 17.5px 8px color-mix(in srgb, var(--mz-color-shadow) 9%, transparent))
-      drop-shadow(0 5px 1px color-mix(in srgb, var(--mz-color-shadow) 5%, transparent));
+      drop-shadow(0 4px 6px var(--mz-shadow-near))
+      drop-shadow(0 14px 20px var(--mz-shadow-far));
 
     /*
      * Series of a chart, in this order. Neighbours can be told apart with any kind of colour

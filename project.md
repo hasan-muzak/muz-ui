@@ -287,6 +287,14 @@ Things to know:
 - `rounded-pill` is the fully-rounded *token* and goes square in `sharp` mode.
   `rounded-full` stays a true circle; use it for avatars and radio buttons.
 
+**Elevation is soft and the same in both themes** (the user's call). Material's shadows were
+too heavy, and a first softer try (`0 8px 24px` at 8%) too faint. Every level is two shadows:
+a near one that draws the edge and a wide one that lifts, from `--mz-shadow-near` (10% of the
+shadow colour) and `--mz-shadow-far` (14%); level 3 is `0 2px 5px` and `0 6px 18px`. The
+shadow colour is a blue-black (`#11111a`) in light. In dark both are about four times as
+strong (40% and 55% of black), because a shadow on a dark page otherwise does not show.
+The drop versions halve the blur, as a filter blurs twice as much per pixel.
+
 **Motion can be switched off** at four levels, nearest wins:
 `disableAnimation` in the config, on `<MProvider>`, in `defaults` for one kind
 of component, and as a prop on every component (`false` turns it back on).

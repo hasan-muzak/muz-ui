@@ -46,6 +46,6 @@
     --mz-color-inverse-on-surface: light-dark(#f5f5f5, #1a1a1b);
     --mz-color-inverse-primary: light-dark(#e3e4e6, #1f1f21);
     --mz-color-scrim: #000000;
-    --mz-color-shadow: #000000;
+    --mz-color-shadow: light-dark(#11111a, #000000);
   }
 }
