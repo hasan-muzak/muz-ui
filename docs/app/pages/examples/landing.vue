@@ -22,10 +22,6 @@ const looks: LandingLook[] = [
 const look = computed<LandingLook>(() => looks.includes(route.query.look as LandingLook)
   ? route.query.look as LandingLook
   : 'lined')
-/** The accent of this palette is near black; soft is a tint of it, so it gets a colour. */
-const color = computed(() => look.value === 'soft'
-  ? 'info'
-  : 'primary')
 const url = ref('https://example.com')
 const period = ref('year')
 
@@ -59,7 +55,7 @@ const bento: FeatureItem[] = [
 </script>
 
 <template>
-  <MLandingFrame :look="look" :color="color">
+  <MLandingFrame :look="look">
     <MSiteHeader :items="items" brand="Acme" logo="deployed_code">
       <template #actions>
         <MButton variant="text" size="sm" icon="arrow_back" to="/components/landing-frame">
@@ -76,9 +72,7 @@ const bento: FeatureItem[] = [
       </template>
     </MSiteHeader>
 
-    <!-- The site header draws the line under itself. -->
     <MHero
-      divider="none"
       announcement="Acme 4.0 is here: previews for every branch"
       announcement-href="#news"
       description="Acme builds, deploys and watches your web app on a network close to every visitor. Connect a repository and the next push is live."
@@ -109,7 +103,7 @@ const bento: FeatureItem[] = [
       </template>
     </MHero>
 
-    <MLandingSection pad="sm">
+    <MLandingSection pad="sm" flush band>
       <MLogoCloud label="Trusted by teams at" :items="brands" marquee />
     </MLandingSection>
 
@@ -143,7 +137,8 @@ const bento: FeatureItem[] = [
 
     <MLandingSection v-if="look === 'lined' || look === 'contrast'" pad="sm" background="hatch" />
 
-    <MLandingSection flush>
+    <!-- `band`: in contrast these are dark bands across the window, as the hero is. -->
+    <MLandingSection flush band>
       <MFeatureGrid layout="bento" :items="bento" title="Built for the busy path" description="The parts of the platform teams use every day.">
         <template #media="{ index }">
           <div v-if="index === 0" class="px-6 pb-6">
@@ -153,12 +148,12 @@ const bento: FeatureItem[] = [
       </MFeatureGrid>
     </MLandingSection>
 
-    <MLandingSection flush>
+    <MLandingSection flush band>
       <MStats :items="figures" title="Numbers we are proud of" />
     </MLandingSection>
 
-    <MLandingSection flush>
-      <MTestimonials :items="quotes" title="Loved by teams that ship" :ui="{ header: 'px-(--mz-page-gutter)' }" />
+    <MLandingSection flush band>
+      <MTestimonials :items="quotes" title="Loved by teams that ship" />
     </MLandingSection>
 
     <MLandingSection id="pricing" pad="sm">
@@ -173,7 +168,7 @@ const bento: FeatureItem[] = [
       <MFaq title="Questions" description="The short answers." :items="faq" />
     </MLandingSection>
 
-    <MLandingSection id="start">
+    <MLandingSection id="start" band>
       <MCta
         title="Your next deploy could be on Acme"
         description="Connect a repository in a minute. No card needed."
@@ -184,7 +179,7 @@ const bento: FeatureItem[] = [
       />
     </MLandingSection>
 
-    <MLandingSection pad="none" divider="top">
+    <MLandingSection pad="none" band>
       <MSiteFooter
         brand="Acme"
         :logo="acmeLogo"

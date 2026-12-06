@@ -1,13 +1,16 @@
 <script setup lang="ts">
+import type { LandingMark } from '../components/landing-frame/landing-frame'
 import { useResizeObserver } from '@vueuse/core'
-import { nextTick, onMounted, ref, watch } from 'vue'
+import { computed, inject, nextTick, onMounted, ref, watch } from 'vue'
+import { LANDING_FRAME } from '../components/landing-frame/landing-frame'
 
 /**
  * Small marks where the lines between the cells of a grid cross, as the frame draws them where
  * its rails meet. Measured after mounting, as only the browser knows where a cell that spans
  * rows or a wrapped row ends; the server sends the lines without marks. Goes beside the grid,
  * in a box of the same size, because the grid clips the lines at its edge and would cut the
- * marks on it in half.
+ * marks on it in half. The marks are the frame's (`frame-mark-*`, the page's kind, a hollow
+ * square without one), so a crossing in a block and one on the rails look the same.
  */
 const props = defineProps<{
   target?: HTMLElement | null
@@ -18,6 +21,15 @@ const props = defineProps<{
 }>()
 
 const points = ref<{ x: number, y: number }[]>([])
+
+const MARK_CLASS: Record<Exclude<LandingMark, 'none'>, string> = {
+  plus: 'frame-mark-plus',
+  square: 'frame-mark-square',
+  dot: 'frame-mark-dot',
+  circle: 'frame-mark-circle',
+}
+const frame = inject(LANDING_FRAME, undefined)
+const mark = computed(() => frame?.mark.value ?? 'square')
 
 function measure(): void {
   const grid = props.target
@@ -45,7 +57,9 @@ function measure(): void {
         const onY = y <= 0 || y >= height
         if ((onX && onY) || ((onX || onY) && !props.edges))
           continue
-        found.set(`${x}:${y}`, { x, y })
+        // Placed where the cell's edge is, fraction and all: rows of `auto` height end between
+        // pixels, and a mark at the rounded place was snapped a pixel off the line.
+        found.set(`${x}:${y}`, { x: rawX, y: rawY })
       }
     }
   }
@@ -61,11 +75,14 @@ watch(() => props.version, () => nextTick(measure))
 
 <template>
   <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-1" data-mz-frame-marks>
-    <span
-      v-for="point in points"
-      :key="`${point.x}:${point.y}`"
-      class="absolute size-[0.5rem] -translate-1/2 border border-(--mz-frame-mark,var(--mz-color-outline)) bg-(--mz-card-bg,var(--mz-color-background))"
-      :style="{ left: `${point.x}px`, top: `${point.y}px` }"
-    />
+    <!-- At the corner of the crossing pixel; the utility's negative margin centres it on the line. -->
+    <template v-if="mark !== 'none'">
+      <span
+        v-for="point in points"
+        :key="`${point.x}:${point.y}`"
+        class="absolute" :class="[MARK_CLASS[mark]]"
+        :style="{ left: `${point.x}px`, top: `${point.y}px` }"
+      />
+    </template>
   </div>
 </template>

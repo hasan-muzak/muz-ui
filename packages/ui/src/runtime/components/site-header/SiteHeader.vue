@@ -3,19 +3,20 @@ import type { DrawerProps } from '../drawer/drawer'
 import type { PanelKind, SiteHeaderAnnouncement, SiteHeaderProps, SiteNavFeatured, SiteNavItem } from './site-header'
 import { useEventListener, useResizeObserver } from '@vueuse/core'
 import { NavigationMenuContent, NavigationMenuIndicator, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuRoot, NavigationMenuTrigger, NavigationMenuViewport } from 'reka-ui'
-import { computed, onMounted, ref, shallowRef, useSlots, useTemplateRef, watch, watchEffect } from 'vue'
+import { computed, inject, onMounted, ref, shallowRef, useSlots, useTemplateRef, watch, watchEffect } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { useDirection } from '../../internal/useDirection'
 import { useLinkResolver } from '../../internal/useLink'
-import { useLandingLook } from '../../utils/landing'
+import { useLandingLook, useLandingTone } from '../../utils/landing'
 import { TONE_CLASS } from '../../utils/tone'
 import MAccordion from '../accordion/Accordion.vue'
 import MAccordionItem from '../accordion/AccordionItem.vue'
 import MButton from '../button/Button.vue'
 import MDrawer from '../drawer/Drawer.vue'
 import MIcon from '../icon/Icon.vue'
+import { LANDING_FRAME, lookMark } from '../landing-frame/landing-frame'
 import MProvider from '../provider/Provider.vue'
 import { itemValue, PANEL_LAYOUTS, panelKind } from './site-header'
 import { siteHeaderMaterial } from './site-header.material'
@@ -77,11 +78,16 @@ const direction = useDirection()
 const resolve = useLinkResolver()
 
 const look = useLandingLook(() => props.look)
+/** Its own colour, else the frame's or section's, else the look's. */
+const tone = useLandingTone(() => props.color, look)
 const scheme = computed(() => props.scheme ?? (look.value === 'contrast'
   ? 'dark'
   : undefined))
 const layout = computed(() => props.layout ?? 'center')
 const detached = computed(() => look.value === 'cards' || look.value === 'soft' || layout.value === 'pill')
+/** In a landing frame, whose first section draws the line under the bar. */
+const frame = inject(LANDING_FRAME, undefined)
+const framed = !!frame
 
 // ── Scroll ────────────────────────────────────────────────────────────────────────────────
 
@@ -219,6 +225,8 @@ const base = computed(() => ({
   layout: layout.value,
   size: props.size,
   detached: detached.value,
+  framed,
+  mark: frame?.mark.value ?? lookMark(look.value),
   filled: !props.transparent || scrolled.value,
   scrolled: scrolled.value,
   blur: props.blur,
@@ -252,7 +260,7 @@ function closeAnnouncement(): void {
 <template>
   <header
     ref="root"
-    :class="ui.root({ class: [TONE_CLASS[props.color ?? (look === 'soft' ? 'tertiary' : 'primary')], part('root'), props.class] })"
+    :class="ui.root({ class: [TONE_CLASS[tone], part('root'), props.class] })"
     :style="announcementHeight ? { '--mz-site-announcement': `${announcementHeight}px` } : undefined"
     :data-look="look"
     :data-layout="layout"
@@ -421,8 +429,8 @@ function closeAnnouncement(): void {
               />
             </div>
 
-            <span :class="ui.mark({ class: '-left-[calc(0.21875rem+0.5px)]' })" aria-hidden="true" />
-            <span :class="ui.mark({ class: '-right-[calc(0.21875rem+0.5px)]' })" aria-hidden="true" />
+            <span :class="ui.mark({ class: '-left-px' })" aria-hidden="true" />
+            <span :class="ui.mark({ class: '-right-px' })" aria-hidden="true" />
 
             <NavigationMenuViewport avoid-clipping :class="ui.viewport({ class: part('viewport') })" />
           </NavigationMenuRoot>

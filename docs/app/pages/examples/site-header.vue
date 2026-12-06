@@ -1,35 +1,28 @@
 <script setup lang="ts">
-import type { SiteHeaderLayout } from '@muz/ui'
+import type { LandingLook, SiteHeaderLayout } from '@muz/ui'
 import { items } from '../../demos/site-header/items'
 
-// A whole page, without the docs around it.
+// A whole page to try the site header on, without the docs around it. The header goes straight
+// in the frame; `?look=` and `?layout=` change it.
 definePageMeta({ bare: true })
 
 const route = useRoute()
-const LOOKS = [
+const LOOKS: LandingLook[] = [
   'lined',
   'plain',
   'cards',
   'contrast',
   'soft',
-] as const
+]
 const LAYOUTS: SiteHeaderLayout[] = ['center', 'start', 'split', 'pill']
 const look = computed(() => LOOKS.find(look => look === route.query.look) ?? 'lined')
 const layout = computed(() => LAYOUTS.find(layout => layout === route.query.layout) ?? 'center')
-const PAGE = {
-  lined: 'bg-background',
-  plain: 'bg-background',
-  cards: 'bg-surface-container-low',
-  contrast: 'bg-background',
-  soft: 'bg-linear-to-b from-tertiary/8 to-background to-40%',
-}
 </script>
 
 <template>
-  <div class="min-h-dvh" :class="[PAGE[look]]">
+  <MLandingFrame :look="look">
     <MSiteHeader
       :items="items"
-      :look="look"
       :layout="layout"
       brand="Acme"
       logo="deployed_code"
@@ -50,26 +43,40 @@ const PAGE = {
         </MButton>
       </template>
     </MSiteHeader>
-    <main class="mx-auto flex max-w-[var(--mz-page-width,75rem)] flex-col gap-6 px-(--mz-page-gutter,1.5rem) pt-24 pb-16">
-      <h1 class="max-w-3xl text-display-md text-balance">
-        The cloud for teams that ship every day
-      </h1>
-      <p class="max-w-prose text-body-lg text-on-surface-variant">
-        A page to try the header on: rest on its items, scroll down and back up, and make the window narrow. Look: {{ look }}, layout: {{ layout }}.
-      </p>
-      <div class="flex flex-wrap gap-2">
-        <MButton v-for="name in LOOKS" :key="name" :variant="name === look ? 'filled' : 'outlined'" size="sm" :to="{ query: { look: name, layout } }">
-          {{ name }}
-        </MButton>
+
+    <MLandingSection pad="lg">
+      <MSectionHeader
+        :level="1"
+        size="lg"
+        title="The cloud for teams that ship every day"
+        :description="`A page to try the header on: rest on its items, scroll down and back up, and make the window narrow. Look: ${look}, layout: ${layout}.`"
+      >
+        <template #actions>
+          <div class="flex flex-col gap-2">
+            <div class="flex flex-wrap gap-2">
+              <MButton v-for="name in LOOKS" :key="name" :variant="name === look ? 'filled' : 'outlined'" size="sm" :to="{ query: { look: name, layout } }">
+                {{ name }}
+              </MButton>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <MButton v-for="name in LAYOUTS" :key="name" :variant="name === layout ? 'tonal' : 'text'" size="sm" :to="{ query: { look, layout: name } }">
+                {{ name }}
+              </MButton>
+            </div>
+          </div>
+        </template>
+      </MSectionHeader>
+    </MLandingSection>
+
+    <!-- Something to scroll past. -->
+    <MLandingSection v-for="row in 4" :key="row" :columns="3">
+      <div v-for="cell in 3" :key="cell" class="flex flex-col gap-3">
+        <div class="h-32 rounded-md bg-linear-to-br from-tone/12 to-info/8" />
+        <span class="text-sm font-medium">Block {{ (row - 1) * 3 + cell }}</span>
+        <span class="text-xs text-on-surface-variant">Scroll down and the bar slides away; scroll up and it comes back.</span>
       </div>
-      <div class="flex flex-wrap gap-2">
-        <MButton v-for="name in LAYOUTS" :key="name" :variant="name === layout ? 'tonal' : 'text'" size="sm" :to="{ query: { look, layout: name } }">
-          {{ name }}
-        </MButton>
-      </div>
-      <div v-for="row in 10" :key="row" class="grid gap-4 sm:grid-cols-3">
-        <div v-for="cell in 3" :key="cell" class="h-40 rounded-lg bg-linear-to-br from-tertiary/12 to-info/8" />
-      </div>
-    </main>
-  </div>
+    </MLandingSection>
+    <!-- Closes the last row with a line and room below it. -->
+    <MLandingSection pad="sm" />
+  </MLandingFrame>
 </template>

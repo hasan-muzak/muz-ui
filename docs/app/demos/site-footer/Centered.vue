@@ -7,7 +7,6 @@ import { acmeLogo, columns, legal, social } from './site'
     class="w-full"
     layout="centered"
     look="soft"
-    color="tertiary"
     brand="Acme"
     :logo="acmeLogo"
     description="The platform for teams that ship."

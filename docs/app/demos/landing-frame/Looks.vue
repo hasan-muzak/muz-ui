@@ -16,7 +16,7 @@
           <span class="text-xs text-on-surface-variant">A sentence about it.</span>
         </div>
       </MLandingSection>
-      <MLandingSection pad="sm" :scheme="look === 'contrast' ? 'dark' : undefined">
+      <MLandingSection pad="sm" panel :scheme="look === 'contrast' ? 'dark' : undefined">
         <MSectionHeader title="Start for free" align="center" size="sm">
           <template #actions>
             <MButton>Sign up</MButton>

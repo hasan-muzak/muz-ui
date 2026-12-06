@@ -125,7 +125,9 @@ export const ENTRY_COMPONENTS: Record<string, string> = {
 export const COMPOSABLES = [
   'useColorScheme',
   'useDefaults',
+  'useLandingBand',
   'useLandingLook',
+  'useLandingTone',
   'useMotionSetting',
   'useMuzConfig',
   'useMuzContext',

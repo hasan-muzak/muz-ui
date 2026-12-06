@@ -67,9 +67,7 @@ const quote: TestimonialItem[] = [
       </template>
     </MSiteHeader>
 
-    <!-- The site header draws the line under itself. -->
     <MHero
-      divider="none"
       layout="start"
       size="xl"
       shader="aurora"
@@ -92,7 +90,8 @@ const quote: TestimonialItem[] = [
       </template>
     </MHero>
 
-    <MLandingSection flush pad="sm">
+    <!-- `band`: in contrast these are dark bands across the window, as the hero is. -->
+    <MLandingSection flush band pad="sm">
       <MStats :items="stats" />
     </MLandingSection>
 
@@ -119,7 +118,7 @@ const quote: TestimonialItem[] = [
       </div>
     </MLandingSection>
 
-    <MLandingSection flush>
+    <MLandingSection flush band>
       <MTestimonials layout="single" :items="quote" />
     </MLandingSection>
 
@@ -127,22 +126,23 @@ const quote: TestimonialItem[] = [
       <MPricingPlans v-model:period="period" :plans="plans" />
     </MLandingSection>
 
-    <MLandingSection id="start" pad="sm">
+    <!-- The shader is the band's background, across the window. -->
+    <MLandingSection id="start" pad="sm" band background-span="full">
+      <template #background>
+        <MShader preset="lines" class="absolute inset-0" />
+      </template>
       <MCta
         title="Put a model next to every user"
         description="The first million tokens each month are on us."
+        pattern="none"
         :actions="[
           { label: 'Start building', href: '#start', trailingIcon: 'arrow_forward' },
           { label: 'Talk to us', href: '#start' },
         ]"
-      >
-        <template #pattern>
-          <MShader preset="lines" class="absolute inset-0" />
-        </template>
-      </MCta>
+      />
     </MLandingSection>
 
-    <MLandingSection pad="none" divider="top">
+    <MLandingSection pad="none" band>
       <MSiteFooter
         brand="Acme Edge"
         :logo="acmeLogo"

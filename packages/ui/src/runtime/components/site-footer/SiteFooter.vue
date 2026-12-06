@@ -11,7 +11,7 @@ import { BRAND_NAMES, externalAttrs } from '../../internal/landing'
 import LandingLogo from '../../internal/LandingLogo'
 import SubscribeForm from '../../internal/SubscribeForm.vue'
 import { useLinkResolver } from '../../internal/useLink'
-import { useLandingLook } from '../../utils/landing'
+import { BAND_ROOT, useLandingBand, useLandingLook, useLandingTone } from '../../utils/landing'
 import { TONE_CLASS } from '../../utils/tone'
 import MIcon from '../icon/Icon.vue'
 import MProvider from '../provider/Provider.vue'
@@ -23,7 +23,6 @@ defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<SiteFooterProps>(), {
   layout: 'columns',
-  color: 'primary',
   brandTo: '/',
   disableAnimation: undefined,
 })
@@ -49,6 +48,10 @@ defineSlots<{
 const props = useDefaults(_props, 'MSiteFooter')
 const { motionAttr } = useMotionSetting(props)
 const look = useLandingLook(() => props.look)
+/** Its own colour, else the frame's or section's, else the look's. */
+const tone = useLandingTone(() => props.color, look)
+/** In a section that is a dark band, the band is the box: no fill or room of its own. */
+const inBand = useLandingBand()
 const recipe = useThemeRecipe({ material: siteFooterMaterial, normal: siteFooterNormal })
 const resolveLink = useLinkResolver()
 const { preference } = useColorScheme()
@@ -112,7 +115,7 @@ const SCHEMES: { value: SchemePreference, icon: string, label: 'light' | 'system
   <MProvider local :scheme="look === 'contrast' ? 'dark' : undefined">
     <footer
       v-bind="$attrs"
-      :class="ui.root({ class: [TONE_CLASS[props.color ?? 'primary'], props.ui?.root, props.class] })"
+      :class="ui.root({ class: [TONE_CLASS[tone], look === 'contrast' && inBand && BAND_ROOT, props.ui?.root, props.class] })"
       :style="{ '--mz-footer-cols': Math.min(Math.max(props.columns?.length ?? 1, 1), 4) }"
       :data-mz-motion="motionAttr"
       :data-look="look"

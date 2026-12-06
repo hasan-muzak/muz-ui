@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
 import { computed, defineComponent, h, provide } from 'vue'
-import { LANDING_LOOK, MFeatureGrid, MStats, useLandingLook } from '../src/runtime'
+import { LANDING_LOOK, MFeatureGrid, MLandingFrame, MLandingSection, MStats, useLandingLook } from '../src/runtime'
 import Marquee from '../src/runtime/internal/Marquee.vue'
 import { withMuz } from './overlay-utils'
 
@@ -73,6 +73,44 @@ describe('the look of landing blocks', () => {
       },
     }), withMuz())
     expect(seen).toBe('lined')
+  })
+})
+
+describe('the tone of landing blocks', () => {
+  const items = [
+    { value: 1, label: 'A' },
+  ]
+
+  it('takes the frame\'s colour, its own over it, and primary alone', () => {
+    const framed = mount(() => h(MLandingFrame, { color: 'info' }, () => [
+      h(MStats, { items }),
+      h(MStats, { items, color: 'success' }),
+      h(MLandingSection, { color: 'warning' }, () => h(MStats, { items })),
+    ]), withMuz())
+    // The stats, the stats, the section and the stats in it.
+    const [inherited, own, , inSection] = framed.findAll('section').map(s => s.classes())
+    expect(framed.get('[data-look]').classes()).toContain('tone-info')
+    expect(inherited).toContain('tone-info')
+    expect(own).toContain('tone-success')
+    expect(inSection).toContain('tone-warning')
+
+    const alone = mount(MStats, {
+      props: { items },
+      ...withMuz(),
+    })
+    expect(alone.get('section').classes()).toContain('tone-primary')
+  })
+
+  it('is tertiary in soft when no colour was chosen anywhere, as a tint of the black primary is grey', () => {
+    const alone = mount(MStats, {
+      props: { items, look: 'soft' },
+      ...withMuz(),
+    })
+    expect(alone.get('section').classes()).toContain('tone-tertiary')
+    const framed = mount(() => h(MLandingFrame, { look: 'soft' }, () => h(MStats, { items })), withMuz())
+    expect(framed.get('section').classes()).toContain('tone-tertiary')
+    const chosen = mount(() => h(MLandingFrame, { look: 'soft', color: 'primary' }, () => h(MStats, { items })), withMuz())
+    expect(chosen.get('section').classes()).toContain('tone-primary')
   })
 })
 

@@ -1507,7 +1507,8 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
     the server. Inside it every part sets `text-on-surface`: with `light-dark()` tokens an
     inherited colour is computed outside the provider.
   - **Soft needs an accent.** Its tints are of the tone; with the default black primary they
-    are grey, so the docs show it with `color="tertiary"`.
+    were grey. The tone is now the frame's (`useLandingTone`, 5.12a), and `soft` falls back to
+    `tertiary` when no colour was chosen anywhere.
   - **Plans are data, prices are numbers.** A plan has one `price` (monthly, `discount` off
     per period) or one per period, `priceText` for "Custom", and `tiers` for a price by use.
     Prices are written by `Intl.NumberFormat` in the provider's `locale` (`formatToParts`,
@@ -1565,7 +1566,8 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
     after mount (`useResizeObserver`) and draws small squares where lines cross, in an
     overlay beside the grid so the grid's clip does not cut them. The server renders an
     empty overlay, so the first client render matches; marks appear after hydration.
-    Colour `--mz-frame-mark` (else `outline`), fill `--mz-card-bg`.
+    They are the frame's marks (`frame-mark-*` of the frame's `mark`, a hollow square without
+    one), placed at the cell's edge unrounded so they snap to the same pixel as the line.
   - **Marquee.** `internal/Marquee.vue` is a CSS animation (`animate-marquee-x` and `-y`,
     keyframes in `css/index.css`, registered in `tv.ts`) over two copies of the content.
     The copy is `aria-hidden` and `inert`, so screen readers and Tab meet each logo once.
@@ -1632,9 +1634,19 @@ nothing of theirs is copied.
     `lined`, none in `contrast`, `lg` in `cards`, full in `soft`); a button's own `radius` wins.
   - `cards` puts the page on `surface-container`, not `surface-container-low` as first asked:
     in this palette `low` is white in light, the same as the cards.
-  - A block without `color` takes the tone of the frame or section around it
-    (`useLandingTone`, `LANDING_TONE`), and `primary` only when it stands alone, so one
-    `color` on the frame tints a whole `soft` page.
+  - **One tone for the page.** `useLandingTone(() => props.color, look)` in `utils/landing.ts`
+    (exported, beside `useLandingLook`) gives every landing block, the site header included,
+    its own `color`, else the one given to the frame or section around it (`LANDING_TONE`,
+    provided by both through `provideLandingTone`), else the look's (`lookTone`). So one
+    `color` on the frame tints a whole `soft` page: before, every block set its own
+    `primary`, and in `soft` only the frame's parts were tinted. Each block sets the tone
+    class again on its root and passes the name to its buttons and accordions, so a dark band
+    or a nested provider never keeps a stale tone.
+  - **`soft` falls back to `tertiary`.** Its tints of the near-black default `primary` are grey
+    (the pricing, blocks and header work each hit it), so when no colour was chosen anywhere
+    `soft` takes `tertiary`, the palette's first colourful accent; the other looks take
+    `primary`. One rule for every block, alone or in a frame. A site whose `primary` is a
+    brand colour sets `color="primary"` on its frame, or once as a default of `MLandingFrame`.
 - **Every box that lines up with the rails is one box**: centred, `--mz-page-margin` from the
   window at least, `--mz-page-width` plus 2px wide, with a transparent 1px border where the
   rails are. The frame's rails, a section's rails and body, its background and its guides are
@@ -1646,11 +1658,15 @@ nothing of theirs is copied.
   placed at the corner of the crossing pixel and centred by a negative margin, not a
   transform, which would be drawn between pixels. Hollow marks are filled with
   `--mz-frame-bg` to cut the lines. Checked in Chrome at 1440 and 390, at 1x and 2x.
-- **One kind of mark on a page.** The default in `lined` and `contrast` is the hollow
-  `square` in `--mz-frame-mark`, the mark the landing blocks draw where the cells of their
-  grids meet (0.5rem there, the nearest odd pixel size here). `plus`, `dot` and `circle` are
-  for a page that wants another. Cells divide with `--mz-cell-line`, falling back to
-  `--mz-frame-line`, as the blocks' grids do.
+- **One kind of mark on a page, drawn one way.** The default in `lined` and `contrast` is the
+  hollow `square` in `--mz-frame-mark`. `plus`, `dot` and `circle` are for a page that wants
+  another. The section's marks, the site header's and those the blocks measure in their grids
+  (`FrameMarks.vue`) are all the same utility of the frame's `mark`, filled with
+  `--mz-frame-bg`. Before, the blocks drew an 8px square filled with `--mz-card-bg` and
+  centred by a transform, so it sat half a pixel off the line, and was rounded to whole
+  pixels where a row of `auto` height ends between two, a pixel off; the header's was 7px in
+  rem. A block on a surface of its own (a card) sets `--mz-frame-bg` to it. Cells divide with
+  `--mz-cell-line`, falling back to `--mz-frame-line`, as the blocks' grids do.
 - **Lines are drawn by the section**, in a layer over its content (`z-1`, no pointer events),
   in the section's own scheme, so a dark band has dark lines. The frame's rails behind are
   for what is not in a section; where both are, the same opaque pixel is drawn twice.
@@ -1665,8 +1681,29 @@ nothing of theirs is copied.
 - **A block in a section.** Blocks with lines of their own (feature grid, stats,
   testimonials, pricing plans) go in a `flush` section: in `lined` the section drops its
   gutter so the block's lines meet the rails, as the pricing page did by hand; in the other
-  looks the gutter stays and `cards` puts no panel around it, as the block draws its own
-  cards. The site header goes straight in the frame, before the hero.
+  looks the gutter stays, except in a dark band of `contrast` (below). The site header goes
+  straight in the frame, before the hero.
+- **In `contrast` the dark bands are full width.** The hero was a dark band across the
+  window while the other dark blocks (features, stats, quotes, logos, CTA, footer) were dark
+  boxes inside the gutter, which read as cards, the job of `cards`. A section with `band` is,
+  in `contrast`, a dark band across the window (a `scheme="dark"` of its own, so its lines and
+  marks are the dark scheme's), and with `flush` its block's lines meet the rails as in
+  `lined`. The other looks ignore `band`, so a page marks its bands once and keeps them in
+  every look. A section that is a band of its own scheme (`band` in `contrast`, or any
+  `scheme`) provides `LANDING_BAND`, and a block that is a dark box in `contrast` leaves off its
+  fill and the room around it there (`BAND_ROOT`): the band is its box. This is also why the
+  logo cloud in a dark hero no longer draws a box in the box. A dark block alone, or in a
+  section without `band`, keeps its own box. It is opt-in, not automatic: the section cannot
+  know what its slot holds before the server has sent it, and pricing plans, also flush, are
+  light in `contrast` with one dark plan.
+- **In `cards` the blocks are the cards, never the section** (the user found sections drawn as
+  big cards around blocks that draw their own: a CTA card, a footer card and FAQ cards each in
+  a card). A section is a band of space on the muted page; what is in it draws the cards: the
+  cells of `columns`, the hero's media, plans, quotes, the FAQ's items, the CTA, the footer. A
+  section header and the hero's text sit on the page. A section knows nothing of what its slot
+  holds before it renders (a block telling it in setup would change the server's HTML after it
+  was sent), so the rule is fixed, not detected. `panel` makes a section one card for content
+  of the page's own (text, a picture, a form); leave it off around a block.
 - `guides` draws thin column lines behind the content with marks on the section's lines, at
   `calc(i * (100% - (n-1)px) / n + (i-1)px)`: where the gaps of a grid of `n` columns are, so
   a guide and the line between two cells are one line. Hidden under 64rem of section.
@@ -1693,7 +1730,10 @@ nothing of theirs is copied.
   the other landing blocks fill), `/examples/landing-bold` (contrast, a serif
   `--mz-font-display`, a dark hero with an aurora, a dark closing band with a shader) and
   `/examples/landing-soft` (soft, a split hero over a mesh that follows the pointer, tinted
-  cards).
+  cards). `/examples/pricing` and `/examples/site-header` (`?look=`, and `?layout=` for the
+  header) are frames too: the site header straight in the frame, each block in a section of
+  its own (a heading and its block share one). They had drawn their own ground and rails, which
+  drifted from the frame's (a different muted colour in `cards`, rails without marks).
 - A size set by a compound variant must repeat its `leading-*`: twMerge drops a line height
   when a font size comes after it.
 
@@ -1752,13 +1792,23 @@ the CTA, the auth visual and any section.
     header inside an `MLanding…` frame matches it. `lined` sits on the frame's lines
     (`--mz-frame-line`) with marks at the corners and panels drawn as cells; `plain` has no
     lines; `cards` and `soft` float as a detached box with a soft shadow, `soft` tinted
-    glass with pill items and `tertiary` by default; `contrast` is a dark band, an
-    `MProvider scheme="dark"` around the bar and its panels (`scheme` changes it). The
-    viewport's offset under the bar is per look.
+    glass with pill items in the page's tone (`tertiary` without one, as every block);
+    `contrast` is a dark band, an `MProvider scheme="dark"` around the bar and its panels
+    (`scheme` changes it). The viewport's offset under the bar is per look.
+  - **In a frame the line under the bar is the section's.** The bar's own line sat 1px above
+    the first section's, two lines, and the examples hid the hero's to get one. Inside an
+    `MLandingFrame` (`LANDING_FRAME`) a `lined` or `contrast` bar draws no line at the top of
+    the page; the section below draws it with its marks. Once the page moves the bar draws a
+    1px shadow below itself, on the pixel where the section's line was, so nothing shifts.
+    The marks stay the bar's, of the frame's kind (`frame-mark-*`): the sticky bar is above
+    the section and covered the upper half of the section's own. In `contrast` the frame's
+    rails go on through the dark bar.
   - **Layouts.** `center` (brand, items in the middle, actions), `start` (items after the
     brand), `split` (brand in the middle, items in two halves) and `pill` (the whole bar
     is one rounded box). The width and the gutter are `--mz-page-width` and
-    `--mz-page-gutter`, the frame's.
+    `--mz-page-gutter`, the frame's. A bar that is not detached is the frame's column box
+    (`--mz-page-margin` from the window, the page's width plus 2px for the rails): before, its
+    rails were 1px inside the frame's on a wide page and at the window's edge on a phone.
   - **Narrow.** `collapse` (`sm` to `xl`) is a container query on the header itself, so the
     server sends the right bar for its own width. Below it the items go into an `MDrawer`:
     menus as `MAccordion` sections, plain links as rows, and the `actions` slot again at

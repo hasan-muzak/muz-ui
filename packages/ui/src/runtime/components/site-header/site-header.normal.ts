@@ -19,7 +19,7 @@ export const siteHeaderNormal = tv({
     shell: '',
     bar: 'relative isolate transition-[background-color,box-shadow,border-color] motion-200 ease-standard',
     tint: 'pointer-events-none absolute inset-0 -z-10 hidden rounded-[inherit]',
-    container: 'relative mx-auto w-full',
+    container: 'relative mx-auto w-full border-x border-transparent',
     brand: [
       'flex shrink-0 items-center gap-2 self-center rounded-sm text-sm font-semibold tracking-tight text-on-surface focus-ring [--mz-icon-size:1.25rem]',
       'font-[family-name:var(--mz-font-display,var(--font-sans))]',
@@ -69,7 +69,8 @@ export const siteHeaderNormal = tv({
     actions: 'hidden items-center gap-2',
     narrowActions: 'flex items-center gap-2',
     menu: '-me-1.5',
-    mark: 'pointer-events-none absolute -bottom-[calc(0.21875rem+0.5px)] z-1 hidden size-[0.4375rem] border border-(--mz-site-line) bg-background',
+    // Where the rails cross the line under the bar: the frame's marks (`frame-mark-*`).
+    mark: 'pointer-events-none absolute top-full z-1 hidden',
   },
   variants: {
     look: {
@@ -135,15 +136,24 @@ export const siteHeaderNormal = tv({
         announcementBadge: 'bg-tone text-on-tone',
       },
     },
+    /** The kind of mark, the frame's. `none` draws none. */
+    mark: {
+      plus: { mark: 'frame-mark-plus' },
+      square: { mark: 'frame-mark-square' },
+      dot: { mark: 'frame-mark-dot' },
+      circle: { mark: 'frame-mark-circle' },
+      none: { mark: 'invisible' },
+    },
     /** The bar stands away from the page's edges. */
     detached: {
       true: {
         shell: 'pointer-events-none px-3 pt-3',
         bar: 'pointer-events-auto mx-auto max-w-[var(--mz-page-width,75rem)]',
-        container: 'px-[calc(var(--mz-page-gutter,1.5rem)-0.75rem)]',
+        container: 'border-x-0 px-[calc(var(--mz-page-gutter,1.5rem)-0.75rem)]',
       },
+      // The frame's column: as wide as the page plus its two rails, so the rails go on into the bar.
       false: {
-        container: 'max-w-[var(--mz-page-width,75rem)] px-(--mz-page-gutter,1.5rem)',
+        container: 'w-[calc(100%_-_2*var(--mz-page-margin,0px))] max-w-[calc(var(--mz-page-width,75rem)_+_2px)] px-(--mz-page-gutter,1.5rem)',
       },
     },
     layout: {
@@ -184,6 +194,13 @@ export const siteHeaderNormal = tv({
         trigger: 'h-9 px-3.5 text-sm',
         brand: 'text-base',
       },
+    },
+    /**
+     * In an `MLandingFrame`. The section below draws the line under the bar, with its marks,
+     * so the bar draws none at the top of the page; once the page moves it draws its own.
+     */
+    framed: {
+      true: {},
     },
     /** Has a background: not `transparent`, or the page has scrolled. */
     filled: {
@@ -297,6 +314,29 @@ export const siteHeaderNormal = tv({
       look: 'soft',
       blur: true,
       class: { bar: 'bg-surface/70 backdrop-blur-xl' },
+    },
+    // In a frame the section below has the line; a line under the bar, beside it, was two.
+    // Scrolled, the line is a shadow below the bar, where the section's was, so nothing moves.
+    // The marks stay the bar's: it is above the section and would cover the upper half of its.
+    {
+      look: ['lined', 'contrast'],
+      layout: ['center', 'start', 'split'],
+      framed: true,
+      class: { bar: 'border-b-0' },
+    },
+    // The frame's rails go on through a dark bar too.
+    {
+      look: 'contrast',
+      layout: ['center', 'start', 'split'],
+      framed: true,
+      class: { container: 'border-(--mz-site-line)', mark: 'block' },
+    },
+    {
+      look: ['lined', 'contrast'],
+      layout: ['center', 'start', 'split'],
+      framed: true,
+      scrolled: true,
+      class: { bar: 'shadow-[0_1px_0_var(--mz-site-line)]' },
     },
     // A pill is round in every look but the one with lines.
     {

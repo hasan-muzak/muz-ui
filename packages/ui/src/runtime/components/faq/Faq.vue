@@ -5,7 +5,7 @@ import { computed, h } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
-import { useLandingLook } from '../../utils/landing'
+import { useLandingLook, useLandingTone } from '../../utils/landing'
 import MAccordion from '../accordion/Accordion.vue'
 import { faqStructuredData } from './faq'
 import { faqMaterial } from './faq.material'
@@ -15,7 +15,6 @@ const _props = withDefaults(defineProps<FaqProps>(), {
   items: () => [],
   layout: 'side',
   headingLevel: 2,
-  color: 'primary',
   disableAnimation: undefined,
 })
 defineSlots<{
@@ -30,6 +29,8 @@ defineSlots<{
 const props = useDefaults(_props, 'MFaq')
 const { motionAttr } = useMotionSetting(props)
 const look = useLandingLook(() => props.look)
+/** Its own colour, else the frame's or section's, else the look's. */
+const tone = useLandingTone(() => props.color, look)
 
 const recipe = useThemeRecipe({ material: faqMaterial, normal: faqNormal })
 const ui = computed(() => recipe.value({ look: look.value, layout: props.layout }))
@@ -104,7 +105,7 @@ function StructuredData() {
           :key="index"
           :items="column"
           :multiple="props.multiple"
-          :color="props.color"
+          :color="tone"
           :heading-level="questionLevel"
           :disable-animation="props.disableAnimation"
           v-bind="ACCORDION[look]"

@@ -6,16 +6,15 @@ import { computed, provide } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
-import { LANDING_LOOK, useLandingLook } from '../../utils/landing'
+import { LANDING_LOOK, provideLandingTone, useLandingLook, useLandingTone } from '../../utils/landing'
 import { toLength } from '../../utils/length'
 import { TONE_CLASS } from '../../utils/tone'
 import MProvider from '../provider/Provider.vue'
-import { LANDING_FRAME, LANDING_TONE, lookHasLines } from './landing-frame'
+import { LANDING_FRAME, lookHasLines } from './landing-frame'
 import { landingFrameMaterial } from './landing-frame.material'
 import { landingFrameNormal } from './landing-frame.normal'
 
 const _props = withDefaults(defineProps<LandingFrameProps>(), {
-  color: 'primary',
   as: 'div',
   rails: undefined,
   disableAnimation: undefined,
@@ -39,7 +38,8 @@ const context: LandingFrameContext = {
   guides: computed(() => props.guides),
 }
 provide(LANDING_FRAME, context)
-provide(LANDING_TONE, true)
+const tone = useLandingTone(() => props.color, look)
+provideLandingTone(() => props.color)
 
 const ui = computed(() => recipe.value({ look: look.value, rails: rails.value }))
 const style = computed(() => {
@@ -74,7 +74,7 @@ const defaults = computed<ComponentDefaults>(() => {
 <template>
   <component
     :is="props.as"
-    :class="ui.root({ class: [TONE_CLASS[props.color], props.ui?.root, props.class] })"
+    :class="ui.root({ class: [TONE_CLASS[tone], props.ui?.root, props.class] })"
     :style="style"
     :data-look="look"
     :data-mz-motion="motionAttr"

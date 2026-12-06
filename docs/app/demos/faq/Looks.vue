@@ -26,7 +26,7 @@ const ground: Record<Look, string> = {
         <code>look="{{ look }}"</code>
       </p>
       <div :class="ground[look]">
-        <MFaq :look="look" :color="look === 'soft' ? 'tertiary' : 'primary'" title="Questions" :items="faq.slice(0, 3)" />
+        <MFaq :look="look" title="Questions" :items="faq.slice(0, 3)" />
       </div>
     </section>
   </div>

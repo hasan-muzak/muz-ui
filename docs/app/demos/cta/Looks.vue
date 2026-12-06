@@ -17,7 +17,6 @@ const looks: LandingLook[] = [
       <div :class="look === 'cards' && 'rounded-xl bg-surface-container p-4'">
         <MCta
           :look="look"
-          color="tertiary"
           title="Build without limits"
           description="Join the teams that ship on Acme. Start free, no card needed."
           :actions="[{ label: 'Start building', href: '#looks' }, { label: 'View docs', href: '#looks' }]"

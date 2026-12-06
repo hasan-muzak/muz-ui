@@ -9,7 +9,7 @@ import PricingInfo from '../../internal/PricingInfo.vue'
 import PricingPeriods from '../../internal/PricingPeriods.vue'
 import PricingPrice from '../../internal/PricingPrice.vue'
 import { usePricing } from '../../internal/usePricing'
-import { useLandingLook } from '../../utils/landing'
+import { useLandingLook, useLandingTone } from '../../utils/landing'
 import { highlightedPlan } from '../../utils/pricing'
 import { TONE_CLASS } from '../../utils/tone'
 import MButton from '../button/Button.vue'
@@ -22,7 +22,6 @@ import { pricingPlansNormal } from './pricing-plans.normal'
 const _props = withDefaults(defineProps<PricingPlansProps>(), {
   plans: () => [],
   layout: 'grid',
-  color: 'primary',
   contrastScheme: 'dark',
   switchAlign: 'center',
   headingLevel: 3,
@@ -56,6 +55,8 @@ const usage = defineModel<number>('usage')
 const props = useDefaults(_props, 'MPricingPlans')
 const { motionAttr } = useMotionSetting(props)
 const look = useLandingLook(() => props.look)
+/** Its own colour, else the frame's or section's, else the look's. */
+const tone = useLandingTone(() => props.color, look)
 const pricing = usePricing(props, period)
 const id = useId()
 const { messages, money, periods, current, badges } = pricing
@@ -163,7 +164,7 @@ const priceClasses = computed(() => ({
 
 <template>
   <div
-    :class="ui.root({ class: [TONE_CLASS[props.color ?? 'primary'], props.ui?.root, props.class] })"
+    :class="ui.root({ class: [TONE_CLASS[tone], props.ui?.root, props.class] })"
     :data-look="look"
     :data-layout="props.layout"
     :data-mz-motion="motionAttr"
@@ -198,7 +199,7 @@ const priceClasses = computed(() => ({
         :marks="marks"
         :format="(index: number) => stopText(stops[index])"
         :aria-labelledby="`${id}-usage`"
-        :color="props.color"
+        :color="tone"
         value-label="never"
       />
     </div>
@@ -258,7 +259,7 @@ const priceClasses = computed(() => ({
                   v-if="item.plan.cta"
                   block
                   :variant="ctaVariant(item)"
-                  :color="props.color"
+                  :color="tone"
                   :to="item.plan.cta.to"
                   :href="item.plan.cta.href"
                   :icon="item.plan.cta.icon"

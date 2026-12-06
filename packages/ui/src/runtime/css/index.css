@@ -890,9 +890,9 @@
  * crossing pixel (`left-0 top-0` of the box whose edge is the line); the negative margin
  * centres it. Sizes are odd numbers of pixels, so a 1px line runs through the middle pixel
  * at every width and zoom: in rem, 7px would be 6.5 or 7.5 at some root sizes and miss the
- * line by half a pixel. Hollow marks are filled with `--mz-frame-bg` to cut the lines. They are
- * about 0.5rem, the size of the marks the landing blocks draw in their grids, so a page reads as
- * one system; 8px itself is even and cannot sit centred on a line.
+ * line by half a pixel. Hollow marks are filled with `--mz-frame-bg` to cut the lines. Sections,
+ * the site header and the blocks' grids all draw these, so a page reads as one system; 8px
+ * would be even and cannot sit centred on a line.
  */
 @utility frame-mark-plus {
   width: 9px;

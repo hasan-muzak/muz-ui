@@ -6,7 +6,7 @@ import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import PricingInfo from '../../internal/PricingInfo.vue'
 import { usePricing } from '../../internal/usePricing'
-import { useLandingLook } from '../../utils/landing'
+import { useLandingLook, useLandingTone } from '../../utils/landing'
 import { fillText, initialValues, meterCost, moneyParts, tieredCost } from '../../utils/pricing'
 import { TONE_CLASS } from '../../utils/tone'
 import MIcon from '../icon/Icon.vue'
@@ -20,7 +20,6 @@ import { pricingCalculatorNormal } from './pricing-calculator.normal'
 const _props = withDefaults(defineProps<PricingCalculatorProps>(), {
   fields: () => [],
   layout: 'sidebar',
-  color: 'primary',
   contrastScheme: 'dark',
   showLines: true,
   disableAnimation: undefined,
@@ -41,6 +40,8 @@ const model = defineModel<PricingValues>()
 const props = useDefaults(_props, 'MPricingCalculator')
 const { motionAttr } = useMotionSetting(props)
 const look = useLandingLook(() => props.look)
+/** Its own colour, else the frame's or section's, else the look's. */
+const tone = useLandingTone(() => props.color, look)
 const { messages, money, format } = usePricing(props, ref(undefined))
 const id = useId()
 
@@ -139,7 +140,7 @@ function lineAmount(amount: number): string {
 
 <template>
   <section
-    :class="ui.root({ class: [TONE_CLASS[props.color ?? 'primary'], props.ui?.root, props.class] })"
+    :class="ui.root({ class: [TONE_CLASS[tone], props.ui?.root, props.class] })"
     :data-look="look"
     :data-layout="props.layout"
     :data-mz-motion="motionAttr"
@@ -168,7 +169,7 @@ function lineAmount(amount: number): string {
                   :step="field.step ?? 1"
                   :format="(value: number) => numberText(field, value)"
                   :aria-labelledby="`${id}-${field.key}`"
-                  :color="props.color"
+                  :color="tone"
                   value-label="never"
                   @update:model-value="set(field.key, $event as number)"
                 />

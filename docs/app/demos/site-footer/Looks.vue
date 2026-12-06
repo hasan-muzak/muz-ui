@@ -18,7 +18,6 @@ const looks: LandingLook[] = [
       <div :class="look === 'cards' && 'rounded-xl bg-surface-container p-4'">
         <MSiteFooter
           :look="look"
-          color="tertiary"
           brand="Acme"
           :logo="acmeLogo"
           description="The platform for teams that ship."

@@ -8,7 +8,7 @@ import PricingInfo from '../../internal/PricingInfo.vue'
 import PricingPeriods from '../../internal/PricingPeriods.vue'
 import PricingPrice from '../../internal/PricingPrice.vue'
 import { usePricing } from '../../internal/usePricing'
-import { useLandingLook } from '../../utils/landing'
+import { useLandingLook, useLandingTone } from '../../utils/landing'
 import { cellFor, highlightedPlan } from '../../utils/pricing'
 import { TONE_CLASS } from '../../utils/tone'
 import MButton from '../button/Button.vue'
@@ -20,7 +20,6 @@ import { pricingTableNormal } from './pricing-table.normal'
 const _props = withDefaults(defineProps<PricingTableProps>(), {
   plans: () => [],
   sections: () => [],
-  color: 'primary',
   contrastScheme: 'dark',
   sticky: true,
   showPrices: true,
@@ -44,6 +43,8 @@ const shownPlan = defineModel<string>('shownPlan')
 const props = useDefaults(_props, 'MPricingTable')
 const { motionAttr } = useMotionSetting(props)
 const look = useLandingLook(() => props.look)
+/** Its own colour, else the frame's or section's, else the look's. */
+const tone = useLandingTone(() => props.color, look)
 const pricing = usePricing(props, computed(() => props.period))
 const { messages, money, current } = pricing
 const id = useId()
@@ -79,7 +80,7 @@ const priceClasses = computed(() => ({
 
 <template>
   <div
-    :class="ui.root({ class: [TONE_CLASS[props.color ?? 'primary'], props.ui?.root, props.class] })"
+    :class="ui.root({ class: [TONE_CLASS[tone], props.ui?.root, props.class] })"
     :data-look="look"
     :data-mz-motion="motionAttr"
   >
@@ -154,7 +155,7 @@ const priceClasses = computed(() => ({
                     v-if="props.showPrices && plan.cta"
                     size="sm"
                     :variant="plan.cta.variant ?? (plan.id === highlighted ? 'filled' : 'outlined')"
-                    :color="props.color"
+                    :color="tone"
                     :to="plan.cta.to"
                     :href="plan.cta.href"
                     :disabled="plan.cta.disabled"

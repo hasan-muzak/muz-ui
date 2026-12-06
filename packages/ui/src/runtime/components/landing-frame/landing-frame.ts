@@ -2,8 +2,6 @@ import type { ComputedRef, InjectionKey } from 'vue'
 import type { AccentFamily } from '../../color/roles'
 import type { LandingLook } from '../../utils/landing'
 import type { ClassValue } from '../../utils/tv'
-import { computed, inject, provide } from 'vue'
-import { TONE_CLASS } from '../../utils/tone'
 
 /** The shape where a line crosses a rail or another line. `none` draws the lines alone. */
 export type LandingMark = 'plus' | 'square' | 'dot' | 'circle' | 'none'
@@ -19,27 +17,6 @@ export interface LandingFrameContext {
 }
 
 export const LANDING_FRAME: InjectionKey<LandingFrameContext> = Symbol('mz-landing-frame')
-
-/**
- * Provided by a frame and a section: a tone is chosen around. A block without a `color` then
- * takes that one, and sets `primary` only when it stands alone.
- */
-export const LANDING_TONE: InjectionKey<true> = Symbol('mz-landing-tone')
-
-/** The tone class of a landing block: its own `color`, else none inside a frame or section, else `primary`. */
-export function useLandingTone(color: () => AccentFamily | undefined, provides = false): ComputedRef<string | undefined> {
-  const around = inject(LANDING_TONE, false)
-  if (provides)
-    provide(LANDING_TONE, true)
-  return computed(() => {
-    const own = color()
-    return own
-      ? TONE_CLASS[own]
-      : around
-        ? undefined
-        : TONE_CLASS.primary
-  })
-}
 
 /**
  * The mark of a look when none is chosen: lines only have marks in `lined` and `contrast`, a
@@ -83,7 +60,11 @@ export interface LandingFrameProps {
   rails?: boolean
   /** Thin column lines inside every section, as many columns as this, with marks where they cross a section's lines. */
   guides?: number
-  /** Accent family of the page, which `soft` tints its surfaces and glows with. @default 'primary' */
+  /**
+   * Accent of the page: every block inside without a `color` of its own takes it. Without one,
+   * `tertiary` in `soft` (its tints of the near-black `primary` would be grey) and `primary` in
+   * the other looks.
+   */
   color?: AccentFamily
   /** Element to render. @default 'div' */
   as?: string

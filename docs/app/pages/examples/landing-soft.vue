@@ -51,9 +51,7 @@ const features: FeatureItem[] = [
       </template>
     </MSiteHeader>
 
-    <!-- The site header draws the line under itself. -->
     <MHero
-      divider="none"
       layout="split"
       shader="mesh"
       :shader-props="{ pointer: true }"
@@ -103,7 +101,7 @@ const features: FeatureItem[] = [
       />
     </MLandingSection>
 
-    <MLandingSection pad="none" divider="top">
+    <MLandingSection pad="none">
       <MSiteFooter
         brand="Acme Tasks"
         :logo="acmeLogo"

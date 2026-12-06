@@ -11,7 +11,7 @@ import LandingLogo from '../../internal/LandingLogo'
 import Marquee from '../../internal/Marquee.vue'
 import Rating from '../../internal/Rating.vue'
 import { useLinkResolver } from '../../internal/useLink'
-import { useLandingLook } from '../../utils/landing'
+import { BAND_ROOT, useLandingBand, useLandingLook, useLandingTone } from '../../utils/landing'
 import { toLength } from '../../utils/length'
 import { TONE_CLASS } from '../../utils/tone'
 import MAvatar from '../avatar/Avatar.vue'
@@ -27,7 +27,6 @@ defineOptions({ inheritAttrs: false })
 const _props = withDefaults(defineProps<TestimonialsProps>(), {
   layout: 'grid',
   columns: 3,
-  color: 'primary',
   level: 2,
   duration: 50,
   height: 576,
@@ -50,6 +49,10 @@ const current = defineModel<number>('current', { default: 0 })
 const props = useDefaults(_props, 'MTestimonials')
 const { animationDisabled, motionAttr } = useMotionSetting(props)
 const look = useLandingLook(() => props.look)
+/** Its own colour, else the frame's or section's, else the look's. */
+const tone = useLandingTone(() => props.color, look)
+/** In a section that is a dark band, the band is the box: no fill or room of its own. */
+const inBand = useLandingBand()
 const recipe = useThemeRecipe({ material: testimonialsMaterial, normal: testimonialsNormal })
 const slots = useSlots()
 const resolveLink = useLinkResolver()
@@ -217,7 +220,7 @@ const [DefineItem, ReuseItem] = createReusableTemplate<{ item: TestimonialItem, 
   <MProvider local :scheme="look === 'contrast' ? 'dark' : undefined">
     <section
       v-bind="$attrs"
-      :class="ui.root({ class: [TONE_CLASS[props.color ?? 'primary'], props.ui?.root, props.class] })"
+      :class="ui.root({ class: [TONE_CLASS[tone], look === 'contrast' && inBand && BAND_ROOT, props.ui?.root, props.class] })"
       :style="{ '--mz-marquee-h': toLength(props.height) }"
       :data-mz-motion="motionAttr"
       :data-look="look"

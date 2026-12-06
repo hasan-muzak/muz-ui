@@ -63,7 +63,7 @@ export const landingSectionMaterial = tv({
     flush: {
       true: {},
     },
-    /** The content is a box of its own: `cards`, without a grid. */
+    /** The content is one card: `panel` in `cards`, without a grid. */
     panel: {
       true: { body: 'rounded-3xl bg-surface shadow-elevation-1 @3xl/section:px-12' },
     },
@@ -88,6 +88,14 @@ export const landingSectionMaterial = tv({
       flush: true,
       look: 'lined',
       lined: true,
+      class: { body: 'px-0' },
+    },
+    // A dark band of contrast holds the block's lines between the rails, as lined does.
+    {
+      flush: true,
+      look: 'contrast',
+      lined: true,
+      band: true,
       class: { body: 'px-0' },
     },
     // Cells that touch, with a line after and below each, drawn as a 1px shadow into the gap.

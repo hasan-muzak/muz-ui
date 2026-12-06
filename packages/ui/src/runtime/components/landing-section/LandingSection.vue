@@ -4,8 +4,9 @@ import { computed, inject, provide } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
-import { LANDING_LOOK, useLandingLook } from '../../utils/landing'
-import { LANDING_FRAME, lookHasLines, lookMark, useLandingTone } from '../landing-frame/landing-frame'
+import { LANDING_BAND, LANDING_LOOK, provideLandingTone, useLandingLook, useLandingTone } from '../../utils/landing'
+import { TONE_CLASS } from '../../utils/tone'
+import { LANDING_FRAME, lookHasLines, lookMark } from '../landing-frame/landing-frame'
 import MProvider from '../provider/Provider.vue'
 import { landingSectionMaterial } from './landing-section.material'
 import { landingSectionNormal } from './landing-section.normal'
@@ -34,7 +35,14 @@ const recipe = useThemeRecipe({ material: landingSectionMaterial, normal: landin
 const look = useLandingLook(() => props.look)
 provide(LANDING_LOOK, look)
 const frame = inject(LANDING_FRAME, undefined)
-const tone = useLandingTone(() => props.color, true)
+const tone = useLandingTone(() => props.color, look)
+provideLandingTone(() => props.color)
+
+/** The band's own scheme: `scheme`, else dark for a `band` in `contrast`, as the hero is. */
+const scheme = computed(() => props.scheme ?? (props.band && look.value === 'contrast'
+  ? 'dark'
+  : undefined))
+provide(LANDING_BAND, computed(() => !!scheme.value))
 
 const lined = computed(() => !props.bare && lookHasLines(look.value))
 const divider = computed(() => props.bare
@@ -61,11 +69,11 @@ const ui = computed(() => recipe.value({
   columns: props.columns,
   lined: lined.value,
   rails: rails.value,
-  panel: look.value === 'cards' && !props.columns && !props.bare && !props.bleed && !props.flush,
+  panel: !!props.panel && look.value === 'cards' && !props.columns && !props.bare && !props.bleed,
   flush: props.flush,
   mark: mark.value,
   bleed: props.bleed,
-  band: !!props.scheme,
+  band: !!scheme.value,
 }))
 const part = (name: keyof NonNullable<LandingSectionProps['ui']>) => props.ui?.[name]
 
@@ -83,11 +91,11 @@ const guideIndexes = computed(() => Array.from({
 </script>
 
 <template>
-  <MProvider local :scheme="props.scheme">
+  <MProvider local :scheme="scheme">
     <component
       :is="props.as"
       v-bind="$attrs"
-      :class="ui.root({ class: [tone, part('root'), props.class] })"
+      :class="ui.root({ class: [TONE_CLASS[tone], part('root'), props.class] })"
       :data-look="look"
       :data-mz-motion="motionAttr"
     >

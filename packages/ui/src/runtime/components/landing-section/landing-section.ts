@@ -69,14 +69,26 @@ export interface LandingSectionProps {
   /** Only the content: no lines, no marks, no card. For a header or a band that draws itself. */
   bare?: boolean
   /**
+   * In `cards`, the content is one card on the muted page. For content of the page's own, such
+   * as text, a picture or a form. Leave it off around a landing block: blocks draw their own
+   * cards, and a card in a card is what this avoids. Without `columns` only.
+   */
+  panel?: boolean
+  /**
    * For a block that draws lines of its own, such as a feature grid, stats or pricing plans:
    * in `lined` the content reaches the rails so its lines meet them; in the other looks it
-   * keeps the gutter and gets no card around it, as the block draws its own.
+   * keeps the gutter.
    */
   flush?: boolean
   /** A band in this colour scheme, with its own background, such as a dark band in a light page. */
   scheme?: ResolvedScheme
-  /** Accent family of `glow` and the tinted cells of `soft`. The frame's or section's, else `primary`. */
+  /**
+   * In `contrast`, a dark band across the window, as the hero is, for a block that is a dark
+   * box in that look (features, stats, quotes, logos, a call to action, the footer): the block
+   * draws no box of its own, the band is its box. The other looks leave it as it is.
+   */
+  band?: boolean
+  /** Accent family of `glow` and the tinted cells of `soft`. The frame's or section's, else the look's: `tertiary` in `soft`, `primary` in the others. */
   color?: AccentFamily
   /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
   disableAnimation?: boolean
