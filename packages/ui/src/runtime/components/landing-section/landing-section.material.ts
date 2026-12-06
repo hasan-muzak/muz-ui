@@ -17,7 +17,7 @@ export const landingSectionMaterial = tv({
     rails: 'absolute inset-y-0 inset-x-0 mx-auto w-[calc(100%_-_2*var(--mz-page-margin))] max-w-[calc(var(--mz-page-width)_+_2px)] border-x border-transparent',
     mark: 'absolute z-1',
     guides: 'pointer-events-none absolute inset-y-0 inset-x-0 mx-auto w-[calc(100%_-_2*var(--mz-page-margin))] max-w-[calc(var(--mz-page-width)_+_2px)] border-x border-transparent',
-    guide: 'absolute inset-y-0 hidden w-px bg-(--mz-frame-line) @5xl/section:block',
+    guide: 'absolute inset-y-0 hidden w-px bg-(--mz-cell-line,var(--mz-frame-line)) @5xl/section:block',
   },
   variants: {
     look: {
@@ -90,7 +90,7 @@ export const landingSectionMaterial = tv({
         body: 'px-0 py-0 pt-px',
         grid: [
           'gap-px',
-          'cell:relative cell:min-w-0 cell:p-[calc(var(--mz-page-gutter)*1.5)] cell:shadow-[1px_0_0_var(--mz-frame-line),0_1px_0_var(--mz-frame-line)]',
+          'cell:relative cell:min-w-0 cell:p-[calc(var(--mz-page-gutter)*1.5)] cell:shadow-[1px_0_0_var(--mz-cell-line,var(--mz-frame-line)),0_1px_0_var(--mz-cell-line,var(--mz-frame-line))]',
           'cell:before:pointer-events-none cell:before:absolute cell:before:-top-px cell:before:-left-px cell:before:z-1',
           'cell:after:pointer-events-none cell:after:absolute cell:after:-right-px cell:after:-bottom-px cell:after:z-1',
         ],

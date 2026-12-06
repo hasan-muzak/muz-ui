@@ -1533,11 +1533,16 @@ nothing of theirs is copied.
   all this box, so the browser snaps their edges to the same pixel at every width. Nothing is
   measured; the server sends the final picture.
 - **Marks are pixels, not rem** (`frame-mark-plus | square | dot | circle`, utilities in
-  `index.css`): 11, 7, 9 and 7px, odd, so a 1px line runs through the middle pixel. In rem
+  `index.css`): 9, 9, 9 and 7px, odd, so a 1px line runs through the middle pixel. In rem
   they would be 6.5 or 7.5px at some root sizes and miss the line by half a pixel. A mark is
   placed at the corner of the crossing pixel and centred by a negative margin, not a
   transform, which would be drawn between pixels. Hollow marks are filled with
   `--mz-frame-bg` to cut the lines. Checked in Chrome at 1440 and 390, at 1x and 2x.
+- **One kind of mark on a page.** The default in `lined` and `contrast` is the hollow
+  `square` in `--mz-frame-mark`, the mark the landing blocks draw where the cells of their
+  grids meet (0.5rem there, the nearest odd pixel size here). `plus`, `dot` and `circle` are
+  for a page that wants another. Cells divide with `--mz-cell-line`, falling back to
+  `--mz-frame-line`, as the blocks' grids do.
 - **Lines are drawn by the section**, in a layer over its content (`z-1`, no pointer events),
   in the section's own scheme, so a dark band has dark lines. The frame's rails behind are
   for what is not in a section; where both are, the same opaque pixel is drawn twice.

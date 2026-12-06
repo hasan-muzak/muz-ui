@@ -41,13 +41,14 @@ export function useLandingTone(color: () => AccentFamily | undefined, provides =
   })
 }
 
-/** The mark of a look when none is chosen: lines only have marks in `lined` and `contrast`. */
+/**
+ * The mark of a look when none is chosen: lines only have marks in `lined` and `contrast`, a
+ * hollow square, as the landing blocks draw in their grids.
+ */
 export function lookMark(look: LandingLook): LandingMark {
-  return look === 'lined'
-    ? 'plus'
-    : look === 'contrast'
-      ? 'square'
-      : 'none'
+  return lookHasLines(look)
+    ? 'square'
+    : 'none'
 }
 
 /** Whether a look draws rails and lines between sections. */
@@ -74,7 +75,7 @@ export interface LandingFrameProps {
   width?: number | string
   /** Space inside the rails (`--mz-page-gutter`). A number is px, written in rem. @default '1.5rem', '1rem' on a phone */
   gutter?: number | string
-  /** Mark where a section's line crosses a rail. Sections take it unless they have their own. `plus` in `lined`, `square` in `contrast`. */
+  /** Mark where a section's line crosses a rail. Sections take it unless they have their own. `square` in `lined` and `contrast`. */
   mark?: LandingMark
   /** How far the lines between sections go. Sections take it unless they have their own. @default 'full' */
   lines?: LandingLineSpan

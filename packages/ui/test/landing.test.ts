@@ -18,7 +18,7 @@ describe('mLandingFrame and mLandingSection', () => {
     const section = wrapper.get('section')
     expect(section.attributes('id')).toBe('one')
     expect(section.attributes('data-look')).toBe('lined')
-    expect(section.findAll('.frame-mark-plus')).toHaveLength(2)
+    expect(section.findAll('.frame-mark-square')).toHaveLength(2)
     expect(section.find('.top-0.h-px').exists()).toBe(true)
     expect(wrapper.get('[data-look="lined"]').classes()).toContain('bg-background')
   })
@@ -53,15 +53,15 @@ describe('mLandingFrame and mLandingSection', () => {
     expect(grid.classes()).toEqual(expect.arrayContaining([
       'gap-px',
       '@5xl/section:grid-cols-3',
-      'cell:before:frame-mark-plus',
-      'cell:after:frame-mark-plus',
+      'cell:before:frame-mark-square',
+      'cell:after:frame-mark-square',
     ]))
     expect(grid.findAll('.cell')).toHaveLength(3)
     const cards = mount(() => h(MLandingFrame, { look: 'cards' }, () => h(MLandingSection, { columns: 2 }, () => [
       cell('a'),
     ])), withMuz())
     expect(cards.get('.grid').classes()).toContain('cell:shadow-elevation-1')
-    expect(cards.get('.grid').classes()).not.toContain('cell:before:frame-mark-plus')
+    expect(cards.get('.grid').classes()).not.toContain('cell:before:frame-mark-square')
   })
 
   it('puts a band in its own scheme, and draws nothing when bare', () => {
@@ -74,7 +74,7 @@ describe('mLandingFrame and mLandingSection', () => {
   it('draws guides behind the content and marks where they meet the lines', () => {
     const wrapper = mount(() => h(MLandingFrame, { guides: 4 }, () => h(MLandingSection)), withMuz())
     expect(wrapper.findAll('section .w-px')).toHaveLength(3)
-    expect(wrapper.findAll('section .frame-mark-plus')).toHaveLength(5)
+    expect(wrapper.findAll('section .frame-mark-square')).toHaveLength(5)
     expect(wrapper.get('section .w-px').attributes('style')).toContain('calc(1 * (100% - 3px) / 4 + 0px)')
   })
 
