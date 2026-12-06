@@ -1491,6 +1491,83 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
 - Still to come: a side panel beside the content, and a ready-made settings layout, when a
   project needs them.
 
+### 5.12a Landing pages
+
+A landing page is read, not worked in, so it is the one place where type is large. It is a
+frame with sections in it, one after the other; every ready-made block (header, hero,
+pricing, footer, features, CTA) is the content of a section. Firecrawl, Context.dev,
+Cloudflare, Laurence and OpenRelay were compared for structure, spacing and patterns only;
+nothing of theirs is copied.
+
+- **`MLandingFrame`** (**done**) is the page: its background, the two rails at the edges of
+  the column (behind the sections), the look, and the defaults of the sections in it (`mark`,
+  `lines`, `rails`, `guides`). **`MLandingSection`** (**done**) is a band: lines at its edges,
+  marks where they meet the rails, a pattern or a `background` slot, a band of its own scheme,
+  and a grid of cells. **`MSectionHeader`** (**done**) is the eyebrow, title, description and
+  actions that every block starts with. **`MHero`** (**done**) is the first band.
+- **The shared contract**, for every block, in `css/index.css` `:root`:
+  `--mz-page-width` (75rem, the width between the rails), `--mz-page-gutter` (1.5rem inside
+  the rails, 1rem on a phone), `--mz-page-margin` (outside the rails at least, 1.5rem and
+  0.75rem), `--mz-section-pad` (6rem, 4rem on a phone; a look changes it), `--mz-frame-line`
+  (`outline-variant`), `--mz-frame-mark` (`outline`), `--mz-frame-bg` (what hollow marks are
+  filled with) and `--mz-font-display` (the sans font; an app points it at a serif for an
+  editorial page). Lines are 1px of `--mz-frame-line`, so a block draws its dividers with
+  `border-(--mz-frame-line)` and never its own rails.
+- **The look** (the user's call: the range of styles must be wide). `LandingLook` is `lined`
+  (rails, lines, marks, small corners), `plain` (no lines, more space), `cards` (floating cards
+  on a muted page), `contrast` (strong lines, square corners, heavy type, dark bands) or
+  `soft` (tinted surfaces and glows of the tone, round shapes). `utils/landing.ts` is the same
+  file in every landing block: `LANDING_LOOK` is provided by the frame and by a section, and
+  `useLandingLook(() => props.look)` gives a block its own look, else the frame's, else
+  `lined`. Each recipe has a `look` variant, identical in both themes.
+  - The frame gives buttons the corners of the look through a local `MProvider` (`sm` in
+    `lined`, none in `contrast`, `lg` in `cards`, full in `soft`); a button's own `radius` wins.
+  - `cards` puts the page on `surface-container`, not `surface-container-low` as first asked:
+    in this palette `low` is white in light, the same as the cards.
+  - A block without `color` takes the tone of the frame or section around it
+    (`useLandingTone`, `LANDING_TONE`), and `primary` only when it stands alone, so one
+    `color` on the frame tints a whole `soft` page.
+- **Every box that lines up with the rails is one box**: centred, `--mz-page-margin` from the
+  window at least, `--mz-page-width` plus 2px wide, with a transparent 1px border where the
+  rails are. The frame's rails, a section's rails and body, its background and its guides are
+  all this box, so the browser snaps their edges to the same pixel at every width. Nothing is
+  measured; the server sends the final picture.
+- **Marks are pixels, not rem** (`frame-mark-plus | square | dot | circle`, utilities in
+  `index.css`): 11, 7, 9 and 7px, odd, so a 1px line runs through the middle pixel. In rem
+  they would be 6.5 or 7.5px at some root sizes and miss the line by half a pixel. A mark is
+  placed at the corner of the crossing pixel and centred by a negative margin, not a
+  transform, which would be drawn between pixels. Hollow marks are filled with
+  `--mz-frame-bg` to cut the lines. Checked in Chrome at 1440 and 390, at 1x and 2x.
+- **Lines are drawn by the section**, in a layer over its content (`z-1`, no pointer events),
+  in the section's own scheme, so a dark band has dark lines. The frame's rails behind are
+  for what is not in a section; where both are, the same opaque pixel is drawn twice.
+- **Cells.** `columns` (1–6, fewer by container query on the section) makes each child a
+  cell. In `lined` and `contrast` cells touch: a 1px gap with the line drawn into it as the
+  cell's shadow, and a mark at the cell's top-left (`::before`) and bottom-right (`::after`).
+  Those two corners of every cell reach every crossing of the grid, spans included; the two
+  left (top-right and bottom-left of the grid) are the section's own rail marks. The classes
+  reach the children through the `cell:` variant (`:where(.x) > *`), without specificity, so
+  a class on the cell itself wins. In `cards` and `soft` the cells are cards, in `plain` only
+  space.
+- `guides` draws thin column lines behind the content with marks on the section's lines, at
+  `calc(i * (100% - (n-1)px) / n + (i-1)px)`: where the gaps of a grid of `n` columns are, so
+  a guide and the line between two cells are one line. Hidden under 64rem of section.
+- Backgrounds are utilities: `pattern-dots`, `pattern-grid`, `pattern-hatch` (in the lines'
+  colour, `--mz-pattern-color`, `--mz-pattern-size`) and `pattern-glow` (the tone).
+  `scheme` makes a band dark (or light) through a local `MProvider`, with its own background.
+- Rails stay on a phone, 0.75rem from the edge, as the references do; `rails: false` removes them.
+- **`MHero`** is a section of its own. Layouts: `centered`, `split`, `start` (actions at the
+  end, large media below), `overlap` (the text on a band of `scheme`, dark by default, the
+  media half out of it; the band is the text's `::before`, wider than the window and cut by the
+  section's `overflow-x: clip`) and `minimal` (one line). The title is display type sized in
+  `cqi` of the section between a floor and a ceiling (`clamp(2.5rem, 7cqi, 4.75rem)` at
+  `lg`), so it is large on a desktop and fits a phone without a breakpoint; the text below stays
+  `text-sm` to `text-base`. Buttons in `actions` and fields in `form` default to `lg` (a local
+  provider): a 32px button under a 76px title looked lost. In `contrast` the hero is a dark band.
+- Example pages read `?look=`: `/examples/landing` (the structure of the references, with
+  dashed places for the site header, logo cloud, features, bento, pricing, CTA and footer that
+  the other landing blocks fill), plus compositions of their own.
+
 ### 5.13 Rules for SSR and SPA
 
 1. Nothing may touch `window` or `document` during setup. Use VueUse, which
@@ -1661,7 +1738,7 @@ The CSS file is the same three imports as above.
 | **1. Material core** | Alert (**done**), Accordion (**done**), Link primitive (`to` / router support, **done**: NuxtLink, RouterLink, anchor), Checkbox, Radio, Switch, Badge, Tag and Chip (**done**), Divider, List, Avatar, Breadcrumb, Skeleton, Stepper, File upload, Progress, Kbd, Timeline and Card (**done**), IconButton (`MButton` with only an icon), FAB (**done**) | Next |
 | **2. Forms** | TextField, Textarea, NumberField, Select, Autocomplete, Combobox, OtpField, Slider, Calendar, Clock, date and time fields, File field (**done**), Field and Form with Regle (**done**) | **Done** |
 | **3. Overlays** | Overlay portal, Dialog, Drawer, Tooltip, Popover, Menu, Tabs and Snackbar (**done**), command center (**done**) | |
-| **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header (**done**), ready-made layouts (5.12): auth page (**done**), settings | |
+| **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header (**done**), ready-made layouts (5.12): auth page (**done**), settings; landing pages (5.12a): frame, section, section header and hero (**done**) | |
 | **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state (**done**), Filters (**done**), table toolbar and bulk actions (**done**), Description list (**done**), Log viewer (**done**, virtual, loads at both ends, live), sortable lists (VueUse `useSortable`) | |
 | **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); geo chart with `@muz/ui/geo` (**done**); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |

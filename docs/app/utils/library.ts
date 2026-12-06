@@ -1,5 +1,5 @@
 import type { Component } from 'vue'
-import { MAccordion, MAccordionItem, MAlert, MAppBar, MAppLayout, MAreaChart, MAuth, MAutocomplete, MAvatar, MAvatarGroup, MBadge, MBarChart, MBarList, MBreadcrumb, MButton, MCalendar, MCard, MCardGroup, MCardSection, MChartCard, MCheckbox, MCheckboxGroup, MChip, MChipGroup, MClock, MCohortTable, MCombobox, MCommandCenter, MCopyButton, MDateField, MDateRangeField, MDescriptionList, MDialog, MDivider, MDonutChart, MDrawer, MEmptyState, MFab, MFabMenu, MFileField, MFileIcon, MFileUpload, MFilters, MForm, MFormField, MGeoChart, MHeatmapChart, MHighlight, MHistogram, MHistogramControls, MIcon, MKbd, MLineChart, MList, MListGroup, MListItem, MLogViewer, MMenu, MMetric, MNavigationRail, MNotifications, MNumberField, MOtpField, MPageHeader, MPagination, MPopover, MProgressBar, MProgressCircle, MProvider, MRadarChart, MRadio, MRadioGroup, MRipple, MSelect, MSidebar, MSkeleton, MSlider, MSnackbar, MSnackbarHost, MStepper, MSwitch, MTab, MTable, MTabPanel, MTabs, MTag, MTagGroup, MTextarea, MTextField, MTimeField, MTimeline, MTimelineItem, MTimeRangeField, MTooltip } from '@muz/ui'
+import { MAccordion, MAccordionItem, MAlert, MAppBar, MAppLayout, MAreaChart, MAuth, MAutocomplete, MAvatar, MAvatarGroup, MBadge, MBarChart, MBarList, MBreadcrumb, MButton, MCalendar, MCard, MCardGroup, MCardSection, MChartCard, MCheckbox, MCheckboxGroup, MChip, MChipGroup, MClock, MCohortTable, MCombobox, MCommandCenter, MCopyButton, MDateField, MDateRangeField, MDescriptionList, MDialog, MDivider, MDonutChart, MDrawer, MEmptyState, MFab, MFabMenu, MFileField, MFileIcon, MFileUpload, MFilters, MForm, MFormField, MGeoChart, MHeatmapChart, MHero, MHighlight, MHistogram, MHistogramControls, MIcon, MKbd, MLandingFrame, MLandingSection, MLineChart, MList, MListGroup, MListItem, MLogViewer, MMenu, MMetric, MNavigationRail, MNotifications, MNumberField, MOtpField, MPageHeader, MPagination, MPopover, MProgressBar, MProgressCircle, MProvider, MRadarChart, MRadio, MRadioGroup, MRipple, MSectionHeader, MSelect, MSidebar, MSkeleton, MSlider, MSnackbar, MSnackbarHost, MStepper, MSwitch, MTab, MTable, MTabPanel, MTabs, MTag, MTagGroup, MTextarea, MTextField, MTimeField, MTimeline, MTimelineItem, MTimeRangeField, MTooltip } from '@muz/ui'
 import { MCodeBlock } from '@muz/ui/code'
 
 /** Every library component by tag name: what edited demos and the playground can render. */
@@ -46,11 +46,14 @@ export const library: Record<string, Component> = {
   MFormField,
   MGeoChart,
   MHeatmapChart,
+  MHero,
   MHighlight,
   MHistogram,
   MHistogramControls,
   MIcon,
   MKbd,
+  MLandingFrame,
+  MLandingSection,
   MLineChart,
   MList,
   MListGroup,
@@ -78,6 +81,7 @@ export const library: Record<string, Component> = {
   MRadio,
   MRadioGroup,
   MRipple,
+  MSectionHeader,
   MSelect,
   MSidebar,
   MSkeleton,

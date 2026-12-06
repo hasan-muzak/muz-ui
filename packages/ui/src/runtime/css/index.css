@@ -99,6 +99,12 @@
   }
 }
 
+/*
+ * `cell:` every child of a landing section's grid. Without specificity, so a class on the
+ * cell itself (`p-0`, `shadow-none`) always wins over what the section gives it.
+ */
+@custom-variant cell (:where(&) > *);
+
 /* ── Tokens → Tailwind theme ──────────────────────────────────────────────── */
 
 /* Fonts are plain Tailwind theme variables so font tooling picks the families up. */
@@ -318,6 +324,33 @@
     --mz-scrollbar-thumb: color-mix(in srgb, var(--mz-color-on-surface) 24%, transparent);
     --mz-scrollbar-thumb-hover: color-mix(in srgb, var(--mz-color-on-surface) 40%, transparent);
     --mz-scrollbar-track: transparent;
+
+    /*
+     * Landing pages (MLandingFrame, MLandingSection and every block in them). The page is a
+     * column `--mz-page-width` wide between two rails, `--mz-page-margin` from the window's
+     * edge at least, with `--mz-page-gutter` inside the rails. Lines are 1px of
+     * `--mz-frame-line`; blocks draw their own dividers with `border-(--mz-frame-line)` so
+     * everything matches. Marks where lines cross are `--mz-frame-mark`, filled with
+     * `--mz-frame-bg` where they are hollow. Headlines are `--mz-font-display`, which an app
+     * can point at a serif for an editorial page.
+     */
+    --mz-page-width: 75rem;
+    --mz-page-gutter: 1.5rem;
+    --mz-page-margin: 1.5rem;
+    --mz-section-pad: 6rem;
+    --mz-frame-line: var(--mz-color-outline-variant);
+    --mz-frame-mark: var(--mz-color-outline);
+    --mz-frame-bg: var(--mz-color-background);
+    --mz-font-display: var(--font-sans);
+  }
+
+  /* Phones: less space around and inside the rails, and between sections. */
+  @media (width < 40rem) {
+    :root {
+      --mz-page-gutter: 1rem;
+      --mz-page-margin: 0.75rem;
+      --mz-section-pad: 4rem;
+    }
   }
 
   /*
@@ -805,6 +838,71 @@
  */
 @utility text-trim-cap {
   text-box: trim-both cap alphabetic;
+}
+
+/*
+ * The mark where two lines of a landing page cross. Put it at the top-left corner of the
+ * crossing pixel (`left-0 top-0` of the box whose edge is the line); the negative margin
+ * centres it. Sizes are odd numbers of pixels, so a 1px line runs through the middle pixel
+ * at every width and zoom: in rem, 7px would be 6.5 or 7.5 at some root sizes and miss the
+ * line by half a pixel. Hollow marks are filled with `--mz-frame-bg` to cut the lines.
+ */
+@utility frame-mark-plus {
+  width: 11px;
+  height: 11px;
+  margin: -5px;
+  background:
+    linear-gradient(var(--mz-frame-mark), var(--mz-frame-mark)) center / 1px 100% no-repeat,
+    linear-gradient(var(--mz-frame-mark), var(--mz-frame-mark)) center / 100% 1px no-repeat;
+}
+@utility frame-mark-dot {
+  width: 7px;
+  height: 7px;
+  margin: -3px;
+  border-radius: 9999px;
+  background: var(--mz-frame-mark);
+}
+@utility frame-mark-circle {
+  width: 9px;
+  height: 9px;
+  margin: -4px;
+  border: 1px solid var(--mz-frame-mark);
+  border-radius: 9999px;
+  background: var(--mz-frame-bg);
+}
+@utility frame-mark-square {
+  width: 7px;
+  height: 7px;
+  margin: -3px;
+  border: 1px solid var(--mz-frame-mark);
+  background: var(--mz-frame-bg);
+}
+
+/*
+ * Backgrounds of a landing section, drawn in `--mz-pattern-color` (the lines' colour unless
+ * set) every `--mz-pattern-size`. `pattern-glow` is a soft light of the tone from above.
+ */
+@utility pattern-dots {
+  background-image: radial-gradient(circle at 1px 1px, var(--mz-pattern-color, var(--mz-frame-line)) 1px, transparent 0);
+  background-size: var(--mz-pattern-size, 1rem) var(--mz-pattern-size, 1rem);
+}
+@utility pattern-grid {
+  background-image:
+    linear-gradient(to right, var(--mz-pattern-color, var(--mz-frame-line)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--mz-pattern-color, var(--mz-frame-line)) 1px, transparent 1px);
+  background-size: var(--mz-pattern-size, 2.5rem) var(--mz-pattern-size, 2.5rem);
+}
+@utility pattern-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--mz-pattern-color, var(--mz-frame-line)) 0 1px,
+    transparent 1px var(--mz-pattern-size, 0.5rem)
+  );
+}
+@utility pattern-glow {
+  background-image:
+    radial-gradient(60% 50% at 50% 0%, color-mix(in srgb, var(--mz-tone) 16%, transparent), transparent),
+    radial-gradient(40% 40% at 85% 20%, color-mix(in srgb, var(--mz-tone) 8%, transparent), transparent);
 }
 
 /* No scroll bar, for a row that scrolls by swiping or by its own buttons, such as tabs. */
