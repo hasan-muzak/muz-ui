@@ -173,6 +173,13 @@ export interface SiteHeaderProps {
   scrollTarget?: string | HTMLElement
   /** Below this width of the header, the items move into a drawer. @default 'lg' */
   collapse?: SiteHeaderCollapse
+  /**
+   * Where a menu opens. `center` is the middle of the bar, the same place for every item, so
+   * going from one item to the next changes what the menu holds and not where it is. `trigger`
+   * is under the item that opened it.
+   * @default 'center'
+   */
+  menuAlign?: 'center' | 'trigger'
   /** Opens a menu when the pointer rests on its item, after `openDelay` ms. With `false` only a press opens it. @default true */
   hover?: boolean
   /** Milliseconds the pointer rests on an item before its menu opens. @default 150 */

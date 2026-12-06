@@ -5007,6 +5007,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `hideOnScroll` | `boolean` |  | Slides away while the page goes down, and comes back when it goes up. |
 | `scrollTarget` | `string \| HTMLElement` |  | What scrolls, as an element or a selector. The nearest box that scrolls, else the window. |
 | `collapse` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'lg'` | Below this width of the header, the items move into a drawer. |
+| `menuAlign` | `'center' \| 'trigger'` | `'center'` | Where a menu opens. `center` is the middle of the bar, the same place for every item, so going from one item to the next changes what the menu holds and not where it is. `trigger` is under the item that opened it. |
 | `hover` | `boolean` | `true` | Opens a menu when the pointer rests on its item, after `openDelay` ms. With `false` only a press opens it. |
 | `openDelay` | `number` | `150` | Milliseconds the pointer rests on an item before its menu opens. |
 | `skipDelay` | `number` | `300` | Milliseconds after leaving one item in which the next opens at once. |

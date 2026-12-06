@@ -32,6 +32,7 @@ const _props = withDefaults(defineProps<SiteHeaderProps>(), {
   blur: true,
   collapse: 'lg',
   hover: true,
+  menuAlign: 'center',
   openDelay: 150,
   skipDelay: 300,
   announcementDismissible: true,
@@ -233,6 +234,7 @@ const base = computed(() => ({
   sticky: props.sticky,
   away: isAway.value,
   collapse: props.collapse,
+  menuAlign: props.menuAlign,
 }))
 const ui = computed(() => recipe.value(base.value))
 /** The parts of each kind of menu. */

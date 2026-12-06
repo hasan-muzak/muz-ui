@@ -37,7 +37,7 @@ export const siteHeaderMaterial = tv({
     badge: 'rounded-pill bg-tone-tint px-1.5 text-[0.625rem]/4 font-medium text-tone',
     indicator: 'absolute bottom-0 left-0 z-1 hidden w-(--reka-navigation-menu-indicator-size) translate-x-(--reka-navigation-menu-indicator-position) transition-[width,translate] motion-250 ease-standard data-[state=hidden]:animate-fade-out data-[state=visible]:animate-fade-in',
     viewport: [
-      'absolute left-(--reka-navigation-menu-viewport-left) z-10 h-(--reka-navigation-menu-viewport-height) w-(--reka-navigation-menu-viewport-width) origin-top overflow-hidden text-on-surface',
+      'absolute z-10 h-(--reka-navigation-menu-viewport-height) w-(--reka-navigation-menu-viewport-width) origin-top overflow-hidden text-on-surface',
       'transition-[left,width,height] motion-300 ease-emphasized [--mz-card-bg:var(--mz-color-surface-bright)]',
       '[--mz-shift-y:-0.375rem] data-[state=closed]:animate-shift-out data-[state=open]:animate-shift-in',
     ],
@@ -250,6 +250,11 @@ export const siteHeaderMaterial = tv({
         menu: '@7xl/site:hidden',
       },
     },
+    /** Where a menu opens: in the middle of the bar for every item, or under its own item. */
+    menuAlign: {
+      center: { viewport: 'left-[calc(50%_-_var(--reka-navigation-menu-viewport-width)/2)]' },
+      trigger: { viewport: 'left-(--reka-navigation-menu-viewport-left)' },
+    },
     /** What a menu holds. */
     kind: {
       list: {
@@ -416,6 +421,7 @@ export const siteHeaderMaterial = tv({
     filled: true,
     sticky: true,
     collapse: 'lg',
+    menuAlign: 'center',
     kind: 'columns',
   },
 })
