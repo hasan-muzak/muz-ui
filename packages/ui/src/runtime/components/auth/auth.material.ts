@@ -82,9 +82,11 @@ export const authMaterial = tv({
       false: {},
     },
     size: {
+      xs: { body: 'gap-3', title: 'text-base/6', description: 'text-xs' },
       sm: { body: 'gap-4', title: 'text-lg/6', description: 'text-xs' },
       md: { body: 'gap-5', title: 'text-xl/7', description: 'text-xs' },
       lg: { body: 'gap-6', title: 'text-2xl/8', description: 'text-sm' },
+      xl: { body: 'gap-7', title: 'text-3xl/9', description: 'text-base' },
     },
     align: {
       start: {},

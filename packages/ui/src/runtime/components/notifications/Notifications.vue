@@ -225,7 +225,7 @@ const [DefineLeading, Leading] = createReusableTemplate<{ item: NotificationItem
             <MButton
               v-if="!props.tabs && props.markAllLabel && unread.length"
               variant="text"
-              size="sm"
+              size="xs"
               @click="markRead(all)"
             >
               {{ props.markAllLabel }}
@@ -243,7 +243,7 @@ const [DefineLeading, Leading] = createReusableTemplate<{ item: NotificationItem
           <MTab value="all" :label="props.allLabel" />
           <MTab value="unread" :label="props.unreadLabel" :badge="unread.length || undefined" />
           <template v-if="props.markAllLabel && unread.length" #actions>
-            <MButton variant="text" size="sm" @click="markRead(all)">
+            <MButton variant="text" size="xs" @click="markRead(all)">
               {{ props.markAllLabel }}
             </MButton>
           </template>

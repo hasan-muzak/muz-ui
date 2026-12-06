@@ -146,7 +146,7 @@ export interface HistogramApi {
 export interface HistogramControlsProps {
   /** Template ref of the histogram they belong to. */
   for: HistogramApi | null | undefined
-  /** Size of the buttons. @default 'sm' */
+  /** Size of the buttons. @default 'xs' */
   size?: ButtonSize
   /** Turn animations off (or back on with `false`). Inherits from the provider. */
   disableAnimation?: boolean

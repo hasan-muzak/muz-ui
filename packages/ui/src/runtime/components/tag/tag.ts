@@ -4,7 +4,7 @@ import type { ClassValue } from '../../utils/tv'
 import type { AvatarData } from '../avatar/avatar'
 
 export type TagVariant = 'tonal' | 'outlined' | 'filled'
-export type TagSize = 'sm' | 'md' | 'lg'
+export type TagSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** Named parts that accept extra classes through the `ui` prop. */
 export interface TagSlots {
@@ -25,7 +25,7 @@ export interface TagLookProps {
   variant?: TagVariant
   /** Accent family, or `neutral` for grey. @default 'neutral' */
   color?: LabelColor
-  /** `sm` 20px, `md` 24px, `lg` 28px tall. @default 'md' */
+  /** `xs` 18px, `sm` 20px, `md` 24px, `lg` 28px, `xl` 32px tall. @default 'md' */
   size?: TagSize
   /** Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode. */
   radius?: Radius

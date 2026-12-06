@@ -5,7 +5,7 @@ import type { ClassValue } from '../../utils/tv'
 import type { AvatarData } from '../avatar/avatar'
 
 export type ListValue = string | number | boolean
-export type ListSize = 'sm' | 'md' | 'lg'
+export type ListSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type ListVariant = 'inset' | 'flush'
 
 /** Named parts of a list that accept extra classes through the `ui` prop. */
@@ -54,7 +54,7 @@ export interface ListLookProps {
   variant?: ListVariant
   /** Accent family of what is selected. @default 'primary' */
   color?: AccentFamily
-  /** `sm` rows are 28px tall with 12px text, `md` 32px with 12px, `lg` 44px with 14px. @default 'md' */
+  /** `xs` rows are 24px tall with 12px text, `sm` 28px with 12px, `md` 44px with 14px, `lg` 44px with 14px and larger avatars, `xl` 56px with 16px. @default 'md' */
   size?: ListSize
   /** Corner size of the rows, from the theme's shape scale. `full` makes them pills. Always square in `sharp` mode. */
   itemRadius?: Radius

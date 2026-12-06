@@ -5,7 +5,7 @@ import type { AvatarData } from '../avatar/avatar'
 
 export type CommandValue = string | number
 export type CommandFilters = 'chips' | 'side'
-export type CommandSize = 'md' | 'lg' | 'xl'
+export type CommandSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** Named parts that accept extra classes through the `ui` prop. */
 export interface CommandCenterSlots {
@@ -95,7 +95,7 @@ export interface CommandCenterProps {
   filters?: CommandFilters
   /** Groups side by side, two by two, where there is room. */
   columns?: boolean
-  /** Width. `md` 480px, `lg` 640px, `xl` 896px. @default 'lg' */
+  /** Width, as a dialog's: `xs` 320px, `sm` 384px, `md` 480px, `lg` 640px, `xl` 896px. @default 'lg' */
   size?: CommandSize
   /** Most the results are tall, with `inline`: a number or any CSS length. @default '24rem' */
   height?: number | string

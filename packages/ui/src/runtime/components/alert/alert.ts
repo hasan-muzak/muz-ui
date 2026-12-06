@@ -4,7 +4,7 @@ import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
 
 export type AlertVariant = 'tonal' | 'filled' | 'outlined' | 'elevated' | 'text'
-export type AlertSize = 'sm' | 'md' | 'lg'
+export type AlertSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type AlertLayout = 'stacked' | 'inline'
 export type AlertLive = 'assertive' | 'polite' | 'off'
 
@@ -26,7 +26,7 @@ export interface AlertProps extends SurfaceProps {
   variant?: AlertVariant
   /** Accent family. Also selects the default icon and how the alert is announced. @default 'info' */
   color?: AccentFamily
-  /** `sm` and `md` use 12px text, `lg` 14px. A one-line alert is 38px, 46px or 58px tall. @default 'md' */
+  /** Text is 12px at `xs` and `sm`, 14px at `md`, 16px at `lg` and 18px at `xl`. A one-line alert is about 34px, 38px, 46px, 58px or 74px tall. @default 'md' */
   size?: AlertSize
   /** Short headline. */
   title?: string

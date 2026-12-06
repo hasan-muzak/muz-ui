@@ -9,7 +9,7 @@ export type LogSeverity = 'default' | 'debug' | 'info' | 'notice' | 'warning' | 
 export type LogTime = string | number | Date
 /** What tells entries apart: their `id`, or what `rowKey` gives. */
 export type LogKey = string | number
-export type LogViewerSize = 'sm' | 'md' | 'lg'
+export type LogViewerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 /** Where it begins: at the newest entry, at the bottom, as a terminal; or at the oldest. */
 export type LogViewerStart = 'newest' | 'oldest'
 
@@ -181,7 +181,7 @@ export interface LogViewerProps<T extends LogEntry = LogEntry> {
   start?: LogViewerStart
   /** Of the whole viewer: a number or any CSS length. @default '30rem' */
   height?: number | string
-  /** Height of the lines, and their text. @default 'md' */
+  /** Height of the lines, and their text: `xs` 20px lines with 11px text, `sm` 24px, `md` and `lg` 32px with 14px, `xl` 40px with 16px. @default 'md' */
   size?: LogViewerSize
   /** Names of the levels, for icons and the severity menu. */
   severityNames?: Partial<Record<LogSeverity, string>>

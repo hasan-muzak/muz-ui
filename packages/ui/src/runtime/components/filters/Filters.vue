@@ -183,7 +183,7 @@ const announcement = computed(() => {
       <template #trigger>
         <MButton
           variant="outlined"
-          size="sm"
+          size="xs"
           icon="filter_list"
           :disabled="props.disabled"
           :aria-label="count ? `${props.label}, ${count}` : undefined"
@@ -225,7 +225,7 @@ const announcement = computed(() => {
             <MButton
               v-if="isFilterActive(definition, draft[definition.key])"
               variant="text"
-              size="sm"
+              size="xs"
               :aria-label="`${props.resetLabel} ${definition.label}`"
               :disable-animation="animationDisabled"
               :class="ui.reset({ class: part('reset') })"
@@ -284,7 +284,7 @@ const announcement = computed(() => {
       <MButton
         v-if="count"
         variant="text"
-        size="sm"
+        size="xs"
         :disabled="props.disabled"
         :disable-animation="animationDisabled"
         :class="ui.clear({ class: part('clear') })"

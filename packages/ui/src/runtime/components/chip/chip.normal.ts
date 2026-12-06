@@ -58,6 +58,11 @@ export const chipNormal = tv({
         action: 'gap-(--mz-chip-gap) px-3',
         remove: 'me-1 size-6',
       },
+      xl: {
+        root: 'h-11 text-base/6 [--mz-avatar-size:1.75rem] [--mz-chip-gap:0.5rem] [--mz-icon-size:1.25rem]',
+        action: 'gap-(--mz-chip-gap) px-4',
+        remove: 'me-1.5 size-7',
+      },
     },
     leading: {
       icon: { leading: '-ms-0.5 size-(--mz-icon-size)' },

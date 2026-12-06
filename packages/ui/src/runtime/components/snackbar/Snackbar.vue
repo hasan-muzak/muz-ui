@@ -80,11 +80,17 @@ const accent = computed(() => {
 const tokens = computed<TokenOverrides | undefined>(() => accent.value
   ? { 'color-primary': accent.value, 'focus-ring-color': accent.value }
   : undefined)
+/** The button that fits a line: as tall as the icon beside it. */
+const BUTTON_SIZE = {
+  xs: 'xs',
+  sm: 'xs',
+  md: 'xs',
+  lg: 'sm',
+  xl: 'md',
+} as const
 const defaults = computed<ComponentDefaults>(() => ({
   MButton: {
-    size: props.size === 'lg'
-      ? 'md'
-      : 'sm',
+    size: BUTTON_SIZE[props.size],
     variant: 'text',
     color: accent.value
       ? 'primary'

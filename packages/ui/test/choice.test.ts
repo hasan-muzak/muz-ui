@@ -175,7 +175,7 @@ describe('mCheckbox', () => {
     expect(onClick).toHaveBeenCalledOnce()
     expect(states()).toBe('o')
     // Fitting defaults from the checkbox.
-    expect(wrapper.find('button').attributes('class')).toContain('h-9')
+    expect(wrapper.find('button').attributes('class')).toContain('h-7')
     expect(wrapper.find('[data-variant="tonal"]').classes()).toContain('h-4')
   })
 

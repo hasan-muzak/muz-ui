@@ -15,7 +15,7 @@ export interface UploadedFile {
 
 export type UploadItem = File | UploadedFile
 export type FileUploadVariant = 'area' | 'row' | 'button'
-export type FileUploadSize = 'sm' | 'md' | 'lg'
+export type FileUploadSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type UploadStatus = 'idle' | 'waiting' | 'uploading' | 'done' | 'error'
 
 /** A file that was not taken, and why. */
@@ -85,7 +85,7 @@ export interface FileUploadProps extends FileOptions {
   variant?: FileUploadVariant
   /** Accent family, while files are over it. @default 'primary' */
   color?: AccentFamily
-  /** @default 'md' */
+  /** Space, text and the picker's button, from `xs` to `xl`. @default 'md' */
   size?: FileUploadSize
   /** Name of the field, above it. Use the `label` slot for markup. Without either, set `aria-label`. */
   label?: string

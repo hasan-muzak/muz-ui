@@ -9,7 +9,7 @@ import { histogramNormal } from './histogram.normal'
 
 /** The histogram's buttons, for somewhere else, such as the header of the card it is in. */
 const _props = withDefaults(defineProps<HistogramControlsProps>(), {
-  size: 'sm',
+  size: 'xs',
   // Would otherwise be `false` when absent.
   disableAnimation: undefined,
 })

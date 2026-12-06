@@ -41,6 +41,12 @@ export const accordionNormal = tv({
     },
     // `--mz-leads` is the number of icons before the title, so the panel's text lines up with it.
     size: {
+      xs: {
+        trigger: 'min-h-9 gap-1.5 px-2.5 py-1 [--mz-icon-size:0.875rem]',
+        title: 'text-xs/4',
+        description: 'text-[0.6875rem]/4',
+        body: 'ps-[calc(0.625rem+var(--mz-leads)*1.25rem)] pe-2.5 pt-0.5 pb-2.5 text-xs/4',
+      },
       sm: {
         trigger: 'min-h-11 gap-2 px-3 py-1.5 [--mz-icon-size:1rem]',
         title: 'text-xs/5',
@@ -58,6 +64,12 @@ export const accordionNormal = tv({
         title: 'text-base/6',
         description: 'text-sm/5',
         body: 'ps-[calc(1.25rem+var(--mz-leads)*2.5rem)] pe-5 pt-0.5 pb-5 text-sm/6',
+      },
+      xl: {
+        trigger: 'min-h-16 gap-5 px-6 py-4 [--mz-icon-size:1.75rem]',
+        title: 'text-lg/7',
+        description: 'text-base/6',
+        body: 'ps-[calc(1.5rem+var(--mz-leads)*3rem)] pe-6 pt-1 pb-6 text-base/7',
       },
     },
     turnIndicator: {

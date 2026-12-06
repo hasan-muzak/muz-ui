@@ -156,9 +156,9 @@ const cover = computed(() => {
 
 /** What is in a header is smaller than on a page. */
 const defaults: ComponentDefaults = {
-  MButton: { size: 'sm' },
-  MSelect: { size: 'sm' },
-  MTextField: { size: 'sm' },
+  MButton: { size: 'xs' },
+  MSelect: { size: 'xs' },
+  MTextField: { size: 'xs' },
   MSwitch: { size: 'sm' },
 }
 </script>

@@ -30,10 +30,10 @@ defineSlots<{
     </div>
     <slot name="actions">
       <template v-if="confirm">
-        <MButton size="sm" variant="text" @click="emit('cancel')">
+        <MButton size="xs" variant="text" @click="emit('cancel')">
           {{ cancelLabel }}
         </MButton>
-        <MButton size="sm" :disabled="!canApply" @click="emit('apply')">
+        <MButton size="xs" :disabled="!canApply" @click="emit('apply')">
           {{ applyLabel }}
         </MButton>
       </template>

@@ -366,7 +366,7 @@ const [DefineLeading, Leading] = createReusableTemplate<{ item: CommandItem }>()
           </span>
         </div>
         <div :class="ui.trail()">
-          <MButton v-if="search" variant="text" size="sm" icon="close" :aria-label="props.clearLabel" @click="search = ''; focusInput()" />
+          <MButton v-if="search" variant="text" size="xs" icon="close" :aria-label="props.clearLabel" @click="search = ''; focusInput()" />
         </div>
         <!-- A line on the field's edge, as Material's search: no text, read by screen readers. -->
         <MProgressBar v-if="props.loading" :aria-label="props.loadingLabel" size="xs" radius="none" :disable-animation="animationDisabled" :class="ui.progress()" />

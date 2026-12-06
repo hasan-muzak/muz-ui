@@ -72,6 +72,12 @@ export const listNormal = tv({
       flush: { root: 'py-(--mz-list-block,0.5rem)' },
     },
     size: {
+      xs: {
+        action: 'min-h-6 gap-(--mz-list-gap) py-0.5 pe-(--mz-list-padding) ps-[calc(var(--mz-list-padding)+var(--mz-list-level,0)*(var(--mz-icon-size)+var(--mz-list-gap)))] text-xs/4 [--mz-avatar-size:1rem] [--mz-icon-size:0.875rem] [--mz-list-gap:0.375rem] [--mz-list-padding:var(--mz-list-inset,0.375rem)]',
+        description: 'text-[0.6875rem]/4',
+        groupLabel: 'px-[var(--mz-list-inset,0.375rem)] py-0.5 text-[0.6875rem]/4',
+        items: '[--mz-list-gap:0.375rem] [--mz-list-icon:0.875rem] [--mz-list-padding:var(--mz-list-inset,0.375rem)]',
+      },
       sm: {
         action: 'min-h-7 gap-(--mz-list-gap) py-1 pe-(--mz-list-padding) ps-[calc(var(--mz-list-padding)+var(--mz-list-level,0)*(var(--mz-icon-size)+var(--mz-list-gap)))] text-xs/4 [--mz-avatar-size:1.25rem] [--mz-icon-size:1rem] [--mz-list-gap:0.5rem] [--mz-list-padding:var(--mz-list-inset,0.5rem)]',
         description: 'text-[0.6875rem]/4',
@@ -90,6 +96,13 @@ export const listNormal = tv({
         trailing: 'text-xs/4',
         groupLabel: 'px-[var(--mz-list-inset,0.75rem)] py-2 text-xs/4',
         items: '[--mz-list-gap:0.75rem] [--mz-list-icon:1.25rem] [--mz-list-padding:var(--mz-list-inset,0.75rem)]',
+      },
+      xl: {
+        action: 'min-h-14 gap-(--mz-list-gap) py-3 pe-(--mz-list-padding) ps-[calc(var(--mz-list-padding)+var(--mz-list-level,0)*(var(--mz-icon-size)+var(--mz-list-gap)))] text-base/6 [--mz-avatar-size:2.5rem] [--mz-icon-size:1.5rem] [--mz-list-gap:1rem] [--mz-list-padding:var(--mz-list-inset,1rem)]',
+        description: 'text-sm/5',
+        trailing: 'text-sm/5',
+        groupLabel: 'px-[var(--mz-list-inset,1rem)] py-2.5 text-sm/5',
+        items: '[--mz-list-gap:1rem] [--mz-list-icon:1.5rem] [--mz-list-padding:var(--mz-list-inset,1rem)]',
       },
     },
     // The icons stay where they are when the list becomes one.
@@ -135,6 +148,11 @@ export const listNormal = tv({
   compoundVariants: [
     {
       rail: true,
+      size: 'xs',
+      class: { root: 'w-10.5' },
+    },
+    {
+      rail: true,
       size: 'sm',
       class: { root: 'w-12' },
     },
@@ -147,6 +165,11 @@ export const listNormal = tv({
       rail: true,
       size: 'lg',
       class: { root: 'w-15' },
+    },
+    {
+      rail: true,
+      size: 'xl',
+      class: { root: 'w-18' },
     },
     {
       kind: 'menu',

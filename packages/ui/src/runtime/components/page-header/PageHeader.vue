@@ -49,9 +49,14 @@ const backLink = useLink({
   },
 })
 const heading = computed(() => `h${props.level}`)
-const controlSize = computed(() => props.size === 'sm'
-  ? 'sm'
-  : 'md')
+const CONTROL_SIZE = {
+  xs: 'xs',
+  sm: 'sm',
+  md: 'md',
+  lg: 'md',
+  xl: 'lg',
+} as const
+const controlSize = computed(() => CONTROL_SIZE[props.size])
 </script>
 
 <template>

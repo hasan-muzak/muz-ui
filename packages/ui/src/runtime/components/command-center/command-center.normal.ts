@@ -49,12 +49,24 @@ export const commandCenterNormal = tv({
       true: { sections: 'sm:grid sm:grid-cols-2 sm:gap-y-2 sm:[&>[data-tiles]]:col-span-full', group: 'sm:not-first:mt-0' },
     },
     size: {
+      xs: { root: '' },
+      sm: { root: '' },
       md: { root: '' },
       lg: { root: '' },
       xl: { root: '' },
     },
   },
   compoundVariants: [
+    {
+      inline: true,
+      size: 'xs',
+      class: { root: 'max-w-80' },
+    },
+    {
+      inline: true,
+      size: 'sm',
+      class: { root: 'max-w-96' },
+    },
     {
       inline: true,
       size: 'md',

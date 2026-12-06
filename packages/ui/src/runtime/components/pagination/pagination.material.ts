@@ -17,9 +17,11 @@ export const paginationMaterial = tv({
       false: { page: 'text-on-surface-variant' },
     },
     size: {
-      sm: { root: 'text-xs/4 [--mz-pagination-button:1.75rem]', list: 'gap-0.5' },
-      md: { root: 'text-sm/5 [--mz-pagination-button:2.25rem]', list: 'gap-1' },
-      lg: { root: 'text-sm/5 [--mz-pagination-button:2.5rem]', list: 'gap-1' },
+      xs: { root: 'text-xs/4 [--mz-pagination-button:1.75rem]', list: 'gap-0.5' },
+      sm: { root: 'text-xs/4 [--mz-pagination-button:2.25rem]', list: 'gap-0.5' },
+      md: { root: 'text-sm/5 [--mz-pagination-button:2.625rem]', list: 'gap-1' },
+      lg: { root: 'text-sm/5 [--mz-pagination-button:3rem]', list: 'gap-1' },
+      xl: { root: 'text-base/6 [--mz-pagination-button:3.5rem]', list: 'gap-1.5' },
     },
   },
   defaultVariants: {

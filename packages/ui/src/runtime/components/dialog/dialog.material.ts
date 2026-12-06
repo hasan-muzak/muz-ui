@@ -30,6 +30,7 @@ export const dialogMaterial = tv({
   },
   variants: {
     size: {
+      xs: { root: 'max-w-80' },
       sm: { root: 'max-w-96' },
       md: { root: 'max-w-120' },
       lg: { root: 'max-w-160' },

@@ -129,7 +129,13 @@ const railItems = computed<NavigationRailItem[]>(() => (props.sections ?? []).ma
 // ── Look ─────────────────────────────────────────────────────────────────────────────────
 
 /** Folded without a rail, the list is one: as wide as its icons. */
-const FOLDED_WIDTH = { md: '3.375rem', lg: '3.75rem' }
+const FOLDED_WIDTH = {
+  xs: '2.625rem',
+  sm: '3rem',
+  md: '3.375rem',
+  lg: '3.75rem',
+  xl: '4.5rem',
+}
 const panelWidth = computed(() => {
   if (!isFolded.value)
     return toLength(props.width)

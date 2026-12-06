@@ -75,6 +75,10 @@
         <code>providers</code> takes names and objects, mixed. An object with the <code>id</code> of one of ours changes only what it gives, such as its <code>label</code> or <code>href</code>. A provider of the app's own is <code>{ id, label }</code> with a <code>logo</code>: an SVG as markup, as icones.js.org copies it, or <code>{ viewBox, body }</code>. A picture (<code>src</code>) or an <code>icon</code> works too. With <code>href</code> it is a link, such as the address that starts OAuth, which works before the page is hydrated. Without it, <code>@provider</code> is called and the button says where it goes until the promise is done.
       </p>
       <DocsDemo name="auth/Providers" />
+      <p>
+        <code>social-variant</code> picks the look of the provider buttons, as <code>MButton</code>'s <code>variant</code>: <code>outlined</code> by default, or <code>tonal</code>, <code>filled</code>, <code>elevated</code> and <code>text</code>.
+      </p>
+      <DocsDemo name="auth/SocialVariant" />
     </DocsSection>
 
     <DocsSection title="Fields and buttons">

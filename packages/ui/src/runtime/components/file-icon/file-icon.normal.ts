@@ -9,9 +9,11 @@ export const fileIconNormal = tv({
   },
   variants: {
     size: {
+      xs: { root: '[--mz-file:1.25rem]' },
       sm: { root: '[--mz-file:1.5rem]' },
       md: { root: '[--mz-file:2rem]' },
       lg: { root: '[--mz-file:2.5rem]' },
+      xl: { root: '[--mz-file:3rem]' },
     },
   },
   defaultVariants: {

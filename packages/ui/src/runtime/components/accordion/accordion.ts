@@ -6,7 +6,7 @@ import type { ClassValue } from '../../utils/tv'
 import type { accordionMaterial } from './accordion.material'
 
 export type AccordionVariant = 'outlined' | 'tonal' | 'elevated' | 'text'
-export type AccordionSize = 'sm' | 'md' | 'lg'
+export type AccordionSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type AccordionHeadingLevel = 2 | 3 | 4 | 5 | 6
 
 /** Named parts that accept extra classes through the `ui` prop. */
@@ -55,7 +55,7 @@ export interface AccordionProps extends SurfaceProps {
   variant?: AccordionVariant
   /** Accent family of the open item's icons, and of the `tonal` container. @default 'primary' */
   color?: AccentFamily
-  /** A one-line header is 36px, 44px or 56px tall. @default 'md' */
+  /** A one-line header is at least 36px (`xs`), 44px (`sm`, `md`), 56px (`lg`) or 64px (`xl`) tall. @default 'md' */
   size?: AccordionSize
   /** Show each item as its own container with space between. */
   separated?: boolean

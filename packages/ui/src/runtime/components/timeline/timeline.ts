@@ -6,7 +6,7 @@ import type { AvatarData } from '../avatar/avatar'
 
 export type TimelineVariant = 'plain' | 'card'
 export type TimelineDotVariant = 'tonal' | 'filled' | 'outlined'
-export type TimelineSize = 'sm' | 'md' | 'lg'
+export type TimelineSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type TimelineOrientation = 'vertical' | 'horizontal'
 export type TimelineSide = 'start' | 'end'
 export type TimelineLine = 'solid' | 'dashed'
@@ -62,7 +62,7 @@ export interface TimelineProps extends TimelineLookProps {
   side?: TimelineSide | 'alternate' | 'alternate-reverse'
   /** Where the circle is along its event: beside the title, or in the middle. @default 'start' */
   align?: TimelineAlign
-  /** `sm`, `md` and `lg` have text of 11, 12 and 14px, and circles of 20, 24 and 32px for an icon. @default 'md' */
+  /** `xs` to `xl` have text of 11, 11, 14, 14 and 16px, and circles of 16, 20, 24, 32 and 40px for an icon. @default 'md' */
   size?: TimelineSize
   /** Size of the circles: a number (`40` is `2.5rem`) or any CSS length. Follows `size` when not set. */
   dotSize?: number | string

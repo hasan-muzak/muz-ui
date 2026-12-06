@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const sizes = ['sm', 'md', 'lg', 'xl', 'full'] as const
+const sizes = ['xs', 'sm', 'md', 'lg', 'xl', 'full'] as const
 </script>
 
 <template>

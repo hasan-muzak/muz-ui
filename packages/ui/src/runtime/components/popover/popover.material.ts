@@ -24,9 +24,11 @@ export const popoverMaterial = tv({
   variants: {
     size: {
       auto: { root: 'w-max max-w-[min(var(--reka-popover-content-available-width),20rem)]' },
+      xs: { root: 'w-44' },
       sm: { root: 'w-56' },
       md: { root: 'w-80' },
       lg: { root: 'w-112' },
+      xl: { root: 'w-144' },
       trigger: { root: 'w-(--reka-popover-trigger-width)' },
     },
     hasIcon: {

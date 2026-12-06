@@ -4,11 +4,11 @@ const items = [
   { label: 'Cached', value: '84%' },
   { label: 'Errors', value: '0.02%' },
 ]
+const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const
 </script>
 
 <template>
   <div class="grid w-full gap-6 sm:grid-cols-2">
-    <MDescriptionList :items="items" size="sm" :label-width="96" />
-    <MDescriptionList :items="items" divided :label-width="96" />
+    <MDescriptionList v-for="size in sizes" :key="size" :items="items" :size="size" divided :label-width="96" />
   </div>
 </template>

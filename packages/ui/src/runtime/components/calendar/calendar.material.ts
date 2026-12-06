@@ -44,9 +44,11 @@ export const calendarMaterial = tv({
   },
   variants: {
     size: {
+      xs: { root: 'text-[0.6875rem]/4 [--mz-cell:1.5rem]' },
       sm: { root: 'text-xs/4 [--mz-cell:1.75rem]' },
       md: { root: 'text-sm/5 [--mz-cell:2.125rem]' },
       lg: { root: 'text-sm/5 [--mz-cell:2.5rem]', weekday: 'text-xs/4', weekNumber: 'text-xs/4' },
+      xl: { root: 'text-base/6 [--mz-cell:3rem]', weekday: 'text-sm/5', weekNumber: 'text-sm/5' },
     },
     view: {
       day: { day: 'size-[calc(var(--mz-cell)-0.125rem)]' },

@@ -40,6 +40,7 @@ export const drawerNormal = tv({
       },
     },
     size: {
+      xs: {},
       sm: {},
       md: {},
       lg: {},
@@ -68,6 +69,11 @@ export const drawerNormal = tv({
     },
   },
   compoundVariants: [
+    {
+      side: ['left', 'right'],
+      size: 'xs',
+      class: { root: 'max-w-64' },
+    },
     {
       side: ['left', 'right'],
       size: 'sm',

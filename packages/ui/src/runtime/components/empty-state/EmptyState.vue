@@ -46,7 +46,13 @@ const ui = computed(() => recipe.value({
 const part = (name: keyof NonNullable<EmptyStateProps['ui']>) => props.ui?.[name]
 
 /** The picture's unit in px of 16 to the rem: everything in it grows with the size. */
-const SCALE = { sm: 0.75, md: 1, lg: 1.25 } as const
+const SCALE = {
+  xs: 0.625,
+  sm: 0.75,
+  md: 1,
+  lg: 1.25,
+  xl: 1.5,
+} as const
 const scale = computed(() => SCALE[props.size ?? 'md'])
 
 /** Rings from the middle out, as diameters. */

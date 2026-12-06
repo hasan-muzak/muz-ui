@@ -2,7 +2,7 @@ import type { LabelColor } from '../../utils/tone'
 import type { ClassValue } from '../../utils/tv'
 import type { AvatarContentProps } from '../avatar/avatar'
 
-export type EmptyStateSize = 'sm' | 'md' | 'lg'
+export type EmptyStateSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 /** What is in the middle of the picture. */
 export type EmptyStateScene = 'icon' | 'list' | 'chart' | 'none'
 export type EmptyStateVariant = 'plain' | 'outlined' | 'dashed'
@@ -60,7 +60,7 @@ export interface EmptyStateProps {
   orbit?: EmptyStateOrbitItem[]
   /** Accent family of what stands out in the scene. `neutral` keeps it in the text's colour. @default 'neutral' */
   color?: LabelColor
-  /** `sm` for inside a card or a table, `md` for a section, `lg` for a whole page. @default 'md' */
+  /** `xs` for a small panel or a menu, `sm` for inside a card or a table, `md` for a section, `lg` for a whole page, `xl` for a page with nothing else on it. @default 'md' */
   size?: EmptyStateSize
   /** `outlined` and `dashed` draw a box around it. `dashed` says something can be put there. @default 'plain' */
   variant?: EmptyStateVariant

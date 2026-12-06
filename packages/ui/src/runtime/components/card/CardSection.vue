@@ -26,9 +26,9 @@ const card = inject(CARD, undefined)
 const recipe = useThemeRecipe({ material: cardSectionMaterial, normal: cardSectionNormal })
 const ui = computed(() => recipe.value({ size: card?.size.value, flush: !!props.flush }))
 const defaults: ComponentDefaults = {
-  MButton: { size: 'sm' },
-  MSelect: { size: 'sm' },
-  MTextField: { size: 'sm' },
+  MButton: { size: 'xs' },
+  MSelect: { size: 'xs' },
+  MTextField: { size: 'xs' },
   MSwitch: { size: 'sm' },
 }
 </script>

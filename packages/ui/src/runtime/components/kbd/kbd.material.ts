@@ -16,9 +16,11 @@ export const kbdMaterial = tv({
       text: {},
     },
     size: {
+      xs: { root: 'gap-0.5 text-[0.5625rem]/none [--mz-icon-size:0.625rem]', key: 'h-3.5 min-w-3.5 px-0.5' },
       sm: { root: 'gap-0.5 text-[0.625rem]/none [--mz-icon-size:0.75rem]', key: 'h-4 min-w-4 px-0.75' },
       md: { root: 'gap-1 text-[0.6875rem]/none [--mz-icon-size:0.875rem]', key: 'h-5 min-w-5 px-1' },
       lg: { root: 'gap-1 text-xs/none [--mz-icon-size:1rem]', key: 'h-6 min-w-6 px-1.5' },
+      xl: { root: 'gap-1.5 text-sm/none [--mz-icon-size:1.125rem]', key: 'h-7 min-w-7 px-2' },
     },
     joined: {
       true: { root: 'gap-0.5 rounded-xs border border-transparent', key: 'h-auto min-w-0 border-0 p-0' },
@@ -50,6 +52,11 @@ export const kbdMaterial = tv({
       class: { root: 'gap-0.5 border-0 px-0', key: 'min-w-0 border-0 px-0' },
     },
     {
+      size: 'xs',
+      joined: true,
+      class: { root: 'h-3.5 min-w-3.5 justify-center px-0.5' },
+    },
+    {
       size: 'sm',
       joined: true,
       class: { root: 'h-4 min-w-4 justify-center px-0.75' },
@@ -63,6 +70,11 @@ export const kbdMaterial = tv({
       size: 'lg',
       joined: true,
       class: { root: 'h-6 min-w-6 justify-center px-1.5' },
+    },
+    {
+      size: 'xl',
+      joined: true,
+      class: { root: 'h-7 min-w-7 justify-center px-2' },
     },
   ],
   defaultVariants: {

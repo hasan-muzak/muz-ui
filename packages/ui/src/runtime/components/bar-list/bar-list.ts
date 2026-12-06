@@ -2,7 +2,7 @@ import type { LabelColor } from '../../utils/tone'
 import type { ClassValue } from '../../utils/tv'
 import type { MetricFormat } from '../metric/metric'
 
-export type BarListSize = 'sm' | 'md' | 'lg'
+export type BarListSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** One row: a name and how many. */
 export interface BarListItem {

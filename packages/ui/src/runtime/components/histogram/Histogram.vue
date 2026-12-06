@@ -787,7 +787,7 @@ defineExpose({
     <div dir="ltr" :class="ui.body({ class: [marker && 'pt-3', part('body')] })">
       <MButton
         v-if="!props.readonly"
-        size="sm"
+        size="xs"
         variant="text"
         :color="props.color"
         icon="chevron_left"
@@ -911,7 +911,7 @@ defineExpose({
 
       <MButton
         v-if="!props.readonly"
-        size="sm"
+        size="xs"
         variant="text"
         :color="props.color"
         icon="chevron_right"

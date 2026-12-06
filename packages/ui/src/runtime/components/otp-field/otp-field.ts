@@ -3,7 +3,7 @@ import type { Radius } from '../../utils/radius'
 import type { ClassValue } from '../../utils/tv'
 
 export type OtpFieldVariant = 'outlined' | 'filled' | 'underlined'
-export type OtpFieldSize = 'sm' | 'md' | 'lg'
+export type OtpFieldSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type OtpCharacters = 'digits' | 'letters' | 'alphanumeric' | RegExp
 
 /** Named parts that accept extra classes through the `ui` prop. */
@@ -41,7 +41,7 @@ export interface OtpFieldProps {
   surface?: boolean
   /** Accent family, while it has focus. @default 'primary' */
   color?: AccentFamily
-  /** Boxes of 32, 40 and 48px. They get narrower where there is no room. @default 'md' */
+  /** Boxes of 28 (`xs`), 36, 40, 48 and 56px (`xl`). They get narrower where there is no room. @default 'md' */
   size?: OtpFieldSize
   /** Name of the field, above it. Use the `label` slot for markup. Without either, set `aria-label`. */
   label?: string

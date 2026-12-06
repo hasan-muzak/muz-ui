@@ -128,9 +128,11 @@ export const choiceMaterial = tv({
       },
     },
     size: {
+      xs: { root: 'gap-2 text-xs/4 [--mz-icon-size:0.875rem]', description: 'text-[0.6875rem]/4' },
       sm: { root: 'gap-3 text-xs/5 [--mz-icon-size:1rem]', description: 'text-xs/4' },
       md: { root: 'gap-3.5 text-sm/5 [--mz-icon-size:1.25rem]', description: 'text-sm/5' },
       lg: { root: 'gap-4 text-base/6 [--mz-icon-size:1.5rem]', description: 'text-sm/5' },
+      xl: { root: 'gap-5 text-lg/7 [--mz-icon-size:1.75rem]', description: 'text-base/6' },
     },
     // A switch is taller than a box of the same size.
     controlSize: {
@@ -166,6 +168,16 @@ export const choiceMaterial = tv({
       class: { root: 'text-sm/6' },
     },
     {
+      lone: true,
+      size: 'xl',
+      class: { root: 'text-base/7' },
+    },
+    {
+      variant: 'card',
+      size: 'xs',
+      class: { root: 'px-2.5 py-2' },
+    },
+    {
       variant: 'card',
       size: 'sm',
       class: { root: 'px-3 py-2.5' },
@@ -179,6 +191,11 @@ export const choiceMaterial = tv({
       variant: 'card',
       size: 'lg',
       class: { root: 'p-5' },
+    },
+    {
+      variant: 'card',
+      size: 'xl',
+      class: { root: 'p-6' },
     },
     {
       variant: 'card',
@@ -218,21 +235,28 @@ export const choiceGroupMaterial = tv({
       chip: { items: 'gap-2' },
     },
     size: {
+      xs: { root: 'gap-1.5 text-xs/4', description: 'text-[0.6875rem]/4' },
       sm: { root: 'gap-2 text-xs/5', description: 'text-xs/4' },
       md: { root: 'gap-3 text-sm/5', description: 'text-sm/5' },
       lg: { root: 'gap-3 text-base/6', description: 'text-sm/5' },
+      xl: { root: 'gap-4 text-lg/7', description: 'text-base/6' },
     },
   },
   compoundVariants: [
     {
       variant: 'plain',
-      size: 'sm',
+      size: ['xs', 'sm'],
       class: { items: 'gap-y-2' },
     },
     {
       variant: 'plain',
       size: ['md', 'lg'],
       class: { items: 'gap-y-3' },
+    },
+    {
+      variant: 'plain',
+      size: 'xl',
+      class: { items: 'gap-y-4' },
     },
   ],
   defaultVariants: {

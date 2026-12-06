@@ -1,7 +1,7 @@
 import type { AccentFamily } from '../../color/roles'
 import type { Radius } from '../../utils/radius'
 import type { ClassValue } from '../../utils/tv'
-import type { ListEntry, ListValue } from '../list/list'
+import type { ListEntry, ListSize, ListValue } from '../list/list'
 import type { NavigationAccount } from '../navigation-rail/navigation-rail'
 
 /** How it stands apart from the page: not at all, by a line, or by its own colour. */
@@ -58,8 +58,8 @@ export interface SidebarProps {
   collapsible?: boolean
   /** Of the rows when it is open: a number or any CSS length. @default '16rem' */
   width?: number | string
-  /** Of the rows: `md` is 32px with 12px text, `lg` 44px with 14px. @default 'lg' */
-  size?: 'md' | 'lg'
+  /** Of the rows, as a list's: `xs` 24px, `sm` 28px, `md` and `lg` 44px, `xl` 56px. @default 'md' */
+  size?: ListSize
   /** Of the text of the rows: a number (`15` is `0.9375rem`) or any CSS length. Follows `size` when not set. */
   fontSize?: number | string
   /** Of the names in the rail: a number or any CSS length. @default 12 */

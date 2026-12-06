@@ -563,7 +563,13 @@ onMounted(() => {
 })
 /** The server and the first render have the first rows, as they know no height. */
 const isVirtual = computed(() => !!props.virtual && mounted.value)
-const ESTIMATE = { sm: 33, md: 45, lg: 53 }
+const ESTIMATE = {
+  xs: 33,
+  sm: 33,
+  md: 45,
+  lg: 53,
+  xl: 61,
+}
 const headerHeight = ref(0)
 const virtualizer = useVirtualizer<HTMLElement, HTMLElement>(computed(() => ({
   count: isVirtual.value ? entries.value.length : 0,
@@ -844,9 +850,15 @@ const SKELETON_WIDTHS = [
   'w-[55%]',
 ]
 const isEmpty = computed(() => !props.loading && !entries.value.length)
-const paginationSize = computed(() => size.value === 'lg'
-  ? 'md' as const
-  : 'sm' as const)
+/** Pagination buttons stay small beside the rows: 28px up to `md`. */
+const PAGINATION_SIZE = {
+  xs: 'xs',
+  sm: 'xs',
+  md: 'xs',
+  lg: 'sm',
+  xl: 'md',
+} as const
+const paginationSize = computed(() => PAGINATION_SIZE[size.value])
 const hasFooter = computed(() => !!pageSize.value || !!slots.footer)
 
 // ── Toolbar ───────────────────────────────────────────────────────────────────────────────
@@ -920,13 +932,13 @@ defineExpose({
         :class="ui.bulk({ class: [!animationDisabled && 'animate-fade-in', part('bulk')] })"
       >
         <span :class="ui.bulkCount({ class: part('bulkCount') })">{{ selectedLabel }}</span>
-        <MButton v-if="canSelectEvery" variant="text" size="sm" :disable-animation="props.disableAnimation" @click="selectEvery">
+        <MButton v-if="canSelectEvery" variant="text" size="xs" :disable-animation="props.disableAnimation" @click="selectEvery">
           {{ selectEveryLabel }}
         </MButton>
         <div :class="ui.bulkActions()">
           <slot name="bulk-actions" :selected="selected" :all="allSelected" :count="selectedCount" :clear="clearSelection" />
         </div>
-        <MButton variant="text" size="sm" :disable-animation="props.disableAnimation" :class="ui.bulkClear()" @click="clearSelection">
+        <MButton variant="text" size="xs" :disable-animation="props.disableAnimation" :class="ui.bulkClear()" @click="clearSelection">
           {{ props.clearSelectionLabel }}
         </MButton>
       </div>
@@ -936,7 +948,7 @@ defineExpose({
           v-model="search"
           type="search"
           icon="search"
-          size="sm"
+          size="xs"
           clearable
           :placeholder="props.searchPlaceholder"
           :aria-label="props.searchPlaceholder"
@@ -957,7 +969,7 @@ defineExpose({
             :disable-animation="props.disableAnimation"
           >
             <template #trigger>
-              <MButton variant="text" size="sm" icon="view_column" :disable-animation="props.disableAnimation">
+              <MButton variant="text" size="xs" icon="view_column" :disable-animation="props.disableAnimation">
                 {{ props.columnsLabel }}
               </MButton>
             </template>

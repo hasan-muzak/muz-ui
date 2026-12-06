@@ -37,6 +37,7 @@ const _props = withDefaults(defineProps<AuthProps>(), {
   visualSide: 'end',
   visualScheme: 'dark',
   size: 'md',
+  socialVariant: 'outlined',
   align: 'start',
   providerLayout: 'auto',
   providerPosition: 'top',
@@ -622,11 +623,7 @@ const defaults = computed<ComponentDefaults>(() => ({
     readonly: busy.value || undefined,
   },
   MOtpField: {
-    size: props.size === 'sm'
-      ? 'sm'
-      : props.size === 'lg'
-        ? 'lg'
-        : 'md',
+    size: props.size,
     ...props.otpProps,
     readonly: busy.value || undefined,
   },
@@ -670,7 +667,7 @@ const Providers: FunctionalComponent = () => h('div', {
   const isLeaving = leaving.value === provider.id
   return h(MButton, {
     'key': provider.id,
-    'variant': 'outlined',
+    'variant': props.socialVariant,
     'block': true,
     ...props.providerProps,
     'href': provider.href,

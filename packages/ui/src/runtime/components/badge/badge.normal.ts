@@ -15,9 +15,11 @@ export const badgeNormal = tv({
       outlined: { root: 'border border-outline-variant bg-surface text-on-surface' },
     },
     size: {
+      xs: { root: 'h-3.5 gap-0.5 px-1 text-[0.6875rem]/3.5 [--mz-icon-size:0.625rem]' },
       sm: { root: 'h-4 gap-1 px-1.5 text-[0.6875rem]/4 [--mz-icon-size:0.75rem]' },
       md: { root: 'h-5 gap-1 px-2 text-sm/5 [--mz-icon-size:0.875rem]' },
-      lg: { root: 'h-6 gap-1.5 px-2.5 text-xs/4 [--mz-icon-size:1rem]' },
+      lg: { root: 'h-6 gap-1.5 px-2.5 text-sm/5 [--mz-icon-size:1rem]' },
+      xl: { root: 'h-7 gap-1.5 px-3 text-base/6 [--mz-icon-size:1.125rem]' },
     },
   },
   defaultVariants: {

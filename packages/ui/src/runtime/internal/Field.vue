@@ -127,7 +127,7 @@ const control = computed(() => ({
 }))
 
 const nested = computed<ComponentDefaults>(() => ({
-  MButton: { size: 'sm', variant: 'text' },
+  MButton: { size: 'xs', variant: 'text' },
 }))
 
 const box = useTemplateRef<HTMLElement>('box')

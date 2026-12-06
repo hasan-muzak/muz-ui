@@ -35,6 +35,12 @@ export const emptyStateNormal = tv({
   },
   variants: {
     size: {
+      xs: {
+        root: 'gap-2 px-3 py-4',
+        title: 'text-xs/4',
+        description: 'max-w-64 text-[0.6875rem]/4',
+        footer: 'text-[0.6875rem]/4',
+      },
       sm: {
         root: 'gap-3 px-4 py-6',
         title: 'text-xs/4',
@@ -50,8 +56,14 @@ export const emptyStateNormal = tv({
       lg: {
         root: 'gap-5 px-6 py-16',
         title: 'text-base/6',
-        description: 'max-w-96 text-xs/5',
-        footer: 'text-xs/4',
+        description: 'max-w-96 text-sm/5',
+        footer: 'text-sm/5',
+      },
+      xl: {
+        root: 'gap-6 px-8 py-20',
+        title: 'text-lg/7',
+        description: 'max-w-[28rem] text-base/6',
+        footer: 'text-sm/5',
       },
     },
     variant: {

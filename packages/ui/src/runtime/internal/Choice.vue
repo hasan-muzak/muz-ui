@@ -94,9 +94,15 @@ const ui = computed(() => recipe.value({
 }))
 const isCard = computed(() => settings.variant === 'card')
 const radius = computed(() => settings.radius && RADIUS_CLASS[settings.radius])
-const badgeSize = computed(() => settings.size === 'lg'
-  ? 'md'
-  : 'sm')
+/** The badge size that fits each choice size. */
+const BADGE_SIZES = {
+  xs: 'xs',
+  sm: 'sm',
+  md: 'sm',
+  lg: 'md',
+  xl: 'lg',
+} as const
+const badgeSize = computed(() => BADGE_SIZES[settings.size ?? 'md'])
 
 const nested = computed<ComponentDefaults>(() => ({
   MBadge: {
@@ -105,7 +111,7 @@ const nested = computed<ComponentDefaults>(() => ({
       root: ui.value.badge(),
     },
   },
-  MButton: { size: 'sm', variant: 'text' },
+  MButton: { size: 'xs', variant: 'text' },
 }))
 </script>
 

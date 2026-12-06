@@ -1,7 +1,7 @@
 import type { ClassValue } from '../../utils/tv'
 
 export type DescriptionListOrientation = 'horizontal' | 'vertical'
-export type DescriptionListSize = 'sm' | 'md'
+export type DescriptionListSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** One label and its value. Extra fields are passed on to the slots. */
 export interface DescriptionItem {
@@ -45,7 +45,7 @@ export interface DescriptionListProps {
   labelWidth?: number | string
   /** A line between the items. */
   divided?: boolean
-  /** `sm` for a dense list, such as in a popover. @default 'md' */
+  /** Space between rows, from `xs` (12px text, for a tooltip or a popover) to `xl` (16px text). @default 'md' */
   size?: DescriptionListSize
   /** In place of an empty value. @default 'Not set' */
   emptyText?: string

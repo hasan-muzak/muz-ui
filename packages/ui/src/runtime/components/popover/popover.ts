@@ -7,7 +7,7 @@ import type { ClassValue } from '../../utils/tv'
 
 export type PopoverSide = 'top' | 'right' | 'bottom' | 'left'
 export type PopoverAlign = 'start' | 'center' | 'end'
-export type PopoverSize = 'auto' | 'sm' | 'md' | 'lg' | 'trigger'
+export type PopoverSize = 'auto' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'trigger'
 
 /** An element or component, or anything that can say where it is, such as a text selection's `Range`. */
 export type PopoverAnchor = Element | ComponentPublicInstance | { getBoundingClientRect: () => DOMRect }
@@ -59,7 +59,7 @@ export interface PopoverProps extends SurfaceProps {
   arrow?: boolean
   /** Place it at this instead of at the trigger. Needed when there is no `trigger` slot. */
   anchor?: PopoverAnchor | null
-  /** Width: `sm` 224px, `md` 320px, `lg` 448px, or as wide as the trigger. `auto` follows the content, up to 320px. @default 'auto' */
+  /** Width: `xs` 176px, `sm` 224px, `md` 320px, `lg` 448px, `xl` 576px, or as wide as the trigger. `auto` follows the content, up to 320px. @default 'auto' */
   size?: PopoverSize
   /** Keep focus inside, stop the page from scrolling and make it unusable until the popover closes. */
   modal?: boolean

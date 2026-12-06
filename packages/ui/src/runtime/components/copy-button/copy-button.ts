@@ -19,7 +19,7 @@ export interface CopyButtonProps {
   duration?: number
   /** Emphasis of the button. @default 'text' */
   variant?: ButtonVariant
-  /** `sm` 28px, `md` 32px, `lg` 40px tall. @default 'sm' */
+  /** As `MButton`: `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall. @default 'xs' */
   size?: ButtonSize
   /** A tooltip with `label`, while it is only an icon. @default true */
   tooltip?: boolean

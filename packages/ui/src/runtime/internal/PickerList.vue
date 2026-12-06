@@ -53,7 +53,13 @@ const { rows, activeIndex, activeBy, chosen, allState, found } = picker
 
 const viewport = useTemplateRef<HTMLElement>('viewport')
 const isVirtual = computed(() => rows.value.length > MANY)
-const HEIGHTS = { sm: 28, md: 32, lg: 44 }
+const HEIGHTS = {
+  xs: 24,
+  sm: 28,
+  md: 44,
+  lg: 44,
+  xl: 56,
+}
 function estimate(row: PickerRow): number {
   if (row.type === 'divider')
     return 9

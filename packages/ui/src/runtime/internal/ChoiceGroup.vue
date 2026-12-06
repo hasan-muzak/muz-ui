@@ -34,10 +34,7 @@ const ui = computed(() => recipe.value({
   variant: chips
     ? 'chip'
     : settings.variant as ChoiceVariant | undefined,
-  // Only chips have `xs`, and text has to stay readable.
-  size: settings.size === 'xs'
-    ? 'sm'
-    : settings.size,
+  size: settings.size,
 }))
 const invalid = computed(() => !!settings.invalid || !!settings.error)
 const labelledBy = computed(() => slots.label || settings.label

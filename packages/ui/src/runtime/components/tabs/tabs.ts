@@ -4,7 +4,7 @@ import type { ClassValue } from '../../utils/tv'
 
 export type TabValue = string | number
 export type TabsVariant = 'primary' | 'secondary' | 'tonal' | 'segmented'
-export type TabsSize = 'sm' | 'md' | 'lg'
+export type TabsSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type TabsAlign = 'start' | 'center' | 'end'
 export type TabsOrientation = 'horizontal' | 'vertical'
 export type TabsMount = 'active' | 'visited' | 'all'
@@ -87,7 +87,7 @@ export interface TabsProps {
   variant?: TabsVariant
   /** Accent family of the selected tab. @default 'primary' */
   color?: AccentFamily
-  /** `sm`, `md` and `lg` are 32, 36 and 48px tall, and 24, 28 and 36px in `tonal` and `segmented`. @default 'md' */
+  /** `xs` to `xl` are 28, 36, 36, 48 and 56px tall, and 20, 24, 28, 36 and 44px in `tonal` and `segmented`. @default 'md' */
   size?: TabsSize
   /** `vertical` puts the tabs beside the panels. @default 'horizontal' */
   orientation?: TabsOrientation

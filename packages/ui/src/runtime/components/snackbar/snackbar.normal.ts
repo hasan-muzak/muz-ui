@@ -25,6 +25,12 @@ export const snackbarNormal = tv({
       filled: { root: 'bg-tone text-on-tone' },
     },
     size: {
+      xs: {
+        root: 'gap-1.5 px-2 py-px text-xs/4',
+        icon: 'h-6 [--mz-icon-size:0.875rem]',
+        content: 'py-1',
+        close: '-me-1 size-6 [--mz-icon-size:0.875rem]',
+      },
       sm: {
         root: 'gap-2 px-2.5 py-px text-xs/4',
         icon: 'h-7 [--mz-icon-size:1rem]',
@@ -42,6 +48,12 @@ export const snackbarNormal = tv({
         icon: 'h-9 [--mz-icon-size:1.25rem]',
         content: 'py-1.5',
         close: '-me-2 size-9 [--mz-icon-size:1.25rem]',
+      },
+      xl: {
+        root: 'gap-3.5 px-5 py-2.25 text-base/6',
+        icon: 'h-11 [--mz-icon-size:1.5rem]',
+        content: 'py-2.5',
+        close: '-me-2.5 size-11 [--mz-icon-size:1.5rem]',
       },
     },
     colored: {

@@ -644,7 +644,7 @@ defineExpose({
       <MButton
         v-for="shortcut in props.shortcuts"
         :key="shortcut.label"
-        size="sm"
+        size="xs"
         variant="text"
         :color="props.color"
         :disabled="props.disabled || props.readonly"
@@ -661,7 +661,7 @@ defineExpose({
           <div :class="ui.header({ class: props.ui?.header })">
             <MButton
               v-if="index === 0"
-              size="sm"
+              size="xs"
               variant="text"
               color="secondary"
               icon="chevron_left"
@@ -680,7 +680,7 @@ defineExpose({
             </div>
             <MButton
               v-if="index === 0 || index === panels.length - 1"
-              size="sm"
+              size="xs"
               variant="text"
               color="secondary"
               icon="chevron_right"

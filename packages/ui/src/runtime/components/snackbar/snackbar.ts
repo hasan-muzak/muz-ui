@@ -6,7 +6,7 @@ import type { ButtonProps } from '../button/button'
 import type { SnackbarQueue } from './queue'
 
 export type SnackbarVariant = 'inverse' | 'elevated' | 'tonal' | 'filled'
-export type SnackbarSize = 'sm' | 'md' | 'lg'
+export type SnackbarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type SnackbarPosition = 'bottom' | 'bottom-start' | 'bottom-end' | 'top' | 'top-start' | 'top-end'
 /** `timeout`: its time was up. `dismiss`: the close button, Escape or a swipe. `action`: an action was pressed. `close`: the app closed it. */
 export type SnackbarCloseReason = 'timeout' | 'dismiss' | 'action' | 'close'
@@ -36,7 +36,7 @@ export interface SnackbarProps extends SurfaceProps {
   variant?: SnackbarVariant
   /** Accent family, for a message with a status. Also selects the icon. */
   color?: AccentFamily
-  /** `sm` and `md` use 12px text, `lg` 14px. One line is 32px, 40px or 48px tall. @default 'md' */
+  /** `xs` and `sm` use 12px text, `md` and `lg` 14px, `xl` 16px. One line is about 28px (`xs`), 32, 40, 48 or 64px (`xl`) tall; its buttons are the `MButton` size that fits. @default 'md' */
   size?: SnackbarSize
   /** What happened, in a few words. */
   title?: string

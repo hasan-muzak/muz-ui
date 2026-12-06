@@ -32,7 +32,7 @@
 
     <DocsSection title="Sizes">
       <p>
-        <code>size</code> is the title's: 14px, 16px or 20px. <code>level</code> makes it another heading, for a section of a page. <code>divided</code> draws a line below it.
+        <code>size</code> is the title's: 12px (<code>xs</code>), 14px, 16px, 20px or 24px (<code>xl</code>). <code>level</code> makes it another heading, for a section of a page. <code>divided</code> draws a line below it.
       </p>
       <DocsDemo name="page-header/Sizes" />
     </DocsSection>

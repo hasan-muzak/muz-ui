@@ -37,9 +37,11 @@ export const clockMaterial = tv({
       dial: { root: 'flex-col items-center gap-5 p-4' },
     },
     size: {
+      xs: { root: 'text-[0.6875rem]/4 [--mz-cell:1.5rem] [--mz-dial:9rem] [--mz-number:1.5rem]', digits: 'text-headline-sm' },
       sm: { root: 'text-xs/4 [--mz-cell:1.75rem] [--mz-dial:11rem] [--mz-number:1.75rem]', digits: 'text-headline-md' },
       md: { root: 'text-sm/5 [--mz-cell:2.125rem] [--mz-dial:13rem] [--mz-number:2rem]' },
       lg: { root: 'text-sm/5 [--mz-cell:2.5rem] [--mz-dial:16rem] [--mz-number:2.5rem]', digits: 'text-display-sm' },
+      xl: { root: 'text-base/6 [--mz-cell:3rem] [--mz-dial:19rem] [--mz-number:3rem]', digits: 'text-display-md' },
     },
     /** It follows the pointer at once. Otherwise it turns. */
     dragging: {

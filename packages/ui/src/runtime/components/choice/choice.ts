@@ -6,7 +6,7 @@ import type { ClassValue } from '../../utils/tv'
 /** What a checkbox or radio button stands for in a list of values. */
 export type ChoiceValue = string | number | boolean
 export type ChoiceVariant = 'plain' | 'card'
-export type ChoiceSize = 'sm' | 'md' | 'lg'
+export type ChoiceSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 /** Size of the box, circle or switch alone. */
 export type ChoiceControlSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type ChoiceControlPosition = 'start' | 'end'
@@ -40,7 +40,7 @@ export interface ChoiceLookProps extends SurfaceProps {
   variant?: ChoiceVariant
   /** Accent family. @default 'primary' */
   color?: AccentFamily
-  /** Size of the text, the spacing and the control. @default 'md' */
+  /** Size of the text, the spacing and the control: 12px text at `xs` and `sm`, 14px at `md`, 16px at `lg`, 18px at `xl`. @default 'md' */
   size?: ChoiceSize
   /** Size of the control alone. Follows `size` when not set. */
   controlSize?: ChoiceControlSize

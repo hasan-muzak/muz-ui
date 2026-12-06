@@ -18,6 +18,13 @@ export const breadcrumbNormal = tv({
   },
   variants: {
     size: {
+      xs: {
+        root: 'text-[0.6875rem]/4 [--mz-icon-size:0.75rem]',
+        list: 'gap-0.5',
+        item: 'gap-0.5',
+        link: 'gap-0.5',
+        more: 'h-4 w-4',
+      },
       sm: {
         root: 'text-[0.6875rem]/4 [--mz-icon-size:0.875rem]',
         list: 'gap-1',
@@ -38,6 +45,13 @@ export const breadcrumbNormal = tv({
         item: 'gap-2',
         link: 'gap-1.5',
         more: 'h-6 w-7',
+      },
+      xl: {
+        root: 'text-base/6 [--mz-icon-size:1.25rem]',
+        list: 'gap-2.5',
+        item: 'gap-2.5',
+        link: 'gap-2',
+        more: 'h-7 w-8',
       },
     },
   },

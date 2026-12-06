@@ -35,8 +35,11 @@ export const descriptionListMaterial = tv({
       4: { list: 'grid-cols-1 @xl/dl:grid-cols-2 @5xl/dl:grid-cols-4' },
     },
     size: {
+      xs: { root: 'text-xs/4', item: 'py-0.5' },
       sm: { item: 'py-1' },
       md: { item: 'py-2' },
+      lg: { item: 'py-2.5' },
+      xl: { root: 'text-base/6', item: 'py-3' },
     },
     /** Every item has its line below; the last row's is cut off by the root. */
     divided: {
@@ -46,6 +49,11 @@ export const descriptionListMaterial = tv({
   compoundVariants: [
     {
       divided: true,
+      size: 'xs',
+      class: { item: 'py-1' },
+    },
+    {
+      divided: true,
       size: 'sm',
       class: { item: 'py-1.5' },
     },
@@ -53,6 +61,16 @@ export const descriptionListMaterial = tv({
       divided: true,
       size: 'md',
       class: { item: 'py-2.5' },
+    },
+    {
+      divided: true,
+      size: 'lg',
+      class: { item: 'py-3' },
+    },
+    {
+      divided: true,
+      size: 'xl',
+      class: { item: 'py-4' },
     },
   ],
 })

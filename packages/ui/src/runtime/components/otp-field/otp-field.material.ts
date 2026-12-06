@@ -39,12 +39,19 @@ export const otpFieldMaterial = tv({
       false: {},
     },
     size: {
+      xs: { cells: 'gap-1 text-xs [--mz-cell:1.75rem] [--mz-icon-size:0.875rem]' },
       sm: { cells: 'gap-1.5 text-sm [--mz-cell:2.25rem] [--mz-icon-size:1rem]' },
       md: { cells: 'gap-2 text-base [--mz-cell:2.5rem] [--mz-icon-size:1.25rem]' },
       lg: { cells: 'gap-2.5 text-xl [--mz-cell:3rem] [--mz-icon-size:1.5rem]' },
+      xl: { cells: 'gap-3 text-2xl [--mz-cell:3.5rem] [--mz-icon-size:1.75rem]' },
     },
   },
   compoundVariants: [
+    {
+      joined: false,
+      size: 'xs',
+      class: { group: 'gap-1' },
+    },
     {
       joined: false,
       size: 'sm',
@@ -59,6 +66,11 @@ export const otpFieldMaterial = tv({
       joined: false,
       size: 'lg',
       class: { group: 'gap-2.5' },
+    },
+    {
+      joined: false,
+      size: 'xl',
+      class: { group: 'gap-3' },
     },
   ],
   defaultVariants: {

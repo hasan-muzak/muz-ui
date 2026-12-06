@@ -1,7 +1,7 @@
 import type { ResolvedScheme } from '../../config'
 import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
-import type { ButtonProps } from '../button/button'
+import type { ButtonProps, ButtonVariant } from '../button/button'
 import type { OtpFieldProps } from '../otp-field/otp-field'
 import type { TextFieldProps } from '../text-field/text-field'
 import type { AuthLogoArt } from './logos'
@@ -22,7 +22,7 @@ export type AuthStep = 'sign-in' | 'sign-up' | 'forgot' | 'reset' | 'otp' | 'mag
 
 /** `card` is a box in the middle of the page, `split` the form beside a `visual`, `cover` a box over a `visual` that fills the page, `plain` the form alone, for a dialog or a layout of the app's. */
 export type AuthLayout = 'card' | 'split' | 'cover' | 'plain'
-export type AuthSize = 'sm' | 'md' | 'lg'
+export type AuthSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 /** `list` is a button a row, "Continue with Google"; `grid` their names beside each other; `auto` a list up to three. */
 export type AuthProviderLayout = 'auto' | 'list' | 'grid'
 /** Where the code of the `otp` step comes from. It decides the text, and whether it can be sent again. */
@@ -233,7 +233,7 @@ export interface AuthProps extends SurfaceProps {
   visualSide?: 'start' | 'end'
   /** The colour scheme of the visual and what is over it. `auto` follows the page. @default 'dark' */
   visualScheme?: ResolvedScheme | 'auto'
-  /** Fields and buttons: `sm` 28px, `md` 32px, `lg` 40px tall. The title grows with them. @default 'md' */
+  /** Fields and buttons: `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall. The title grows with them. @default 'md' */
   size?: AuthSize
   /** The title and the links at the start, or in the middle. @default 'start' */
   align?: 'start' | 'center'
@@ -291,7 +291,9 @@ export interface AuthProps extends SurfaceProps {
   otpProps?: AuthOtpProps
   /** Props of the main button of each step, such as `{ color: 'tertiary', radius: 'md' }`. */
   buttonProps?: AuthButtonProps
-  /** Props of the buttons of the providers, such as `{ variant: 'tonal' }`. @default { variant: 'outlined' } */
+  /** Look of the buttons of the providers (Google, GitHub, …). `providerProps.variant` wins over it. @default 'outlined' */
+  socialVariant?: ButtonVariant
+  /** Props of the buttons of the providers, such as `{ color: 'secondary' }`. */
   providerProps?: AuthButtonProps
   /** Texts, over the English ones. */
   messages?: Partial<AuthMessages>

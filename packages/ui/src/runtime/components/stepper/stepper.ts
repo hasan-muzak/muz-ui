@@ -5,7 +5,7 @@ import type { ClassValue } from '../../utils/tv'
 export type StepValue = string | number
 export type StepState = 'complete' | 'active' | 'upcoming' | 'error'
 export type StepperVariant = 'line' | 'arrow' | 'tonal'
-export type StepperSize = 'sm' | 'md' | 'lg'
+export type StepperSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type StepperOrientation = 'horizontal' | 'vertical'
 export type StepperMount = 'active' | 'visited' | 'all'
 
@@ -76,7 +76,7 @@ export interface StepperProps {
   color?: AccentFamily
   /** Accent family of the steps that are done, such as `success`. The same as `color` when not set. */
   completeColor?: AccentFamily
-  /** `sm`, `md` and `lg` have circles of 20, 24 and 32px. @default 'md' */
+  /** `xs`, `sm`, `md`, `lg` and `xl` have circles of 16, 20, 24, 36 and 44px. @default 'md' */
   size?: StepperSize
   /** Which panels are in the page: those that have been opened, so that what was filled in stays, only the open one, or all. @default 'visited' */
   mount?: StepperMount

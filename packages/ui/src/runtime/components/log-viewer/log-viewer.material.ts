@@ -66,6 +66,11 @@ export const logViewerMaterial = tv({
   },
   variants: {
     size: {
+      xs: {
+        root: 'text-[0.6875rem]/4 [--mz-icon-size:0.75rem]',
+        columns: 'h-5',
+        cell: 'py-0.5',
+      },
       sm: {
         root: 'text-[0.6875rem]/4 [--mz-icon-size:0.875rem]',
         columns: 'h-6',
@@ -80,6 +85,11 @@ export const logViewerMaterial = tv({
         root: 'text-sm/5 [--mz-icon-size:1.125rem]',
         columns: 'h-9 text-xs',
         cell: 'py-1.5',
+      },
+      xl: {
+        root: 'text-base/6 [--mz-icon-size:1.25rem]',
+        columns: 'h-10 text-sm',
+        cell: 'py-2',
       },
     },
     wrap: {

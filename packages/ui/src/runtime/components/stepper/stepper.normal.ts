@@ -36,6 +36,12 @@ export const stepperNormal = tv({
       false: {},
     },
     size: {
+      xs: {
+        root: '[--mz-icon-size:0.75rem] [--mz-step:1rem]',
+        step: 'gap-1 text-[0.6875rem]/4',
+        indicator: 'text-[0.5625rem]/3',
+        description: 'text-[0.625rem]/4',
+      },
       sm: {
         root: '[--mz-icon-size:0.875rem] [--mz-step:1.25rem]',
         step: 'gap-1.5 text-[0.6875rem]/4',
@@ -53,6 +59,12 @@ export const stepperNormal = tv({
         step: 'gap-2.5 text-sm/5',
         indicator: 'text-sm/5',
         description: 'text-xs/4',
+      },
+      xl: {
+        root: '[--mz-icon-size:1.5rem] [--mz-step:2.75rem]',
+        step: 'gap-3 text-base/6',
+        indicator: 'text-base/6',
+        description: 'text-sm/5',
       },
     },
     state: {
@@ -165,6 +177,11 @@ export const stepperNormal = tv({
     },
     {
       variant: 'tonal',
+      size: 'xs',
+      class: { step: 'p-1 pe-1.5' },
+    },
+    {
+      variant: 'tonal',
       size: 'sm',
       class: { step: 'p-1.5 pe-2' },
     },
@@ -177,6 +194,11 @@ export const stepperNormal = tv({
       variant: 'tonal',
       size: 'lg',
       class: { step: 'p-2.5 pe-3' },
+    },
+    {
+      variant: 'tonal',
+      size: 'xl',
+      class: { step: 'p-3 pe-3.5' },
     },
     {
       variant: 'tonal',

@@ -21,9 +21,11 @@ export const metricMaterial = tv({
   },
   variants: {
     size: {
+      xs: { value: 'text-lg/7', change: 'text-[0.6875rem]/4 [--mz-icon-size:0.75rem]', limit: 'text-[0.6875rem]/4' },
       sm: { value: 'text-xl/7', change: 'text-[0.6875rem]/4 [--mz-icon-size:0.75rem]', limit: 'text-xs/4' },
       md: { value: 'text-2xl/8', change: 'text-sm/5 [--mz-icon-size:0.875rem]', limit: 'text-sm/5' },
       lg: { value: 'text-[2rem]/10', change: 'text-sm/5 [--mz-icon-size:1rem]', limit: 'text-base/6' },
+      xl: { value: 'text-[2.5rem]/12', change: 'text-base/6 [--mz-icon-size:1.25rem]', limit: 'text-lg/7' },
     },
     tone: {
       good: { change: 'text-success' },

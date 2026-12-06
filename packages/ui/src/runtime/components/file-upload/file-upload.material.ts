@@ -41,6 +41,14 @@ export const fileUploadMaterial = tv({
       false: {},
     },
     size: {
+      xs: {
+        root: 'text-xs/4',
+        file: 'p-1.5',
+        thumb: 'size-5',
+        meta: 'text-[0.6875rem]/4',
+        hint: 'text-[0.6875rem]/4',
+        support: 'text-[0.6875rem]/4',
+      },
       sm: { file: 'p-2', thumb: 'size-6' },
       md: { file: 'p-2.5', thumb: 'size-9' },
       lg: {
@@ -50,6 +58,14 @@ export const fileUploadMaterial = tv({
         meta: 'text-xs/4',
         hint: 'text-xs/4',
         support: 'text-xs/4',
+      },
+      xl: {
+        root: 'text-base/6',
+        file: 'p-4',
+        thumb: 'size-12',
+        meta: 'text-sm/5',
+        hint: 'text-sm/5',
+        support: 'text-sm/5',
       },
     },
     readonly: {
@@ -75,6 +91,12 @@ export const fileUploadMaterial = tv({
     {
       variant: 'area',
       custom: false,
+      size: 'xs',
+      class: { zone: 'gap-2 p-3', icon: '[--mz-icon-size:1.125rem]' },
+    },
+    {
+      variant: 'area',
+      custom: false,
       size: 'sm',
       class: { zone: 'gap-2 p-4', icon: '[--mz-icon-size:1.25rem]' },
     },
@@ -89,6 +111,18 @@ export const fileUploadMaterial = tv({
       custom: false,
       size: 'lg',
       class: { zone: 'gap-4 p-8', icon: '[--mz-icon-size:2rem]' },
+    },
+    {
+      variant: 'area',
+      custom: false,
+      size: 'xl',
+      class: { zone: 'gap-5 p-10', icon: '[--mz-icon-size:2.5rem]' },
+    },
+    {
+      variant: 'row',
+      custom: false,
+      size: 'xs',
+      class: { zone: 'p-1.5 ps-2.5', icon: '[--mz-icon-size:0.875rem]' },
     },
     {
       variant: 'row',
@@ -107,6 +141,12 @@ export const fileUploadMaterial = tv({
       custom: false,
       size: 'lg',
       class: { zone: 'p-4 ps-5', icon: '[--mz-icon-size:1.5rem]' },
+    },
+    {
+      variant: 'row',
+      custom: false,
+      size: 'xl',
+      class: { zone: 'p-5 ps-6', icon: '[--mz-icon-size:1.75rem]' },
     },
   ],
   defaultVariants: {

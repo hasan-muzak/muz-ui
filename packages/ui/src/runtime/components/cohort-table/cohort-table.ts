@@ -31,7 +31,7 @@ export interface CohortPeriod {
 export type CohortRelative = false | 'size' | 'first'
 /** What the colours compare: all values, or those of one period, as the later ones are always smaller. */
 export type CohortScale = 'table' | 'period'
-export type CohortTableSize = 'sm' | 'md' | 'lg'
+export type CohortTableSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 /** How values are written: options for `Intl.NumberFormat`, or a function. */
 export type CohortFormat = Intl.NumberFormatOptions | ((value: number) => string)
 
@@ -107,7 +107,7 @@ export interface CohortTableProps {
   labelWidth?: number | string
   /** Scrolls up and down from this height, with the header staying at the top. A number or any CSS length. */
   maxHeight?: number | string
-  /** Space in the cells, and their text. Takes the card's when it is in one. @default 'md' */
+  /** Space in the cells, and their text: rows from 24px at `xs` to 48px at `xl`. Takes the card's when it is in one. @default 'md' */
   size?: CohortTableSize
   /** New values are on their way. Without rows, a triangle of skeletons stands in. */
   loading?: boolean

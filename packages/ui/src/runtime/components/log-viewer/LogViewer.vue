@@ -331,7 +331,13 @@ const startEdge = useTemplateRef<HTMLElement>('startEdge')
 /** Rows before the first render is measured: as many as fill a large window. */
 const FIRST_ROWS = 50
 /** About the height of a line before it is measured, in pixels. */
-const ESTIMATE = { sm: 24, md: 28, lg: 32 }
+const ESTIMATE = {
+  xs: 20,
+  sm: 24,
+  md: 32,
+  lg: 32,
+  xl: 40,
+}
 const startHeight = ref(0)
 const virtualizer = useVirtualizer<HTMLElement, HTMLElement>(computed(() => ({
   count: mounted.value ? rows.value.length : 0,
@@ -773,7 +779,7 @@ defineExpose({
         v-model="search"
         type="search"
         icon="search"
-        size="sm"
+        size="xs"
         clearable
         :placeholder="props.searchPlaceholder"
         :aria-label="props.searchPlaceholder"
@@ -783,7 +789,7 @@ defineExpose({
       <div :class="ui.actions({ class: part('actions') })">
         <MMenu v-if="props.severityFilter" v-model="minSeverity" align="end" :disable-animation="props.disableAnimation">
           <template #trigger>
-            <MButton variant="text" size="sm" :icon="minSeverity === 'default' ? 'filter_list' : SEVERITY_LOOK[minSeverity].icon" trailing-icon="arrow_drop_down" :disable-animation="props.disableAnimation">
+            <MButton variant="text" size="xs" :icon="minSeverity === 'default' ? 'filter_list' : SEVERITY_LOOK[minSeverity].icon" trailing-icon="arrow_drop_down" :disable-animation="props.disableAnimation">
               {{ severityButton }}
             </MButton>
           </template>
@@ -801,7 +807,7 @@ defineExpose({
         <MButton
           v-if="live !== undefined"
           :variant="live ? 'tonal' : 'text'"
-          size="sm"
+          size="xs"
           :icon="live ? 'pause' : 'play_arrow'"
           :aria-pressed="live"
           :disable-animation="props.disableAnimation"
@@ -809,13 +815,13 @@ defineExpose({
         >
           {{ props.liveLabel }}
         </MButton>
-        <MButton v-if="props.jumpButton" variant="text" size="sm" icon="vertical_align_bottom" :disabled="!rows.length" :disable-animation="props.disableAnimation" @click="jumpToNow">
+        <MButton v-if="props.jumpButton" variant="text" size="xs" icon="vertical_align_bottom" :disabled="!rows.length" :disable-animation="props.disableAnimation" @click="jumpToNow">
           {{ props.jumpLabel }}
         </MButton>
         <slot name="actions" />
         <MMenu v-if="props.configurable" align="end" :close-on-select="false" :disable-animation="props.disableAnimation">
           <template #trigger>
-            <MButton variant="text" size="sm" icon="tune" :disable-animation="props.disableAnimation">
+            <MButton variant="text" size="xs" icon="tune" :disable-animation="props.disableAnimation">
               {{ props.configureLabel }}
             </MButton>
           </template>
@@ -831,7 +837,7 @@ defineExpose({
         <MButton
           v-if="props.fullscreenButton"
           variant="text"
-          size="sm"
+          size="xs"
           data-mz-fullscreen
           :icon="fullscreen ? 'close_fullscreen' : 'open_in_full'"
           :aria-label="fullscreen ? props.exitFullscreenLabel : props.fullscreenLabel"
@@ -902,7 +908,7 @@ defineExpose({
             <template v-if="failed.older">
               <MIcon name="error" class="text-error" />
               <span>{{ props.loadErrorText }}</span>
-              <MButton variant="text" size="sm" :disable-animation="props.disableAnimation" @click="retry('older')">
+              <MButton variant="text" size="xs" :disable-animation="props.disableAnimation" @click="retry('older')">
                 {{ props.retryLabel }}
               </MButton>
             </template>
@@ -1032,7 +1038,7 @@ defineExpose({
             <template v-if="failed.newer">
               <MIcon name="error" class="text-error" />
               <span>{{ props.loadErrorText }}</span>
-              <MButton variant="text" size="sm" :disable-animation="props.disableAnimation" @click="retry('newer')">
+              <MButton variant="text" size="xs" :disable-animation="props.disableAnimation" @click="retry('newer')">
                 {{ props.retryLabel }}
               </MButton>
             </template>
@@ -1050,7 +1056,7 @@ defineExpose({
 
       <MButton
         v-if="showJump"
-        size="sm"
+        size="xs"
         icon="arrow_downward"
         :disable-animation="props.disableAnimation"
         :class="ui.jump({ class: [!animationDisabled && 'animate-pop-in', part('jump')] })"

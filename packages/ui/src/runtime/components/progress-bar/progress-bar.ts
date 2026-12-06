@@ -2,7 +2,7 @@ import type { Radius } from '../../utils/radius'
 import type { LabelColor } from '../../utils/tone'
 import type { ClassValue } from '../../utils/tv'
 
-export type ProgressBarSize = 'xs' | 'sm' | 'md' | 'lg'
+export type ProgressBarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** Named parts that accept extra classes through the `ui` prop. */
 export interface ProgressBarSlots {
@@ -32,7 +32,7 @@ export interface ProgressBarProps {
   valueText?: string
   /** @default 'primary' */
   color?: LabelColor
-  /** `xs` 2px, `sm` 4px, `md` 6px, `lg` 10px tall. @default 'sm' */
+  /** `xs` 2px, `sm` 4px, `md` 6px, `lg` 10px, `xl` 16px tall. @default 'sm' */
   size?: ProgressBarSize
   /** Corner size, from the theme's shape scale. Round when not set. Always square in `sharp` mode. */
   radius?: Radius

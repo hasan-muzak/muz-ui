@@ -5,7 +5,7 @@ import type { ClassValue } from '../../utils/tv'
 /** A number, or two for a range. */
 export type SliderValue = number | [number, number]
 export type SliderVariant = 'line' | 'bar'
-export type SliderSize = 'xs' | 'sm' | 'md' | 'lg'
+export type SliderSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type SliderOrientation = 'horizontal' | 'vertical'
 export type SliderValueLabel = 'auto' | 'always' | 'never'
 export type SliderValuePlacement = 'top' | 'bottom'
@@ -63,7 +63,7 @@ export interface SliderProps {
   showValue?: boolean
   /** @default 'primary' */
   color?: AccentFamily
-  /** @default 'md' */
+  /** Thumb, line and text: `xs` the thinnest with 11px text, up to `xl` with 16px text. @default 'md' */
   size?: SliderSize
   /** How thick the line is: a number (`4` is `0.25rem`) or any CSS length. `size` decides when not set. */
   trackSize?: number | string

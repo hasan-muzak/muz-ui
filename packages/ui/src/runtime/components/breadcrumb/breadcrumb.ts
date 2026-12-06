@@ -1,7 +1,7 @@
 import type { ClassValue } from '../../utils/tv'
 
 export type BreadcrumbSeparator = 'arrow' | 'slash' | 'dot'
-export type BreadcrumbSize = 'sm' | 'md' | 'lg'
+export type BreadcrumbSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** Named parts that accept extra classes through the `ui` prop. */
 export interface BreadcrumbSlots {
@@ -39,7 +39,7 @@ export interface BreadcrumbProps {
   max?: number
   /** Accessible name of the button with that menu. @default 'Show more' */
   moreLabel?: string
-  /** `sm` 11px, `md` 12px, `lg` 14px text. @default 'md' */
+  /** `xs` and `sm` 11px, `md` and `lg` 14px, `xl` 16px text; the gaps and icons grow at every step. @default 'md' */
   size?: BreadcrumbSize
   /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
   disableAnimation?: boolean

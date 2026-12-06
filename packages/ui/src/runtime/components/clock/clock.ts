@@ -4,7 +4,7 @@ import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
 
 export type ClockVariant = 'columns' | 'dial'
-export type ClockSize = 'sm' | 'md' | 'lg'
+export type ClockSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** Named parts that accept extra classes through the `ui` prop. */
 export interface ClockSlots {
@@ -46,7 +46,7 @@ export interface ClockProps extends ClockOptions, SurfaceProps {
   locale?: string
   /** @default 'primary' */
   color?: AccentFamily
-  /** @default 'md' */
+  /** The dial is 144px (`xs`), 176px, 208px, 256px or 304px (`xl`) wide, with text to go with it. @default 'md' */
   size?: ClockSize
   /** It looks the same and nothing can be chosen. */
   readonly?: boolean

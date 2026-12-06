@@ -26,9 +26,11 @@ export const barListNormal = tv({
   },
   variants: {
     size: {
+      xs: { root: 'text-[0.6875rem]/4', row: 'py-0.5', icon: '[--mz-icon-size:0.75rem]' },
       sm: { root: 'text-xs/4', row: 'py-1', icon: '[--mz-icon-size:0.875rem]' },
       md: { root: 'text-sm/5', row: 'py-1.5', icon: '[--mz-icon-size:1rem]' },
       lg: { root: 'text-sm/5', row: 'py-2', icon: '[--mz-icon-size:1.125rem]' },
+      xl: { root: 'text-base/6', row: 'py-2.5', icon: '[--mz-icon-size:1.25rem]' },
     },
   },
 })

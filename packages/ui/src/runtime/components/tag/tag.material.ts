@@ -29,6 +29,12 @@ export const tagMaterial = tv({
       filled: { root: 'bg-tone text-on-tone', dot: 'bg-current' },
     },
     size: {
+      xs: {
+        root: 'h-4.5 text-[0.6875rem]/4 [--mz-avatar-size:0.625rem] [--mz-icon-size:0.625rem]',
+        action: 'gap-0.5 px-1',
+        name: 'pe-0.5',
+        remove: 'me-0.5 size-3',
+      },
       sm: {
         root: 'h-5 text-[0.6875rem]/4 [--mz-avatar-size:0.75rem] [--mz-icon-size:0.75rem]',
         action: 'gap-1 px-1.5',
@@ -42,10 +48,16 @@ export const tagMaterial = tv({
         remove: 'me-1 size-4',
       },
       lg: {
-        root: 'h-7 text-xs/4 [--mz-avatar-size:1.25rem] [--mz-icon-size:1rem]',
+        root: 'h-7 text-sm/5 [--mz-avatar-size:1.25rem] [--mz-icon-size:1rem]',
         action: 'gap-1.5 px-2.5',
         name: 'pe-2',
         remove: 'me-1 size-5',
+      },
+      xl: {
+        root: 'h-8 text-base/6 [--mz-avatar-size:1.5rem] [--mz-icon-size:1.125rem]',
+        action: 'gap-2 px-3',
+        name: 'pe-2.5',
+        remove: 'me-1.5 size-6',
       },
     },
     pressable: {
@@ -69,9 +81,11 @@ export const tagGroupMaterial = tv({
   },
   variants: {
     size: {
+      xs: { root: 'gap-0.5' },
       sm: { root: 'gap-1' },
       md: { root: 'gap-1.5' },
       lg: { root: 'gap-2' },
+      xl: { root: 'gap-2.5' },
     },
   },
   defaultVariants: {

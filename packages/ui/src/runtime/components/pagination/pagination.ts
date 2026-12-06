@@ -3,7 +3,7 @@ import type { Radius } from '../../utils/radius'
 import type { ClassValue } from '../../utils/tv'
 
 export type { PageItem } from '../../utils/pagination'
-export type PaginationSize = 'sm' | 'md' | 'lg'
+export type PaginationSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** Named parts that accept extra classes through the `ui` prop. */
 export interface PaginationSlots {
@@ -57,7 +57,7 @@ export interface PaginationProps {
   lastLabel?: string
   /** Accent family of the current page. @default 'primary' */
   color?: AccentFamily
-  /** Of the buttons and the text. @default 'md' */
+  /** Of the buttons and the text, as `MButton`'s: 28px (`xs`), 36, 42, 48 and 56px (`xl`). @default 'md' */
   size?: PaginationSize
   /** Corner size of the buttons. The theme decides when not set. Always square in `sharp` mode. */
   radius?: Radius

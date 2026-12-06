@@ -4,7 +4,7 @@ import type { Radius } from '../../utils/radius'
 import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
 
-export type DialogSize = 'sm' | 'md' | 'lg' | 'xl'
+export type DialogSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type DialogPosition = 'center' | 'top'
 
 /**
@@ -43,7 +43,7 @@ export interface DialogProps extends SurfaceProps {
   icon?: string
   /** Accent family of the icon. @default 'primary' */
   color?: AccentFamily
-  /** Maximum width: `sm` 384px, `md` 480px, `lg` 640px, `xl` 896px. @default 'md' */
+  /** Maximum width: `xs` 320px, `sm` 384px, `md` 480px, `lg` 640px, `xl` 896px. @default 'md' */
   size?: DialogSize
   /** `top` keeps the upper edge still while the content changes height. @default 'center' */
   position?: DialogPosition

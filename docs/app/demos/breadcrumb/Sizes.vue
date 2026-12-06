@@ -8,8 +8,10 @@ const items = [
 
 <template>
   <div class="grid gap-4">
+    <MBreadcrumb size="xs" :items="items" />
     <MBreadcrumb size="sm" :items="items" />
     <MBreadcrumb size="md" :items="items" />
     <MBreadcrumb size="lg" :items="items" />
+    <MBreadcrumb size="xl" :items="items" />
   </div>
 </template>

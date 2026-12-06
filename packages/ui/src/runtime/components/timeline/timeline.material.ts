@@ -28,9 +28,11 @@ export const timelineMaterial = tv({
       both: {},
     },
     size: {
+      xs: { root: 'text-[0.6875rem]/4 [--mz-dot-full:1rem] [--mz-dot:0.375rem] [--mz-timeline-gap:1rem]' },
       sm: { root: 'text-[0.6875rem]/4 [--mz-dot-full:1.25rem] [--mz-dot:0.5rem] [--mz-timeline-gap:1.25rem]' },
       md: { root: 'text-sm/5 [--mz-dot-full:1.5rem] [--mz-dot:0.625rem] [--mz-timeline-gap:1.5rem]' },
       lg: { root: 'text-sm/5 [--mz-dot-full:2rem] [--mz-dot:0.75rem] [--mz-timeline-gap:1.75rem]' },
+      xl: { root: 'text-base/6 [--mz-dot-full:2.5rem] [--mz-dot:0.875rem] [--mz-timeline-gap:2rem]' },
     },
   },
   compoundVariants: [
@@ -139,9 +141,11 @@ export const timelineItemMaterial = tv({
       },
     },
     size: {
+      xs: { time: 'text-[0.625rem]' },
       sm: { time: 'text-[0.625rem]' },
       md: {},
       lg: { time: 'text-xs' },
+      xl: { time: 'text-sm' },
     },
     /** What is in the circle: nothing, something, or there is none. */
     kind: {

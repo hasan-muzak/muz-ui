@@ -6,7 +6,7 @@ import type { ClassValue } from '../../utils/tv'
 export type CardVariant = 'outlined' | 'elevated' | 'filled' | 'tonal'
 export type CardLayout = 'plain' | 'layered' | 'outside'
 export type CardTitleVariant = 'title' | 'label'
-export type CardSize = 'sm' | 'md' | 'lg'
+export type CardSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type CardMediaPlacement = 'top' | 'bottom' | 'start' | 'end'
 export type CardHeadingLevel = 2 | 3 | 4 | 5 | 6
 /** A width of the screen, as in Tailwind: `sm` from 40rem, `md` 48rem, `lg` 64rem, `xl` 80rem and `2xl` 96rem. `base` is below all. */
@@ -48,7 +48,7 @@ export interface CardLookProps extends SurfaceProps {
   layout?: CardLayout
   /** `title` is strong, `label` small and quiet, for a card whose content says more than its name. @default 'title', and 'label' with another `layout` than `plain` */
   titleVariant?: CardTitleVariant
-  /** Space around the content: 12, 16 or 20px, and text to go with it. @default 'md' */
+  /** Space around the content: 8, 12, 16, 20 or 24px from `xs` to `xl`, and text to go with it. @default 'md' */
   size?: CardSize
   /** Accent family of the `tonal` box, and of an `active` card. @default 'neutral', and 'primary' when `active` */
   color?: LabelColor

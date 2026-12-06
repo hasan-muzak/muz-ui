@@ -7,7 +7,7 @@ export type TableKey = string | number
 export type TableAlign = 'start' | 'center' | 'end'
 /** The side a column stays at while the others scroll. */
 export type TableFixed = 'start' | 'end'
-export type TableSize = 'sm' | 'md' | 'lg'
+export type TableSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 /** Width of the table below which every row is a card. Container widths of Tailwind: `sm` 24rem, `md` 28rem, `lg` 32rem, `xl` 36rem, `2xl` 42rem, `3xl` 48rem. */
 export type TableStack = 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl'
 /** Rows that can be selected: one, or many with a checkbox for all. */
@@ -186,7 +186,7 @@ export interface TableProps<T extends TableRow = TableRow> {
   maxHeight?: number | string
   /** Below this width every row is a card, its values below each other. `false` never. @default 'lg' */
   stack?: TableStack | false
-  /** Space in the rows, and their text. @default 'md' */
+  /** Space in the rows, and their text: `xs` 32px rows with 12px text, up to `xl` 60px rows with 16px text. @default 'md' */
   size?: TableSize
   /** Every other row has a tint. */
   striped?: boolean

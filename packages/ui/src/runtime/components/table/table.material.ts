@@ -92,6 +92,12 @@ export const tableMaterial = tv({
       true: { root: 'w-full @container/mz-table' },
     },
     size: {
+      xs: {
+        root: 'text-xs/4 [--mz-icon-size:0.75rem] [--mz-table-control:1.5rem]',
+        th: 'h-8 text-[0.6875rem]/4',
+        td: 'h-8 py-0.5',
+        footer: 'py-1',
+      },
       sm: {
         root: 'text-xs/4 [--mz-icon-size:0.875rem] [--mz-table-control:1.75rem]',
         th: 'h-9 text-[0.6875rem]/4',
@@ -106,9 +112,15 @@ export const tableMaterial = tv({
       },
       lg: {
         root: 'text-sm/5 [--mz-icon-size:1.125rem] [--mz-table-control:2.25rem]',
-        th: 'h-12 text-xs/4',
+        th: 'h-12 text-sm/5',
         td: 'h-13 py-3',
         footer: 'py-2.5',
+      },
+      xl: {
+        root: 'text-base/6 [--mz-icon-size:1.25rem] [--mz-table-control:2.5rem]',
+        th: 'h-14 text-sm/5',
+        td: 'h-15 py-4',
+        footer: 'py-3',
       },
     },
   },

@@ -59,9 +59,11 @@ export const tabsMaterial = tv({
       false: { header: 'before:absolute before:border-outline-variant', bar: 'grow' },
     },
     size: {
+      xs: { tab: 'text-[0.6875rem]/4 [--mz-icon-size:0.875rem]', content: 'gap-1' },
       sm: { tab: 'text-xs/4 [--mz-icon-size:1rem]', content: 'gap-1.5' },
       md: { tab: 'text-sm/5 [--mz-icon-size:1.125rem]', content: 'gap-2' },
       lg: { tab: 'text-sm/5 [--mz-icon-size:1.25rem]', content: 'gap-2' },
+      xl: { tab: 'text-base/6 [--mz-icon-size:1.5rem]', content: 'gap-2.5' },
     },
     orientation: {
       horizontal: { root: 'flex-col', panel: 'pt-4' },
@@ -140,6 +142,11 @@ export const tabsMaterial = tv({
     // Heights
     {
       boxed: false,
+      size: 'xs',
+      class: { tab: 'h-7 px-2.5' },
+    },
+    {
+      boxed: false,
       size: 'sm',
       class: { tab: 'h-9 px-3' },
     },
@@ -152,6 +159,16 @@ export const tabsMaterial = tv({
       boxed: false,
       size: 'lg',
       class: { tab: 'h-12 px-4' },
+    },
+    {
+      boxed: false,
+      size: 'xl',
+      class: { tab: 'h-14 px-5' },
+    },
+    {
+      boxed: true,
+      size: 'xs',
+      class: { tab: 'h-5 px-2' },
     },
     {
       boxed: true,
@@ -169,6 +186,16 @@ export const tabsMaterial = tv({
       class: { tab: 'h-9 px-4' },
     },
     {
+      boxed: true,
+      size: 'xl',
+      class: { tab: 'h-11 px-5' },
+    },
+    {
+      stacked: true,
+      size: 'xs',
+      class: { tab: 'h-10' },
+    },
+    {
       stacked: true,
       size: 'sm',
       class: { tab: 'h-11' },
@@ -182,6 +209,11 @@ export const tabsMaterial = tv({
       stacked: true,
       size: 'lg',
       class: { tab: 'h-16' },
+    },
+    {
+      stacked: true,
+      size: 'xl',
+      class: { tab: 'h-18' },
     },
   ],
   defaultVariants: {

@@ -17,7 +17,7 @@ const _props = withDefaults(defineProps<CopyButtonProps>(), {
   copiedLabel: 'Copied',
   duration: 1500,
   variant: 'text',
-  size: 'sm',
+  size: 'xs',
   tooltip: true,
   disableAnimation: undefined,
 })

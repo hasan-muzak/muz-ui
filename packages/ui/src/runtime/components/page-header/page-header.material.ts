@@ -24,6 +24,13 @@ export const pageHeaderMaterial = tv({
   },
   variants: {
     size: {
+      xs: {
+        back: '-my-1.5',
+        icon: 'size-7 [--mz-icon-size:1rem]',
+        title: 'text-xs/4',
+        description: 'text-[0.6875rem]/4',
+        actions: '-my-1.5',
+      },
       sm: {
         back: '-my-1',
         icon: 'size-9 [--mz-icon-size:1.125rem]',
@@ -44,6 +51,13 @@ export const pageHeaderMaterial = tv({
         title: 'text-xl/7',
         description: 'text-sm/5',
         actions: '-my-0.5',
+      },
+      xl: {
+        back: '-my-2',
+        icon: 'size-14 [--mz-icon-size:1.75rem]',
+        title: 'text-2xl/8',
+        description: 'text-base/6',
+        actions: '-my-2',
       },
     },
     divided: {

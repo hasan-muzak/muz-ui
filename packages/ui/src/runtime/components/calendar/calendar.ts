@@ -7,7 +7,7 @@ import type { ClassValue } from '../../utils/tv'
 /** A date, some, or a first and last one. */
 export type CalendarValue = string | string[] | DateRange | null
 export type CalendarSelection = 'single' | 'multiple' | 'range'
-export type CalendarSize = 'sm' | 'md' | 'lg'
+export type CalendarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 export interface CalendarShortcut<T extends CalendarValue = CalendarValue> {
   label: string
@@ -113,7 +113,7 @@ export interface CalendarProps extends CalendarOptions, SurfaceProps {
   selection?: CalendarSelection
   /** @default 'primary' */
   color?: AccentFamily
-  /** @default 'md' */
+  /** Day cells are 24px (`xs`), 28px, 34px, 40px or 48px (`xl`) square. @default 'md' */
   size?: CalendarSize
   /** Text of the days, months and years: a number (`14` is `0.875rem`) or any CSS length. `size` decides when not set. */
   fontSize?: number | string

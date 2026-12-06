@@ -2,7 +2,7 @@ import type { AccentFamily } from '../../color/roles'
 import type { ClassValue } from '../../utils/tv'
 import type { BreadcrumbItem } from '../breadcrumb/breadcrumb'
 
-export type PageHeaderSize = 'sm' | 'md' | 'lg'
+export type PageHeaderSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** Named parts that accept extra classes through the `ui` prop. */
 export interface PageHeaderSlots {
@@ -42,7 +42,7 @@ export interface PageHeaderProps {
   color?: AccentFamily
   /** Level of the title's heading. One page has one `h1`. @default 1 */
   level?: 1 | 2 | 3 | 4 | 5 | 6
-  /** Title of 14px, 16px or 20px. @default 'md' */
+  /** Title of 12px (`xs`), 14px, 16px, 20px or 24px (`xl`). The back button and breadcrumb follow: `xs` and `sm` take their own size, `xl` takes `lg`. @default 'md' */
   size?: PageHeaderSize
   /** A line below it, between the header and the page. */
   divided?: boolean

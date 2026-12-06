@@ -37,6 +37,7 @@ const _props = withDefaults(defineProps<FileUploadProps>(), {
   countMessage: 'No room for {name}. The limit is {max}.',
   disableAnimation: undefined,
 })
+
 const emit = defineEmits<{
   /** Files that were not taken, with the `reason`: `type`, `size` or `count`. */
   reject: [files: RejectedFile[]]
@@ -53,6 +54,14 @@ const slots = defineSlots<{
   /** Replaces what is in each row of the list. */
   file?: (props: { file: UploadItem, status: UploadStatus, progress: number | undefined, error: string | undefined, preview: string | undefined, remove: () => void, retry: () => void }) => unknown
 }>()
+/** The picker's button is a step smaller than the field it sits in. */
+const BROWSE_SIZE = {
+  xs: 'xs',
+  sm: 'sm',
+  md: 'sm',
+  lg: 'md',
+  xl: 'lg',
+} as const
 /** The file, or with `multiple` a list. They are `File`s, or objects with a `name` for what is on the server. */
 const model = defineModel<T>()
 
@@ -196,7 +205,7 @@ defineExpose({
             aria-hidden="true"
             :variant="props.browseVariant"
             tabindex="-1"
-            :size="props.size === 'lg' ? 'md' : 'sm'"
+            :size="BROWSE_SIZE[props.size ?? 'md']"
             :icon="props.variant === 'button' && props.icon ? props.icon : undefined"
             :disabled="props.disabled"
             :class="ui.button()"
@@ -261,7 +270,7 @@ defineExpose({
               </div>
             </div>
             <div v-if="canChange" :class="ui.actions()">
-              <MButton v-if="row.status === 'error'" size="sm" variant="text" :aria-describedby="`${id}-${row.key}`" @click="retry(row.item as File)">
+              <MButton v-if="row.status === 'error'" size="xs" variant="text" :aria-describedby="`${id}-${row.key}`" @click="retry(row.item as File)">
                 {{ props.retryLabel }}
               </MButton>
               <span :class="ui.remove()">
@@ -273,7 +282,7 @@ defineExpose({
                   :aria-labelledby="`${id}-${row.key}`"
                   :class="ui.circle()"
                 />
-                <MButton data-mz-remove size="sm" variant="text" color="secondary" icon="close" :aria-label="`${props.removeLabel} ${row.item.name}`" @click="remove(row.item)" />
+                <MButton data-mz-remove size="xs" variant="text" color="secondary" icon="close" :aria-label="`${props.removeLabel} ${row.item.name}`" @click="remove(row.item)" />
               </span>
             </div>
           </slot>

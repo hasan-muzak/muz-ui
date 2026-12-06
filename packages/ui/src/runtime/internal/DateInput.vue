@@ -843,7 +843,7 @@ defineExpose({
           <MButton
             v-for="index in [0, 1]"
             :key="index"
-            size="sm"
+            size="xs"
             :variant="side === index ? 'tonal' : 'text'"
             :color="settings.color"
             :aria-pressed="side === index"

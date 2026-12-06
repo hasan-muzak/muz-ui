@@ -11,7 +11,7 @@ const columns = [
 
 <template>
   <div class="flex w-full flex-col gap-4">
-    <MCard v-for="size in ['sm', 'md', 'lg'] as const" :key="size" :title="size" flush :size="size">
+    <MCard v-for="size in ['xs', 'sm', 'md', 'lg', 'xl'] as const" :key="size" :title="size" flush :size="size">
       <MTable :rows="rows" :columns="columns" striped label="Members" />
     </MCard>
   </div>

@@ -25,6 +25,7 @@ export const progressBarNormal = tv({
       sm: { track: 'h-1' },
       md: { track: 'h-1.5' },
       lg: { track: 'h-2.5' },
+      xl: { track: 'h-4' },
     },
     /** Nobody knows how far it is. */
     unknown: {

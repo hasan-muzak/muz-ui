@@ -68,12 +68,19 @@ const role = computed(() => ALERT_ROLES[props.live ?? (color.value === 'error'
   ? 'assertive'
   : 'polite')])
 
+/** The button size that fits each alert size. */
+const ALERT_BUTTON_SIZES = {
+  xs: 'xs',
+  sm: 'sm',
+  md: 'sm',
+  lg: 'md',
+  xl: 'lg',
+} as const
+
 /** Buttons inside follow the alert; a prop set on the button still wins. */
 const defaults = computed<ComponentDefaults>(() => ({
   MButton: {
-    size: props.size === 'lg'
-      ? 'md'
-      : 'sm',
+    size: ALERT_BUTTON_SIZES[props.size],
     color: color.value,
     variant: props.layout === 'inline'
       ? 'text'

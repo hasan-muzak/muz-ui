@@ -42,6 +42,14 @@ export const alertNormal = tv({
       },
     },
     size: {
+      xs: {
+        inner: 'gap-1.5 px-2 py-0.5',
+        icon: 'h-6 [--mz-icon-size:0.875rem]',
+        content: 'py-1',
+        title: 'text-xs/4',
+        description: 'text-[0.6875rem]/4',
+        close: 'size-6 [--mz-icon-size:0.875rem]',
+      },
       sm: {
         inner: 'gap-2 px-2.5 py-1',
         icon: 'h-7 [--mz-icon-size:1rem]',
@@ -65,6 +73,14 @@ export const alertNormal = tv({
         title: 'text-base/6',
         description: 'text-sm/5',
         close: 'size-9 [--mz-icon-size:1.25rem]',
+      },
+      xl: {
+        inner: 'gap-4 px-5 py-4',
+        icon: 'h-10 [--mz-icon-size:1.625rem]',
+        content: 'py-1.5',
+        title: 'text-lg/7',
+        description: 'text-base/6',
+        close: 'size-10 [--mz-icon-size:1.5rem]',
       },
     },
     layout: {

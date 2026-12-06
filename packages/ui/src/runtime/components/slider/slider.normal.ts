@@ -79,9 +79,10 @@ export const sliderNormal = tv({
     /** `--mz-thumb` is the room of the thumb along the line, `--mz-thumb-size` across it. */
     size: {
       xs: { root: 'text-[0.6875rem]/4', bubble: 'px-1.5 py-0.5 text-[0.6875rem]/4' },
-      sm: {},
+      sm: { root: 'text-xs/4' },
       md: {},
       lg: { root: 'text-sm/5', support: 'text-xs/4' },
+      xl: { root: 'text-base/6', support: 'text-sm/5', bubble: 'px-2.5 py-1 text-sm/5' },
     },
     /** It follows the pointer at once. Otherwise it slides. */
     dragging: {
@@ -114,6 +115,11 @@ export const sliderNormal = tv({
       class: { control: '[--mz-thumb-size:1.375rem] [--mz-thumb:var(--mz-thumb-size)] [--mz-track:0.375rem]' },
     },
     {
+      variant: 'line',
+      size: 'xl',
+      class: { control: '[--mz-thumb-size:1.75rem] [--mz-thumb:var(--mz-thumb-size)] [--mz-track:0.5rem]' },
+    },
+    {
       variant: 'bar',
       size: 'xs',
       class: { control: '[--mz-thumb-size:1rem] [--mz-thumb:0.25rem] [--mz-track:0.375rem]' },
@@ -132,6 +138,11 @@ export const sliderNormal = tv({
       variant: 'bar',
       size: 'lg',
       class: { control: '[--mz-thumb-size:2.75rem] [--mz-thumb:0.25rem] [--mz-track:1.5rem]' },
+    },
+    {
+      variant: 'bar',
+      size: 'xl',
+      class: { control: '[--mz-thumb-size:3.5rem] [--mz-thumb:0.25rem] [--mz-track:2rem]' },
     },
     {
       variant: 'bar',

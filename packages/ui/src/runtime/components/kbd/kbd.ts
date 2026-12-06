@@ -3,7 +3,7 @@ import type { Radius } from '../../utils/radius'
 import type { ClassValue } from '../../utils/tv'
 
 export type KbdVariant = 'tonal' | 'outlined' | 'text'
-export type KbdSize = 'sm' | 'md' | 'lg'
+export type KbdSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** Named parts that accept extra classes through the `ui` prop. */
 export interface KbdSlots {
@@ -19,7 +19,7 @@ export interface KbdProps {
   keys?: string | string[]
   /** All of them take the colour of the text around them. @default 'tonal' */
   variant?: KbdVariant
-  /** `sm` 16px, `md` 20px, `lg` 24px tall. @default 'md' */
+  /** `xs` 14px, `sm` 16px, `md` 20px, `lg` 24px, `xl` 28px tall. @default 'md' */
   size?: KbdSize
   /** All keys on one, in place of one each. */
   joined?: boolean

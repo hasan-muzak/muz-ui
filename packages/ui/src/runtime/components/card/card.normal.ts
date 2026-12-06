@@ -61,6 +61,11 @@ export const cardNormal = tv({
       },
     },
     size: {
+      xs: {
+        root: 'text-[0.6875rem]/4 [--mz-card-gap:0.375rem] [--mz-card-pad:0.5rem] [--mz-icon-size:0.875rem]',
+        header: 'text-xs/4',
+        description: 'text-[0.6875rem]/4',
+      },
       sm: {
         root: 'text-xs/4 [--mz-card-gap:0.5rem] [--mz-card-pad:0.75rem] [--mz-icon-size:1rem]',
         header: 'text-xs/4',
@@ -75,6 +80,11 @@ export const cardNormal = tv({
         root: 'text-sm/5 [--mz-card-gap:1rem] [--mz-card-pad:1.25rem] [--mz-icon-size:1.25rem]',
         header: 'text-base/6',
         description: 'text-sm/5',
+      },
+      xl: {
+        root: 'text-base/6 [--mz-card-gap:1.25rem] [--mz-card-pad:1.5rem] [--mz-icon-size:1.5rem]',
+        header: 'text-lg/7',
+        description: 'text-base/6',
       },
     },
     titleVariant: {
@@ -133,7 +143,7 @@ export const cardNormal = tv({
   },
   compoundVariants: [
     {
-      size: 'sm',
+      size: ['xs', 'sm'],
       titleVariant: 'label',
       layout: 'plain',
       class: { root: '[--mz-card-gap:0.25rem]', header: 'text-[0.6875rem]/4' },
@@ -155,6 +165,18 @@ export const cardNormal = tv({
       titleVariant: 'label',
       layout: ['layered', 'outside'],
       class: { header: 'text-sm/5' },
+    },
+    {
+      size: 'xl',
+      titleVariant: 'label',
+      layout: 'plain',
+      class: { root: '[--mz-card-gap:0.625rem]', header: 'text-base/6' },
+    },
+    {
+      size: 'xl',
+      titleVariant: 'label',
+      layout: ['layered', 'outside'],
+      class: { header: 'text-base/6' },
     },
     {
       size: 'md',
@@ -315,9 +337,11 @@ export const cardSectionNormal = tv({
   },
   variants: {
     size: {
+      xs: { header: 'text-xs/4', description: 'text-[0.6875rem]/4' },
       sm: { header: 'text-xs/4', description: 'text-[0.6875rem]/4' },
       md: { header: 'text-sm/5', description: 'text-sm/5' },
       lg: { header: 'text-base/6', description: 'text-sm/5' },
+      xl: { header: 'text-lg/7', description: 'text-base/6' },
     },
     flush: {
       true: { root: 'pb-0 [&:not(:has(>div+div))]:pt-0', body: 'px-0 [--mz-list-block:0px] [--mz-list-inset:var(--mz-card-pad)]' },

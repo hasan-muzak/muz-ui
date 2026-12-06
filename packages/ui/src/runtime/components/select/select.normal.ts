@@ -24,9 +24,11 @@ export const selectNormal = tv({
       true: { menu: 'w-max max-w-[min(var(--reka-popper-available-width),max(var(--reka-popper-anchor-width),20rem))] min-w-(--reka-popper-anchor-width)' },
     },
     size: {
+      xs: { group: 'px-1.5 py-0.5 text-[0.6875rem]/4' },
       sm: { group: 'px-2 py-1 text-[0.6875rem]/4' },
       md: { group: 'px-2.5 py-1.5 text-[0.6875rem]/4' },
       lg: { group: 'px-3 py-2 text-xs/4', empty: 'text-sm/5' },
+      xl: { group: 'px-4 py-2.5 text-sm/5', empty: 'text-base/6' },
     },
     open: {
       true: { arrow: 'rotate-180' },

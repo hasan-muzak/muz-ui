@@ -3,7 +3,7 @@ import type { LabelColor } from '../../utils/tone'
 import type { ClassValue } from '../../utils/tv'
 
 export type BadgeVariant = 'filled' | 'tonal' | 'outlined'
-export type BadgeSize = 'sm' | 'md' | 'lg'
+export type BadgeSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** Named parts that accept extra classes through the `ui` prop. */
 export interface BadgeSlots {
@@ -18,7 +18,7 @@ export interface BadgeProps {
   variant?: BadgeVariant
   /** Accent family, or `neutral` for grey. @default 'primary' */
   color?: LabelColor
-  /** `sm` 16px, `md` 20px, `lg` 24px tall. @default 'md' */
+  /** `xs` 14px, `sm` 16px, `md` 20px, `lg` 24px, `xl` 28px tall. @default 'md' */
   size?: BadgeSize
   /** Text. Use the default slot for markup. */
   label?: string

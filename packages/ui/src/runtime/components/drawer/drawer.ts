@@ -6,7 +6,7 @@ import type { ClassValue } from '../../utils/tv'
 import type { DialogSlots } from '../dialog/dialog'
 
 export type DrawerSide = 'left' | 'right' | 'top' | 'bottom'
-export type DrawerSize = 'sm' | 'md' | 'lg' | 'xl' | 'full'
+export type DrawerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'
 
 /**
  * What asked the drawer to close:
@@ -39,7 +39,7 @@ export interface DrawerProps extends SurfaceProps {
   /** Edge of the screen it comes from. @default 'right' */
   side?: DrawerSide
   /**
-   * Maximum width of a left or right drawer: `sm` 320px, `md` 400px, `lg` 560px, `xl` 800px. A top or bottom
+   * Maximum width of a left or right drawer: `xs` 256px, `sm` 320px, `md` 400px, `lg` 560px, `xl` 800px. A top or bottom
    * drawer is as tall as its content, up to 85% of the screen. `full` fills the screen in both cases. @default 'md'
    */
   size?: DrawerSize
