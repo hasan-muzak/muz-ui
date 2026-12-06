@@ -152,7 +152,7 @@ const bento: FeatureItem[] = [
     </MLandingSection>
 
     <MLandingSection flush>
-      <MTestimonials :items="quotes" title="Loved by teams that ship" :ui="{ header: 'px-(--mz-page-gutter)' }" />
+      <MTestimonials :items="quotes" title="Loved by teams that ship" />
     </MLandingSection>
 
     <MLandingSection id="pricing" pad="sm">

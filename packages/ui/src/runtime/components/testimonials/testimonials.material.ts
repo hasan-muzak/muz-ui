@@ -42,7 +42,9 @@ export const testimonialsMaterial = tv({
   },
   variants: {
     look: {
+      // The header lines up with the text in the cells, as in the feature grid and stats.
       lined: {
+        header: 'px-(--mz-cell-pad)',
         grid: 'overflow-clip',
         item: `p-(--mz-cell-pad) ${DIVIDER}`,
       },
@@ -55,6 +57,7 @@ export const testimonialsMaterial = tv({
       },
       contrast: {
         root: 'bg-background px-6 py-12 [--mz-card-bg:var(--mz-color-background)] @2xl:px-12 @2xl:py-16',
+        header: 'px-(--mz-cell-pad)',
         title: '@2xl:text-4xl/tight',
         grid: 'overflow-clip',
         item: `p-(--mz-cell-pad) ${DIVIDER}`,
