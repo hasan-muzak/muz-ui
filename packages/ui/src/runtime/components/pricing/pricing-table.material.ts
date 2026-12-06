@@ -23,7 +23,8 @@ export const pricingTableMaterial = tv({
     head: '',
     labelColumn: 'w-1/2 @2xl/compare:w-[30%]',
     planColumn: '@max-2xl/compare:data-off:w-0',
-    corner: 'p-0 align-bottom',
+    // Sticky with the plans, so the rows do not show through beside them while they scroll.
+    corner: 'sticky top-(--mz-pricing-sticky-top,0px) z-2 bg-(--mz-pricing-bg) p-0 align-bottom',
     cornerInner: 'px-4 pb-4 text-start text-sm font-medium',
     planCell: [
       'sticky top-(--mz-pricing-sticky-top,0px) z-2 bg-(--mz-pricing-bg) p-0 text-center align-bottom font-normal',
@@ -71,7 +72,7 @@ export const pricingTableMaterial = tv({
       cards: {
         table: 'overflow-clip rounded-xl bg-surface shadow-elevation-1',
         planCell: 'border-b border-outline-variant bg-surface',
-        corner: 'border-b border-outline-variant',
+        corner: 'border-b border-outline-variant bg-surface',
         sectionCell: 'bg-surface-container-low py-2.5 pt-2.5',
         label: 'border-t border-outline-variant/60',
         cell: 'border-t border-outline-variant/60',

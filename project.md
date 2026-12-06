@@ -1529,7 +1529,9 @@ the navigation is an `MSidebar` or an `MNavigationRail`.
     $0.30 per 1K"). The total is a polite live region. `sidebar` (sticky summary) or
     `inline`.
   - **The comparison is a real `table`**: plans are column headers (sticky, with price and
-    button, under `--mz-pricing-sticky-top`), sections a `th` over their rows, cells
+    button, under `--mz-pricing-sticky-top`; the corner sticks with them, or the rows show beside
+    the plans. The offset is from the nearest box that scrolls, so a demo in a box that does
+    not scroll pushed the header over the first rows), sections a `th` over their rows, cells
     `true` (check), `false` (minus) with hidden words, text, or `{ value, note, info }`.
     Below 42rem of its own width one plan shows, chosen by a switch: hidden cells are
     `display: none`, so the shown one moves to the first plan column, which a `colgroup`

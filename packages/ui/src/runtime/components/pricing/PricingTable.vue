@@ -114,7 +114,7 @@ const priceClasses = computed(() => ({
       </colgroup>
       <thead :class="ui.head({ class: props.ui?.head })">
         <tr>
-          <th scope="col" :class="ui.corner({ class: props.ui?.corner })">
+          <th scope="col" :class="ui.corner({ class: [!props.sticky && 'static', props.ui?.corner] })">
             <div :id="`${id}-title`" :class="ui.cornerInner({ class: props.ui?.cornerInner })">
               <slot name="corner">
                 {{ props.title }}
