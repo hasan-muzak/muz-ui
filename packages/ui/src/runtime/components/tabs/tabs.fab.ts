@@ -12,6 +12,7 @@ export const tabsFab = tv({
   extend: tabsNormal,
   slots: {
     tab: [
+      'tracking-[0.02em]',
       'text-on-surface-variant transition-[background-color,border-color,color] motion-75 ease-[cubic-bezier(0.45,0,0.55,1)] hover:text-on-surface',
       'data-disabled:text-on-surface-variant data-disabled:opacity-50',
     ],
@@ -66,7 +67,8 @@ export const tabsFab = tv({
     {
       boxed: true,
       size: 'sm',
-      class: { tab: 'h-8 px-4' },
+      // fabkit Tab--sm keeps the 14px type of md.
+      class: { tab: 'h-8 px-4 text-sm/[1.4]' },
     },
     {
       boxed: true,

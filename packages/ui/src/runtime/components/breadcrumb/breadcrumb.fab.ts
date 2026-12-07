@@ -10,7 +10,8 @@ export const breadcrumbFab = tv({
   extend: breadcrumbNormal,
   slots: {
     root: 'tracking-[0.02em]',
-    link: 'transition-[color,text-decoration-color] motion-75 ease-[cubic-bezier(0.45,0,0.55,1)]',
+    // fabkit Link--primary--underlined: the accent, underlined; hover lightens it.
+    link: 'text-primary underline decoration-1 underline-offset-[0.1875rem] hover:text-on-primary-container transition-[color,text-decoration-color] motion-75 ease-[cubic-bezier(0.45,0,0.55,1)]',
     separator: 'text-outline',
     more: 'rounded-xs hover:bg-on-surface/15',
   },

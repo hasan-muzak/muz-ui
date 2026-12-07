@@ -8,7 +8,7 @@ import { avatarGroupNormal, avatarNormal } from './avatar.normal'
 export const avatarFab = tv({
   extend: avatarNormal,
   slots: {
-    root: '[--mz-avatar-font:calc(var(--mz-avatar)*0.44)]',
+    root: '[--mz-avatar-font:calc(var(--mz-avatar)*0.5)]',
   },
   variants: {
     variant: {

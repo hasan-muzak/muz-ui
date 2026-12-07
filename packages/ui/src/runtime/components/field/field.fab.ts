@@ -11,7 +11,7 @@ export const fieldFab = tv({
   extend: fieldNormal,
   slots: {
     label: 'font-normal text-on-surface-variant group-data-invalid/field:text-tone',
-    input: 'placeholder:text-on-surface-variant',
+    input: 'tracking-[0.02em] placeholder:text-on-surface-variant',
     placeholder: 'text-on-surface-variant',
     container: 'transition-[background-color,border-color] motion-75',
     outline: 'transition-[border-color] motion-75',

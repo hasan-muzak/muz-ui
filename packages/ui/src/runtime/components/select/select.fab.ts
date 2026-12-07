@@ -9,17 +9,18 @@ import { selectNormal } from './select.normal'
 export const selectFab = tv({
   extend: selectNormal,
   slots: {
-    group: 'font-normal tracking-[0.03em] text-on-surface-variant',
+    // fabkit Eyebrow sm, as Fab's dropdowns head their groups: 10px bold capitals 0.1em apart.
+    group: 'font-bold uppercase tracking-[0.1em] text-on-surface-variant',
     divider: 'my-1.5 border-outline-variant',
     empty: 'tracking-[0.02em]',
   },
   variants: {
     size: {
-      xs: { group: 'px-2 py-1 text-[0.625rem]/3' },
-      sm: { group: 'px-2 py-1 text-xs/4' },
-      md: { group: 'px-3 py-1.5 text-xs/4' },
-      lg: { group: 'px-3 py-2 text-xs/4' },
-      xl: { group: 'px-4 py-2.5 text-sm/5' },
+      xs: { group: 'px-2 pt-2 pb-1 text-[0.625rem]/[0.625rem]' },
+      sm: { group: 'px-2 pt-2 pb-1 text-[0.625rem]/[0.625rem]' },
+      md: { group: 'px-3 pt-2 pb-1 text-[0.625rem]/[0.625rem]' },
+      lg: { group: 'px-3 pt-2 pb-1 text-[0.625rem]/[0.625rem]' },
+      xl: { group: 'px-4 pt-2 pb-1 text-[0.625rem]/[0.625rem]' },
     },
   },
 })

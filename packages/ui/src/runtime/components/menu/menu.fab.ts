@@ -12,7 +12,7 @@ export const menuFab = tv({
   extend: menuNormal,
   slots: {
     root: [
-      'rounded-2xl border-outline-variant bg-surface-container-highest/70 shadow-elevation-5 backdrop-blur-[3.125rem] tracking-[0.02em]',
+      'min-w-48 rounded-lg border-outline-variant bg-surface-container-highest/70 shadow-elevation-5 backdrop-blur-[2.34375rem] tracking-[0.02em]',
       '[&_:has(>[data-mz-action])]:rounded-md',
       '[&_:has(>[data-mz-action][data-highlighted])]:bg-on-surface/15 [&_:has(>[data-mz-action][data-state=open])]:bg-on-surface/15',
     ],
@@ -21,8 +21,8 @@ export const menuFab = tv({
   },
   variants: {
     variant: {
-      inset: { viewport: 'p-2' },
-      flush: { viewport: 'py-2' },
+      inset: { viewport: 'p-4' },
+      flush: { viewport: 'py-4' },
     },
   },
 })

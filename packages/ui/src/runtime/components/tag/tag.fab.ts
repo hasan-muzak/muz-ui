@@ -15,7 +15,7 @@ export const tagFab = tv({
   },
   variants: {
     variant: {
-      tonal: { root: 'bg-tone/20 text-on-surface' },
+      tonal: { root: 'bg-tone-container text-on-tone-container' },
       outlined: { root: 'border-outline bg-transparent text-on-surface' },
       filled: { root: 'bg-tone text-on-tone' },
     },
@@ -23,8 +23,8 @@ export const tagFab = tv({
       xs: { root: 'h-4 text-[0.625rem]/3', action: 'gap-0.5 px-1.5' },
       sm: { root: 'h-5 text-[0.6875rem]/4', action: 'gap-1 px-2' },
       md: { root: 'h-6 text-xs/4', action: 'gap-1 px-2.5' },
-      lg: { root: 'h-7 text-sm/5 tracking-[0.02em]', action: 'gap-1.5 px-3' },
-      xl: { root: 'h-8 text-sm/5 tracking-[0.02em]', action: 'gap-1.5 px-3.5' },
+      lg: { root: 'h-8 text-sm/[1.4] tracking-[0.02em]', action: 'gap-1.5 px-3.5' },
+      xl: { root: 'h-10 text-sm/[1.4] tracking-[0.02em]', action: 'gap-2 px-4' },
     },
     pressable: {
       true: { root: 'has-[[data-mz-action]:hover]:bg-on-surface/35 has-[[data-mz-action]:active]:bg-on-surface/15' },

@@ -174,3 +174,17 @@
     font-family: "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
   }
 }
+
+/*
+ * Neutral labels (badge, tag, counter) in fabkit are a 15% white fill with primary text, and the
+ * strong one is white with near-black text. Above the `tone-neutral` utility, inside Fab only.
+ */
+@layer utilities {
+  [data-mz-theme="fab"] .tone-neutral,
+  [data-mz-theme="fab"].tone-neutral {
+    --mz-tone: var(--mz-color-on-surface);
+    --mz-on-tone: light-dark(#ffffff, rgb(0 0 0 / 0.95));
+    --mz-tone-container: light-dark(rgb(0 0 0 / 0.15), rgb(255 255 255 / 0.15));
+    --mz-on-tone-container: var(--mz-color-on-surface);
+  }
+}

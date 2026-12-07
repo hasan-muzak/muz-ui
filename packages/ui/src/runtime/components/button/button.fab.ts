@@ -25,7 +25,7 @@ export const buttonFab = tv({
       text: { root: 'bg-transparent text-on-surface hover:bg-on-surface/15 active:bg-transparent' },
     },
     size: {
-      xs: { root: 'h-7 gap-1.5 rounded-sm px-2.5 text-xs [--mz-icon-size:1rem]' },
+      xs: { root: 'h-6 gap-1.5 rounded-xs px-2 text-xs/[1.3] tracking-[0.03em] [--mz-icon-size:1rem]' },
       sm: { root: 'h-8 gap-1.5 rounded-sm px-3 text-sm [--mz-icon-size:1.125rem]' },
       md: { root: 'h-10 gap-2 rounded-md px-4 text-sm [--mz-icon-size:1.25rem]' },
       lg: { root: 'h-12 gap-2 rounded-lg px-5 text-sm [--mz-icon-size:1.25rem]' },

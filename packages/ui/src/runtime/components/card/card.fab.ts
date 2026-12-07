@@ -27,7 +27,7 @@ export const cardFab = tv({
     {
       variant: 'outlined',
       layout: 'plain',
-      class: { root: 'border-outline-variant bg-surface-container-low shadow-none [--mz-card-bg:var(--mz-color-surface-container-low)]' },
+      class: { root: 'border-on-surface/15 bg-transparent shadow-none [--mz-card-bg:var(--mz-color-surface)]' },
     },
     {
       variant: 'elevated',
@@ -37,7 +37,8 @@ export const cardFab = tv({
     {
       variant: 'filled',
       layout: 'plain',
-      class: { root: 'border-transparent bg-surface-container shadow-none [--mz-card-bg:var(--mz-color-surface-container)]' },
+      // fabkit's product card: fill-faint with a border-faint line.
+      class: { root: 'border-on-surface/5 bg-on-surface/5 shadow-none [--mz-card-bg:var(--mz-color-surface-container-low)]' },
     },
     {
       variant: 'outlined',

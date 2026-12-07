@@ -11,11 +11,12 @@ export const listFab = tv({
   extend: listNormal,
   slots: {
     row: [
-      'tracking-[0.02em] transition-[background-color,color] motion-75 ease-[cubic-bezier(0.45,0,0.55,1)]',
+      'transition-[background-color,color] motion-75 ease-[cubic-bezier(0.45,0,0.55,1)]',
       'current:bg-on-surface/15 current:text-on-surface',
       '[&:has(+[hidden]_:is([data-active],[aria-current=page]))]:text-on-surface',
       'data-disabled:text-on-surface-variant data-disabled:opacity-50',
     ],
+    action: 'tracking-[0.02em]',
     icon: 'transition-colors motion-75',
     groupLabel: 'text-on-surface-variant',
     groupToggle: 'hover:text-on-surface',
@@ -61,6 +62,15 @@ export const listFab = tv({
     },
   },
   compoundVariants: [
+    // fabkit Eyebrow sm: 10px bold capitals, 0.1em apart, 4px above the rows; groups 16px apart.
+    // A compound, so it comes after the sizes' label type.
+    {
+      kind: 'menu',
+      class: {
+        group: 'not-first:mt-4',
+        groupLabel: 'py-[0.3125rem] text-[0.625rem]/[0.625rem] font-bold tracking-[0.1em] text-on-surface-variant uppercase',
+      },
+    },
     {
       kind: 'menu',
       variant: 'inset',
