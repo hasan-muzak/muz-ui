@@ -5,6 +5,11 @@ import { choiceMaterial } from '../../components/choice/choice.material'
 import { fieldFab } from '../../components/field/field.fab'
 import { fieldMaterial } from '../../components/field/field.material'
 import { defineTheme, themeRecipe } from '../../utils/themes'
+import { chartsRecipes } from './charts'
+import { displayRecipes } from './display'
+import { inputsRecipes } from './inputs'
+import { navigationRecipes } from './navigation'
+import { overlaysRecipes } from './overlays'
 
 /**
  * The Fab theme: the look of fab.com (Epic's fabkit). Dark first, Inter, a 2px outline for
@@ -25,6 +30,12 @@ export const fabTheme = defineTheme({
     themeRecipe(buttonMaterial, buttonFab),
     themeRecipe(choiceMaterial, choiceFab),
     themeRecipe(fieldMaterial, fieldFab),
+    // Each group of components keeps its pairs in its own file.
+    ...overlaysRecipes,
+    ...navigationRecipes,
+    ...displayRecipes,
+    ...inputsRecipes,
+    ...chartsRecipes,
   ],
 })
 

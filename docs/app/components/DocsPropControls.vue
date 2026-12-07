@@ -44,7 +44,7 @@ function choiceIndex(prop: PropMeta): number {
 }
 
 /** Stands for "not set" in a select, whose values cannot be `undefined`. */
-const UNSET = '\u0000unset'
+const UNSET = '__unset__'
 
 /** The names of a union, and "(default)" or "inherit" first when the prop can be left unset. */
 function selectOptions(prop: PropMeta): Array<{ value: string | number | boolean, label: string }> {

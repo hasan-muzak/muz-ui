@@ -5,7 +5,8 @@ import { choiceNormal } from './choice.normal'
  * Fab checkbox and radio (fabkit `Checkbox`). A 5% wash with a 1px line at 35%, 65% on hover;
  * checked, the accent fills it and lightens on hover. Focus is a 2px outline 2px outside the box;
  * disabled is half opacity. Boxes are 16 / 20 / 24px at `md` / `lg` / `xl` with a 4px corner.
- * Switches keep the Normal look until fabkit's `Toggle` is matched.
+ * Switches (fabkit `Toggle`): a 15% track, 35% on hover; on, the accent, lighter on hover. The thumb
+ * is plain white with no shadow.
  */
 export const choiceFab = tv({
   extend: choiceNormal,
@@ -27,6 +28,24 @@ export const choiceFab = tv({
       },
       radio: {
         control: 'peer-[:hover:not([data-disabled])]:border-on-surface/65 peer-[:hover:checked:not([data-disabled])]:border-[color-mix(in_oklab,var(--mz-tone),white_25%)]',
+      },
+    },
+    track: {
+      inset: {
+        control: [
+          'bg-on-surface/15',
+          'peer-[:hover:not([data-disabled])]:bg-on-surface/35 peer-[:hover:checked:not([data-disabled])]:bg-[color-mix(in_oklab,var(--mz-tone),white_25%)]',
+          'peer-disabled:bg-on-surface/15 peer-disabled:peer-checked:bg-tone',
+        ],
+        thumb: [
+          'bg-on-surface text-surface shadow-none',
+          'group-has-[>:checked]/choice:bg-on-tone group-has-[>:checked]/choice:text-tone',
+          'group-data-disabled/choice:bg-on-surface group-data-disabled/choice:text-surface group-data-disabled/choice:shadow-none',
+        ],
+      },
+      thin: {
+        control: 'before:bg-on-surface/15 peer-[:hover:not([data-disabled])]:before:bg-on-surface/35 peer-checked:before:bg-tone/50',
+        thumb: 'bg-on-surface text-surface shadow-none',
       },
     },
     controlSize: {
