@@ -249,9 +249,7 @@ export { default as MSwitch } from './components/switch/Switch.vue'
 export type { TableAlign, TableColumn, TableFixed, TableKey, TableProps, TableRow, TableSelectable, TableSize, TableSlots, TableSort, TableStack } from './components/table/table'
 export { default as MTable } from './components/table/Table.vue'
 export { default as MTab } from './components/tabs/Tab.vue'
-
 export { default as MTabPanel } from './components/tabs/TabPanel.vue'
-
 export type {
   TabData,
   TabPanelProps,
@@ -266,7 +264,9 @@ export type {
   TabsVariant,
   TabValue,
 } from './components/tabs/tabs'
+
 export { default as MTabs } from './components/tabs/Tabs.vue'
+
 export type { TagData, TagGroupProps, TagGroupSlots, TagLookProps, TagProps, TagSize, TagSlots, TagVariant } from './components/tag/tag'
 export { default as MTag } from './components/tag/Tag.vue'
 export { default as MTagGroup } from './components/tag/TagGroup.vue'
@@ -275,9 +275,9 @@ export { default as MTextField } from './components/text-field/TextField.vue'
 export type { TextareaProps, TextareaResize } from './components/textarea/textarea'
 export type { TextareaSlots } from './components/textarea/textarea'
 export { default as MTextarea } from './components/textarea/Textarea.vue'
-
 export type { TimeFieldProps, TimeRangeFieldProps } from './components/time-field/time-field'
 export { default as MTimeField } from './components/time-field/TimeField.vue'
+
 export { default as MTimeRangeField } from './components/time-field/TimeRangeField.vue'
 export type { TimelineAlign, TimelineDotVariant, TimelineItemData, TimelineItemProps, TimelineItemSlots, TimelineLine, TimelineLookProps, TimelineOrientation, TimelineProps, TimelineSide, TimelineSize, TimelineSlots, TimelineTimePlacement, TimelineVariant } from './components/timeline/timeline'
 export { default as MTimeline } from './components/timeline/Timeline.vue'
@@ -292,6 +292,8 @@ export type {
 export { default as MTooltip } from './components/tooltip/Tooltip.vue'
 export type { TreeItem, TreeItemSlots, TreeProps, TreeSelection, TreeSize, TreeSlots, TreeValue } from './components/tree/tree'
 export { default as MTree } from './components/tree/Tree.vue'
+export type { TreemapItem, TreemapProps, TreemapSelection, TreemapSize, TreemapSlots } from './components/treemap/treemap'
+export { default as MTreemap } from './components/treemap/Treemap.vue'
 // Composables
 export { useColorScheme, useDefaults, useMotionSetting, useMuzConfig, useMuzContext, useSnackbar, useThemeRecipe } from './composables'
 // Configuration

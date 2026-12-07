@@ -337,6 +337,13 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'filter_list',
       },
       {
+        title: 'Treemap',
+        to: '/components/treemap',
+        badge: 'New',
+        description: 'Parts of a whole as boxes as large as they are, in groups.',
+        icon: 'dashboard',
+      },
+      {
         title: 'Gauge',
         to: '/components/gauge',
         badge: 'New',

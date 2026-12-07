@@ -80,6 +80,7 @@ import type { TimeFieldProps, TimeRangeFieldProps } from './components/time-fiel
 import type { TimelineItemProps, TimelineProps } from './components/timeline/timeline'
 import type { TooltipProps } from './components/tooltip/tooltip'
 import type { TreeProps } from './components/tree/tree'
+import type { TreemapProps } from './components/treemap/treemap'
 
 /** The themes built into the library. Every component has a recipe for each. */
 export type BuiltInTheme = 'material' | 'normal'
@@ -200,6 +201,7 @@ export interface ComponentDefaults {
   MProgressBar?: Partial<ProgressBarProps>
   MScatterChart?: Partial<ScatterChartProps>
   MFunnelChart?: Partial<FunnelChartProps>
+  MTreemap?: Partial<TreemapProps>
   MGauge?: Partial<GaugeProps>
   MSortableList?: Partial<SortableListProps>
   MKanban?: Partial<KanbanProps>

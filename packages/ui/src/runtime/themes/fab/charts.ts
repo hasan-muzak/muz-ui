@@ -15,6 +15,8 @@ import { histogramFab } from '../../components/histogram/histogram.fab'
 import { histogramMaterial } from '../../components/histogram/histogram.material'
 import { metricFab } from '../../components/metric/metric.fab'
 import { metricMaterial } from '../../components/metric/metric.material'
+import { treemapFab } from '../../components/treemap/treemap.fab'
+import { treemapMaterial } from '../../components/treemap/treemap.material'
 import { themeRecipe } from '../../utils/themes'
 
 /**
@@ -29,6 +31,7 @@ export const chartsRecipes: ThemeRecipe[] = [
   themeRecipe(cohortTableMaterial, cohortTableFab),
   themeRecipe(funnelChartMaterial, funnelChartFab),
   themeRecipe(gaugeMaterial, gaugeFab),
+  themeRecipe(treemapMaterial, treemapFab),
   themeRecipe(histogramMaterial, histogramFab),
   themeRecipe(metricMaterial, metricFab),
 ]
