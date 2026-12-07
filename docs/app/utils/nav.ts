@@ -337,6 +337,13 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'filter_list',
       },
       {
+        title: 'Gauge',
+        to: '/components/gauge',
+        badge: 'New',
+        description: 'One value on a scale, as an arc: how full, how busy, how good.',
+        icon: 'speed',
+      },
+      {
         title: 'Chart card',
         to: '/components/chart-card',
         description: 'The large chart of a dashboard, on a card with its totals.',

@@ -9,6 +9,8 @@ import { cohortTableFab } from '../../components/cohort-table/cohort-table.fab'
 import { cohortTableMaterial } from '../../components/cohort-table/cohort-table.material'
 import { funnelChartFab } from '../../components/funnel-chart/funnel-chart.fab'
 import { funnelChartMaterial } from '../../components/funnel-chart/funnel-chart.material'
+import { gaugeFab } from '../../components/gauge/gauge.fab'
+import { gaugeMaterial } from '../../components/gauge/gauge.material'
 import { histogramFab } from '../../components/histogram/histogram.fab'
 import { histogramMaterial } from '../../components/histogram/histogram.material'
 import { metricFab } from '../../components/metric/metric.fab'
@@ -26,6 +28,7 @@ export const chartsRecipes: ThemeRecipe[] = [
   themeRecipe(chartMaterial, chartFab),
   themeRecipe(cohortTableMaterial, cohortTableFab),
   themeRecipe(funnelChartMaterial, funnelChartFab),
+  themeRecipe(gaugeMaterial, gaugeFab),
   themeRecipe(histogramMaterial, histogramFab),
   themeRecipe(metricMaterial, metricFab),
 ]

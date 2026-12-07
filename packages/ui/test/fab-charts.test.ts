@@ -3,7 +3,7 @@ import { chartsRecipes } from '../src/runtime/themes/fab/charts'
 
 describe('fab chart recipes', () => {
   it('keep the slots and variants of the Material recipe they replace', () => {
-    expect(chartsRecipes.length).toBe(7)
+    expect(chartsRecipes.length).toBe(8)
     for (const [material, recipe] of chartsRecipes) {
       const m = material as { variantKeys: string[], (): Record<string, unknown> }
       const f = recipe as typeof m

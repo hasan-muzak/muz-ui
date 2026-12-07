@@ -36,6 +36,7 @@ import type { FileUploadProps } from './components/file-upload/file-upload'
 import type { FiltersProps } from './components/filters/filters'
 import type { FormFieldProps, FormProps } from './components/form/form'
 import type { FunnelChartProps } from './components/funnel-chart/funnel-chart'
+import type { GaugeProps } from './components/gauge/gauge'
 import type { HighlightProps } from './components/highlight/highlight'
 import type { HistogramControlsProps, HistogramProps } from './components/histogram/histogram'
 import type { IconProps } from './components/icon/icon'
@@ -199,6 +200,7 @@ export interface ComponentDefaults {
   MProgressBar?: Partial<ProgressBarProps>
   MScatterChart?: Partial<ScatterChartProps>
   MFunnelChart?: Partial<FunnelChartProps>
+  MGauge?: Partial<GaugeProps>
   MSortableList?: Partial<SortableListProps>
   MKanban?: Partial<KanbanProps>
   MTree?: Partial<TreeProps>

@@ -1,5 +1,5 @@
 import type { Component } from 'vue'
-import { MAccordion, MAccordionItem, MAlert, MAppBar, MAppLayout, MAreaChart, MAuth, MAutocomplete, MAvatar, MAvatarGroup, MBadge, MBarChart, MBarList, MBreadcrumb, MButton, MCalendar, MCard, MCardGroup, MCardSection, MCategoryBar, MChartCard, MCheckbox, MCheckboxGroup, MChip, MChipGroup, MClock, MCohortTable, MCombobox, MCommandCenter, MContributionGraph, MCopyButton, MDateField, MDateRangeField, MDescriptionList, MDialog, MDivider, MDonutChart, MDrawer, MEmptyState, MFab, MFabMenu, MFileField, MFileIcon, MFileUpload, MFilters, MForm, MFormField, MFunnelChart, MGeoChart, MHeatmapChart, MHighlight, MHistogram, MHistogramControls, MIcon, MKanban, MKbd, MLineChart, MList, MListGroup, MListItem, MLogViewer, MMenu, MMetric, MNavigationRail, MNotifications, MNumberField, MOtpField, MPageHeader, MPagination, MPopover, MProgressBar, MProgressCircle, MProvider, MRadarChart, MRadio, MRadioGroup, MRipple, MScatterChart, MSegmentedButton, MSelect, MSidebar, MSkeleton, MSlider, MSnackbar, MSnackbarHost, MSortableList, MStatusDot, MStatusTracker, MStepper, MSwitch, MTab, MTable, MTabPanel, MTabs, MTag, MTagGroup, MTextarea, MTextField, MTimeField, MTimeline, MTimelineItem, MTimeRangeField, MTooltip, MTree } from '@badelellc/ui'
+import { MAccordion, MAccordionItem, MAlert, MAppBar, MAppLayout, MAreaChart, MAuth, MAutocomplete, MAvatar, MAvatarGroup, MBadge, MBarChart, MBarList, MBreadcrumb, MButton, MCalendar, MCard, MCardGroup, MCardSection, MCategoryBar, MChartCard, MCheckbox, MCheckboxGroup, MChip, MChipGroup, MClock, MCohortTable, MCombobox, MCommandCenter, MContributionGraph, MCopyButton, MDateField, MDateRangeField, MDescriptionList, MDialog, MDivider, MDonutChart, MDrawer, MEmptyState, MFab, MFabMenu, MFileField, MFileIcon, MFileUpload, MFilters, MForm, MFormField, MFunnelChart, MGauge, MGeoChart, MHeatmapChart, MHighlight, MHistogram, MHistogramControls, MIcon, MKanban, MKbd, MLineChart, MList, MListGroup, MListItem, MLogViewer, MMenu, MMetric, MNavigationRail, MNotifications, MNumberField, MOtpField, MPageHeader, MPagination, MPopover, MProgressBar, MProgressCircle, MProvider, MRadarChart, MRadio, MRadioGroup, MRipple, MScatterChart, MSegmentedButton, MSelect, MSidebar, MSkeleton, MSlider, MSnackbar, MSnackbarHost, MSortableList, MStatusDot, MStatusTracker, MStepper, MSwitch, MTab, MTable, MTabPanel, MTabs, MTag, MTagGroup, MTextarea, MTextField, MTimeField, MTimeline, MTimelineItem, MTimeRangeField, MTooltip, MTree } from '@badelellc/ui'
 import { MCodeBlock, MCodeGroup } from '@badelellc/ui/code'
 import { MJsonEditor } from '@badelellc/ui/editor'
 
@@ -79,6 +79,7 @@ export const library: Record<string, Component> = {
   MProgressBar,
   MScatterChart,
   MFunnelChart,
+  MGauge,
   MSortableList,
   MKanban,
   MTree,

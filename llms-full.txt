@@ -2238,6 +2238,44 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 Parts for `ui`: `root`, `plot`, `step`, `label`, `figures`, `value`, `share`, `conversion`, `track`, `dropped`, `bar`, `ghost`, `ghostBar`, `empty`, `emptyLabel`, `emptyText`, `skeleton`, `tooltip`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`, `swatch`, `skeletonContent`, `skeletonBar`.
 
+### Gauge
+
+One value on a scale, as an arc: how full a disk is, how busy a server, how good a score.
+
+#### MGauge
+
+```ts
+import { MGauge } from '@badelellc/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/gauge/Gauge.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `number \| null` |  | Where it stands, from `min` to `max`. Without one (or with `null`) the arc is empty. |
+| `min` | `number` | `0` |  |
+| `max` | `number` | `100` |  |
+| `label` | `string` |  | What it measures, such as `CPU`: below the value, and its name for screen readers. |
+| `angle` | `number` | `180` | How wide the arc is, in degrees: `180` a half circle, `270` three quarters. From 30 to 340. |
+| `bands` | `GaugeBand[]` |  | Stretches of the scale in their own colours. The arc up to the value takes the colour of the one it is in. |
+| `target` | `number` |  | A mark across the arc, such as a goal. |
+| `color` | `ChartColor` | `'primary'` | Of the arc up to the value, without `bands`. A colour of the theme, `1` to `8` for the charts' own, or any CSS colour. |
+| `format` | `GaugeFormat` |  | How the value and the limits are written: options for `Intl.NumberFormat`, or a function. |
+| `valueText` | `string` |  | Text in place of the value, such as `Good`. Also read by screen readers. |
+| `showLimits` | `boolean` |  | Write `min` and `max` below the ends of the arc. |
+| `size` | `number \| GaugeSize` | `'md'` | `xs` 72px, `sm` 112px, `md` 160px, `lg` 216px, `xl` 280px wide, or a number (`64` is `4rem`). |
+| `thickness` | `number` |  | Thickness of the arc, in the unit of `size`. A tenth of the size when not set. |
+| `loading` | `boolean` |  | The value is on its way: a skeleton stands in for it. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`). Inherits from the provider. |
+| `ui` | `GaugeSlots` |  | Extra classes per part. |
+
+| Slot | Description |
+|---|---|
+| `default` | Replaces the value in the middle. |
+| `label` | Replaces the `label` below it. |
+
+Parts for `ui`: `root`, `dial`, `svg`, `track`, `band`, `bar`, `target`, `content`, `value`, `label`, `limits`, `limit`, `skeleton`, `skeletonContent`, `skeletonBar`.
+
 ### Chart card
 
 The large chart of a dashboard: a card with what it shows, the totals in its legend and room for what to group by.
