@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { AccentFamily, ButtonSize, ButtonVariant, IconStyle, RippleMode, ShapeName, ThemeName } from '@muz/ui'
-import { MAccordion, MAccordionItem, MButton, MCheckbox, MCheckboxGroup, MChip, MChipGroup, MDialog, MDrawer, MIcon, MPopover, MProvider, MRadio, MRadioGroup, MSwitch, MTag, MTagGroup, MTooltip, useColorScheme, useMuzConfig } from '@muz/ui'
+import type { AccentFamily, ButtonSize, ButtonVariant, IconStyle, RippleMode, ShapeName, ThemeName } from '@badelellc/ui'
+import { MAccordion, MAccordionItem, MButton, MCheckbox, MCheckboxGroup, MChip, MChipGroup, MDialog, MDrawer, MIcon, MPopover, MProvider, MRadio, MRadioGroup, MSwitch, MTag, MTagGroup, MTooltip, useColorScheme, useMuzConfig } from '@badelellc/ui'
 import { computed, ref } from 'vue'
 
 /**
@@ -87,7 +87,7 @@ function simulate(): void {
   <main class="mx-auto flex max-w-5xl flex-col gap-10 p-8 text-sm">
     <header class="flex flex-col gap-1">
       <h1 class="text-headline-sm">
-        @muz/ui foundation
+        @badelellc/ui foundation
       </h1>
       <p class="text-on-surface-variant">
         Tokens, provider, icon, ripple and button. Every control below changes live settings.

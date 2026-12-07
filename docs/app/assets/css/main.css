@@ -1,5 +1,5 @@
 @import "tailwindcss";
-/* Library CSS from source, so token and utility edits hot-reload. An app writes `@import "@muz/ui"`. */
+/* Library CSS from source, so token and utility edits hot-reload. An app writes `@import "@badelellc/ui"`. */
 @import "../../../../packages/ui/src/runtime/css/index.css";
 @import "../../../../packages/ui/src/runtime/css/material.css";
 @import "../../../../packages/ui/src/runtime/css/normal.css";

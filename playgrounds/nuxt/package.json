@@ -9,8 +9,8 @@
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
+    "@badelellc/ui": "workspace:*",
     "@muz/playground-shared": "workspace:*",
-    "@muz/ui": "workspace:*",
     "nuxt": "catalog:",
     "tailwindcss": "catalog:",
     "vue": "catalog:"

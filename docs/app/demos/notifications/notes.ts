@@ -1,4 +1,4 @@
-import type { NotificationItem } from '@muz/ui'
+import type { NotificationItem } from '@badelellc/ui'
 
 const MINUTE = 60_000
 

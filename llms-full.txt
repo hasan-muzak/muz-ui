@@ -1,4 +1,4 @@
-# @muz/ui
+# @badelellc/ui
 
 > A Vue 3 and Nuxt UI framework on Tailwind CSS v4: ready-made components with a Material and a Normal theme, light and dark schemes, server rendering, VueUse, Reka UI, Material Symbols and Regle.
 
@@ -11,7 +11,7 @@ This is the whole reference: setup, conventions, and every component with its pr
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  modules: ['@muz/ui/nuxt'],
+  modules: ['@badelellc/ui/nuxt'],
   css: ['~/assets/css/main.css'],
   muz: { theme: 'material', color: '#0b57d0' },
 })
@@ -20,8 +20,8 @@ export default defineNuxtConfig({
 ```css
 /* app/assets/css/main.css */
 @import "tailwindcss";
-@import "@muz/ui";
-@import "@muz/ui/material";
+@import "@badelellc/ui";
+@import "@badelellc/ui/material";
 ```
 
 Components, `useColorScheme`, VueUse and Regle are auto-imported.
@@ -30,20 +30,20 @@ Components, `useColorScheme`, VueUse and Regle are auto-imported.
 
 ```ts
 // muz.config.ts — shared by build and runtime
-import { defineMuzConfig } from '@muz/ui'
+import { defineMuzConfig } from '@badelellc/ui'
 export default defineMuzConfig({ theme: 'material' })
 ```
 
 ```ts
 // vite.config.ts
-import muz from '@muz/ui/vite'
+import muz from '@badelellc/ui/vite'
 import config from './muz.config'
 export default defineConfig({ plugins: [vue(), muz({ ...config, color: '#0b57d0' })] })
 ```
 
 ```ts
 // main.ts
-import { createMuz } from '@muz/ui'
+import { createMuz } from '@badelellc/ui'
 import config from './muz.config'
 import './main.css'
 createApp(App).use(createMuz(config)).mount('#app')
@@ -89,7 +89,7 @@ Buttons let people take an action or make a choice with one tap.
 #### MButton
 
 ```ts
-import { MButton } from '@muz/ui'
+import { MButton } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/button/Button.vue
@@ -127,7 +127,7 @@ A small control for filters, suggestions and actions that belong to the content.
 #### MChip
 
 ```ts
-import { MChip } from '@muz/ui'
+import { MChip } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/chip/Chip.vue
@@ -173,7 +173,7 @@ Parts for `ui`: `root`, `action`, `input`, `leading`, `iconBox`, `icon`, `avatar
 #### MChipGroup
 
 ```ts
-import { MChipGroup } from '@muz/ui'
+import { MChipGroup } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/chip/ChipGroup.vue
@@ -222,7 +222,7 @@ Two to five options side by side in one control: pick one, or several.
 #### MSegmentedButton
 
 ```ts
-import { MSegmentedButton } from '@muz/ui'
+import { MSegmentedButton } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/segmented-button/SegmentedButton.vue
@@ -261,7 +261,7 @@ Copies a value, and says so.
 #### MCopyButton
 
 ```ts
-import { MCopyButton } from '@muz/ui'
+import { MCopyButton } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/copy-button/CopyButton.vue
@@ -296,7 +296,7 @@ The one main action of a screen, floating over it.
 #### MFab
 
 ```ts
-import { MFab } from '@muz/ui'
+import { MFab } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/fab/Fab.vue
@@ -340,7 +340,7 @@ Parts for `ui`: `root`, `icon`, `label`, `labelClip`, `labelText`, `ripple`, `ri
 #### MFabMenu
 
 ```ts
-import { MFabMenu } from '@muz/ui'
+import { MFabMenu } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/fab/FabMenu.vue
@@ -383,7 +383,7 @@ Actions and choices that open from a button or a right click.
 #### MMenu
 
 ```ts
-import { MMenu } from '@muz/ui'
+import { MMenu } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/menu/Menu.vue
@@ -442,7 +442,7 @@ Find one or more out of a list by typing. Only what is in the list can be chosen
 #### MAutocomplete
 
 ```ts
-import { MAutocomplete } from '@muz/ui'
+import { MAutocomplete } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/autocomplete/Autocomplete.vue
@@ -514,7 +514,7 @@ Options that are on or off independently of each other.
 #### MCheckbox
 
 ```ts
-import { MCheckbox } from '@muz/ui'
+import { MCheckbox } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/checkbox/Checkbox.vue
@@ -564,7 +564,7 @@ Parts for `ui`: `root`, `input`, `cardRipple`, `control`, `mark`, `check`, `dash
 #### MCheckboxGroup
 
 ```ts
-import { MCheckboxGroup } from '@muz/ui'
+import { MCheckboxGroup } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/checkbox/CheckboxGroup.vue
@@ -619,7 +619,7 @@ A text field with suggestions. It takes what is not in the list, too.
 #### MCombobox
 
 ```ts
-import { MCombobox } from '@muz/ui'
+import { MCombobox } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/combobox/Combobox.vue
@@ -693,7 +693,7 @@ Files in a field as high as the others.
 #### MFileField
 
 ```ts
-import { MFileField } from '@muz/ui'
+import { MFileField } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/file-field/FileField.vue
@@ -764,7 +764,7 @@ Choose files or drop them, and send them.
 #### MFileUpload
 
 ```ts
-import { MFileUpload } from '@muz/ui'
+import { MFileUpload } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/file-upload/FileUpload.vue
@@ -824,7 +824,7 @@ Parts for `ui`: `root`, `label`, `required`, `zone`, `input`, `icon`, `text`, `t
 #### MFileIcon
 
 ```ts
-import { MFileIcon } from '@muz/ui'
+import { MFileIcon } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/file-icon/FileIcon.vue
@@ -846,7 +846,7 @@ Validation with Regle, messages on the fields, and a submit button that waits.
 #### MForm
 
 ```ts
-import { MForm } from '@muz/ui'
+import { MForm } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/form/Form.vue
@@ -868,7 +868,7 @@ Parts for `ui`: `root`.
 #### MFormField
 
 ```ts
-import { MFormField } from '@muz/ui'
+import { MFormField } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/form/FormField.vue
@@ -895,7 +895,7 @@ Amounts, prices and percentages, in the notation of the visitor's language.
 #### MNumberField
 
 ```ts
-import { MNumberField } from '@muz/ui'
+import { MNumberField } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/number-field/NumberField.vue
@@ -962,7 +962,7 @@ The code from a message or an app.
 #### MOtpField
 
 ```ts
-import { MOtpField } from '@muz/ui'
+import { MOtpField } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/otp-field/OtpField.vue
@@ -1014,7 +1014,7 @@ One choice out of a few, all visible.
 #### MRadioGroup
 
 ```ts
-import { MRadioGroup } from '@muz/ui'
+import { MRadioGroup } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/radio/RadioGroup.vue
@@ -1063,7 +1063,7 @@ Parts for `ui`: `root`, `header`, `label`, `required`, `description`, `items`, `
 #### MRadio
 
 ```ts
-import { MRadio } from '@muz/ui'
+import { MRadio } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/radio/Radio.vue
@@ -1115,7 +1115,7 @@ One or more out of a list. For lists that are long or not known yet, use an auto
 #### MSelect
 
 ```ts
-import { MSelect } from '@muz/ui'
+import { MSelect } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/select/Select.vue
@@ -1185,7 +1185,7 @@ A number or a range on a line.
 #### MSlider
 
 ```ts
-import { MSlider } from '@muz/ui'
+import { MSlider } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/slider/Slider.vue
@@ -1248,7 +1248,7 @@ Turns one thing on or off, at once.
 #### MSwitch
 
 ```ts
-import { MSwitch } from '@muz/ui'
+import { MSwitch } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/switch/Switch.vue
@@ -1306,7 +1306,7 @@ One line of text: names, addresses, passwords and searches.
 #### MTextField
 
 ```ts
-import { MTextField } from '@muz/ui'
+import { MTextField } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/text-field/TextField.vue
@@ -1370,7 +1370,7 @@ More than one line of text. It grows with what is in it.
 #### MTextarea
 
 ```ts
-import { MTextarea } from '@muz/ui'
+import { MTextarea } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/textarea/Textarea.vue
@@ -1430,7 +1430,7 @@ Days, months or years to choose from: one, some, or from one to another.
 #### MCalendar
 
 ```ts
-import { MCalendar } from '@muz/ui'
+import { MCalendar } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/calendar/Calendar.vue
@@ -1495,7 +1495,7 @@ A time, from columns or on a dial.
 #### MClock
 
 ```ts
-import { MClock } from '@muz/ui'
+import { MClock } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/clock/Clock.vue
@@ -1535,7 +1535,7 @@ A date that can be typed or chosen, with a time when needed.
 #### MDateField
 
 ```ts
-import { MDateField } from '@muz/ui'
+import { MDateField } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/date-field/DateField.vue
@@ -1624,7 +1624,7 @@ A first and a last day, in one field or two.
 #### MDateRangeField
 
 ```ts
-import { MDateRangeField } from '@muz/ui'
+import { MDateRangeField } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/date-field/DateRangeField.vue
@@ -1719,7 +1719,7 @@ A time that can be typed or chosen.
 #### MTimeField
 
 ```ts
-import { MTimeField } from '@muz/ui'
+import { MTimeField } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/time-field/TimeField.vue
@@ -1794,7 +1794,7 @@ From one time to another, also past midnight.
 #### MTimeRangeField
 
 ```ts
-import { MTimeRangeField } from '@muz/ui'
+import { MTimeRangeField } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/time-field/TimeRangeField.vue
@@ -1875,7 +1875,7 @@ How something changes, and how much of it there is.
 #### MAreaChart
 
 ```ts
-import { MAreaChart } from '@muz/ui'
+import { MAreaChart } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/chart/AreaChart.vue
@@ -1937,7 +1937,7 @@ Amounts beside each other, or on top of each other.
 #### MBarChart
 
 ```ts
-import { MBarChart } from '@muz/ui'
+import { MBarChart } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/chart/BarChart.vue
@@ -1998,7 +1998,7 @@ How many of each, with a bar for its share: the top statistics of a dashboard.
 #### MBarList
 
 ```ts
-import { MBarList } from '@muz/ui'
+import { MBarList } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/bar-list/BarList.vue
@@ -2037,7 +2037,7 @@ One bar in the parts of a whole: a quota, a budget, a disk by kind of file, a sc
 #### MCategoryBar
 
 ```ts
-import { MCategoryBar } from '@muz/ui'
+import { MCategoryBar } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/category-bar/CategoryBar.vue
@@ -2079,7 +2079,7 @@ Points by two values, and a third as their size: how two measures relate.
 #### MScatterChart
 
 ```ts
-import { MScatterChart } from '@muz/ui'
+import { MScatterChart } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/scatter-chart/ScatterChart.vue
@@ -2143,7 +2143,7 @@ How many are left at each step, and how many drop out between them: visit, sign 
 #### MFunnelChart
 
 ```ts
-import { MFunnelChart } from '@muz/ui'
+import { MFunnelChart } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/funnel-chart/FunnelChart.vue
@@ -2188,7 +2188,7 @@ The large chart of a dashboard: a card with what it shows, the totals in its leg
 #### MChartCard
 
 ```ts
-import { MChartCard } from '@muz/ui'
+import { MChartCard } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/chart-card/ChartCard.vue
@@ -2269,7 +2269,7 @@ How groups that started together go on: retention, revenue and more by period.
 #### MCohortTable
 
 ```ts
-import { MCohortTable } from '@muz/ui'
+import { MCohortTable } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/cohort-table/CohortTable.vue
@@ -2319,7 +2319,7 @@ Parts of a whole, and how large each is.
 #### MDonutChart
 
 ```ts
-import { MDonutChart } from '@muz/ui'
+import { MDonutChart } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/chart/DonutChart.vue
@@ -2371,14 +2371,14 @@ A value for each country, or each region of one, as a map from faint to full.
 #### MGeoChart
 
 ```ts
-import { MGeoChart } from '@muz/ui'
+import { MGeoChart } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/chart/GeoChart.vue
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `geo` | `GeoFeatureCollection \| null` |  | Places as a GeoJSON `FeatureCollection`: `world` from `@muz/ui/geo`, or the app's own, such as the states of one country. |
+| `geo` | `GeoFeatureCollection \| null` |  | Places as a GeoJSON `FeatureCollection`: `world` from `@badelellc/ui/geo`, or the app's own, such as the states of one country. |
 | `data` (required) | `ChartRow[] \| null` |  | Rows of data, each with a place and a value. Rows of the same place add up. Can be missing while they are on their way. |
 | `dataKey` | `string` | `'id'` | Field of a row with the place, such as `country`. Compared with `featureKey` as text without case. |
 | `value` | `string` | `'value'` | Field with the value. |
@@ -2423,7 +2423,7 @@ A value for two things at once, such as the hour and the day, as tiles from fain
 #### MHeatmapChart
 
 ```ts
-import { MHeatmapChart } from '@muz/ui'
+import { MHeatmapChart } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/chart/HeatmapChart.vue
@@ -2479,7 +2479,7 @@ When things happened, such as logs, and the part of it to look at.
 #### MHistogram
 
 ```ts
-import { MHistogram } from '@muz/ui'
+import { MHistogram } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/histogram/Histogram.vue
@@ -2547,7 +2547,7 @@ Parts for `ui`: `root`, `header`, `controls`, `live`, `pulse`, `body`, `pan`, `y
 #### MHistogramControls
 
 ```ts
-import { MHistogramControls } from '@muz/ui'
+import { MHistogramControls } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/histogram/HistogramControls.vue
@@ -2568,7 +2568,7 @@ How something changes over time.
 #### MLineChart
 
 ```ts
-import { MLineChart } from '@muz/ui'
+import { MLineChart } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/chart/LineChart.vue
@@ -2628,7 +2628,7 @@ A number at a glance: how it changed, where it is going and how close it is to a
 #### MMetric
 
 ```ts
-import { MMetric } from '@muz/ui'
+import { MMetric } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/metric/Metric.vue
@@ -2699,7 +2699,7 @@ Things compared in several ways at once.
 #### MRadarChart
 
 ```ts
-import { MRadarChart } from '@muz/ui'
+import { MRadarChart } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/chart/RadarChart.vue
@@ -2752,7 +2752,7 @@ The frame of an app: navigation, a header, the content and a footer, with a draw
 #### MAppLayout
 
 ```ts
-import { MAppLayout } from '@muz/ui'
+import { MAppLayout } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/app-layout/AppLayout.vue
@@ -2793,7 +2793,7 @@ The bar at the top of a page: a button for the navigation, the title and actions
 #### MAppBar
 
 ```ts
-import { MAppBar } from '@muz/ui'
+import { MAppBar } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/app-bar/AppBar.vue
@@ -2820,7 +2820,7 @@ The top of a page: where it is, its title, and what can be done on it.
 #### MPageHeader
 
 ```ts
-import { MPageHeader } from '@muz/ui'
+import { MPageHeader } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/page-header/PageHeader.vue
@@ -2858,7 +2858,7 @@ A list of headings, each opening a section below it.
 #### MAccordion
 
 ```ts
-import { MAccordion } from '@muz/ui'
+import { MAccordion } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/accordion/Accordion.vue
@@ -2902,7 +2902,7 @@ Parts for `ui`: `root`, `items`, `item`, `inner`, `header`, `trigger`, `icon`, `
 #### MAccordionItem
 
 ```ts
-import { MAccordionItem } from '@muz/ui'
+import { MAccordionItem } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/accordion/AccordionItem.vue
@@ -2937,7 +2937,7 @@ A box for anything, from a number to a whole table.
 #### MCard
 
 ```ts
-import { MCard } from '@muz/ui'
+import { MCard } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/card/Card.vue
@@ -2995,7 +2995,7 @@ Parts for `ui`: `root`, `wrapper`, `cover`, `loader`, `media`, `main`, `header`,
 #### MCardSection
 
 ```ts
-import { MCardSection } from '@muz/ui'
+import { MCardSection } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/card/CardSection.vue
@@ -3020,7 +3020,7 @@ Parts for `ui`: `root`, `header`, `title`, `text`, `description`, `actions`, `bo
 #### MCardGroup
 
 ```ts
-import { MCardGroup } from '@muz/ui'
+import { MCardGroup } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/card/CardGroup.vue
@@ -3053,7 +3053,7 @@ A thin line between things.
 #### MDivider
 
 ```ts
-import { MDivider } from '@muz/ui'
+import { MDivider } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/divider/Divider.vue
@@ -3080,7 +3080,7 @@ Someone or something as a picture, their initials or an icon.
 #### MAvatar
 
 ```ts
-import { MAvatar } from '@muz/ui'
+import { MAvatar } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/avatar/Avatar.vue
@@ -3116,7 +3116,7 @@ Parts for `ui`: `root`, `box`, `image`, `initials`, `icon`, `badge`, `secondInit
 #### MAvatarGroup
 
 ```ts
-import { MAvatarGroup } from '@muz/ui'
+import { MAvatarGroup } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/avatar/AvatarGroup.vue
@@ -3151,7 +3151,7 @@ A short label for a status, a count or something new.
 #### MBadge
 
 ```ts
-import { MBadge } from '@muz/ui'
+import { MBadge } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/badge/Badge.vue
@@ -3181,7 +3181,7 @@ Labels and their values, on the page of one thing.
 #### MDescriptionList
 
 ```ts
-import { MDescriptionList } from '@muz/ui'
+import { MDescriptionList } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/description-list/DescriptionList.vue
@@ -3213,7 +3213,7 @@ A row of small bars, one per day or check: the history of a status.
 #### MStatusTracker
 
 ```ts
-import { MStatusTracker } from '@muz/ui'
+import { MStatusTracker } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/status-tracker/StatusTracker.vue
@@ -3251,7 +3251,7 @@ A small dot in the colour of a state, with or without its name.
 #### MStatusDot
 
 ```ts
-import { MStatusDot } from '@muz/ui'
+import { MStatusDot } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/status-dot/StatusDot.vue
@@ -3279,7 +3279,7 @@ A hierarchy to open, select and check, loaded as it opens.
 #### MTree
 
 ```ts
-import { MTree } from '@muz/ui'
+import { MTree } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/tree/Tree.vue
@@ -3329,7 +3329,7 @@ A list to put in order, by dragging its rows or with the keyboard.
 #### MSortableList
 
 ```ts
-import { MSortableList } from '@muz/ui'
+import { MSortableList } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/sortable-list/SortableList.vue
@@ -3371,7 +3371,7 @@ Columns of cards that move between them as their state changes.
 #### MKanban
 
 ```ts
-import { MKanban } from '@muz/ui'
+import { MKanban } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/kanban/Kanban.vue
@@ -3413,7 +3413,7 @@ Narrow a list down: a panel of every filter, and a tag for each one that is set.
 #### MFilters
 
 ```ts
-import { MFilters } from '@muz/ui'
+import { MFilters } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/filters/Filters.vue
@@ -3452,7 +3452,7 @@ Syntax-highlighted code whose colours follow the theme and colour scheme.
 #### MCodeBlock
 
 ```ts
-import { MCodeBlock } from '@muz/ui/code'
+import { MCodeBlock } from '@badelellc/ui/code'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/code-block/CodeBlock.vue
@@ -3478,7 +3478,7 @@ Marks what someone searched for in a text.
 #### MHighlight
 
 ```ts
-import { MHighlight } from '@muz/ui'
+import { MHighlight } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/highlight/Highlight.vue
@@ -3499,7 +3499,7 @@ Material Symbols as a variable font, with fill, weight and grade.
 #### MIcon
 
 ```ts
-import { MIcon } from '@muz/ui'
+import { MIcon } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/icon/Icon.vue
@@ -3525,7 +3525,7 @@ Keys of the keyboard, alone or as a shortcut.
 #### MKbd
 
 ```ts
-import { MKbd } from '@muz/ui'
+import { MKbd } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/kbd/Kbd.vue
@@ -3556,7 +3556,7 @@ Rows of text, links and actions: from a settings page to a sidebar.
 #### MList
 
 ```ts
-import { MList } from '@muz/ui'
+import { MList } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/list/List.vue
@@ -3601,7 +3601,7 @@ Parts for `ui`: `root`, `itemItems`, `itemText`, `itemRipple`, `itemRippleWave`,
 #### MListItem
 
 ```ts
-import { MListItem } from '@muz/ui'
+import { MListItem } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/list/ListItem.vue
@@ -3649,7 +3649,7 @@ Parts for `ui`: `item`, `row`, `action`, `leading`, `icon`, `avatar`, `text`, `t
 #### MListGroup
 
 ```ts
-import { MListGroup } from '@muz/ui'
+import { MListGroup } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/list/ListGroup.vue
@@ -3684,7 +3684,7 @@ Log entries by the thousand, loaded as you scroll, followed live, expanded to th
 #### MLogViewer
 
 ```ts
-import { MLogViewer } from '@muz/ui'
+import { MLogViewer } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/log-viewer/LogViewer.vue
@@ -3801,7 +3801,7 @@ Rows of data to sort, page, select and expand, as cards on small screens.
 #### MTable
 
 ```ts
-import { MTable } from '@muz/ui'
+import { MTable } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/table/Table.vue
@@ -3893,7 +3893,7 @@ A label on something: a category, an owner, a property.
 #### MTag
 
 ```ts
-import { MTag } from '@muz/ui'
+import { MTag } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/tag/Tag.vue
@@ -3932,7 +3932,7 @@ Parts for `ui`: `root`, `action`, `dot`, `icon`, `avatar`, `text`, `name`, `labe
 #### MTagGroup
 
 ```ts
-import { MTagGroup } from '@muz/ui'
+import { MTagGroup } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/tag/TagGroup.vue
@@ -3970,7 +3970,7 @@ What happened, in order.
 #### MTimeline
 
 ```ts
-import { MTimeline } from '@muz/ui'
+import { MTimeline } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/timeline/Timeline.vue
@@ -4011,7 +4011,7 @@ Parts for `ui`: `root`, `list`, `item`, `itemTitle`, `itemDescription`, `itemIco
 #### MTimelineItem
 
 ```ts
-import { MTimelineItem } from '@muz/ui'
+import { MTimelineItem } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/timeline/TimelineItem.vue
@@ -4058,7 +4058,7 @@ Tells people about a status, a problem or a result, in the place it concerns.
 #### MAlert
 
 ```ts
-import { MAlert } from '@muz/ui'
+import { MAlert } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/alert/Alert.vue
@@ -4106,7 +4106,7 @@ What a place shows while there is nothing in it: why, and what to do about it.
 #### MEmptyState
 
 ```ts
-import { MEmptyState } from '@muz/ui'
+import { MEmptyState } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/empty-state/EmptyState.vue
@@ -4144,7 +4144,7 @@ What happened while you were away: a bell with a count, a list, and one opened w
 #### MNotifications
 
 ```ts
-import { MNotifications } from '@muz/ui'
+import { MNotifications } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/notifications/Notifications.vue
@@ -4201,7 +4201,7 @@ How far something is, as a line.
 #### MProgressBar
 
 ```ts
-import { MProgressBar } from '@muz/ui'
+import { MProgressBar } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/progress-bar/ProgressBar.vue
@@ -4234,7 +4234,7 @@ How far something is, as a circle.
 #### MProgressCircle
 
 ```ts
-import { MProgressCircle } from '@muz/ui'
+import { MProgressCircle } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/progress-circle/ProgressCircle.vue
@@ -4265,7 +4265,7 @@ The shape of something that is still loading.
 #### MSkeleton
 
 ```ts
-import { MSkeleton } from '@muz/ui'
+import { MSkeleton } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/skeleton/Skeleton.vue
@@ -4294,7 +4294,7 @@ Short messages about what just happened. They wait for their turn and leave by t
 #### MSnackbar
 
 ```ts
-import { MSnackbar } from '@muz/ui'
+import { MSnackbar } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/snackbar/Snackbar.vue
@@ -4333,7 +4333,7 @@ Parts for `ui`: `root`, `icon`, `iconSymbol`, `body`, `content`, `title`, `descr
 #### MSnackbarHost
 
 ```ts
-import { MSnackbarHost } from '@muz/ui'
+import { MSnackbarHost } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/snackbar/SnackbarHost.vue
@@ -4367,7 +4367,7 @@ The way from the top of an app to the current page.
 #### MBreadcrumb
 
 ```ts
-import { MBreadcrumb } from '@muz/ui'
+import { MBreadcrumb } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/breadcrumb/Breadcrumb.vue
@@ -4397,7 +4397,7 @@ The few main places of an app, as icons with a name, down the side.
 #### MNavigationRail
 
 ```ts
-import { MNavigationRail } from '@muz/ui'
+import { MNavigationRail } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/navigation-rail/NavigationRail.vue
@@ -4435,7 +4435,7 @@ Pages of a long list, with their size.
 #### MPagination
 
 ```ts
-import { MPagination } from '@muz/ui'
+import { MPagination } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/pagination/Pagination.vue
@@ -4484,7 +4484,7 @@ The navigation of an app, ready to use: sections in a rail, rows beside it, fold
 #### MSidebar
 
 ```ts
-import { MSidebar } from '@muz/ui'
+import { MSidebar } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/sidebar/Sidebar.vue
@@ -4531,7 +4531,7 @@ A task in steps, and how far it is.
 #### MStepper
 
 ```ts
-import { MStepper } from '@muz/ui'
+import { MStepper } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/stepper/Stepper.vue
@@ -4575,7 +4575,7 @@ Switch between parts of a page that belong together.
 #### MTabs
 
 ```ts
-import { MTabs } from '@muz/ui'
+import { MTabs } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/tabs/Tabs.vue
@@ -4617,7 +4617,7 @@ Parts for `ui`: `root`, `header`, `bar`, `list`, `scroll`, `scrollIcon`, `action
 #### MTab
 
 ```ts
-import { MTab } from '@muz/ui'
+import { MTab } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/tabs/Tab.vue
@@ -4648,7 +4648,7 @@ Parts for `ui`: `tab`, `content`, `icon`, `iconSymbol`, `spinner`, `label`, `bad
 #### MTabPanel
 
 ```ts
-import { MTabPanel } from '@muz/ui'
+import { MTabPanel } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/tabs/TabPanel.vue
@@ -4671,7 +4671,7 @@ Search and jump anywhere from one box: groups, filters, pages of their own, and 
 #### MCommandCenter
 
 ```ts
-import { MCommandCenter } from '@muz/ui'
+import { MCommandCenter } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/command-center/CommandCenter.vue
@@ -4731,7 +4731,7 @@ Asks for a decision or a short task, on top of the page.
 #### MDialog
 
 ```ts
-import { MDialog } from '@muz/ui'
+import { MDialog } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/dialog/Dialog.vue
@@ -4779,7 +4779,7 @@ A panel that slides in from an edge of the screen.
 #### MDrawer
 
 ```ts
-import { MDrawer } from '@muz/ui'
+import { MDrawer } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/drawer/Drawer.vue
@@ -4829,7 +4829,7 @@ A small panel next to the button that opens it.
 #### MPopover
 
 ```ts
-import { MPopover } from '@muz/ui'
+import { MPopover } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/popover/Popover.vue
@@ -4881,7 +4881,7 @@ A few words about an element, shown on hover and keyboard focus.
 #### MTooltip
 
 ```ts
-import { MTooltip } from '@muz/ui'
+import { MTooltip } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/tooltip/Tooltip.vue
@@ -4923,7 +4923,7 @@ A whole page to get in: sign in, sign up, codes, links and new passwords, with o
 #### MAuth
 
 ```ts
-import { MAuth } from '@muz/ui'
+import { MAuth } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/auth/Auth.vue
@@ -5003,7 +5003,7 @@ Overrides theme, colour scheme, shape, ripple, icons, default props or tokens fo
 #### MProvider
 
 ```ts
-import { MProvider } from '@muz/ui'
+import { MProvider } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/provider/Provider.vue
@@ -5033,7 +5033,7 @@ Hover and press feedback for any interactive surface.
 #### MRipple
 
 ```ts
-import { MRipple } from '@muz/ui'
+import { MRipple } from '@badelellc/ui'
 ```
 
 Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/ripple/Ripple.vue

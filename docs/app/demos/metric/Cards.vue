@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { MetricProps } from '@muz/ui'
+import type { MetricProps } from '@badelellc/ui'
 
 /** A day by the hour, the same on the server and in the browser. */
 function day(base: number, wave: number, seed: number, spike = 0) {

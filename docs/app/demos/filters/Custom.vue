@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { FilterDefinition, FilterValues } from '@muz/ui'
-import { filtersFromQuery, filtersToQuery } from '@muz/ui'
+import type { FilterDefinition, FilterValues } from '@badelellc/ui'
+import { filtersFromQuery, filtersToQuery } from '@badelellc/ui'
 import { computed, ref } from 'vue'
 
 const filters: FilterDefinition[] = [

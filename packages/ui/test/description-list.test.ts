@@ -41,7 +41,7 @@ afterEach(() => {
 describe('mCopyButton', () => {
   it('copies its value, says so, and tells what it copied', async () => {
     const wrapper = mount(MCopyButton, {
-      props: { value: 'sk_live_123', label: 'Copy API key' },
+      props: { value: 'demo_live_key_0000', label: 'Copy API key' },
       ...withMuz(),
     })
     await flushPromises()
@@ -49,12 +49,12 @@ describe('mCopyButton', () => {
     expect(button.attributes('aria-label')).toBe('Copy API key')
     await button.trigger('click')
     await flushPromises()
-    expect(written).toEqual(['sk_live_123'])
+    expect(written).toEqual(['demo_live_key_0000'])
     expect(wrapper.get('[role=status]').text()).toBe('Copied')
     expect(button.attributes('aria-label')).toBe('Copied')
     expect(button.attributes('data-copied')).toBeDefined()
     expect(wrapper.findComponent(MCopyButton).emitted('copy')).toEqual([
-      ['sk_live_123'],
+      ['demo_live_key_0000'],
     ])
   })
 

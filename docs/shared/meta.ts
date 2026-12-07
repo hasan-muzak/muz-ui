@@ -38,7 +38,7 @@ export interface ComponentMeta {
   name: string
   /** Path inside the package, e.g. `components/button/Button.vue`. */
   file: string
-  /** Package entry it is exported from, e.g. `@muz/ui`. */
+  /** Package entry it is exported from, e.g. `@badelellc/ui`. */
   from: string
   props: PropMeta[]
   slots: SlotMeta[]

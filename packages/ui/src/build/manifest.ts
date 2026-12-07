@@ -112,7 +112,7 @@ export const COMPONENTS = [
 
 /** Components that live in a separate entry so their dependencies stay out of the main bundle. */
 export const ENTRY_COMPONENTS: Record<string, string> = {
-  CodeBlock: '@muz/ui/code',
+  CodeBlock: '@badelellc/ui/code',
 }
 
 export const COMPOSABLES = [
@@ -125,7 +125,7 @@ export const COMPOSABLES = [
   'useThemeRecipe',
 ] as const
 
-export const PACKAGE_NAME = '@muz/ui'
+export const PACKAGE_NAME = '@badelellc/ui'
 
 /**
  * Regle (form validation) helpers that are auto-imported. Mirrors what

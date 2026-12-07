@@ -1,4 +1,4 @@
-import type { GeoFeatureCollection } from '@muz/ui'
+import type { GeoFeatureCollection } from '@badelellc/ui'
 
 /**
  * A made-up country of six regions, as an app would load from its own GeoJSON file: outlines

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DrawerCloseEvent } from '@muz/ui'
+import type { DrawerCloseEvent } from '@badelellc/ui'
 import { ref } from 'vue'
 
 const reason = ref('')

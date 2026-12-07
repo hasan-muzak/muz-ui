@@ -1,4 +1,4 @@
-import type { KanbanColumn } from '@muz/ui'
+import type { KanbanColumn } from '@badelellc/ui'
 
 /** A small sprint board, shared by the demos. */
 export function sprint(): KanbanColumn[] {

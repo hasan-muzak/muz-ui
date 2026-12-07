@@ -14,7 +14,7 @@ export interface GeoGeometry {
 /** One place of a GeoJSON `FeatureCollection`, such as a country or a state. */
 export interface GeoFeature {
   type: 'Feature'
-  /** What the world map of `@muz/ui/geo` keys by: ISO 3166-1 alpha-2. */
+  /** What the world map of `@badelellc/ui/geo` keys by: ISO 3166-1 alpha-2. */
   id?: string | number
   properties: Record<string, any> | null
   geometry: GeoGeometry | null

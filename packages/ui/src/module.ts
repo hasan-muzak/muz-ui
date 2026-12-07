@@ -27,14 +27,14 @@ export interface ModuleOptions extends MuzBuildOptions {
 
 declare module '@nuxt/schema' {
   interface AppConfigInput {
-    /** Runtime settings for @muz/ui. Overrides `muz` in nuxt.config. */
+    /** Runtime settings for @badelellc/ui. Overrides `muz` in nuxt.config. */
     muz?: MuzConfig
   }
 }
 
 export default defineNuxtModule<ModuleOptions>({
   meta: {
-    name: '@muz/ui',
+    name: '@badelellc/ui',
     configKey: 'muz',
     compatibility: { nuxt: '>=4.0.0' },
   },

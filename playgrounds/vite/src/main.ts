@@ -1,4 +1,4 @@
-import { createMuz } from '@muz/ui'
+import { createMuz } from '@badelellc/ui'
 import { createApp } from 'vue'
 import config from '../muz.config'
 import App from './App.vue'

@@ -9,8 +9,8 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
+    "@badelellc/ui": "workspace:*",
     "@muz/playground-shared": "workspace:*",
-    "@muz/ui": "workspace:*",
     "@vueuse/core": "catalog:",
     "tailwindcss": "catalog:",
     "vue": "catalog:"

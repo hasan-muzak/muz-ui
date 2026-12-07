@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MCodeBlock } from '@muz/ui/code'
+import { MCodeBlock } from '@badelellc/ui/code'
 
 const setup = `<template>
   <NuxtPage />

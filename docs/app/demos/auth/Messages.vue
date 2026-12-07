@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { AuthMessages } from '@muz/ui'
+import type { AuthMessages } from '@badelellc/ui'
 
 /** Turkish, for a part of the texts. The rest stay English until they are given too. */
 const tr: Partial<AuthMessages> = {

@@ -531,7 +531,7 @@ export interface GeoChartPoint {
 }
 
 export interface GeoChartProps {
-  /** Places as a GeoJSON `FeatureCollection`: `world` from `@muz/ui/geo`, or the app's own, such as the states of one country. */
+  /** Places as a GeoJSON `FeatureCollection`: `world` from `@badelellc/ui/geo`, or the app's own, such as the states of one country. */
   geo?: GeoFeatureCollection | null
   /** Rows of data, each with a place and a value. Rows of the same place add up. Can be missing while they are on their way. */
   data: ChartRow[] | null | undefined

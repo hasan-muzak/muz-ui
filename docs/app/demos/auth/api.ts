@@ -1,4 +1,4 @@
-import type { AuthResult, AuthSubmit } from '@muz/ui'
+import type { AuthResult, AuthSubmit } from '@badelellc/ui'
 
 /**
  * A made-up server for the demos. The password `wrong` is wrong, `locked@example.com` is

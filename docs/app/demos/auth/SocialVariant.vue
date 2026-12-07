@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ButtonVariant } from '@muz/ui'
+import type { ButtonVariant } from '@badelellc/ui'
 import { fakeServer } from './api'
 
 const variants: ButtonVariant[] = [

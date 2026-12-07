@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { UploadContext } from '@muz/ui'
+import type { UploadContext } from '@badelellc/ui'
 import { ref } from 'vue'
 
 const picture = ref<File | null>(null)

@@ -1,4 +1,4 @@
-import type { FilterDefinition } from '@muz/ui'
+import type { FilterDefinition } from '@badelellc/ui'
 
 export interface Invoice {
   id: string

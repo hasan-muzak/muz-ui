@@ -5,7 +5,7 @@
     component="MCodeBlock"
   >
     <p>
-      Highlighting uses Shiki and runs during render, on the server as well, so there is no flash of plain text. It is exported from <code>@muz/ui/code</code>, so apps that show no code do not load it. The code in every example on this site is rendered with it.
+      Highlighting uses Shiki and runs during render, on the server as well, so there is no flash of plain text. It is exported from <code>@badelellc/ui/code</code>, so apps that show no code do not load it. The code in every example on this site is rendered with it.
     </p>
 
     <DocsPlayground

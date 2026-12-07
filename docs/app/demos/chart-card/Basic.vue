@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ChartSeries } from '@muz/ui'
+import type { ChartSeries } from '@badelellc/ui'
 
 /** A day in quarters of an hour: quiet, with a spike now and then. The same on the server. */
 const data = Array.from({ length: 96 }, (_, index) => {

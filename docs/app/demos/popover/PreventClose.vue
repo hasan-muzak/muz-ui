@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { PopoverCloseEvent } from '@muz/ui'
+import type { PopoverCloseEvent } from '@badelellc/ui'
 import { ref } from 'vue'
 
 const reason = ref('')

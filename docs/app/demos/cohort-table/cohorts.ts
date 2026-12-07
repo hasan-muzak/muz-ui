@@ -1,4 +1,4 @@
-import type { CohortRow } from '@muz/ui'
+import type { CohortRow } from '@badelellc/ui'
 
 /** Days after the install that are columns. */
 export const DAYS = [0, 1, 3, 7, 14, 30, 60, 90]

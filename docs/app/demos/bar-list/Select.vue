@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { BarListItem } from '@muz/ui'
+import type { BarListItem } from '@badelellc/ui'
 
 const paths: BarListItem[] = [
   { label: '/', value: 9_120 },

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { UploadContext, UploadItem } from '@muz/ui'
+import type { UploadContext, UploadItem } from '@badelellc/ui'
 import { ref } from 'vue'
 
 const files = ref<UploadItem[]>([

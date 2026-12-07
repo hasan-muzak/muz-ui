@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const code = `export default defineNuxtConfig({
-  modules: ['@muz/ui/nuxt'],
+  modules: ['@badelellc/ui/nuxt'],
 })`
 </script>
 

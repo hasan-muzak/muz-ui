@@ -12,7 +12,7 @@ const props = defineProps<{
 }>()
 
 provide(TOC, reactive([]))
-useHead({ title: `${props.title} · @muz/ui` })
+useHead({ title: `${props.title} · @badelellc/ui` })
 
 const component = props.component ? meta[props.component] : undefined
 </script>

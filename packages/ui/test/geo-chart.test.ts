@@ -90,7 +90,7 @@ describe('geoShapes', () => {
   })
 })
 
-describe('the world of @muz/ui/geo', () => {
+describe('the world of @badelellc/ui/geo', () => {
   it('is keyed by alpha-2 and has alpha-3 and numeric codes', () => {
     const germany = world.features.find(feature => feature.id === 'DE')!
     expect(germany.properties).toMatchObject({

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DialogCloseEvent } from '@muz/ui'
+import type { DialogCloseEvent } from '@badelellc/ui'
 import { ref } from 'vue'
 
 const text = ref('Draft')

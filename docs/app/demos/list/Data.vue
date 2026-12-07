@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ListEntry } from '@muz/ui'
+import type { ListEntry } from '@badelellc/ui'
 
 const items: ListEntry[] = [
   { title: 'Overview', icon: 'dashboard', active: true },

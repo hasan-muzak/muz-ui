@@ -15,9 +15,9 @@ export default defineNuxtConfig({
 
   // Order matters: the longer key must match first.
   alias: {
-    '@muz/ui/code': ui('runtime/code/index.ts'),
-    '@muz/ui/geo': ui('runtime/geo/index.ts'),
-    '@muz/ui': ui('runtime/index.ts'),
+    '@badelellc/ui/code': ui('runtime/code/index.ts'),
+    '@badelellc/ui/geo': ui('runtime/geo/index.ts'),
+    '@badelellc/ui': ui('runtime/index.ts'),
   },
 
   muz: {
@@ -34,7 +34,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: '@muz/ui',
+      title: '@badelellc/ui',
       htmlAttrs: { lang: 'en', class: 'scroll-smooth scroll-pt-20' },
     },
   },

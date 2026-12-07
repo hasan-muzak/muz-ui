@@ -6,7 +6,7 @@
   >
     <DocsPlayground
       component="MCopyButton"
-      :initial="{ value: 'sk_live_51Hx9Q2eZvKYlo2C4kQ', label: 'Copy API key' }"
+      :initial="{ value: 'demo_live_key_0000', label: 'Copy API key' }"
     />
 
     <p>

@@ -1,4 +1,4 @@
-import { world } from '@muz/ui/geo'
+import { world } from '@badelellc/ui/geo'
 
 /** Made-up visitors of a week, by country (ISO 3166-1 alpha-2), as an analytics service sends them. */
 export const visitors = [

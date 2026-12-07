@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { FilterDefinition, FilterValues, TableKey } from '@muz/ui'
+import type { FilterDefinition, FilterValues, TableKey } from '@badelellc/ui'
 import { computed, ref } from 'vue'
 
 interface Invoice {

@@ -1,4 +1,4 @@
-import type { TreeProps } from '@muz/ui'
+import type { TreeProps } from '@badelellc/ui'
 
 export type TreeEntry = NonNullable<TreeProps['items']>[number]
 

@@ -1,7 +1,7 @@
 @import "tailwindcss";
-@import "@muz/ui";
-@import "@muz/ui/material";
-@import "@muz/ui/normal";
+@import "@badelellc/ui";
+@import "@badelellc/ui/material";
+@import "@badelellc/ui/normal";
 
 /* The showcase page lives outside this app folder. */
 @source "../../../../shared";

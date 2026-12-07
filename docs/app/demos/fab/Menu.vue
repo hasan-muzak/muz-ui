@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { FabMenuItem } from '@muz/ui'
+import type { FabMenuItem } from '@badelellc/ui'
 import { ref } from 'vue'
 
 const items: FabMenuItem[] = [

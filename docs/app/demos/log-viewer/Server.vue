@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { LogSeverity } from '@muz/ui'
+import type { LogSeverity } from '@badelellc/ui'
 import type { DemoLog } from './logs'
-import { severityRank } from '@muz/ui'
+import { severityRank } from '@badelellc/ui'
 import { onMounted, ref, watch } from 'vue'
 import { makeLogs } from './logs'
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { FilterValues, NumberRange } from '@muz/ui'
+import type { FilterValues, NumberRange } from '@badelellc/ui'
 import { computed, ref } from 'vue'
 import { invoiceFilters, invoices } from './invoices'
 

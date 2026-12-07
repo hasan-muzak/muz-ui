@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DateRange } from '@muz/ui'
+import type { DateRange } from '@badelellc/ui'
 import { ref } from 'vue'
 
 const month = ref<string | null>('2026-11')

@@ -2,7 +2,7 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "paths": {
-      "@muz/ui": ["../../packages/ui/src/runtime/index.ts"]
+      "@badelellc/ui": ["../../packages/ui/src/runtime/index.ts"]
     },
     "types": ["vite/client"]
   },

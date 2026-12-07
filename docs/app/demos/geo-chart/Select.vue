@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { GeoChartPoint } from '@muz/ui'
-import { world } from '@muz/ui/geo'
+import type { GeoChartPoint } from '@badelellc/ui'
+import { world } from '@badelellc/ui/geo'
 import { visitors } from './visitors'
 
 const picked = ref<GeoChartPoint>()

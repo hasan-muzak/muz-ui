@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ListEntry } from '@muz/ui'
+import type { ListEntry } from '@badelellc/ui'
 import { ref } from 'vue'
 
 const chosen = ref('Nothing yet')

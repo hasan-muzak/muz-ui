@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { CommandItem } from '@muz/ui'
+import type { CommandItem } from '@badelellc/ui'
 
 /** Stands in for a server that searches a million orders. */
 const orders = Array.from({ length: 40 }, (_, index) => ({

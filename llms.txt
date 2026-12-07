@@ -1,4 +1,4 @@
-# @muz/ui
+# @badelellc/ui
 
 > A Vue 3 and Nuxt UI framework on Tailwind CSS v4: ready-made components with a Material and a Normal theme, light and dark schemes, server rendering, VueUse, Reka UI, Material Symbols and Regle.
 

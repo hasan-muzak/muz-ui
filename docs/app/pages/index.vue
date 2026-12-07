@@ -1,11 +1,11 @@
 <script setup lang="ts">
-useHead({ title: '@muz/ui' })
+useHead({ title: '@badelellc/ui' })
 </script>
 
 <template>
   <main class="mx-auto max-w-6xl px-6 py-10">
     <h1 class="text-headline-lg">
-      @muz/ui
+      @badelellc/ui
     </h1>
     <p class="mt-2 max-w-prose text-body-lg text-on-surface-variant">
       Every page has a playground for props and slots, live examples whose code you can edit, and an API table generated from the source. The switches in the header change theme, colour scheme, shape and ripple for the whole site.

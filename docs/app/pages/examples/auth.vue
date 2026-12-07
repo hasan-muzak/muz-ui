@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { AuthLayout } from '@muz/ui'
+import type { AuthLayout } from '@badelellc/ui'
 import { fakeServer } from '../../demos/auth/api'
 
 // A whole page, without the docs around it.

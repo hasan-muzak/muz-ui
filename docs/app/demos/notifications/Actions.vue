@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { NotificationAction, NotificationItem } from '@muz/ui'
+import type { NotificationAction, NotificationItem } from '@badelellc/ui'
 import { notes } from './notes'
 
 const items = notes()

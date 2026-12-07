@@ -1,6 +1,6 @@
 /**
  * Writes `llms.txt` and `llms-full.txt` at the root of the repository, for coding agents
- * that build apps with @muz/ui. Everything in them comes from the code: the groups and
+ * that build apps with @badelellc/ui. Everything in them comes from the code: the groups and
  * descriptions from the docs navigation, the components on each page from the page, the
  * setup from project.md, and props, slots, events and parts from the components' types.
  *

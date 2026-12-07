@@ -1,4 +1,4 @@
-import type { StatusTrackerProps } from '@muz/ui'
+import type { StatusTrackerProps } from '@badelellc/ui'
 
 type Item = NonNullable<StatusTrackerProps['items']>[number]
 

@@ -23,7 +23,7 @@ export interface MuzViteOptions extends MuzBuildOptions {
    */
   components?: boolean | { dts?: boolean | string }
   /**
-   * Auto-import Vue, VueUse, Regle and @muz/ui composables.
+   * Auto-import Vue, VueUse, Regle and @badelellc/ui composables.
    * @default true
    */
   autoImport?: boolean | { dts?: boolean | string }

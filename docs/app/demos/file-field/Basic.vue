@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { UploadItem } from '@muz/ui'
+import type { UploadItem } from '@badelellc/ui'
 import { ref } from 'vue'
 
 const cv = ref<UploadItem | null>(null)

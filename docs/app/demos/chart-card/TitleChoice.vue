@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ListEntry } from '@muz/ui'
+import type { ListEntry } from '@badelellc/ui'
 
 /** A week by the day. The same on the server. */
 const days = [

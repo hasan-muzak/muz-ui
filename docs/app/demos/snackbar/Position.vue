@@ -1,5 +1,5 @@
 <script setup>
-import { createSnackbarQueue } from '@muz/ui'
+import { createSnackbarQueue } from '@badelellc/ui'
 import { ref } from 'vue'
 
 const positions = [

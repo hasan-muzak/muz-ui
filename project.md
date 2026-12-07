@@ -1,4 +1,4 @@
-# @muz/ui — project definition
+# @badelellc/ui — project definition
 
 A personal UI framework for building SaaS products quickly on Vue 3 and Nuxt 4.
 It is opinionated on purpose: one owner, one set of needs, no configuration
@@ -53,10 +53,10 @@ and why. Rows marked **changed** are where the original idea was adjusted.
 | Ripple | `ripple: 'wave' \| 'sweep' \| 'none'`. `wave` is the Material ripple; `sweep` is the low-opacity bar from the leading edge. | `sweep` and all hover feedback are pure CSS. Only the `wave` press needs script, because it starts at the pointer. |
 | Provider (**your Ant Design question**) | Both. App-wide settings go in `nuxt.config` / `createMuz()`. `<MProvider>` overrides a subtree, including raw tokens like Ant's `theme.token`. | App-wide settings are known at build time, so they compile to CSS with no runtime cost and no SSR flash. A provider is still needed for local overrides (a dark sidebar, a branded section). See [5.5](#55-configuration-and-provider). |
 | Charts (**changed twice**) | Our own, with `d3-shape` for curves and `d3-array` for round numbers. | nuxt-charts was measured at ~169 KB, renders no SVG on the server and is for Nuxt only. TanStack Charts was the plan after that, until its code was read: the server draws for a guessed width of 640px and the browser draws again after measuring, so a chart jumps on every load. Ours is placed in percent, so what the server sends is already right and a new width is only layout. What is left to write, axes, tooltip and keys, is what we would have replaced anyway. |
-| Code blocks | Shiki, exposed as `@muz/ui/code`. | As requested. A separate entry so apps without code blocks do not bundle it. |
+| Code blocks | Shiki, exposed as `@badelellc/ui/code`. | As requested. A separate entry so apps without code blocks do not bundle it. |
 | Documentation (**added on request**) | A Nuxt app in `docs/` with playgrounds, editable examples and API tables generated from source. See [5.15](#515-documentation-site). | Modelled on the structure of the Material UI component pages: lead, examples by topic, API. |
 | Forms | [Regle](https://reglejs.dev) (`@regle/core`, `@regle/rules`, `@regle/nuxt`) installed and auto-imported by default. | As requested. Form components will read Regle field state directly. |
-| Package name (**changed**) | `@muz/ui`. | `muz-ui` is already taken on npm by someone else. The name appears in imports, so say so early if you want a different scope. |
+| Package name (**changed**) | `@badelellc/ui`, the owner's npm user scope. | `muz-ui` and the `@muz` scope belong to others on npm (found when publishing 0.1.0 on 2026-12-07). Component names (`MButton`) and the `muz` config key stay. |
 | Component prefix | `M` (`<MButton>`), configurable with `prefix`. | Short, and reads naturally for both "Muz" and "Material". |
 | TypeScript | 5.9, not 7. | `@nuxt/module-builder` requires `^5.9.3`. Revisit when it supports 7. |
 
@@ -96,15 +96,15 @@ muz-ui/
 ├─ CLAUDE.md                   working rules for AI sessions
 ├─ pnpm-workspace.yaml         workspace + version catalog
 ├─ packages/
-│  └─ ui/                      the package: @muz/ui
+│  └─ ui/                      the package: @badelellc/ui
 │     ├─ build.config.ts
 │     ├─ scripts/gen-tokens.ts writes css/tokens/*.colors.css
 │     ├─ src/
-│     │  ├─ module.ts          Nuxt module            → @muz/ui/nuxt
-│     │  ├─ vite.ts            Vite plugin            → @muz/ui/vite
+│     │  ├─ module.ts          Nuxt module            → @badelellc/ui/nuxt
+│     │  ├─ vite.ts            Vite plugin            → @badelellc/ui/vite
 │     │  ├─ build/             options shared by the module and the plugin
-│     │  ├─ color/             scheme generator       → @muz/ui/color
-│     │  └─ runtime/           everything that ships to the browser → @muz/ui
+│     │  ├─ color/             scheme generator       → @badelellc/ui/color
+│     │  └─ runtime/           everything that ships to the browser → @badelellc/ui
 │     │     ├─ index.ts
 │     │     ├─ config.ts       types, defaults, injection keys
 │     │     ├─ plugin.ts       createMuz()
@@ -131,13 +131,13 @@ Entry points of the package:
 
 | Import | Contents |
 |---|---|
-| `@muz/ui` | Components, composables, `createMuz`. In CSS, `@import "@muz/ui"` resolves to the Tailwind bridge. |
-| `@muz/ui/nuxt` | Nuxt module |
-| `@muz/ui/vite` | Vite plugin and `MuzResolver` |
-| `@muz/ui/material`, `@muz/ui/normal` | Theme CSS |
-| `@muz/ui/color` | Scheme generation (build time, or opt-in at runtime) |
-| `@muz/ui/code` | `MCodeBlock`, `highlight()`, `registerLanguages()` |
-| `@muz/ui/geo` | `world` and `antarctica`: countries for `MGeoChart` (Natural Earth, public domain) |
+| `@badelellc/ui` | Components, composables, `createMuz`. In CSS, `@import "@badelellc/ui"` resolves to the Tailwind bridge. |
+| `@badelellc/ui/nuxt` | Nuxt module |
+| `@badelellc/ui/vite` | Vite plugin and `MuzResolver` |
+| `@badelellc/ui/material`, `@badelellc/ui/normal` | Theme CSS |
+| `@badelellc/ui/color` | Scheme generation (build time, or opt-in at runtime) |
+| `@badelellc/ui/code` | `MCodeBlock`, `highlight()`, `registerLanguages()` |
+| `@badelellc/ui/geo` | `world` and `antarctica`: countries for `MGeoChart` (Natural Earth, public domain) |
 
 ---
 
@@ -163,7 +163,7 @@ Entry points of the package:
   under `[data-mz-theme="material"]` / `[data-mz-theme="normal"]`.
 - Each theme's CSS file scans only its own recipes
   (`@source "../components/**/*.material.*"`), so an app that imports only
-  `@muz/ui/material` ships no Normal classes.
+  `@badelellc/ui/material` ships no Normal classes.
 - A component picks its recipe with `useThemeRecipe({ material, normal })`.
   Both recipes must expose the same slots and variants, because the component's
   props are shared.
@@ -228,7 +228,7 @@ OS); `.light`, `.dark` and `[data-mz-scheme]` force one.
 4.5:1 allows, per theme and scheme. For the headings of groups and other text
 that should step back behind the rows it belongs to.
 
-**Generation.** `generateScheme({ seed })` in `@muz/ui/color` gives the full light and dark
+**Generation.** `generateScheme({ seed })` in `@badelellc/ui/color` gives the full light and dark
 scheme: the greys above, with the primary family from a brand colour when there is one (its
 own tone in light when it can carry white text). `theme` only scopes the CSS.
 
@@ -236,7 +236,7 @@ own tone in light when it can carry white text). `theme` only scopes the CSS.
   `css/tokens/*.colors.css` and committed. A test fails if they drift.
 - An app's brand colour is set with `color: '#0b57d0'` in the module or plugin
   options. The scheme is generated **at build time** and shipped as plain CSS.
-- Per-tenant branding at runtime: import `@muz/ui/color` in the app and pass
+- Per-tenant branding at runtime: import `@badelellc/ui/color` in the app and pass
   the result to `<MProvider :tokens>`. This is opt-in because it bundles the
   colour library (~260 KB unminified).
 
@@ -629,7 +629,7 @@ table pages and sorts what it has, a log is a stream that is never all there.
   severity on, beside a guide line as in nested lists, with Fields, JSON and Copy in one row.
 - The JSON view is pretty-printed JSON cut into keys, strings, numbers and literals by one
   regular expression and coloured with status roles; the field values take the same colours. `MCodeBlock` was not used: it is in
-  `@muz/ui/code` with Shiki (134 KB gzip), and the log viewer is in the main entry. The `detail`
+  `@badelellc/ui/code` with Shiki (134 KB gzip), and the log viewer is in the main entry. The `detail`
   slot takes an `MCodeBlock` when an app wants one.
 - An ARIA feed: lines are `article`s with `aria-posinset` and `aria-setsize` (-1 while more can
   be loaded), one stop of Tab, the arrows and Page keys between them; Enter, Space and the side
@@ -1186,7 +1186,7 @@ are already the text fields' shared box.
   - **GeoJSON from apps is wound the other way.** RFC 7946 has outlines anticlockwise, d3-geo
     clockwise, and a polygon wound the wrong way is the whole earth without it. A polygon that
     covers more than half of the earth is turned (`utils/geo.ts`), so files from anywhere work.
-  - **The world is `@muz/ui/geo`**, a separate entry like `@muz/ui/code`, and is passed in as
+  - **The world is `@badelellc/ui/geo`**, a separate entry like `@badelellc/ui/code`, and is passed in as
     `geo`. A default world inside the chart would be in every app that draws only its own regions.
     It is Natural Earth 5.1.2 (public domain): the 1:110m countries at a tenth of a degree, which is
     a third of a pixel at a dashboard's width, and the 62 that 1:110m leaves out (Singapore, Malta,
@@ -1241,7 +1241,7 @@ are already the text fields' shared box.
     line, its own in each chart from `useId`, so the server draws the same one.
   - `loader`: `skeleton` stands in for the numbers on the first load, `progress` keeps them.
     Skeletons stand still by default everywhere: a page with many of them flickered.
-- `@muz/ui/code` (**built**): `MCodeBlock` with filename and copy button.
+- `@badelellc/ui/code` (**built**): `MCodeBlock` with filename and copy button.
   Highlighting is synchronous, so server and client render the same markup
   with no flash of plain text. Token colours are **VS Code's Light+ and Dark+** (changed:
   they were nine `--mz-code-*` variables from the colour roles, too coarse, and with the
@@ -1565,7 +1565,7 @@ the git history before this change.
   and server output and tree-shaking is per file.
 - CSS ships exactly as written. The builder's CSS minifier is disabled because
   it deletes Tailwind directives it does not understand.
-- `@muz/ui/color` is bundled together with Google's colour library, because
+- `@badelellc/ui/color` is bundled together with Google's colour library, because
   that library's published ESM cannot be imported by Node.
 - The Vite plugin and the Nuxt module stop Vite's CSS minifier from rewriting
   `light-dark()` (`src/build/light-dark.ts`). Its fallback is resolved on
@@ -1656,7 +1656,7 @@ move to `@nuxt/content`.
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  modules: ['@muz/ui/nuxt'],
+  modules: ['@badelellc/ui/nuxt'],
   css: ['~/assets/css/main.css'],
   muz: { theme: 'material', color: '#0b57d0' },
 })
@@ -1665,8 +1665,8 @@ export default defineNuxtConfig({
 ```css
 /* app/assets/css/main.css */
 @import "tailwindcss";
-@import "@muz/ui";
-@import "@muz/ui/material";
+@import "@badelellc/ui";
+@import "@badelellc/ui/material";
 ```
 
 Components, `useColorScheme`, VueUse and Regle are auto-imported.
@@ -1675,20 +1675,20 @@ Components, `useColorScheme`, VueUse and Regle are auto-imported.
 
 ```ts
 // muz.config.ts — shared by build and runtime
-import { defineMuzConfig } from '@muz/ui'
+import { defineMuzConfig } from '@badelellc/ui'
 export default defineMuzConfig({ theme: 'material' })
 ```
 
 ```ts
 // vite.config.ts
-import muz from '@muz/ui/vite'
+import muz from '@badelellc/ui/vite'
 import config from './muz.config'
 export default defineConfig({ plugins: [vue(), muz({ ...config, color: '#0b57d0' })] })
 ```
 
 ```ts
 // main.ts
-import { createMuz } from '@muz/ui'
+import { createMuz } from '@badelellc/ui'
 import config from './muz.config'
 import './main.css'
 createApp(App).use(createMuz(config)).mount('#app')
@@ -1710,7 +1710,7 @@ The CSS file is the same three imports as above.
 | **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header (**done**), ready-made layouts (5.12): auth page (**done**), settings; landing pages (5.12a): frame, section, section header, hero and shader (**done**); landing components (5.12): site header with mega menus (**done**) | |
 | **4b. Landing blocks** | Removed on 2026-12-07, to be written again (5.12a) | — |
 | **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state (**done**), Filters (**done**), table toolbar and bulk actions (**done**), Description list (**done**), Log viewer (**done**, virtual, loads at both ends, live), sortable list and kanban (**done**, our own drag engine `internal/useDragSort.ts`: sortablejs has no keyboard and moves the DOM under Vue), tree (**done**, Reka Tree), status tracker and dot (**done**) | |
-| **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); scatter/bubble, funnel and category bar (**done**); geo chart with `@muz/ui/geo` (**done**); inline `MCode` and line highlighting for `@muz/ui/code` (5.11) | Code block done |
+| **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); scatter/bubble, funnel and category bar (**done**); geo chart with `@badelellc/ui/geo` (**done**); inline `MCode` and line highlighting for `@badelellc/ui/code` (5.11) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |
 | **Landing: pricing** | Removed on 2026-12-07, to be written again (5.12a) | — |
 | **8. Hardening** | Automatic icon-name detection for subsetting, docs sidebar and search, visual regression tests, CI, first SaaS migration | |
@@ -1767,9 +1767,8 @@ errors, no hydration mismatches.
 
 ## Open questions
 
-1. **Package name and scope.** `@muz/ui` was chosen because `muz-ui` is taken
-   on npm. Is `@muz` the scope you want, and will the package be published or
-   only linked?
+1. **Package name and scope.** Settled: published on npm as `@badelellc/ui`
+   (public, MIT), because `muz-ui` and `@muz` belong to others.
 2. **Reka UI** (which brings Floating UI) for dialogs, menus and other complex primitives. Agree, or do
    you want those written on VueUse alone?
 3. **Our own charts** in place of a library (decided, see the table at the top).

@@ -3,7 +3,7 @@
   "type": "module",
   "private": true,
   "packageManager": "pnpm@12.26.0",
-  "description": "Workspace for @muz/ui, a personal Vue and Nuxt UI framework with Material and Normal themes.",
+  "description": "Workspace for @badelellc/ui, a personal Vue and Nuxt UI framework with Material and Normal themes.",
   "repository": {
     "type": "git",
     "url": "https://github.com/hasan-muzak/muz-ui"
@@ -14,10 +14,10 @@
   "scripts": {
     "dev": "pnpm build && pnpm --filter @muz/playground-vite dev",
     "dev:nuxt": "pnpm build && pnpm --filter @muz/playground-nuxt dev",
-    "build": "pnpm --filter @muz/ui build",
-    "gen:tokens": "pnpm --filter @muz/ui gen:tokens",
+    "build": "pnpm --filter @badelellc/ui build",
+    "gen:tokens": "pnpm --filter @badelellc/ui gen:tokens",
     "gen:llms": "pnpm --filter @muz/docs gen:llms",
-    "test": "pnpm --filter @muz/ui test",
+    "test": "pnpm --filter @badelellc/ui test",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",

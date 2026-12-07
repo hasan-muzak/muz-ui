@@ -9,7 +9,7 @@ const items = [
   {
     key: 'key',
     label: 'API key',
-    value: 'sk_live_51Hx9Q2eZvKYlo2C4kQ',
+    value: 'demo_live_key_0000',
     mono: true,
     copy: true,
     span: 'full' as const,

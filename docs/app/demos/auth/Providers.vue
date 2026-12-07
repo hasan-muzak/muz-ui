@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { AuthProvider } from '@muz/ui'
+import type { AuthProvider } from '@badelellc/ui'
 import { fakeServer } from './api'
 
 // Ours by name, ours with a text of the app's, and two of the app's own.

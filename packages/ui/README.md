@@ -1,4 +1,4 @@
-# @muz/ui
+# @badelellc/ui
 
 A Vue 3 and Nuxt 4 UI framework: Material and Normal themes, light and dark
 schemes, Tailwind CSS v4, VueUse, Reka UI and Material Symbols.
@@ -13,7 +13,7 @@ styled through its `ui` prop.
 ## Install
 
 ```sh
-pnpm add @muz/ui
+pnpm add @badelellc/ui
 ```
 
 Peer dependencies: `vue` 3.5+, `tailwindcss` 4.3+, and `nuxt` 4 or `vite` 7/8.
@@ -23,7 +23,7 @@ Peer dependencies: `vue` 3.5+, `tailwindcss` 4.3+, and `nuxt` 4 or `vite` 7/8.
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  modules: ['@muz/ui/nuxt'],
+  modules: ['@badelellc/ui/nuxt'],
   css: ['~/assets/css/main.css'],
   muz: { theme: 'material', color: '#0b57d0' },
 })
@@ -32,8 +32,8 @@ export default defineNuxtConfig({
 ```css
 /* app/assets/css/main.css */
 @import "tailwindcss";
-@import "@muz/ui";
-@import "@muz/ui/material";
+@import "@badelellc/ui";
+@import "@badelellc/ui/material";
 ```
 
 ```vue
@@ -48,7 +48,7 @@ export default defineNuxtConfig({
 
 ```ts
 // muz.config.ts, shared by build and runtime
-import { defineMuzConfig } from '@muz/ui'
+import { defineMuzConfig } from '@badelellc/ui'
 
 export default defineMuzConfig({ theme: 'material' })
 ```
@@ -56,7 +56,7 @@ export default defineMuzConfig({ theme: 'material' })
 ```ts
 // vite.config.ts
 import vue from '@vitejs/plugin-vue'
-import muz from '@muz/ui/vite'
+import muz from '@badelellc/ui/vite'
 import { defineConfig } from 'vite'
 import config from './muz.config'
 
@@ -65,7 +65,7 @@ export default defineConfig({ plugins: [vue(), muz({ ...config, color: '#0b57d0'
 
 ```ts
 // main.ts
-import { createMuz } from '@muz/ui'
+import { createMuz } from '@badelellc/ui'
 import { createApp } from 'vue'
 import App from './App.vue'
 import config from './muz.config'
@@ -86,8 +86,8 @@ Keys of the components inside come under a prefix (`rail`, `railItem`, `railLabe
 
 ## Extras
 
-- `@muz/ui/code`: code block with syntax highlighting.
-- `@muz/ui/geo`: geo chart with world shapes.
+- `@badelellc/ui/code`: code block with syntax highlighting.
+- `@badelellc/ui/geo`: geo chart with world shapes.
 
 ## License
 

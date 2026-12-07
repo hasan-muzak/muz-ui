@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { KanbanColumn } from '@muz/ui'
+import type { KanbanColumn } from '@badelellc/ui'
 import { ref } from 'vue'
 
 interface Deal { id: number, company: string, value: number, days: number }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { formatDate } from '@muz/ui'
+import { formatDate } from '@badelellc/ui'
 import { ref } from 'vue'
 
 const date = ref<string | null>('2026-12-17')

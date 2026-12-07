@@ -1,5 +1,5 @@
 /**
- * `@muz/ui/color`: the colour scheme, with a brand colour when there is one.
+ * `@badelellc/ui/color`: the colour scheme, with a brand colour when there is one.
  *
  * Used by the Nuxt module and Vite plugin at build time. Import it in app code
  * only when schemes must be generated in the browser (e.g. per-tenant branding);

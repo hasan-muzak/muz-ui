@@ -1,9 +1,9 @@
 /*
- * @muz/ui — Tailwind CSS v4 bridge.
+ * @badelellc/ui — Tailwind CSS v4 bridge.
  *
  *   @import "tailwindcss";
- *   @import "@muz/ui";            (this file: theme mapping, variants, utilities)
- *   @import "@muz/ui/material";   (and/or "@muz/ui/normal": tokens + that theme's classes)
+ *   @import "@badelellc/ui";            (this file: theme mapping, variants, utilities)
+ *   @import "@badelellc/ui/material";   (and/or "@badelellc/ui/normal": tokens + that theme's classes)
  *
  * Rules of the system:
  *   - `--mz-*` custom properties are the design tokens. Themes assign them.

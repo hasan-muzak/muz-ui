@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DateRange } from '@muz/ui'
+import type { DateRange } from '@badelellc/ui'
 import { ref } from 'vue'
 
 const day = ref<string | null>(null)

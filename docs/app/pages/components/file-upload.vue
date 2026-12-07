@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { UploadFunction } from '@muz/ui'
+import type { UploadFunction } from '@badelellc/ui'
 
 /** Takes two seconds and sends nothing. */
 const upload: UploadFunction = async (_file, { onProgress, signal }) => {

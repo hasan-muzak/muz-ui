@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { BarListItem } from '@muz/ui'
+import type { BarListItem } from '@badelellc/ui'
 
 /** All requests of the day: each bar is a share of these. */
 const total = 4_210

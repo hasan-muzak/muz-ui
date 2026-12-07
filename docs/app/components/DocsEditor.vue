@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { highlight } from '@muz/ui/code'
+import { highlight } from '@badelellc/ui/code'
 
 /**
  * A code editor made of a transparent textarea over highlighted code.

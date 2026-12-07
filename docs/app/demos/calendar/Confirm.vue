@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { DateRange } from '@muz/ui'
-import { formatDateRange } from '@muz/ui'
+import type { DateRange } from '@badelellc/ui'
+import { formatDateRange } from '@badelellc/ui'
 import { ref } from 'vue'
 
 const stay = ref<DateRange | null>(['2026-12-09', '2026-12-13'])

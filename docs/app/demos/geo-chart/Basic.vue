@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { world } from '@muz/ui/geo'
+import { world } from '@badelellc/ui/geo'
 import { visitors } from './visitors'
 </script>
 

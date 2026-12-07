@@ -170,7 +170,7 @@ export function createSnackbarQueue(): SnackbarQueue {
       checked = true
       setTimeout(() => {
         if (!hosts.value.length)
-          console.warn('[@muz/ui] A snackbar is waiting, but there is no <MSnackbarHost /> on the page. Put one in your root component.')
+          console.warn('[@badelellc/ui] A snackbar is waiting, but there is no <MSnackbarHost /> on the page. Put one in your root component.')
       }, 3000)
     }
     return {

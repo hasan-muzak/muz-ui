@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TagData } from '@muz/ui'
+import type { TagData } from '@badelellc/ui'
 import { ref } from 'vue'
 
 const tags = ref<TagData[]>([

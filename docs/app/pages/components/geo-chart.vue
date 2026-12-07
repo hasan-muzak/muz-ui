@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { MCodeBlock } from '@muz/ui/code'
-import { world } from '@muz/ui/geo'
+import { MCodeBlock } from '@badelellc/ui/code'
+import { world } from '@badelellc/ui/geo'
 import { visitors } from '~/demos/geo-chart/visitors'
 
 /** Not reactive: the playground would otherwise watch every point of the world. */
 const geo = markRaw(world)
 
-const setup = `import { world } from '@muz/ui/geo'`
+const setup = `import { world } from '@badelellc/ui/geo'`
 </script>
 
 <template>
@@ -25,7 +25,7 @@ const setup = `import { world } from '@muz/ui/geo'`
       Each row of <code>data</code> colours a place: <code>data-key</code> is the field with the place, <code>value</code> the field with how much. Rows of the same place add up, so events can be given as they are. Use it for where something comes from: visitors, orders, requests. For how many exactly a list reads better, and the two go together (below).
     </p>
     <p>
-      The world is a separate import, <code>@muz/ui/geo</code>, so it is only in the apps that show it: about 25 KB compressed, countries from <a href="https://www.naturalearthdata.com" class="text-primary underline">Natural Earth</a>, which is public domain. Each country has its ISO 3166-1 alpha-2 code as <code>id</code>, and <code>iso_a2</code>, <code>iso_a3</code> and <code>iso_n3</code>; <code>feature-key</code> says which one the data has. Keys are compared without case. Antarctica is left out and can be added from the same import.
+      The world is a separate import, <code>@badelellc/ui/geo</code>, so it is only in the apps that show it: about 25 KB compressed, countries from <a href="https://www.naturalearthdata.com" class="text-primary underline">Natural Earth</a>, which is public domain. Each country has its ISO 3166-1 alpha-2 code as <code>id</code>, and <code>iso_a2</code>, <code>iso_a3</code> and <code>iso_n3</code>; <code>feature-key</code> says which one the data has. Keys are compared without case. Antarctica is left out and can be added from the same import.
     </p>
     <MCodeBlock :code="setup" lang="ts" />
     <DocsDemo name="geo-chart/Basic" />

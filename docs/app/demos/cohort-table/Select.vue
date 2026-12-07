@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { CohortCell } from '@muz/ui'
+import type { CohortCell } from '@badelellc/ui'
 import { cohorts, periods } from './cohorts'
 
 const rows = cohorts(8)

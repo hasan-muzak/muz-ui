@@ -1,6 +1,6 @@
 import type { EncodedCountry } from '../src/runtime/geo/decode'
 /**
- * Writes the world map of `@muz/ui/geo` to `src/runtime/geo/world.ts`, from Natural Earth's
+ * Writes the world map of `@badelellc/ui/geo` to `src/runtime/geo/world.ts`, from Natural Earth's
  * Admin 0 countries (public domain, https://www.naturalearthdata.com/about/terms-of-use/).
  * Run with `pnpm gen:world`. The release is pinned, so the output only changes with it.
  *

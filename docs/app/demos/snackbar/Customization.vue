@@ -1,5 +1,5 @@
 <script setup>
-import { createSnackbarQueue } from '@muz/ui'
+import { createSnackbarQueue } from '@badelellc/ui'
 
 const queue = createSnackbarQueue()
 const people = ['Ada Lovelace', 'Alan Turing', 'Grace Hopper']

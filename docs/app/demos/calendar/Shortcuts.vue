@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { CalendarShortcut, DateRange } from '@muz/ui'
-import { addToDate, endOfDate, startOfDate, todayDate } from '@muz/ui'
+import type { CalendarShortcut, DateRange } from '@badelellc/ui'
+import { addToDate, endOfDate, startOfDate, todayDate } from '@badelellc/ui'
 import { ref } from 'vue'
 
 const range = ref<DateRange | null>(null)

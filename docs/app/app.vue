@@ -11,7 +11,7 @@ watch(() => route.path, () => {
   <NuxtPage v-if="route.meta.bare" />
   <div v-else class="min-h-dvh bg-background text-on-surface">
     <header class="sticky top-0 z-10 flex h-14 items-center gap-2 border-b border-outline-variant bg-app/90 px-4 backdrop-blur">
-      <MDrawer v-model:open="isMenuOpen" side="left" size="sm" title="@muz/ui">
+      <MDrawer v-model:open="isMenuOpen" side="left" size="sm" title="@badelellc/ui">
         <template #trigger>
           <MButton class="xl:hidden" variant="text" color="secondary" icon="menu" aria-label="Menu" />
         </template>
@@ -19,7 +19,7 @@ watch(() => route.path, () => {
         <DocsNav class="xl:hidden" />
       </MDrawer>
       <NuxtLink to="/" class="mr-auto rounded-xs px-2 font-mono text-sm font-semibold outline-primary focus-visible:outline-2">
-        @muz/ui
+        @badelellc/ui
       </NuxtLink>
       <DocsSettings class="hidden lg:flex" />
     </header>

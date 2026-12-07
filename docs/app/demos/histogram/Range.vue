@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { histogramInterval } from '@muz/ui'
+import { histogramInterval } from '@badelellc/ui'
 import { computed, ref } from 'vue'
 
 const range = ref<[string, string]>(['2026-12-04T00:00:00Z', '2026-12-05T00:00:00Z'])

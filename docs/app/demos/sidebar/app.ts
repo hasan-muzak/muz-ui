@@ -1,4 +1,4 @@
-import type { ListEntry, NavigationAccount, SidebarSection } from '@muz/ui'
+import type { ListEntry, NavigationAccount, SidebarSection } from '@badelellc/ui'
 
 /** A made-up app for the sidebar demos: four parts, each with its own rows. */
 export const sections: SidebarSection[] = [

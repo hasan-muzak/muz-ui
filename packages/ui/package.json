@@ -1,5 +1,5 @@
 {
-  "name": "@muz/ui",
+  "name": "@badelellc/ui",
   "type": "module",
   "version": "0.1.0",
   "description": "Vue 3 and Nuxt 4 UI framework: Material and Normal themes, light and dark, Tailwind CSS v4, VueUse, Reka UI, Material Symbols.",

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { LogColumn } from '@muz/ui'
+import type { LogColumn } from '@badelellc/ui'
 import type { DemoLog } from './logs'
 import { ref } from 'vue'
 import { makeLogs } from './logs'

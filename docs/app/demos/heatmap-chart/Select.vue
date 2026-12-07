@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { HeatmapPoint } from '@muz/ui'
+import type { HeatmapPoint } from '@badelellc/ui'
 import { DAYS, HOURS, requests } from './traffic'
 
 const data = requests()

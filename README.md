@@ -1,4 +1,4 @@
-# @muz/ui
+# @badelellc/ui
 
 A personal Vue 3 / Nuxt 4 UI framework: Material and Normal themes, light and
 dark schemes, Tailwind CSS v4, VueUse, Material Symbols, Regle.
@@ -23,7 +23,7 @@ No global pnpm? Use `npx pnpm@12.26.0 <command>`.
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  modules: ['@muz/ui/nuxt'],
+  modules: ['@badelellc/ui/nuxt'],
   css: ['~/assets/css/main.css'],
   muz: { theme: 'material', color: '#0b57d0' },
 })
@@ -32,8 +32,8 @@ export default defineNuxtConfig({
 ```css
 /* app/assets/css/main.css */
 @import "tailwindcss";
-@import "@muz/ui";
-@import "@muz/ui/material";
+@import "@badelellc/ui";
+@import "@badelellc/ui/material";
 ```
 
 ```vue

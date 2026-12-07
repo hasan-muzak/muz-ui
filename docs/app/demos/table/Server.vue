@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TableSort } from '@muz/ui'
+import type { TableSort } from '@badelellc/ui'
 import type { Member } from './members'
 import { onMounted, ref, watch } from 'vue'
 import { members } from './members'

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { CommandItem } from '@muz/ui'
+import type { CommandItem } from '@badelellc/ui'
 import { groups } from './commands'
 
 const open = ref(false)

@@ -7,7 +7,7 @@
     "./Showcase.vue": "./Showcase.vue"
   },
   "dependencies": {
-    "@muz/ui": "workspace:*",
+    "@badelellc/ui": "workspace:*",
     "vue": "catalog:"
   }
 }

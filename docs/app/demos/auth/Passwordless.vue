@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { AuthSubmit } from '@muz/ui'
+import type { AuthSubmit } from '@badelellc/ui'
 
 /** The email gets a code; any six digits sign in. */
 async function send({ step }: AuthSubmit) {

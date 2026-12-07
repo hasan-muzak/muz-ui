@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url'
-import muz from '@muz/ui/vite'
+import muz from '@badelellc/ui/vite'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { BarListItem } from '@muz/ui'
-import { world } from '@muz/ui/geo'
+import type { BarListItem } from '@badelellc/ui'
+import { world } from '@badelellc/ui/geo'
 import { countryNames, visitors } from './visitors'
 
 /** The country that is pointed at, on the map or in the list. */

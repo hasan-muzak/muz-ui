@@ -1,4 +1,4 @@
-import type { CommandGroup } from '@muz/ui'
+import type { CommandGroup } from '@badelellc/ui'
 
 /** Made-up commands of a made-up app. */
 export const quick: CommandGroup = {

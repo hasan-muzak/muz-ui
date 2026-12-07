@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { CohortRow } from '@muz/ui'
+import type { CohortRow } from '@badelellc/ui'
 
 /** Revenue per user so far, by month after the first purchase: it only grows. */
 const months = [

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { RippleMode, ShapeName, ThemeName } from '@muz/ui'
+import type { RippleMode, ShapeName, ThemeName } from '@badelellc/ui'
 
 /** App-wide settings. Every demo on the page follows them unless it overrides one. */
 const props = defineProps<{

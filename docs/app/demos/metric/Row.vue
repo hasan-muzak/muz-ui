@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { MetricProps } from '@muz/ui'
+import type { MetricProps } from '@badelellc/ui'
 
 const metrics: MetricProps[] = [
   {

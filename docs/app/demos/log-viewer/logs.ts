@@ -1,4 +1,4 @@
-import type { LogEntry } from '@muz/ui'
+import type { LogEntry } from '@badelellc/ui'
 
 /** Made-up log entries of a made-up app, the same on every load and on the server. */
 export interface DemoLog extends LogEntry {

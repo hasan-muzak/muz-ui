@@ -1,4 +1,4 @@
-import { defineMuzConfig } from '@muz/ui'
+import { defineMuzConfig } from '@badelellc/ui'
 
 /** One source of truth: read by vite.config.ts (build time) and main.ts (runtime). */
 export default defineMuzConfig({

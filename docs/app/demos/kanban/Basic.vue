@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { KanbanMove } from '@muz/ui'
+import type { KanbanMove } from '@badelellc/ui'
 import { ref } from 'vue'
 import { sprint } from './tasks'
 

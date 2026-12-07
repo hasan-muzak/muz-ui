@@ -1,4 +1,4 @@
-# Working on @muz/ui
+# Working on @badelellc/ui
 
 Read `project.md` first. It holds the goals, every architectural decision and
 the roadmap. This file only lists the rules that are easy to break.

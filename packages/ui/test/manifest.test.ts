@@ -19,14 +19,14 @@ describe('auto-import manifest', () => {
   it('lists the components of the separate entries', () => {
     const exported = Object.keys(code).filter(name => /^M[A-Z]/.test(name)).map(name => name.slice(1))
     expect(Object.keys(ENTRY_COMPONENTS)).toEqual(exported)
-    expect(MuzResolver().resolve('MCodeBlock')).toEqual({ name: 'MCodeBlock', from: '@muz/ui/code' })
+    expect(MuzResolver().resolve('MCodeBlock')).toEqual({ name: 'MCodeBlock', from: '@badelellc/ui/code' })
   })
 
   it('resolves prefixed names and leaves others alone', () => {
     const resolver = MuzResolver()
-    expect(resolver.resolve('MButton')).toEqual({ name: 'MButton', from: '@muz/ui' })
+    expect(resolver.resolve('MButton')).toEqual({ name: 'MButton', from: '@badelellc/ui' })
     expect(resolver.resolve('MyThing')).toBeUndefined()
-    expect(MuzResolver({ prefix: 'Ui' }).resolve('UiButton')).toEqual({ name: 'MButton', from: '@muz/ui' })
+    expect(MuzResolver({ prefix: 'Ui' }).resolve('UiButton')).toEqual({ name: 'MButton', from: '@badelellc/ui' })
   })
 })
 

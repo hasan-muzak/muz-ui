@@ -143,7 +143,7 @@ declare global {
   const useCloned: typeof import('@vueuse/core').useCloned
   const useCollectScope: typeof import('@regle/core').useCollectScope
   const useColorMode: typeof import('@vueuse/core').useColorMode
-  const useColorScheme: typeof import('@muz/ui').useColorScheme
+  const useColorScheme: typeof import('@badelellc/ui').useColorScheme
   const useConfirmDialog: typeof import('@vueuse/core').useConfirmDialog
   const useCountdown: typeof import('@vueuse/core').useCountdown
   const useCounter: typeof import('@vueuse/core').useCounter
@@ -158,7 +158,7 @@ declare global {
   const useDebounce: typeof import('@vueuse/core').useDebounce
   const useDebounceFn: typeof import('@vueuse/core').useDebounceFn
   const useDebouncedRefHistory: typeof import('@vueuse/core').useDebouncedRefHistory
-  const useDefaults: typeof import('@muz/ui').useDefaults
+  const useDefaults: typeof import('@badelellc/ui').useDefaults
   const useDeviceMotion: typeof import('@vueuse/core').useDeviceMotion
   const useDeviceOrientation: typeof import('@vueuse/core').useDeviceOrientation
   const useDevicePixelRatio: typeof import('@vueuse/core').useDevicePixelRatio
@@ -195,6 +195,9 @@ declare global {
   const useInterval: typeof import('@vueuse/core').useInterval
   const useIntervalFn: typeof import('@vueuse/core').useIntervalFn
   const useKeyModifier: typeof import('@vueuse/core').useKeyModifier
+  const useLandingBand: typeof import('@badelellc/ui').useLandingBand
+  const useLandingLook: typeof import('@badelellc/ui').useLandingLook
+  const useLandingTone: typeof import('@badelellc/ui').useLandingTone
   const useLastChanged: typeof import('@vueuse/core').useLastChanged
   const useLiveAnnouncer: typeof import('@vueuse/core').useLiveAnnouncer
   const useLocalStorage: typeof import('@vueuse/core').useLocalStorage
@@ -205,14 +208,14 @@ declare global {
   const useMemoize: typeof import('@vueuse/core').useMemoize
   const useMemory: typeof import('@vueuse/core').useMemory
   const useModel: typeof import('vue').useModel
-  const useMotionSetting: typeof import('@muz/ui').useMotionSetting
+  const useMotionSetting: typeof import('@badelellc/ui').useMotionSetting
   const useMounted: typeof import('@vueuse/core').useMounted
   const useMouse: typeof import('@vueuse/core').useMouse
   const useMouseInElement: typeof import('@vueuse/core').useMouseInElement
   const useMousePressed: typeof import('@vueuse/core').useMousePressed
   const useMutationObserver: typeof import('@vueuse/core').useMutationObserver
-  const useMuzConfig: typeof import('@muz/ui').useMuzConfig
-  const useMuzContext: typeof import('@muz/ui').useMuzContext
+  const useMuzConfig: typeof import('@badelellc/ui').useMuzConfig
+  const useMuzContext: typeof import('@badelellc/ui').useMuzContext
   const useNavigatorLanguage: typeof import('@vueuse/core').useNavigatorLanguage
   const useNetwork: typeof import('@vueuse/core').useNetwork
   const useNow: typeof import('@vueuse/core').useNow
@@ -248,6 +251,7 @@ declare global {
   const useSessionStorage: typeof import('@vueuse/core').useSessionStorage
   const useShare: typeof import('@vueuse/core').useShare
   const useSlots: typeof import('vue').useSlots
+  const useSnackbar: typeof import('@badelellc/ui').useSnackbar
   const useSorted: typeof import('@vueuse/core').useSorted
   const useSpeechRecognition: typeof import('@vueuse/core').useSpeechRecognition
   const useSpeechSynthesis: typeof import('@vueuse/core').useSpeechSynthesis
@@ -263,7 +267,7 @@ declare global {
   const useTextDirection: typeof import('@vueuse/core').useTextDirection
   const useTextSelection: typeof import('@vueuse/core').useTextSelection
   const useTextareaAutosize: typeof import('@vueuse/core').useTextareaAutosize
-  const useThemeRecipe: typeof import('@muz/ui').useThemeRecipe
+  const useThemeRecipe: typeof import('@badelellc/ui').useThemeRecipe
   const useThrottle: typeof import('@vueuse/core').useThrottle
   const useThrottleFn: typeof import('@vueuse/core').useThrottleFn
   const useThrottledRefHistory: typeof import('@vueuse/core').useThrottledRefHistory
