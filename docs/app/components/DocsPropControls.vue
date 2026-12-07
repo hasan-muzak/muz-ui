@@ -1,40 +1,38 @@
 <script setup lang="ts">
-import type { Option, PropMeta, SlotMeta } from '~~/shared/meta'
+import type { Option, PropMeta } from '~~/shared/meta'
 
 /**
- * One control per prop, chosen by its type: a union of names is a select, or segmented buttons
- * when it has three names or fewer and a default; a boolean a switch; a number a slider when it
- * has a range, else a number field; anything else a text field. The playground renders its
- * props with it.
+ * One row per prop: its name, a dot when it differs from where the playground started, its type
+ * and default, the JSDoc in a tooltip, a reset, and a control chosen by its type. A union of names
+ * is a select, or segmented buttons when it has three names or fewer and a default; a boolean a
+ * switch; a number a slider when it has a range, else a number field; anything else a text field.
  */
 const props = withDefaults(defineProps<{
   /** The props to edit, with the control each gets. */
   fields: PropMeta[]
   /** Current values by prop name. Changes are emitted, not written. */
   values: Record<string, unknown>
+  /** Where each prop started; a prop that differs is marked and can be reset. */
+  baseline?: Record<string, unknown>
   /** Props whose unset value is taken from around them (the frame's look): their empty choice reads "inherit". */
   inherit?: string[]
-  /** Slots to fill with template markup, after the props. */
-  slots?: SlotMeta[]
-  slotValues?: Record<string, string>
 }>(), {
+  baseline: () => ({}),
   inherit: () => [],
-  slots: () => [],
-  slotValues: () => ({}),
 })
 
 const emit = defineEmits<{
   update: [name: string, value: unknown]
-  updateSlot: [name: string, content: string]
+  reset: [name: string]
 }>()
 
 function set(name: string, value: unknown): void {
   emit('update', name, value)
 }
 
-function choose(prop: PropMeta, event: Event): void {
+function choose(prop: PropMeta, index: unknown): void {
   if (prop.control.kind === 'choice')
-    set(prop.name, prop.control.options[Number((event.target as HTMLSelectElement).value)]?.value)
+    set(prop.name, prop.control.options[Number(index)]?.value)
 }
 
 /** The select's value for a choice: index of the option equal to the current value. */
@@ -45,14 +43,39 @@ function choiceIndex(prop: PropMeta): number {
   return prop.control.options.findIndex(option => JSON.stringify(option.value) === current)
 }
 
-/** A select's options are strings, numbers and booleans; the DOM gives strings back. */
-function pick(prop: PropMeta, event: Event): void {
-  const raw = (event.target as HTMLSelectElement).value
+/** Stands for "not set" in a select, whose values cannot be `undefined`. */
+const UNSET = '\u0000unset'
+
+/** The names of a union, and "(default)" or "inherit" first when the prop can be left unset. */
+function selectOptions(prop: PropMeta): Array<{ value: string | number | boolean, label: string }> {
   if (prop.control.kind !== 'select')
-    return
-  set(prop.name, raw === ''
+    return []
+  const options = prop.control.options.map(option => ({
+    value: option,
+    label: String(option),
+  }))
+  return !prop.default || props.values[prop.name] === undefined
+    ? [
+        {
+          value: UNSET,
+          label: unsetLabel(prop),
+        },
+        ...options,
+      ]
+    : options
+}
+
+function selectValue(prop: PropMeta): string | number | boolean {
+  const value = props.values[prop.name]
+  return value === undefined
+    ? UNSET
+    : value as string | number | boolean
+}
+
+function pick(prop: PropMeta, value: unknown): void {
+  set(prop.name, value === UNSET
     ? undefined
-    : prop.control.options.find(option => String(option) === raw))
+    : value)
 }
 
 const bool = (name: string): boolean | undefined => props.values[name] as boolean | undefined
@@ -64,45 +87,89 @@ function unsetLabel(prop: PropMeta): string {
     : '(default)'
 }
 
-const field = 'h-7 w-full min-w-0 rounded-sm border border-outline-variant bg-surface px-2 font-mono text-xs text-on-surface outline-primary focus-visible:outline-2'
+const modified = (prop: PropMeta): boolean => !sameValue(props.values[prop.name], props.baseline[prop.name])
+
+/** Segmented buttons instead of a select: few names, and one of them is the default. */
+const segmented = (prop: PropMeta): boolean => prop.control.kind === 'select' && prop.control.options.length <= 3 && !!prop.default
+
+/** The control sits on the name's line rather than under it. */
+const inline = (prop: PropMeta): boolean => prop.control.kind === 'boolean' || segmented(prop)
 </script>
 
 <template>
-  <template v-for="prop in props.fields" :key="prop.name">
-    <MSwitch
-      v-if="prop.control.kind === 'boolean'"
-      :model-value="bool(prop.name)"
-      size="sm"
-      control-position="end"
-      :label="prop.name"
-      :title="prop.description || undefined"
-      :ui="{ root: 'justify-between', label: 'font-mono text-xs text-on-surface-variant' }"
-      @update:model-value="set(prop.name, $event)"
-    />
-
-    <div v-else-if="prop.control.kind === 'select' && prop.control.options.length <= 3 && prop.default" class="flex items-center justify-between gap-2" :title="prop.description || undefined">
-      <span class="font-mono text-on-surface-variant">{{ prop.name }}</span>
-      <DocsSegmented :model-value="props.values[prop.name] as Option" :options="prop.control.options" :label="prop.name" @update:model-value="set(prop.name, $event)" />
+  <div
+    v-for="prop in props.fields"
+    :key="prop.name"
+    class="group/prop flex flex-col gap-1 rounded-sm px-2 py-1.5 hover:bg-surface-container"
+    :data-modified="modified(prop) || undefined"
+  >
+    <div class="flex min-h-7 items-center gap-1.5">
+      <span
+        class="size-1.5 shrink-0 rounded-full"
+        :class="modified(prop) ? 'bg-primary' : 'bg-transparent'"
+        :title="modified(prop) ? 'Changed' : undefined"
+      />
+      <span :id="`prop-${prop.name}`" class="truncate font-mono text-xs text-on-surface">{{ prop.name }}</span>
+      <span v-if="prop.required" class="text-xs text-error" title="Required">*</span>
+      <MTooltip v-if="prop.description" :text="prop.description" side="left" variant="surface">
+        <button type="button" class="flex shrink-0 rounded-full text-on-surface-variant outline-primary hover:text-on-surface focus-visible:outline-2" :aria-label="`About ${prop.name}`">
+          <MIcon name="info" :size="14" />
+        </button>
+      </MTooltip>
+      <span class="grow" />
+      <MButton
+        v-if="modified(prop)"
+        size="xs"
+        variant="text"
+        color="secondary"
+        icon="undo"
+        :aria-label="`Reset ${prop.name}`"
+        :title="`Reset ${prop.name}`"
+        @click="emit('reset', prop.name)"
+      />
+      <MSwitch
+        v-if="prop.control.kind === 'boolean'"
+        :model-value="bool(prop.name)"
+        size="sm"
+        :label="prop.name"
+        :ui="{ label: 'sr-only' }"
+        @update:model-value="set(prop.name, $event)"
+      />
+      <DocsSegmented
+        v-else-if="segmented(prop)"
+        :model-value="props.values[prop.name] as Option"
+        :options="prop.control.kind === 'select' ? prop.control.options : []"
+        :label="prop.name"
+        @update:model-value="set(prop.name, $event)"
+      />
     </div>
 
-    <label v-else class="grid grid-cols-[7.5rem_minmax(0,1fr)] items-center gap-2" :title="prop.description || undefined">
-      <span class="truncate font-mono text-on-surface-variant">{{ prop.name }}</span>
+    <div class="truncate ps-3 font-mono text-[0.6875rem] text-on-surface-variant" :title="prop.type">
+      {{ prop.type }}<template v-if="prop.default !== undefined">
+        <span class="text-outline"> = </span>{{ prop.default }}
+      </template>
+    </div>
 
-      <select v-if="prop.control.kind === 'select'" :value="props.values[prop.name] === undefined ? '' : String(props.values[prop.name])" :class="field" @change="pick(prop, $event)">
-        <!-- Also when the default is not one of the names ("'lg', 'sm' for `minimal`"). -->
-        <option v-if="!prop.default || props.values[prop.name] === undefined" value="">
-          {{ unsetLabel(prop) }}
-        </option>
-        <option v-for="option in prop.control.options" :key="String(option)" :value="String(option)">
-          {{ option }}
-        </option>
-      </select>
+    <div v-if="!inline(prop)" class="ps-3">
+      <MSelect
+        v-if="prop.control.kind === 'select'"
+        size="xs"
+        :aria-label="prop.name"
+        :options="selectOptions(prop)"
+        :model-value="selectValue(prop)"
+        :ui="{ input: 'font-mono text-xs' }"
+        @update:model-value="pick(prop, $event)"
+      />
 
-      <select v-else-if="prop.control.kind === 'choice'" :value="choiceIndex(prop)" :class="field" @change="choose(prop, $event)">
-        <option v-for="(option, index) in prop.control.options" :key="option.label" :value="index">
-          {{ option.label }}
-        </option>
-      </select>
+      <MSelect
+        v-else-if="prop.control.kind === 'choice'"
+        size="xs"
+        :aria-label="prop.name"
+        :options="prop.control.options.map((option, index) => ({ value: index, label: option.label }))"
+        :model-value="choiceIndex(prop)"
+        :ui="{ input: 'font-mono text-xs' }"
+        @update:model-value="choose(prop, $event)"
+      />
 
       <MSlider
         v-else-if="prop.control.kind === 'number' && prop.control.max !== undefined"
@@ -116,42 +183,30 @@ const field = 'h-7 w-full min-w-0 rounded-sm border border-outline-variant bg-su
         @update:model-value="set(prop.name, $event)"
       >
         <template #trailing>
-          <span class="w-7 text-right font-mono tabular-nums">{{ props.values[prop.name] ?? '–' }}</span>
+          <span class="w-8 text-right font-mono text-xs tabular-nums">{{ props.values[prop.name] ?? '–' }}</span>
         </template>
       </MSlider>
 
-      <input
+      <MNumberField
         v-else-if="prop.control.kind === 'number'"
-        :value="props.values[prop.name] ?? ''"
-        type="number"
+        size="xs"
+        :aria-label="prop.name"
+        :model-value="num(prop.name) ?? null"
         :min="prop.control.min"
         :step="prop.control.step"
-        :class="field"
-        @input="set(prop.name, ($event.target as HTMLInputElement).value === '' ? undefined : Number(($event.target as HTMLInputElement).value))"
-      >
-      <input
+        placeholder="(not set)"
+        @update:model-value="set(prop.name, $event ?? undefined)"
+      />
+      <MTextField
         v-else
-        :value="props.values[prop.name] ?? ''"
-        type="text"
-        :class="field"
+        size="xs"
+        :aria-label="prop.name"
+        :model-value="String(props.values[prop.name] ?? '')"
         spellcheck="false"
-        @input="set(prop.name, ($event.target as HTMLInputElement).value)"
-      >
-    </label>
-  </template>
-
-  <template v-if="props.slots.length">
-    <span class="mt-1 text-label-lg">Slots</span>
-    <label v-for="slot in props.slots" :key="slot.name" class="grid grid-cols-[7.5rem_minmax(0,1fr)] items-center gap-2">
-      <span class="truncate font-mono text-on-surface-variant">#{{ slot.name }}</span>
-      <input
-        :value="props.slotValues[slot.name] ?? ''"
-        type="text"
-        :class="field"
-        spellcheck="false"
-        :placeholder="slot.name === 'default' ? 'Text or markup' : '<MIcon name=&quot;star&quot; />'"
-        @input="emit('updateSlot', slot.name, ($event.target as HTMLInputElement).value)"
-      >
-    </label>
-  </template>
+        placeholder="(not set)"
+        :ui="{ input: 'font-mono text-xs' }"
+        @update:model-value="set(prop.name, $event)"
+      />
+    </div>
+  </div>
 </template>

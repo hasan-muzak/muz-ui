@@ -6,11 +6,19 @@ useTocEntry({ id, title: props.title, level: props.level })
 </script>
 
 <template>
-  <section :id="id" :class="props.level === 2 ? 'mt-12' : 'mt-8'">
-    <component :is="`h${props.level}`" class="group mb-2 flex items-center gap-2" :class="props.level === 2 ? 'text-title-lg' : 'text-title-md'">
-      {{ props.title }}
-      <a :href="`#${id}`" :aria-label="`Link to ${props.title}`" class="rounded-xs text-on-surface-variant opacity-0 outline-primary group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2">
-        <MIcon name="link" />
+  <section :id="id" class="scroll-mt-20" :class="props.level === 2 ? 'mt-14' : 'mt-10'">
+    <component
+      :is="`h${props.level}`"
+      class="group relative mb-3 flex items-center gap-2 font-semibold tracking-tight"
+      :class="props.level === 2 ? 'text-headline-sm' : 'text-title-lg'"
+    >
+      <a :href="`#${id}`" class="rounded-xs outline-primary focus-visible:outline-2">{{ props.title }}</a>
+      <a
+        :href="`#${id}`"
+        :aria-label="`Link to ${props.title}`"
+        class="flex size-6 items-center justify-center rounded-sm border border-outline-variant text-on-surface-variant opacity-0 outline-primary group-hover:opacity-100 hover:text-primary focus-visible:opacity-100 focus-visible:outline-2"
+      >
+        <MIcon name="link" :size="16" />
       </a>
     </component>
     <slot />

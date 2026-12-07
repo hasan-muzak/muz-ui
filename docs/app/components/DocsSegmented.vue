@@ -1,22 +1,26 @@
 <script setup lang="ts" generic="T extends string | number | boolean">
-/** A compact single-choice control built from library buttons. */
-const props = defineProps<{ options: readonly T[], label: string }>()
+/** A compact single choice: the library's segmented button with one segment per option. */
+const props = withDefaults(defineProps<{
+  options: readonly T[]
+  label: string
+  size?: 'xs' | 'sm'
+}>(), { size: 'xs' })
 const model = defineModel<T>()
+
+const segments = computed(() => props.options.map(option => ({
+  value: option,
+  label: String(option),
+})))
 </script>
 
 <template>
-  <div role="group" :aria-label="props.label" class="inline-flex flex-wrap gap-0.5 rounded-pill border border-outline-variant p-0.5">
-    <MButton
-      v-for="option in props.options"
-      :key="String(option)"
-      size="sm"
-      color="secondary"
-      :variant="model === option ? 'tonal' : 'text'"
-      :aria-pressed="model === option"
-      :ui="{ root: 'h-6 px-2.5' }"
-      @click="model = option"
-    >
-      {{ option }}
-    </MButton>
-  </div>
+  <MSegmentedButton
+    :model-value="model"
+    :options="segments"
+    :size="props.size"
+    :aria-label="props.label"
+    required
+    :checked-icon="false"
+    @update:model-value="model = $event as T"
+  />
 </template>

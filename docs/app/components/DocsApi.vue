@@ -21,13 +21,13 @@ const title = props.secondary
 useTocEntry({ id, title, level: 2 })
 
 const table = 'w-full border-collapse text-left text-xs'
-const th = 'border-b border-outline-variant px-3 py-2 text-label-md text-on-surface-variant'
-const td = 'border-b border-outline-variant px-3 py-2 align-top'
+const th = 'border-b border-outline-variant bg-surface-container-low px-4 py-2.5 text-label-md text-on-surface-variant'
+const td = 'border-b border-outline-variant px-4 py-2.5 align-top'
 </script>
 
 <template>
-  <section :id="id" class="mt-12">
-    <h2 class="mb-2 text-title-lg">
+  <section :id="id" class="mt-14 scroll-mt-20">
+    <h2 class="mb-3 text-headline-sm font-semibold tracking-tight">
       {{ title }}
     </h2>
     <p>
@@ -35,10 +35,10 @@ const td = 'border-b border-outline-variant px-3 py-2 align-top'
     </p>
 
     <template v-if="component.props.length">
-      <h3 class="mt-6 mb-2 text-title-md">
+      <h3 class="mt-8 mb-3 text-title-lg font-semibold">
         Props
       </h3>
-      <div class="overflow-x-auto rounded-lg border border-outline-variant bg-surface">
+      <div class="overflow-x-auto rounded-xl border border-outline-variant bg-surface">
         <table :class="table">
           <thead>
             <tr>
@@ -56,7 +56,7 @@ const td = 'border-b border-outline-variant px-3 py-2 align-top'
               </th>
             </tr>
           </thead>
-          <tbody class="[&>tr:last-child>td]:border-b-0">
+          <tbody class="[&>tr:last-child>td]:border-b-0 [&>tr:hover]:bg-row-hover">
             <tr v-for="prop in component.props" :key="prop.name">
               <td :class="td" class="font-mono whitespace-nowrap text-primary">
                 {{ prop.name }}<span v-if="prop.required" class="text-error" title="Required">*</span>
@@ -77,10 +77,10 @@ const td = 'border-b border-outline-variant px-3 py-2 align-top'
     </template>
 
     <template v-if="component.slots.length">
-      <h3 class="mt-6 mb-2 text-title-md">
+      <h3 class="mt-8 mb-3 text-title-lg font-semibold">
         Slots
       </h3>
-      <div class="overflow-x-auto rounded-lg border border-outline-variant bg-surface">
+      <div class="overflow-x-auto rounded-xl border border-outline-variant bg-surface">
         <table :class="table">
           <thead>
             <tr>
@@ -92,7 +92,7 @@ const td = 'border-b border-outline-variant px-3 py-2 align-top'
               </th>
             </tr>
           </thead>
-          <tbody class="[&>tr:last-child>td]:border-b-0">
+          <tbody class="[&>tr:last-child>td]:border-b-0 [&>tr:hover]:bg-row-hover">
             <tr v-for="slot in component.slots" :key="slot.name">
               <td :class="td" class="font-mono whitespace-nowrap text-primary">
                 #{{ slot.name }}
@@ -107,10 +107,10 @@ const td = 'border-b border-outline-variant px-3 py-2 align-top'
     </template>
 
     <template v-if="component.events.length">
-      <h3 class="mt-6 mb-2 text-title-md">
+      <h3 class="mt-8 mb-3 text-title-lg font-semibold">
         Events
       </h3>
-      <div class="overflow-x-auto rounded-lg border border-outline-variant bg-surface">
+      <div class="overflow-x-auto rounded-xl border border-outline-variant bg-surface">
         <table :class="table">
           <thead>
             <tr>
@@ -125,7 +125,7 @@ const td = 'border-b border-outline-variant px-3 py-2 align-top'
               </th>
             </tr>
           </thead>
-          <tbody class="[&>tr:last-child>td]:border-b-0">
+          <tbody class="[&>tr:last-child>td]:border-b-0 [&>tr:hover]:bg-row-hover">
             <tr v-for="event in component.events" :key="event.name">
               <td :class="td" class="font-mono whitespace-nowrap text-primary">
                 @{{ event.name }}
@@ -143,7 +143,7 @@ const td = 'border-b border-outline-variant px-3 py-2 align-top'
     </template>
 
     <template v-if="component.parts.length">
-      <h3 class="mt-6 mb-2 text-title-md">
+      <h3 class="mt-8 mb-3 text-title-lg font-semibold">
         Parts
       </h3>
       <p>
@@ -154,7 +154,7 @@ const td = 'border-b border-outline-variant px-3 py-2 align-top'
       </div>
     </template>
 
-    <h3 class="mt-6 mb-2 text-title-md">
+    <h3 class="mt-8 mb-3 text-title-lg font-semibold">
       Default props
     </h3>
     <p>

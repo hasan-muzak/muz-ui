@@ -3,6 +3,8 @@ export interface NavItem {
   to: string
   description: string
   icon: string
+  /** A word after it in the sidebar and the search, such as `New`. */
+  badge?: string
 }
 export interface NavGroup {
   title: string
@@ -128,6 +130,7 @@ export const PAGE_GROUPS: NavGroup[] = [
       {
         title: 'Segmented button',
         to: '/components/segmented-button',
+        badge: 'New',
         description: 'Two to five options side by side, one or more of them chosen.',
         icon: 'view_week',
       },
@@ -242,6 +245,7 @@ export const PAGE_GROUPS: NavGroup[] = [
       {
         title: 'JSON editor',
         to: '/components/json-editor',
+        badge: 'New',
         description: 'Edit JSON as code: indenting, brackets, folding, errors where they are, and Format.',
         icon: 'data_object',
       },
@@ -314,18 +318,21 @@ export const PAGE_GROUPS: NavGroup[] = [
       {
         title: 'Category bar',
         to: '/components/category-bar',
+        badge: 'New',
         description: 'One bar split into the parts of a whole, such as a quota or a budget.',
         icon: 'stacked_bar_chart',
       },
       {
         title: 'Scatter chart',
         to: '/components/scatter-chart',
+        badge: 'New',
         description: 'Points by two values, and a third as their size: how two measures relate.',
         icon: 'scatter_plot',
       },
       {
         title: 'Funnel chart',
         to: '/components/funnel-chart',
+        badge: 'New',
         description: 'How many are left at each step, and how many drop out between them.',
         icon: 'filter_list',
       },
@@ -452,30 +459,35 @@ export const PAGE_GROUPS: NavGroup[] = [
       {
         title: 'Status tracker',
         to: '/components/status-tracker',
+        badge: 'New',
         description: 'A row of small bars, one per day or check: the history of a status.',
         icon: 'monitor_heart',
       },
       {
         title: 'Status dot',
         to: '/components/status-dot',
+        badge: 'New',
         description: 'A coloured dot for a state, such as online or down, that can pulse.',
         icon: 'radio_button_checked',
       },
       {
         title: 'Tree',
         to: '/components/tree',
+        badge: 'New',
         description: 'A hierarchy to open, select and check, loaded as it opens.',
         icon: 'account_tree',
       },
       {
         title: 'Sortable list',
         to: '/components/sortable-list',
+        badge: 'New',
         description: 'A list to put in order, by dragging or with the keyboard.',
         icon: 'drag_indicator',
       },
       {
         title: 'Kanban',
         to: '/components/kanban',
+        badge: 'New',
         description: 'Columns of cards that move between them as their state changes.',
         icon: 'view_kanban',
       },
