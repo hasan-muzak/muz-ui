@@ -52,8 +52,9 @@ export type { ChartCardChart, ChartCardProps, ChartCardSlots, ChartCardSummary }
 export { default as MChartCard } from './components/chart-card/ChartCard.vue'
 export { default as MAreaChart } from './components/chart/AreaChart.vue'
 export { default as MBarChart } from './components/chart/BarChart.vue'
-export type { AreaChartProps, BarChartProps, ChartColor, ChartCurve, ChartFormat, ChartReference, ChartRow, ChartSeries, ChartSlots, ChartTooltipItem, ChartTooltipScope, DonutChartProps, DonutChartSelection, DonutChartSlots, DonutChartTotal, GeoChartPoint, GeoChartProps, GeoChartSlots, HeatmapChartProps, HeatmapChartSlots, HeatmapPoint, LineChartProps, RadarChartProps, RadarChartSlots } from './components/chart/chart'
+export type { AreaChartProps, BarChartProps, ChartColor, ChartCurve, ChartFormat, ChartReference, ChartRow, ChartSeries, ChartSlots, ChartTooltipItem, ChartTooltipScope, ContributionGraphProps, ContributionGraphSlots, DonutChartProps, DonutChartSelection, DonutChartSlots, DonutChartTotal, GeoChartPoint, GeoChartProps, GeoChartSlots, HeatmapChartProps, HeatmapChartSlots, HeatmapPoint, LineChartProps, RadarChartProps, RadarChartSlots } from './components/chart/chart'
 export type { ChartLegendSlots, ChartTooltipSlots } from './components/chart/chart'
+export { default as MContributionGraph } from './components/chart/ContributionGraph.vue'
 export { default as MDonutChart } from './components/chart/DonutChart.vue'
 export { default as MGeoChart } from './components/chart/GeoChart.vue'
 export { default as MHeatmapChart } from './components/chart/HeatmapChart.vue'
@@ -244,11 +245,11 @@ export { default as MStepper } from './components/stepper/Stepper.vue'
 export type { SwitchProps, SwitchTrack } from './components/switch/switch'
 export { default as MSwitch } from './components/switch/Switch.vue'
 export type { TableAlign, TableColumn, TableFixed, TableKey, TableProps, TableRow, TableSelectable, TableSize, TableSlots, TableSort, TableStack } from './components/table/table'
-
 export { default as MTable } from './components/table/Table.vue'
-
 export { default as MTab } from './components/tabs/Tab.vue'
+
 export { default as MTabPanel } from './components/tabs/TabPanel.vue'
+
 export type {
   TabData,
   TabPanelProps,
@@ -270,9 +271,9 @@ export { default as MTagGroup } from './components/tag/TagGroup.vue'
 export type { TextFieldProps, TextFieldType } from './components/text-field/text-field'
 export { default as MTextField } from './components/text-field/TextField.vue'
 export type { TextareaProps, TextareaResize } from './components/textarea/textarea'
-
 export type { TextareaSlots } from './components/textarea/textarea'
 export { default as MTextarea } from './components/textarea/Textarea.vue'
+
 export type { TimeFieldProps, TimeRangeFieldProps } from './components/time-field/time-field'
 export { default as MTimeField } from './components/time-field/TimeField.vue'
 export { default as MTimeRangeField } from './components/time-field/TimeRangeField.vue'
@@ -311,14 +312,16 @@ export type {
 } from './config'
 export type { RemoveButtonSlots } from './internal/remove-button'
 export type { SpinnerSlots } from './internal/spinner'
+export { createMuz, localStorageAdapter } from './plugin'
+export type { Muz, MuzPluginOptions } from './plugin'
 
 /** Identity helper for a shared config file used by both the app and the build. */
 export function defineMuzConfig<T extends import('./config').MuzConfig>(config: T): T {
   return config
 }
-export { createMuz, localStorageAdapter } from './plugin'
-export type { Muz, MuzPluginOptions } from './plugin'
 export { cohortHeat, cohortMeans, cohortShown } from './utils/cohort'
+export type { ContributionCell, ContributionDay, ContributionGrid } from './utils/contribution'
+export { contributionGrid } from './utils/contribution'
 export { addToDate, endOfDate, formatDate, formatDateRange, formatTime, startOfDate, todayDate } from './utils/date'
 export type { DateRange, DateUnit } from './utils/date'
 export type { FileLogo, FileLogoResolver } from './utils/file-logo'

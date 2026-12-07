@@ -2529,6 +2529,56 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 Parts for `ui`: `root`, `body`, `plot`, `tile`, `xAxis`, `yAxis`, `empty`, `emptyLabel`, `legend`, `legendLow`, `legendHigh`, `legendTile`, `tooltip`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`, `swatch`.
 
+### Contribution graph
+
+A year of days in weeks, each as strong as how much happened on it, as GitHub shows commits.
+
+#### MContributionGraph
+
+```ts
+import { MContributionGraph } from '@badelellc/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/chart/ContributionGraph.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `data` (required) | `ChartRow[] \| null` |  | Rows with a day and a value, such as commits. Rows on the same day add up, so events can be given as they are. Can be missing while they are on their way. |
+| `x` | `string` | `'date'` | Field with the day: text such as `2026-12-07`, also with a time, or a `Date`, by its UTC day. |
+| `value` | `string` | `'count'` | Field with the value. |
+| `name` | `string` | `'Contributions'` | What the value is, in the tooltip and for screen readers. |
+| `from` | `string` |  | The first day shown, such as `2026-01-01`. A year before `to` when not set. |
+| `to` | `string` |  | The last day shown. The last day of the data when not set, so the server and the browser show the same days. |
+| `firstDay` | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6` |  | The day a week begins with, 0 is Sunday. The language's when not set. |
+| `levels` | `number` | `4` | Colours above none. Each is used for about as many days. |
+| `thresholds` | `number[]` |  | The least value of each colour above none, such as `[1, 5, 10, 20]`, in place of `levels`. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'success'` | Of the tiles. |
+| `cellSize` | `string \| number` | `'0.75rem'` | Largest side of a tile: a number or any CSS length. Down to 0.5rem when the weeks do not fit, and then they scroll, the latest in view. |
+| `format` | `ChartFormat` |  | How values are written: options for `Intl.NumberFormat`, or a function. |
+| `months` | `boolean` | `true` | Show the names of the months. |
+| `weekdays` | `boolean` | `true` | Show the names of every other day of the week. |
+| `legend` | `boolean` | `true` | The levels from none to the most, below. |
+| `lessLabel` | `string` | `'Less'` |  |
+| `moreLabel` | `string` | `'More'` |  |
+| `tooltip` | `boolean` | `true` | Show the value while pointing at a day. |
+| `label` | `string` |  | Name for screen readers, such as `Commits in the last year`. |
+| `loading` | `boolean` |  | New values are on their way. What is there stays. |
+| `emptyText` | `string` | `'No data'` | Shown without days. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`). Inherits from the provider. |
+| `ui` | `ContributionGraphSlots` |  | Extra classes per part. |
+
+| Slot | Description |
+|---|---|
+| `summary` | Above the weeks, such as `1,204 contributions in the last year`. Receives `total` and its `text`, `from` and `to`. |
+| `tooltip` | Replaces what is in the tooltip. Receives `index`, `row`, `title` and `items`. |
+| `empty` | Replaces `emptyText`. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `select` | `[day: ContributionDay]` |  |
+
+Parts for `ui`: `root`, `summary`, `body`, `plot`, `tile`, `xAxis`, `yAxis`, `empty`, `emptyLabel`, `legend`, `legendLow`, `legendHigh`, `legendTile`, `tooltip`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`, `swatch`.
+
 ### Histogram
 
 When things happened, such as logs, and the part of it to look at.

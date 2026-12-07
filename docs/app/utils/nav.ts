@@ -367,6 +367,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'blur_on',
       },
       {
+        title: 'Contribution graph',
+        to: '/components/contribution-graph',
+        description: 'A year of days in weeks, each as strong as how much happened on it.',
+        icon: 'calendar_view_month',
+      },
+      {
         title: 'Histogram',
         to: '/components/histogram',
         description: 'Events over time, such as logs, and the range to look at.',

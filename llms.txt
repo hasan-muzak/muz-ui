@@ -77,6 +77,7 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 - [Donut chart](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/donut-chart.vue): Parts of a whole, and how large each is. `MDonutChart`
 - [Geo chart](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/geo-chart.vue): A value for each country, or each region of one, as a map from faint to full. `MGeoChart`
 - [Heatmap chart](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/heatmap-chart.vue): A value for two things at once, such as the hour and the day, as tiles from faint to full. `MHeatmapChart`
+- [Contribution graph](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/contribution-graph.vue): A year of days in weeks, each as strong as how much happened on it, as GitHub shows commits. `MContributionGraph`
 - [Histogram](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/histogram.vue): When things happened, such as logs, and the part of it to look at. `MHistogram`, `MHistogramControls`
 - [Line chart](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/line-chart.vue): How something changes over time. `MLineChart`
 - [Metric](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/metric.vue): A number at a glance: how it changed, where it is going and how close it is to a limit. `MMetric`

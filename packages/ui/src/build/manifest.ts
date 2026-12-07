@@ -52,6 +52,7 @@ export const COMPONENTS = [
   'FormField',
   'GeoChart',
   'HeatmapChart',
+  'ContributionGraph',
   'Highlight',
   'Histogram',
   'HistogramControls',

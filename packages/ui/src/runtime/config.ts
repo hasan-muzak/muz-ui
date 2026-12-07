@@ -14,7 +14,7 @@ import type { CalendarProps } from './components/calendar/calendar'
 import type { CardGroupProps, CardProps, CardSectionProps } from './components/card/card'
 import type { CategoryBarProps } from './components/category-bar/category-bar'
 import type { ChartCardProps } from './components/chart-card/chart-card'
-import type { AreaChartProps, BarChartProps, DonutChartProps, GeoChartProps, HeatmapChartProps, LineChartProps, RadarChartProps } from './components/chart/chart'
+import type { AreaChartProps, BarChartProps, ContributionGraphProps, DonutChartProps, GeoChartProps, HeatmapChartProps, LineChartProps, RadarChartProps } from './components/chart/chart'
 import type { CheckboxGroupProps, CheckboxProps } from './components/checkbox/checkbox'
 import type { ChipGroupProps, ChipProps } from './components/chip/chip'
 import type { ClockProps } from './components/clock/clock'
@@ -180,6 +180,7 @@ export interface ComponentDefaults {
   MCombobox?: Partial<ComboboxProps>
   MCommandCenter?: Partial<CommandCenterProps>
   MHeatmapChart?: Partial<HeatmapChartProps>
+  MContributionGraph?: Partial<ContributionGraphProps>
   MGeoChart?: Partial<GeoChartProps>
   MHighlight?: Partial<HighlightProps>
   MSelect?: Partial<SelectProps>

@@ -485,6 +485,84 @@ export interface HeatmapChartProps {
   ui?: HeatmapChartSlots
 }
 
+/** Named parts of a contribution graph that accept extra classes through the `ui` prop. */
+export interface ContributionGraphSlots extends ChartTooltipSlots {
+  root?: string
+  /** Around the `summary` slot, above the weeks. */
+  summary?: string
+  /** The names of the months and days and the tiles, in one grid. */
+  body?: string
+  /** The tiles together. It is the focus ring and fades while loading. */
+  plot?: string
+  /** A day. */
+  tile?: string
+  /** The name of a month, above. */
+  xAxis?: string
+  /** The name of a day of the week, at the side. */
+  yAxis?: string
+  /** What shows without days, with `emptyText`. */
+  empty?: string
+  emptyLabel?: string
+  /** The levels below the tiles. */
+  legend?: string
+  /** `lessLabel` and `moreLabel`, at its ends. */
+  legendLow?: string
+  legendHigh?: string
+  /** A tile of the levels. */
+  legendTile?: string
+}
+
+export interface ContributionGraphProps {
+  /** Rows with a day and a value, such as commits. Rows on the same day add up, so events can be given as they are. Can be missing while they are on their way. */
+  data: ChartRow[] | null | undefined
+  /** Field with the day: text such as `2026-12-07`, also with a time, or a `Date`, by its UTC day. @default 'date' */
+  x?: string
+  /** Field with the value. @default 'count' */
+  value?: string
+  /** What the value is, in the tooltip and for screen readers. @default 'Contributions' */
+  name?: string
+  /** The first day shown, such as `2026-01-01`. A year before `to` when not set. */
+  from?: string
+  /** The last day shown. The last day of the data when not set, so the server and the browser show the same days. */
+  to?: string
+  /** The day a week begins with, 0 is Sunday. The language's when not set. */
+  firstDay?: 0 | 1 | 2 | 3 | 4 | 5 | 6
+  /** Colours above none. Each is used for about as many days. @default 4 */
+  levels?: number
+  /** The least value of each colour above none, such as `[1, 5, 10, 20]`, in place of `levels`. */
+  thresholds?: number[]
+  /** Of the tiles. @default 'success' */
+  color?: LabelColor
+  /** Largest side of a tile: a number or any CSS length. Down to 0.5rem when the weeks do not fit, and then they scroll, the latest in view. @default '0.75rem' */
+  cellSize?: number | string
+  /** How values are written: options for `Intl.NumberFormat`, or a function. */
+  format?: ChartFormat
+  /** Show the names of the months. @default true */
+  months?: boolean
+  /** Show the names of every other day of the week. @default true */
+  weekdays?: boolean
+  /** The levels from none to the most, below. @default true */
+  legend?: boolean
+  /** @default 'Less' */
+  lessLabel?: string
+  /** @default 'More' */
+  moreLabel?: string
+  /** Show the value while pointing at a day. @default true */
+  tooltip?: boolean
+  /** Name for screen readers, such as `Commits in the last year`. */
+  label?: string
+  /** New values are on their way. What is there stays. */
+  loading?: boolean
+  /** Shown without days. @default 'No data' */
+  emptyText?: string
+  /** Turn animations off (or back on with `false`). Inherits from the provider. */
+  disableAnimation?: boolean
+  /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */
+  class?: ClassValue
+  /** Extra classes per part. */
+  ui?: ContributionGraphSlots
+}
+
 /** Named parts of a geo chart that accept extra classes through the `ui` prop. */
 export interface GeoChartSlots extends ChartTooltipSlots {
   root?: string
