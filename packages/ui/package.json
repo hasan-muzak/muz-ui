@@ -59,6 +59,9 @@
   "files": [
     "dist"
   ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "build": "nuxt-module-build build",
     "gen:tokens": "jiti scripts/gen-tokens.ts",
@@ -123,8 +126,5 @@
   },
   "publishConfig": {
     "access": "public"
-  },
-  "engines": {
-    "node": ">=22.12.0"
   }
 }
