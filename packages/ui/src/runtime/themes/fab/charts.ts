@@ -15,6 +15,8 @@ import { histogramFab } from '../../components/histogram/histogram.fab'
 import { histogramMaterial } from '../../components/histogram/histogram.material'
 import { metricFab } from '../../components/metric/metric.fab'
 import { metricMaterial } from '../../components/metric/metric.material'
+import { sankeyChartFab } from '../../components/sankey-chart/sankey-chart.fab'
+import { sankeyChartMaterial } from '../../components/sankey-chart/sankey-chart.material'
 import { treemapFab } from '../../components/treemap/treemap.fab'
 import { treemapMaterial } from '../../components/treemap/treemap.material'
 import { themeRecipe } from '../../utils/themes'
@@ -32,6 +34,7 @@ export const chartsRecipes: ThemeRecipe[] = [
   themeRecipe(funnelChartMaterial, funnelChartFab),
   themeRecipe(gaugeMaterial, gaugeFab),
   themeRecipe(treemapMaterial, treemapFab),
+  themeRecipe(sankeyChartMaterial, sankeyChartFab),
   themeRecipe(histogramMaterial, histogramFab),
   themeRecipe(metricMaterial, metricFab),
 ]

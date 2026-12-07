@@ -1,0 +1,50 @@
+import { tv } from '../../utils/tv'
+
+/**
+ * PROVISIONAL styling until the reference screenshots for this theme arrive.
+ * The slots and variants are final and match the Material recipe.
+ */
+export const sankeyChartNormal = tv({
+  slots: {
+    root: 'relative flex w-full min-w-0 flex-col text-start text-on-surface',
+    plot: 'relative min-h-0 grow rounded-xs outline-none focus-ring [--mz-focus-ring-offset:4px]',
+    svg: 'absolute inset-0 size-full overflow-visible',
+    link: [
+      'fill-(--mz-series) opacity-30 forced-color-adjust-none [print-color-adjust:exact] forced-colors:fill-[GrayText]',
+      'transition-[opacity,d] motion-300 ease-standard data-lit:opacity-60 data-dim:opacity-10',
+    ],
+    node: [
+      'fill-(--mz-series) forced-color-adjust-none [print-color-adjust:exact] forced-colors:fill-[CanvasText]',
+      'transition-[opacity,x,y,height] motion-300 ease-standard data-dim:opacity-40',
+    ],
+    label: 'pointer-events-none absolute flex max-w-[40%] -translate-y-1/2 flex-col leading-tight transition-[opacity,top] motion-300 ease-standard data-dim:opacity-40',
+    labelName: 'truncate font-medium',
+    labelValue: 'truncate text-on-surface-variant tabular-nums',
+    ghost: 'fill-on-surface/6',
+    empty: 'relative min-h-0 grow',
+    // A soft clearing in the made-up drawing, so the text reads without a box around it.
+    emptyLabel: 'absolute inset-0 grid place-items-center bg-[radial-gradient(closest-side,var(--mz-card-bg,var(--mz-color-background))_55%,transparent)]',
+    emptyText: 'px-4 text-center text-xs/4 font-medium text-on-surface-variant',
+  },
+  variants: {
+    size: {
+      xs: { root: 'text-[0.6875rem]/4' },
+      sm: { root: 'text-xs/4' },
+      md: { root: 'text-xs/4' },
+      lg: { root: 'text-sm/5' },
+      xl: { root: 'text-base/6' },
+    },
+    loading: {
+      true: { empty: 'animate-pulse' },
+    },
+    linkColor: {
+      source: {},
+      target: {},
+      neutral: { link: 'fill-on-surface opacity-12 data-lit:opacity-25 data-dim:opacity-5' },
+    },
+  },
+  defaultVariants: {
+    size: 'md',
+    linkColor: 'source',
+  },
+})

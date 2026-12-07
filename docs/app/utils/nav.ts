@@ -337,6 +337,13 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'filter_list',
       },
       {
+        title: 'Sankey chart',
+        to: '/components/sankey-chart',
+        badge: 'New',
+        description: 'How much flows from what to what: sources, steps and where it ends.',
+        icon: 'account_tree',
+      },
+      {
         title: 'Treemap',
         to: '/components/treemap',
         badge: 'New',

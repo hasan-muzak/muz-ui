@@ -78,6 +78,7 @@ export const COMPONENTS = [
   'Kanban',
   'SortableList',
   'FunnelChart',
+  'SankeyChart',
   'Treemap',
   'Gauge',
   'ScatterChart',

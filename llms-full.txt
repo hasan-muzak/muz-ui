@@ -2238,6 +2238,51 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 Parts for `ui`: `root`, `plot`, `step`, `label`, `figures`, `value`, `share`, `conversion`, `track`, `dropped`, `bar`, `ghost`, `ghostBar`, `empty`, `emptyLabel`, `emptyText`, `skeleton`, `tooltip`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`, `swatch`, `skeletonContent`, `skeletonBar`.
 
+### Sankey chart
+
+How much flows from what to what: where visitors come from and go, where money comes in and goes out.
+
+#### MSankeyChart
+
+```ts
+import { MSankeyChart } from '@badelellc/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/sankey-chart/SankeyChart.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `links` | `SankeyChartLink[] \| null` |  | What flows between the nodes. Can be missing while they are on their way. |
+| `nodes` | `SankeyChartNode[]` |  | Names and colours of the nodes, and the order to colour them in. Those the links name and these leave out are added. |
+| `label` | `string` |  | Name for screen readers, such as `Where visitors go`. |
+| `format` | `ChartFormat` |  | How values are written: options for `Intl.NumberFormat`, or a function. The tooltip asks for `'tooltip'`, the names for `'axis'`. |
+| `linkColor` | `'neutral' \| 'target' \| 'source'` | `'source'` | The colour of the links. |
+| `showValues` | `boolean` | `true` | Write the value beside each node's name. |
+| `height` | `string \| number` | `320` | Of the drawing: a number or any CSS length. |
+| `nodeWidth` | `number` | `12` | How wide a node is, in pixels. |
+| `nodeGap` | `number` | `12` | Space between the nodes of a column, in pixels. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Text and space. Takes the card's when it is in one. |
+| `tooltip` | `boolean` | `true` | Show a tooltip at the node or link that is pointed at. |
+| `toLabel` | `string` | `'to'` | The tooltip's word between two nodes, and what a screen reader says. |
+| `loading` | `boolean` |  | Links are on their way. Without links there is a made-up drawing. |
+| `emptyText` | `string` | `'No data'` | Shown without links. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `SankeyChartSlots` |  | Extra classes per part. |
+| `active` | `string \| number \| null` | `null` | What is pointed at: the key of a node, or `source→target` for a link. The rest steps back. |
+
+| Slot | Description |
+|---|---|
+| `label` | Replaces the name and value beside a node. |
+| `tooltip` | Replaces what is in the tooltip. Receives `index`, `row` (the node or link), `title`, `items` and `total`. |
+| `empty` | Replaces `emptyText`. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `select` | `[selection: SankeyChartSelection]` |  |
+| `update:active` | `[value: string \| number \| null]` |  |
+
+Parts for `ui`: `root`, `plot`, `svg`, `link`, `node`, `label`, `labelName`, `labelValue`, `ghost`, `empty`, `emptyLabel`, `emptyText`, `tooltip`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`, `swatch`.
+
 ### Treemap
 
 Parts of a whole as boxes as large as they are, in groups: what fills a bundle, a disk or a budget.

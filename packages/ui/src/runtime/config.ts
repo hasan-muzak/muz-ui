@@ -58,6 +58,7 @@ import type { ProgressBarProps } from './components/progress-bar/progress-bar'
 import type { ProgressCircleProps } from './components/progress-circle/progress-circle'
 import type { RadioGroupProps, RadioProps } from './components/radio/radio'
 import type { RippleProps } from './components/ripple/ripple'
+import type { SankeyChartProps } from './components/sankey-chart/sankey-chart'
 import type { ScatterChartProps } from './components/scatter-chart/scatter-chart'
 import type { SegmentedButtonProps } from './components/segmented-button/segmented-button'
 import type { AutocompleteProps, ComboboxProps, SelectProps } from './components/select/select'
@@ -201,6 +202,7 @@ export interface ComponentDefaults {
   MProgressBar?: Partial<ProgressBarProps>
   MScatterChart?: Partial<ScatterChartProps>
   MFunnelChart?: Partial<FunnelChartProps>
+  MSankeyChart?: Partial<SankeyChartProps>
   MTreemap?: Partial<TreemapProps>
   MGauge?: Partial<GaugeProps>
   MSortableList?: Partial<SortableListProps>
