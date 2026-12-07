@@ -96,13 +96,13 @@ describe('ui reaches every part', () => {
   for (const dir of dirs) {
     it.skipIf(TODO.has(dir))(`${dir}: every slot of both recipes is a key of its ui`, () => {
       const missing: string[] = []
-      for (const theme of ['material', 'normal']) {
+      for (const theme of ['material', 'normal', 'fab']) {
         const files = readdirSync(join(COMPONENTS, dir)).filter(file => file.endsWith(`.${theme}.ts`))
         for (const file of files) {
           for (const [recipe, slots] of recipesOf(readFileSync(join(COMPONENTS, dir, file), 'utf8'))) {
             for (const slot of slots) {
               const { type, key } = SPECIAL[recipe]?.(slot)
-                ?? { type: `${recipe[0]!.toUpperCase()}${recipe.slice(1).replace(/(Material|Normal)$/, '')}Slots`, key: slot }
+                ?? { type: `${recipe[0]!.toUpperCase()}${recipe.slice(1).replace(/(Material|Normal|Fab)$/, '')}Slots`, key: slot }
               if (!keysOf(type)?.has(key))
                 missing.push(`${file} ${recipe}.${slot} → ${type}.${key}`)
             }
@@ -195,7 +195,7 @@ describe('ui keys of a component do not reach a child by mistake', () => {
   const files = [
     ...readdirSync(COMPONENTS).flatMap(dir => readdirSync(join(COMPONENTS, dir)).map(file => join(COMPONENTS, dir, file))),
     ...readdirSync(join(COMPONENTS, '../internal')).map(file => join(COMPONENTS, '../internal', file)),
-  ].filter(file => file.endsWith('.ts') && !/\.(?:material|normal)\.ts$/.test(file))
+  ].filter(file => file.endsWith('.ts') && !/\.(?:material|normal|fab)\.ts$/.test(file))
 
   it('no own key starts with one of its prefixes and a capital letter', () => {
     const found: string[] = []

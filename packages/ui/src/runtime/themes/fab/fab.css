@@ -1,0 +1,176 @@
+/*
+ * Fab theme: the look of fab.com (Epic's fabkit design system), as an add-on.
+ *
+ *   @import "tailwindcss";
+ *   @import "@badelellc/ui";
+ *   @import "@badelellc/ui/themes/fab.css";
+ *
+ * Dark values are fabkit's own tokens (named in the comments). Fab has no light scheme: the
+ * light values are PROVISIONAL, derived from the dark ones and fabkit's inverse colours.
+ */
+
+/* Tailwind classes used only by this theme's recipes. */
+@source "../../components/**/*.fab.*";
+
+@custom-variant theme-fab (&:where([data-mz-theme="fab"], [data-mz-theme="fab"] *));
+
+@layer theme {
+  [data-mz-theme="fab"] {
+    /* ── Colour roles ─────────────────────────────────────────────────────── */
+    /* fill-accent-primary, foreground-on-accent-primary, transparent-palette-blue-020, palette-blue-500 */
+    --mz-color-primary: light-dark(#258cbb, #33bfff);
+    --mz-color-on-primary: light-dark(#ffffff, #0a2633);
+    --mz-color-primary-container: light-dark(rgb(51 191 255 / 0.15), rgb(51 191 255 / 0.2));
+    --mz-color-on-primary-container: light-dark(#185977, #69d0ff);
+    /* The neutral action: fill-subtle and foreground-primary. */
+    --mz-color-secondary: light-dark(#404044, #a6a6a6);
+    --mz-color-on-secondary: light-dark(#ffffff, #101014);
+    --mz-color-secondary-container: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.15));
+    --mz-color-on-secondary-container: light-dark(rgb(0 0 0 / 0.95), rgb(255 255 255 / 0.95));
+    /* palette-purple */
+    --mz-color-tertiary: light-dark(#894eb0, #bb6bf0);
+    --mz-color-on-tertiary: light-dark(#ffffff, #251530);
+    --mz-color-tertiary-container: light-dark(rgb(187 107 240 / 0.15), rgb(187 107 240 / 0.2));
+    --mz-color-on-tertiary-container: light-dark(#573270, #cd92f4);
+    /* fill-critical, foreground-on-critical-primary, palette-red */
+    --mz-color-error: light-dark(#ba4545, #fd5e5e);
+    --mz-color-on-error: light-dark(#ffffff, #331313);
+    --mz-color-error-container: light-dark(rgb(253 94 94 / 0.15), rgb(253 94 94 / 0.2));
+    --mz-color-on-error-container: light-dark(#762c2c, #fe8989);
+    /* fill-success, palette-green */
+    --mz-color-success: light-dark(#2c6a30, #5fe367);
+    --mz-color-on-success: light-dark(#ffffff, #132d15);
+    --mz-color-success-container: light-dark(rgb(95 227 103 / 0.15), rgb(95 227 103 / 0.2));
+    --mz-color-on-success-container: light-dark(#2c6a30, #8aea90);
+    /* fill-warning, palette-yellow */
+    --mz-color-warning: light-dark(#736514, #f7d82b);
+    --mz-color-on-warning: light-dark(#ffffff, #312b09);
+    --mz-color-warning-container: light-dark(rgb(247 216 43 / 0.2), rgb(247 216 43 / 0.2));
+    --mz-color-on-warning-container: light-dark(#736514, #f9e264);
+    /* Fab gives information the accent. */
+    --mz-color-info: light-dark(#258cbb, #33bfff);
+    --mz-color-on-info: light-dark(#ffffff, #0a2633);
+    --mz-color-info-container: light-dark(rgb(51 191 255 / 0.15), rgb(51 191 255 / 0.2));
+    --mz-color-on-info-container: light-dark(#185977, #69d0ff);
+
+    /* background-default, background-elevated-low / -medium / -high, neutral-250 */
+    --mz-color-background: light-dark(#f6f6f7, #101014);
+    --mz-color-surface: light-dark(#ffffff, #101014);
+    --mz-color-surface-dim: light-dark(#ececee, #101014);
+    --mz-color-surface-bright: light-dark(#ffffff, #303034);
+    --mz-color-surface-container-lowest: light-dark(#ffffff, #101014);
+    --mz-color-surface-container-low: light-dark(#f4f4f5, #18181c);
+    --mz-color-surface-container: light-dark(#ececee, #202024);
+    --mz-color-surface-container-high: light-dark(#e4e4e7, #28282c);
+    --mz-color-surface-container-highest: light-dark(#dcdcdf, #303034);
+    /* foreground-primary, foreground-secondary */
+    --mz-color-on-surface: light-dark(rgb(0 0 0 / 0.95), rgb(255 255 255 / 0.95));
+    --mz-color-on-surface-variant: light-dark(rgb(0 0 0 / 0.65), rgb(255 255 255 / 0.65));
+    /* border-strong-default, border-subdued */
+    --mz-color-outline: light-dark(rgb(0 0 0 / 0.35), rgb(255 255 255 / 0.35));
+    --mz-color-outline-variant: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
+    /* fill-strong and foreground-inverse-primary: a tooltip is white on a dark page. */
+    --mz-color-inverse-surface: light-dark(#202024, #ffffff);
+    --mz-color-inverse-on-surface: light-dark(rgb(255 255 255 / 0.95), rgb(0 0 0 / 0.95));
+    --mz-color-inverse-primary: light-dark(#69d0ff, #258cbb);
+    --mz-color-scrim: #000000;
+    --mz-color-shadow: #000000;
+
+    /* The quietest text that can still be read: foreground-secondary. */
+    --mz-muted: var(--mz-color-on-surface-variant);
+
+    /* ── Surfaces around the controls ─────────────────────────────────────── */
+    /* background-backdrop-primary, effect-material-blur-25 */
+    --mz-overlay: light-dark(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.65));
+    --mz-overlay-blur: 12.5px;
+    /* fill-faint, fill-subdued, fill-subtle */
+    --mz-row-hover: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.05));
+    --mz-row-selected: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
+    --mz-row-pressed: light-dark(rgb(0 0 0 / 0.15), rgb(255 255 255 / 0.15));
+    /* transparent-palette-*-020 */
+    --mz-tint-opacity: 20%;
+
+    /* ── Shape: border-radius 4 / 6 / 8 / 10 / 12 / 16 / 24 / 32 ─────────── */
+    --mz-shape-xs: 4px;
+    --mz-shape-sm: 6px;
+    --mz-shape-md: 8px;
+    --mz-shape-lg: 10px;
+    --mz-shape-xl: 12px;
+    --mz-shape-2xl: 16px;
+    --mz-shape-3xl: 24px;
+    --mz-shape-4xl: 32px;
+    --mz-shape-full: 9999px;
+
+    /*
+     * Elevation: fabkit's shadow-bottom-sm and -md, five layers of 10% black each, and
+     * steps between them. The same on a light page, where fabkit has no other.
+     */
+    --mz-elevation-1:
+      0 1px 1px 0 rgb(0 0 0 / 0.1),
+      0 2px 2px 0 rgb(0 0 0 / 0.1);
+    --mz-elevation-2:
+      0 1px 1px 0 rgb(0 0 0 / 0.1),
+      0 2px 2px 0 rgb(0 0 0 / 0.1),
+      0 4px 4px 0 rgb(0 0 0 / 0.1);
+    --mz-elevation-3:
+      0 1px 1px 0 rgb(0 0 0 / 0.1),
+      0 2px 2px 0 rgb(0 0 0 / 0.1),
+      0 4px 4px 0 rgb(0 0 0 / 0.1),
+      0 6px 8px 0 rgb(0 0 0 / 0.1),
+      0 8px 16px 0 rgb(0 0 0 / 0.1);
+    --mz-elevation-4:
+      0 2px 1px 0 rgb(0 0 0 / 0.1),
+      0 4px 2px 0 rgb(0 0 0 / 0.1),
+      0 8px 4px 0 rgb(0 0 0 / 0.1),
+      0 16px 8px 0 rgb(0 0 0 / 0.1);
+    --mz-elevation-5:
+      0 2px 1px 0 rgb(0 0 0 / 0.1),
+      0 4px 2px 0 rgb(0 0 0 / 0.1),
+      0 8px 4px 0 rgb(0 0 0 / 0.1),
+      0 16px 8px 0 rgb(0 0 0 / 0.1),
+      0 32px 16px 0 rgb(0 0 0 / 0.1);
+    /* The same for a panel with an arrow. A filter's blur is half a box shadow's. */
+    --mz-elevation-drop-1: drop-shadow(0 1px 0.5px rgb(0 0 0 / 0.1)) drop-shadow(0 2px 1px rgb(0 0 0 / 0.1));
+    --mz-elevation-drop-2: drop-shadow(0 2px 1px rgb(0 0 0 / 0.1)) drop-shadow(0 4px 2px rgb(0 0 0 / 0.1));
+    --mz-elevation-drop-3: drop-shadow(0 4px 2px rgb(0 0 0 / 0.1)) drop-shadow(0 8px 8px rgb(0 0 0 / 0.1));
+    --mz-elevation-drop-4: drop-shadow(0 8px 4px rgb(0 0 0 / 0.1)) drop-shadow(0 16px 8px rgb(0 0 0 / 0.1));
+    --mz-elevation-drop-5: drop-shadow(0 16px 8px rgb(0 0 0 / 0.1)) drop-shadow(0 32px 16px rgb(0 0 0 / 0.1));
+
+    /* fabkit's blurred "material" for menus and floating bars: effect-material-blur-75 / -150. */
+    --mz-fab-blur: 37.5px;
+    --mz-fab-blur-strong: 75px;
+
+    /*
+     * Series of a chart: fabkit's palette at 400, in an order whose neighbours differ in hue
+     * and lightness. PROVISIONAL until checked for colour vision as the other themes' were.
+     */
+    --mz-chart-1: light-dark(#258cbb, #33bfff);
+    --mz-chart-2: light-dark(#ba622a, #fe8539);
+    --mz-chart-3: light-dark(#329c8c, #44d5bf);
+    --mz-chart-4: light-dark(#b59e20, #f7d82b);
+    --mz-chart-5: light-dark(#a54b85, #e166b6);
+    --mz-chart-6: light-dark(#46a64c, #5fe367);
+    --mz-chart-7: light-dark(#6265ba, #868afd);
+    --mz-chart-8: light-dark(#ba4545, #fd5e5e);
+    --mz-chart-success: var(--mz-chart-6);
+    --mz-chart-info: var(--mz-chart-1);
+    --mz-chart-warning: var(--mz-chart-4);
+    --mz-chart-error: var(--mz-chart-8);
+    --mz-chart-neutral: var(--mz-color-outline);
+
+    /* State layers, for the components that still use them. fabkit changes fills instead. */
+    --mz-state-hover: 0.05;
+    --mz-state-focus: 0.1;
+    --mz-state-pressed: 0.15;
+    --mz-state-dragged: 0.15;
+
+    /* focus: 2px solid border-focus-default (foreground), 2px away. */
+    --mz-focus-ring-width: 2px;
+    --mz-focus-ring-offset: 2px;
+    --mz-focus-ring-color: light-dark(#000000, #ffffff);
+
+    /* font-family-base. Inter is not bundled: the font module self-hosts it when it sees the name. */
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  }
+}

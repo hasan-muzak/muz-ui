@@ -13,6 +13,7 @@ import { useDirection } from '../../internal/useDirection'
 import { useOverlay } from '../../internal/useOverlay'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { surfaceClass } from '../../utils/surface'
+import { baseTheme } from '../../utils/themes'
 import { LIST, LIST_PARENT, provideSelection, rowsUi } from '../list/context'
 import ListEntries from '../list/ListEntries'
 import { menuMaterial } from './menu.material'
@@ -67,7 +68,7 @@ const { present, opener, onAfterLeave, onCloseAutoFocus, close } = useOverlay<Me
 })
 
 // Material's rows go from edge to edge.
-const variant = computed(() => props.variant ?? (theme.value === 'material'
+const variant = computed(() => props.variant ?? (baseTheme(theme.value) === 'material'
   ? 'flush'
   : 'inset'))
 const recipe = useThemeRecipe({ material: menuMaterial, normal: menuNormal })

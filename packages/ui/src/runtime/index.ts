@@ -293,6 +293,7 @@ export { default as MTree } from './components/tree/Tree.vue'
 export { useColorScheme, useDefaults, useMotionSetting, useMuzConfig, useMuzContext, useSnackbar, useThemeRecipe } from './composables'
 // Configuration
 export type {
+  BuiltInTheme,
   ColorSchemeController,
   ComponentDefaults,
   IconConfig,
@@ -305,6 +306,7 @@ export type {
   SchemePreference,
   ShapeName,
   ThemeName,
+  ThemeRegistry,
   TokenOverrides,
 } from './config'
 export type { RemoveButtonSlots } from './internal/remove-button'
@@ -339,6 +341,8 @@ export { relativeTime } from './utils/relative-time'
 export { colorSchemeScript } from './utils/scheme-script'
 export type { Elevation, SurfaceProps } from './utils/surface'
 export { cellValue, compareValues, sortRows } from './utils/table'
+export { baseTheme, defineTheme, isThemeRegistered, registerTheme, themeRecipe } from './utils/themes'
+export type { ThemeDefinition, ThemeRecipe } from './utils/themes'
 export { TONE_CLASS } from './utils/tone'
 export type { LabelColor } from './utils/tone'
 export { tv } from './utils/tv'

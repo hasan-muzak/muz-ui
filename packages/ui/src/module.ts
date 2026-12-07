@@ -1,11 +1,12 @@
+import type { AddonThemeName } from './build/manifest'
 import type { MuzBuildOptions } from './build/options'
 import type { MuzConfig } from './runtime/config'
-import { addComponentsDir, addImports, addPlugin, addTemplate, addVitePlugin, createResolver, defineNuxtModule, installModule } from '@nuxt/kit'
+import { addComponentsDir, addImports, addPlugin, addPluginTemplate, addTemplate, addVitePlugin, createResolver, defineNuxtModule, installModule } from '@nuxt/kit'
 import tailwindcss from '@tailwindcss/vite'
 import { defu } from 'defu'
 import { keepLightDark } from './build/light-dark'
-import { COMPOSABLES } from './build/manifest'
-import { generateAppCss, runtimeConfig, symbolFontFamilies } from './build/options'
+import { COMPOSABLES, THEME_ADDONS } from './build/manifest'
+import { generateAppCss, resolveThemes, runtimeConfig, symbolFontFamilies } from './build/options'
 
 export interface ModuleOptions extends MuzBuildOptions {
   /**
@@ -79,6 +80,20 @@ export default defineNuxtModule<ModuleOptions>({
     })))
 
     addPlugin(resolve('./runtime/nuxt/plugin'))
+
+    // Add-on themes named in `theme` or `themes` are registered before anything renders.
+    const addons = resolveThemes(options).filter((name): name is AddonThemeName => name in THEME_ADDONS)
+    if (addons.length) {
+      addPluginTemplate({
+        filename: 'muz-ui-themes.mjs',
+        getContents: () => [
+          `import { defineNuxtPlugin } from 'nuxt/app'`,
+          `import { registerTheme } from ${JSON.stringify(resolve('./runtime/utils/themes'))}`,
+          ...addons.map(name => `import { ${THEME_ADDONS[name]} } from ${JSON.stringify(resolve(`./runtime/themes/${name}/index`))}`),
+          `export default defineNuxtPlugin({ name: 'muz-ui-themes', enforce: 'pre', setup() { ${addons.map(name => `registerTheme(${THEME_ADDONS[name]})`).join('; ')} } })`,
+        ].join('\n'),
+      })
+    }
 
     // Brand scheme + symbol font declarations, generated from the options.
     const css = addTemplate({

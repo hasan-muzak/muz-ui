@@ -18,12 +18,13 @@ export default defineNuxtConfig({
     '@badelellc/ui/code': ui('runtime/code/index.ts'),
     '@badelellc/ui/editor': ui('runtime/editor/index.ts'),
     '@badelellc/ui/geo': ui('runtime/geo/index.ts'),
+    '@badelellc/ui/themes/fab': ui('runtime/themes/fab/index.ts'),
     '@badelellc/ui': ui('runtime/index.ts'),
   },
 
   muz: {
     theme: 'material',
-    themes: ['normal'],
+    themes: ['normal', 'fab'],
     scheme: 'auto',
     icons: {
       styles: ['rounded', 'sharp'],

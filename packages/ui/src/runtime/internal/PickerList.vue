@@ -18,6 +18,7 @@ import { selectMaterial } from '../components/select/select.material'
 import { selectNormal } from '../components/select/select.normal'
 import { useMuzContext } from '../composables/useMuz'
 import { useThemeRecipe } from '../composables/useThemeRecipe'
+import { baseTheme } from '../utils/themes'
 import { TONE_CLASS } from '../utils/tone'
 import { forwardUi } from '../utils/ui'
 import { labelOf } from './usePicker'
@@ -56,7 +57,7 @@ const ROW_SIZE = {
 const rowSize = computed(() => ROW_SIZE[settings.size ?? 'md'])
 const ui = computed(() => list.value({
   kind: 'menu',
-  variant: context.theme.value === 'material'
+  variant: baseTheme(context.theme.value) === 'material'
     ? 'flush'
     : 'inset',
   size: rowSize.value,

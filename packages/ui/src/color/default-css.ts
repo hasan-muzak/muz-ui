@@ -1,11 +1,11 @@
-import type { ThemeName } from '../runtime/config'
+import type { BuiltInTheme } from '../runtime/config'
 import { generateScheme, schemeToTokens } from './generate'
 
 /**
  * The exact contents of `css/tokens/<theme>.colors.css`. Shared by the
  * generator script and the drift test so they can never disagree.
  */
-export function defaultColorCss(theme: ThemeName): string {
+export function defaultColorCss(theme: BuiltInTheme): string {
   const tokens = schemeToTokens(generateScheme({ theme }))
   const lines = Object.entries(tokens).map(([name, value]) => `    ${name}: ${value};`)
   return [

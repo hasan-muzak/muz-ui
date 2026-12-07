@@ -116,6 +116,17 @@ export const ENTRY_COMPONENTS: Record<string, string> = {
   JsonEditor: '@badelellc/ui/editor',
 }
 
+/**
+ * Add-on themes: the export of each that defines it, by the name `theme` / `themes` use. Its file is
+ * `runtime/themes/<name>/index.ts`, published as `@badelellc/ui/themes/<name>`, with its CSS beside it.
+ */
+export const THEME_ADDONS = {
+  fab: 'fabTheme',
+} as const satisfies Record<string, string>
+
+/** An add-on theme the build knows by name, before its entry has been imported. */
+export type AddonThemeName = keyof typeof THEME_ADDONS
+
 export const COMPOSABLES = [
   'useColorScheme',
   'useDefaults',

@@ -13,7 +13,7 @@ const { theme, scheme, shape, ripple, animated } = useDocsSettings()
 
 <template>
   <div class="flex flex-wrap items-center gap-2">
-    <DocsSegmented v-model="theme" label="Theme" :options="['material', 'normal']" />
+    <DocsSegmented v-model="theme" label="Theme" :options="['material', 'normal', 'fab']" />
     <DocsSegmented v-model="scheme" label="Colour scheme" :options="['light', 'dark', 'auto']" />
     <template v-if="!props.compact">
       <DocsSegmented v-model="shape" label="Shape" :options="['rounded', 'sharp']" />

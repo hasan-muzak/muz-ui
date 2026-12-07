@@ -15,6 +15,7 @@ const SCHEMES = [
 const THEMES = [
   { value: 'material', label: 'Material' },
   { value: 'normal', label: 'Normal' },
+  { value: 'fab', label: 'Fab' },
 ]
 const SHAPES = [
   { value: 'rounded', label: 'Rounded', icon: 'rounded_corner' },

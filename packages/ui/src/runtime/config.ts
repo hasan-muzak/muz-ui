@@ -79,8 +79,22 @@ import type { TimelineItemProps, TimelineProps } from './components/timeline/tim
 import type { TooltipProps } from './components/tooltip/tooltip'
 import type { TreeProps } from './components/tree/tree'
 
+/** The themes built into the library. Every component has a recipe for each. */
+export type BuiltInTheme = 'material' | 'normal'
+
+/**
+ * Every theme an app can name. An add-on theme (`@badelellc/ui/themes/fab`) adds its name
+ * here when it is imported, so `theme: 'fab'` is typed:
+ *
+ *   declare module '@badelellc/ui' { interface ThemeRegistry { mine: true } }
+ */
+export interface ThemeRegistry {
+  material: true
+  normal: true
+}
+
 /** The visual language. Each theme supplies tokens and one recipe per component. */
-export type ThemeName = 'material' | 'normal'
+export type ThemeName = keyof ThemeRegistry
 
 /** What the user asked for. `auto` follows the operating system. */
 export type SchemePreference = 'light' | 'dark' | 'auto'
@@ -275,7 +289,8 @@ export const DEFAULT_ICONS: IconConfig = {
   fill: false,
 }
 
-export const DEFAULT_RIPPLE: Record<ThemeName, RippleMode> = {
+/** Of the built-in themes. An add-on theme names its own, or has its base theme's: see `themeRipple`. */
+export const DEFAULT_RIPPLE: Record<BuiltInTheme, RippleMode> = {
   material: 'wave',
   normal: 'none',
 }

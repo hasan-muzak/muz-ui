@@ -4,7 +4,8 @@ import type { ProviderProps } from './provider'
 import { computed, provide } from 'vue'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useMuzContext } from '../../composables/useMuz'
-import { DEFAULT_RIPPLE, MUZ_CONTEXT } from '../../config'
+import { MUZ_CONTEXT } from '../../config'
+import { themeRipple } from '../../utils/themes'
 import { iconVars, tokensToVars } from '../../utils/tokens'
 
 const props = withDefaults(defineProps<ProviderProps>(), { as: 'div', disableAnimation: undefined })
@@ -45,7 +46,9 @@ const context: MuzContext = {
   theme: computed(() => props.theme ?? parent.theme.value),
   shape: computed(() => props.shape ?? parent.shape.value),
   // A subtree that switches theme gets that theme's ripple unless told otherwise.
-  ripple: computed(() => props.ripple ?? (props.theme ? DEFAULT_RIPPLE[props.theme] : parent.ripple.value)),
+  ripple: computed(() => props.ripple ?? (props.theme
+    ? themeRipple(props.theme)
+    : parent.ripple.value)),
   disableAnimation: animationDisabled,
   locale: computed(() => props.locale ?? parent.locale.value),
   icons: computed(() => ({

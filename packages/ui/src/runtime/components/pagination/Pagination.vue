@@ -8,6 +8,7 @@ import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useMuzContext } from '../../composables/useMuz'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { pageCount, pageItems } from '../../utils/pagination'
+import { baseTheme } from '../../utils/themes'
 import { forwardUi, mergeUi } from '../../utils/ui'
 import MButton from '../button/Button.vue'
 import MSelect from '../select/Select.vue'
@@ -100,7 +101,7 @@ const sizeOptions = computed(() => [
 ].sort((a, b) => a - b))
 
 /** The current page is a box in Normal, as on Cloudflare, and tonal in Material. */
-const currentVariant = computed(() => context.theme.value === 'normal'
+const currentVariant = computed(() => baseTheme(context.theme.value) === 'normal'
   ? 'outlined'
   : 'tonal')
 const buttonSize = computed(() => props.size)

@@ -58,7 +58,12 @@
     "./geo": {
       "types": "./dist/runtime/geo/index.d.ts",
       "import": "./dist/runtime/geo/index.js"
-    }
+    },
+    "./themes/fab": {
+      "types": "./dist/runtime/themes/fab/index.d.ts",
+      "import": "./dist/runtime/themes/fab/index.js"
+    },
+    "./themes/fab.css": "./dist/runtime/themes/fab/fab.css"
   },
   "files": [
     "dist"

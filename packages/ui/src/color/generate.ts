@@ -1,11 +1,10 @@
 import type { AccentFamily, ColorScheme, ColorTokenName, RoleColors } from '../runtime/color/roles'
-import type { ThemeName } from '../runtime/config'
 import { argbFromHex, Blend, Hct, hexFromArgb, TonalPalette } from '@material/material-color-utilities'
 import { COLOR_ROLES } from '../runtime/color/roles'
 
 export interface SchemeOptions {
-  /** Which theme's attribute the CSS is scoped to. Both themes share one palette. */
-  theme?: ThemeName
+  /** Which theme's attribute the CSS is scoped to, such as `'material'` or an add-on's name. Every theme shares one palette. */
+  theme?: string
   /** Brand colour (hex) for the primary family. Without one, primary is the text colour: near black in light, near white in dark. */
   seed?: string
   /** Source colour of the tertiary family. */

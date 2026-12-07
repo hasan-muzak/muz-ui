@@ -1,11 +1,13 @@
 import type { App, ComputedRef, EffectScope, Reactive, Ref } from 'vue'
 import type { SnackbarQueue } from './components/snackbar/queue'
 import type { ColorSchemeController, IconConfig, MuzConfig, MuzContext, MuzStorage, ResolvedScheme, SchemePreference } from './config'
+import type { ThemeDefinition } from './utils/themes'
 import type { CssVars } from './utils/tokens'
 import { useColorMode } from '@vueuse/core'
 import { computed, effectScope, reactive, ref, watchEffect } from 'vue'
 import { createSnackbarQueue } from './components/snackbar/queue'
-import { DEFAULT_ICONS, DEFAULT_RIPPLE, DEFAULT_STORAGE_KEY, MUZ_CONFIG, MUZ_CONTEXT, MUZ_SCHEME, MUZ_SNACKBARS, MUZ_STORAGE } from './config'
+import { DEFAULT_ICONS, DEFAULT_STORAGE_KEY, MUZ_CONFIG, MUZ_CONTEXT, MUZ_SCHEME, MUZ_SNACKBARS, MUZ_STORAGE } from './config'
+import { registerTheme, themeRipple } from './utils/themes'
 import { iconVars, tokensToVars } from './utils/tokens'
 
 export interface MuzPluginOptions extends MuzConfig {
@@ -22,6 +24,13 @@ export interface MuzPluginOptions extends MuzConfig {
    * needs cookies too, or the first render differs.
    */
   storage?: MuzStorage
+  /**
+   * Add-on themes to make available, such as `fabTheme` from `@badelellc/ui/themes/fab`. The Nuxt
+   * module registers the ones named in `themes` by itself.
+   *
+   *   createMuz({ theme: 'fab', addons: [fabTheme] })
+   */
+  addons?: ThemeDefinition[]
 }
 
 /** `localStorage`, and nothing where there is none, such as on a server or in a private window that refuses it. */
@@ -112,7 +121,9 @@ function createColorScheme(config: Reactive<MuzConfig>, settled: Ref<boolean>): 
  *   app.use(createMuz({ theme: 'material', shape: 'rounded' }))
  */
 export function createMuz(options: MuzPluginOptions = {}): Muz {
-  const { syncRoot = true, storage = localStorageAdapter(), ...initial } = options
+  const { syncRoot = true, storage = localStorageAdapter(), addons = [], ...initial } = options
+  for (const addon of addons)
+    registerTheme(addon)
   // Detached: lives as long as the app, and is never shared between SSR requests.
   const scope: EffectScope = effectScope(true)
 
@@ -123,7 +134,7 @@ export function createMuz(options: MuzPluginOptions = {}): Muz {
     const context: MuzContext = {
       theme,
       shape: computed(() => config.shape ?? 'rounded'),
-      ripple: computed(() => config.ripple ?? DEFAULT_RIPPLE[theme.value]),
+      ripple: computed(() => config.ripple ?? themeRipple(theme.value)),
       disableAnimation: computed(() => config.disableAnimation ?? false),
       locale: computed(() => config.locale ?? 'en'),
       icons: computed<IconConfig>(() => ({

@@ -11,6 +11,7 @@ import MProvider from '../components/provider/Provider.vue'
 import { useMuzContext } from '../composables/useMuz'
 import { useThemeRecipe } from '../composables/useThemeRecipe'
 import { RADIUS_CLASS, RADIUS_TOP_CLASS } from '../utils/radius'
+import { baseTheme } from '../utils/themes'
 import { TONE_CLASS } from '../utils/tone'
 import { forwardUi } from '../utils/ui'
 import Spinner from './Spinner.vue'
@@ -69,7 +70,7 @@ const slots = defineSlots<{
 
 const context = useMuzContext()
 const hasLabel = computed(() => !!(slots.label || settings.label))
-const placement = computed(() => settings.labelPlacement ?? (context.theme.value === 'material'
+const placement = computed(() => settings.labelPlacement ?? (baseTheme(context.theme.value) === 'material'
   ? 'floating'
   : 'top'))
 const isFloating = computed(() => hasLabel.value && placement.value === 'floating')
@@ -115,7 +116,7 @@ const radius = computed(() => {
   const size = multiline && settings.radius === 'full'
     ? 'xl'
     : settings.radius
-  return (variant.value === 'filled' && context.theme.value === 'material'
+  return (variant.value === 'filled' && baseTheme(context.theme.value) === 'material'
     ? RADIUS_TOP_CLASS
     : RADIUS_CLASS)[size]
 })

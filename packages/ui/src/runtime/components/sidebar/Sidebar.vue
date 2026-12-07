@@ -10,6 +10,7 @@ import { useMuzContext } from '../../composables/useMuz'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import Account from '../../internal/Account.vue'
 import { toLength } from '../../utils/length'
+import { baseTheme } from '../../utils/themes'
 import { forwardUi } from '../../utils/ui'
 import { APP_LAYOUT } from '../app-layout/context'
 import MButton from '../button/Button.vue'
@@ -158,7 +159,7 @@ const panelWidth = computed(() => {
     return toLength(props.width)
   return hasSections.value ? '0px' : FOLDED_WIDTH[props.size]
 })
-const itemRadius = computed(() => props.itemRadius ?? (theme.value === 'material'
+const itemRadius = computed(() => props.itemRadius ?? (baseTheme(theme.value) === 'material'
   ? 'full'
   : undefined))
 const toggleIcon = computed(() => isFolded.value ? 'menu' : 'menu_open')

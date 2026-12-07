@@ -18,6 +18,7 @@ import MTag from '../components/tag/Tag.vue'
 import { useMotionSetting } from '../composables/useMotionSetting'
 import { useMuzContext } from '../composables/useMuz'
 import { useThemeRecipe } from '../composables/useThemeRecipe'
+import { baseTheme } from '../utils/themes'
 import { TONE_CLASS } from '../utils/tone'
 import { forwardUi } from '../utils/ui'
 import Field from './Field.vue'
@@ -173,7 +174,7 @@ const { present, onAfterLeave, onCloseAutoFocus } = useOverlay(isShown, {
 const menu = useThemeRecipe({ material: menuMaterial, normal: menuNormal })
 const select = useThemeRecipe({ material: selectMaterial, normal: selectNormal })
 const ui = computed(() => menu.value({
-  variant: context.theme.value === 'material'
+  variant: baseTheme(context.theme.value) === 'material'
     ? 'flush'
     : 'inset',
   animated: !animationDisabled.value,

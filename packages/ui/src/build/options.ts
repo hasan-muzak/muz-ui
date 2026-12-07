@@ -1,10 +1,19 @@
 import type { SchemeOptions } from '../color/generate'
 import type { IconConfig, IconStyle, MuzConfig, ThemeName } from '../runtime/config'
+import type { AddonThemeName } from './manifest'
 import { generateSchemeCss } from '../color/generate'
 import { DEFAULT_ICONS } from '../runtime/config'
 
+/** A theme named in the build options: built in, or an add-on this package ships. */
+export type BuildThemeName = ThemeName | AddonThemeName
+
 /** Options understood at build time by both the Nuxt module and the Vite plugin. */
-export interface MuzBuildOptions extends Omit<MuzConfig, 'icons'> {
+export interface MuzBuildOptions extends Omit<MuzConfig, 'icons' | 'theme'> {
+  /**
+   * The theme the app starts in. An add-on (`'fab'`) is registered by the Nuxt module.
+   * @default 'material'
+   */
+  theme?: BuildThemeName
   /**
    * Component name prefix.
    * @default 'M'
@@ -20,7 +29,7 @@ export interface MuzBuildOptions extends Omit<MuzConfig, 'icons'> {
    * Themes the app can switch between at runtime. Their CSS must be imported.
    * @default [theme]
    */
-  themes?: ThemeName[]
+  themes?: BuildThemeName[]
   /**
    * Self-host and optimise fonts (Google Sans Flex, JetBrains Mono, Material Symbols).
    * @default true
@@ -58,9 +67,9 @@ export const INTERNAL_ICONS = [
   'warning',
 ]
 
-export function resolveThemes(options: MuzBuildOptions): ThemeName[] {
+export function resolveThemes(options: MuzBuildOptions): BuildThemeName[] {
   return [
-    ...new Set<ThemeName>([
+    ...new Set<BuildThemeName>([
       options.theme ?? 'material',
       ...(options.themes ?? []),
     ]),
@@ -80,7 +89,8 @@ export function resolveIconStyles(options: MuzBuildOptions): IconStyle[] {
 export function runtimeConfig(options: MuzBuildOptions): MuzConfig {
   const { prefix: _prefix, color: _color, themes: _themes, fonts: _fonts, icons, ...config } = options
   const { styles: _styles, names: _names, ...iconConfig } = icons ?? {}
-  return { ...config, icons: iconConfig }
+  // An add-on's name is a `ThemeName` once its entry is imported, which the build does not do.
+  return { ...config, icons: iconConfig } as MuzConfig
 }
 
 /**

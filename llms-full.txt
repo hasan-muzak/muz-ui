@@ -2068,6 +2068,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `loading` | `boolean` |  | Rows are on their way. Without rows there are skeletons. |
 | `placeholderRows` | `number` | `3` | Rows that stand in while it loads, and behind `emptyText` without any, so a card is as tall as those beside it. |
 | `emptyText` | `string` | `'No data'` | Shown without rows. |
+| `emptyIcon` | `string \| false` | `'bar_chart'` | Material Symbols icon above `emptyText`; `false` for none. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `ui` | `BarListSlots` |  | Extra classes per part. |
 | `active` | `string \| number \| null` | `null` | The key of the row that is pointed at. Give an `MGeoChart` the same one and they point together. |
@@ -2083,7 +2084,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `select` | `[item: BarListItem, event: MouseEvent]` |  |
 | `update:active` | `[value: string \| number \| null]` |  |
 
-Parts for `ui`: `root`, `item`, `row`, `icon`, `label`, `track`, `bar`, `value`, `empty`, `ghost`, `ghostLabel`, `emptyLabel`, `emptyText`, `skeleton`, `skeletonContent`, `skeletonBar`, `rowRipple`, `rowRippleWave`.
+Parts for `ui`: `root`, `item`, `row`, `icon`, `label`, `track`, `bar`, `value`, `empty`, `ghost`, `ghostLabel`, `emptyLabel`, `emptyIcon`, `emptyText`, `skeleton`, `skeletonContent`, `skeletonBar`, `rowRipple`, `rowRippleWave`.
 
 ### Category bar
 
@@ -5065,7 +5066,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `theme` | `'material' \| 'normal'` |  | Switch theme for this subtree. Its CSS must be imported. |
+| `theme` | `'material' \| 'normal' \| 'fab'` |  | Switch theme for this subtree. Its CSS must be imported. |
 | `scheme` | `'dark' \| 'light'` |  | Force a colour scheme for this subtree (e.g. a dark sidebar in a light app). |
 | `shape` | `'rounded' \| 'sharp'` |  |  |
 | `ripple` | `'none' \| 'wave' \| 'sweep'` |  |  |

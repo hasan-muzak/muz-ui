@@ -3,5 +3,6 @@
 @import "../../../../packages/ui/src/runtime/css/index.css";
 @import "../../../../packages/ui/src/runtime/css/material.css";
 @import "../../../../packages/ui/src/runtime/css/normal.css";
+@import "../../../../packages/ui/src/runtime/themes/fab/fab.css";
 
 @source "../../../../playgrounds/shared";
