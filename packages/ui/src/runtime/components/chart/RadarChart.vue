@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { RippleSlots } from '../ripple/ripple'
 import type { ChartTooltipScope, RadarChartProps } from './chart'
 import { computed, ref, useTemplateRef } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
@@ -9,8 +10,10 @@ import ChartLegend from '../../internal/ChartLegend.vue'
 import ChartTooltip from '../../internal/ChartTooltip.vue'
 import { useChartPointer } from '../../internal/useChartPointer'
 import { createScale, layOut, readSeries, readValue, valueText } from '../../utils/chart'
+import { withParts } from '../../utils/chart-parts'
 import { toLength } from '../../utils/length'
 import { roundTo } from '../../utils/number'
+import { forwardUi } from '../../utils/ui'
 import { chartMaterial } from './chart.material'
 import { chartNormal } from './chart.normal'
 
@@ -18,7 +21,6 @@ const _props = withDefaults(defineProps<RadarChartProps>(), {
   height: 280,
   ticks: 5,
   grid: 'polygon',
-  filled: true,
   lineWidth: 2,
   tooltip: true,
   cursor: true,
@@ -48,7 +50,9 @@ const props = useDefaults(_props, 'MRadarChart')
 const { locale } = useMuzContext()
 const { animationDisabled, motionAttr } = useMotionSetting(props)
 const recipe = useThemeRecipe({ material: chartMaterial, normal: chartNormal })
-const ui = computed(() => recipe.value({ type: 'radar', loading: !!props.loading, animated: !animationDisabled.value }))
+/** Every part with what `ui` adds to it, also in the legend and the tooltip. */
+const ui = computed(() => withParts(recipe.value({ type: 'radar', loading: !!props.loading, animated: !animationDisabled.value }), props.ui))
+/** For a part that is not the slot of its name: the plot is `round`, the grid `web`, the axes `tick` and `axisLabel`. */
 const part = (name: keyof NonNullable<RadarChartProps['ui']>): string | undefined => props.ui?.[name]
 
 /* ── Data ── */
@@ -225,12 +229,12 @@ const GHOST = 'M50 0L97.55 34.55L79.39 90.45L20.61 90.45L2.45 34.55Z'
 
 <template>
   <figure
-    :class="ui.root({ class: [part('root'), props.class] })"
+    :class="ui.root({ class: props.class })"
     :style="{ height: toLength(props.height) }"
     :aria-busy="props.loading ? 'true' : undefined"
     :data-mz-motion="motionAttr"
   >
-    <div class="grid min-h-0 grow place-items-center [container-type:size]">
+    <div :class="ui.frame()">
       <div
         ref="plot"
         :class="ui.round({ class: ['[--mz-focus-ring-offset:0px]', part('plot')] })"
@@ -239,7 +243,7 @@ const GHOST = 'M50 0L97.55 34.55L79.39 90.45L20.61 90.45L2.45 34.55Z'
         v-bind="attributes"
         v-on="listeners"
       >
-        <svg aria-hidden="true" viewBox="0 0 100 100" class="absolute inset-0 size-full overflow-visible">
+        <svg aria-hidden="true" viewBox="0 0 100 100" :class="ui.canvas()">
           <template v-if="data.length">
             <template v-if="props.grid">
               <template v-for="ring in rings" :key="ring.tick">
@@ -254,22 +258,21 @@ const GHOST = 'M50 0L97.55 34.55L79.39 90.45L20.61 90.45L2.45 34.55Z'
               y1="50"
               :x2="end[0]"
               :y2="end[1]"
-              class="stroke-on-surface-variant/50 [stroke-dasharray:4_4] [vector-effect:non-scaling-stroke]"
-              :class="part('cursor')"
+              :class="ui.cursorLine({ class: part('cursor') })"
             />
           </template>
           <g v-else>
-            <path :d="GHOST" class="fill-on-surface/3" :class="ui.web()" />
+            <path :d="GHOST" :class="ui.web({ class: ['fill-on-surface/3', part('ghost')] })" />
           </g>
         </svg>
 
         <div v-if="!isEmpty" :class="ui.marks({ class: animationDisabled ? undefined : 'animate-chart-grow' })" :style="{ '--mz-chart-from': '0.6 0.6' }">
-          <svg aria-hidden="true" viewBox="0 0 100 100" class="absolute inset-0 size-full overflow-visible">
+          <svg aria-hidden="true" viewBox="0 0 100 100" :class="ui.canvas()">
             <path
               v-for="shape in shapes"
               :key="shape.key"
               :d="shape.d"
-              :class="ui.line({ class: [props.filled && 'fill-(--mz-series)/12', fade(shape.key), part('line')] })"
+              :class="ui.line({ class: fade(shape.key) })"
               :style="{ '--mz-series': shape.css }"
               :stroke-width="lineOf(shape)"
               :stroke-dasharray="shape.dashed ? `${lineOf(shape) * 2.5} ${lineOf(shape) * 2.5}` : undefined"
@@ -279,13 +282,13 @@ const GHOST = 'M50 0L97.55 34.55L79.39 90.45L20.61 90.45L2.45 34.55Z'
             <template v-for="point in shape.points" :key="point.index">
               <span
                 v-if="props.points || point.index === current"
-                :class="ui.dot({ class: [point.index === current ? 'ring-2 ring-surface' : 'transition-none', fade(shape.key), part('dot')] })"
+                :class="ui.dot({ class: [point.index === current ? 'ring-2 ring-surface' : 'transition-none', fade(shape.key)] })"
                 :style="dotStyle(shape, point.at, point.index === current ? 8 : 6)"
               />
             </template>
           </template>
         </div>
-        <div v-if="isEmpty" :class="ui.empty({ class: part('empty') })">
+        <div v-if="isEmpty" :class="ui.empty()">
           <slot v-if="!props.loading" name="empty">
             <span :class="ui.emptyLabel()">{{ props.emptyText }}</span>
           </slot>
@@ -296,8 +299,7 @@ const GHOST = 'M50 0L97.55 34.55L79.39 90.45L20.61 90.45L2.45 34.55Z'
             v-for="ring in rings"
             :key="ring.tick"
             aria-hidden="true"
-            class="pointer-events-none absolute end-1/2 translate-y-1/2 pe-1"
-            :class="ui.tick({ class: part('yAxis') })"
+            :class="ui.tick({ class: ['pointer-events-none absolute end-1/2 translate-y-1/2 pe-1', part('yAxis')] })"
             :style="{ bottom: `${50 + ring.at / 2}%` }"
           ><bdi>{{ text.axis(ring.tick) }}</bdi></span>
         </template>
@@ -317,9 +319,9 @@ const GHOST = 'M50 0L97.55 34.55L79.39 90.45L20.61 90.45L2.45 34.55Z'
       v-model:picked="picked"
       :entries="series.map(entry => ({ ...entry, dashed: false, swatch: swatchOf(entry.key) }))"
       :ui="ui"
+      :ripple="forwardUi<RippleSlots>(props.ui, 'legendRipple')"
       :still="animationDisabled"
-      :item-class="part('legendItem')"
-      :class="ui.legend({ class: ['justify-center', legend === 'top' ? 'order-first pb-3' : 'pt-3', part('legend')] })"
+      :class="ui.legend({ class: ['justify-center', legend === 'top' ? 'order-first pb-3' : 'pt-3'] })"
     />
 
     <ChartTooltip
@@ -328,7 +330,6 @@ const GHOST = 'M50 0L97.55 34.55L79.39 90.45L20.61 90.45L2.45 34.55Z'
       :y="pointer.y"
       :still="animationDisabled"
       :ui="ui"
-      :look="part('tooltip')"
       :scope="scope"
       :swatch-of="swatchOf"
     >

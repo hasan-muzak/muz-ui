@@ -87,6 +87,13 @@
       <DocsDemo name="tooltip/Animation" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches its <code>root</code> and its <code>arrow</code>.
+      </p>
+      <DocsDemo name="tooltip/Styling" />
+    </DocsSection>
+
     <DocsSection title="Customisation">
       <p>
         <code>class</code> goes to the tooltip itself.

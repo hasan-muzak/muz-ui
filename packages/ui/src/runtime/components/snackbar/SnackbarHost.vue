@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ComponentPublicInstance } from 'vue'
 import type { SnackbarEntry, SnackbarOptions } from './queue'
-import type { SnackbarCloseReason, SnackbarHostProps, SnackbarProps } from './snackbar'
+import type { SnackbarCloseReason, SnackbarHostProps, SnackbarProps, SnackbarSlots } from './snackbar'
 import { useDocumentVisibility, useMounted } from '@vueuse/core'
 import { ToastProvider, ToastRoot, ToastViewport } from 'reka-ui'
 import { computed, useTemplateRef, watch } from 'vue'
@@ -12,6 +12,7 @@ import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { markFocusReturn } from '../../internal/focusReturn'
 import Portal from '../../internal/Portal.vue'
 import { useDirection } from '../../internal/useDirection'
+import { forwardUi, mergeUi } from '../../utils/ui'
 import { storeOf } from './queue'
 import { snackbarHostMaterial } from './snackbar.material'
 import { snackbarHostNormal } from './snackbar.normal'
@@ -143,15 +144,20 @@ const swipe = computed(() => {
 })
 
 /** The props of the bar itself. */
+const snackbarUi = computed(() => forwardUi<SnackbarSlots>(props.ui, 'snackbar'))
+/** The host's `snackbar*` parts first, then the snackbar's own `ui`, which wins. */
 function barOf({ options: { id, duration, onClose, data, ...bar } }: SnackbarEntry): SnackbarProps {
-  return bar
+  return {
+    ...bar,
+    ui: mergeUi(snackbarUi.value, bar.ui),
+  }
 }
 </script>
 
 <template>
   <Portal v-if="shown.length" :animation-disabled="animationDisabled">
     <!-- A modal dialog hides the rest of the page from screen readers, except what has `aria-live`. -->
-    <div aria-live="off" class="contents">
+    <div aria-live="off" :class="ui.live({ class: props.ui?.live })">
       <ToastProvider :swipe-direction="swipe">
         <ToastRoot
           v-for="entry in shown"
@@ -163,9 +169,9 @@ function barOf({ options: { id, duration, onClose, data, ...bar } }: SnackbarEnt
           @escape-key-down="dismissed.add(entry.key)"
           @swipe-end="dismissed.add(entry.key)"
         >
-          <div :class="ui.swipe()" @vue:mounted="present.add(entry.key)" @vue:unmounted="onGone(entry.key)">
+          <div :class="ui.swipe({ class: props.ui?.swipe })" @vue:mounted="present.add(entry.key)" @vue:unmounted="onGone(entry.key)">
             <slot :snackbar="entry.options" :close="() => close(entry.key, 'close')">
-              <MSnackbar v-bind="barOf(entry)" @close="close(entry.key, $event)">
+              <MSnackbar v-bind="barOf(entry)" :ui="barOf(entry).ui" @close="close(entry.key, $event)">
                 <template v-if="$slots.title" #default>
                   <slot name="title" :snackbar="entry.options" :close="() => close(entry.key, 'close')" />
                 </template>

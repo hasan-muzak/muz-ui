@@ -86,6 +86,13 @@ const groups = [
       <DocsDemo name="command-center/Slots" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part, also those of what is inside it under their names: <code>itemTitle</code> and <code>itemIcon</code> of the rows, <code>hintKbd</code> the keys at the bottom, <code>clearIcon</code> the button that clears the search, <code>dialogOverlay</code> the dialog it opens in. How tall the results are is <code>results: 'max-h-80'</code>.
+      </p>
+      <DocsDemo name="command-center/Styling" />
+    </DocsSection>
+
     <DocsApi component="MCommandCenter" />
   </DocsPage>
 </template>

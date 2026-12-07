@@ -19,7 +19,7 @@ export const chartMaterial = tv({
       donut: { swatch: 'size-2 rounded-[2px] bg-current shape-sharp:rounded-none' },
       heatmap: { swatch: 'size-2 rounded-[2px] bg-current shape-sharp:rounded-none' },
       geo: { swatch: 'size-2 rounded-[2px] bg-current shape-sharp:rounded-none' },
-      radar: { swatch: 'size-2 rounded-[2px] bg-current shape-sharp:rounded-none', line: 'fill-none' },
+      radar: { swatch: 'size-2 rounded-[2px] bg-current shape-sharp:rounded-none', line: 'fill-(--mz-series)/12' },
     },
     horizontal: {
       true: {

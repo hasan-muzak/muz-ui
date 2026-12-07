@@ -1,21 +1,35 @@
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { MenuSlots } from '../menu/menu'
+import type { RippleSlots } from '../ripple/ripple'
 
 export type BreadcrumbSeparator = 'arrow' | 'slash' | 'dot'
 export type BreadcrumbSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface BreadcrumbSlots {
+export type BreadcrumbSlots = {
   root?: string
+  /** The list of the pages. */
   list?: string
+  /** One page, with the separator before it. */
   item?: string
   /** The link, or the text of the current page. */
   link?: string
+  /** The icon before a page's name. */
   icon?: string
+  /** The name of a page. */
   label?: string
+  /** What stands between two pages. */
   separator?: string
+  /** The arrow of the `arrow` separator. */
+  separatorIcon?: string
   /** The button with the pages that are left out. */
   more?: string
-}
+  /** The icon of that button. */
+  moreIcon?: string
+} & PrefixedSlots<'menu', MenuSlots>
+/** The press feedback of the button of hidden items: `moreRipple`, `moreRippleWave`. */
+& PrefixedSlots<'moreRipple', RippleSlots>
 
 /** One page on the way. Extra fields are passed on to the slots. */
 export interface BreadcrumbItem {

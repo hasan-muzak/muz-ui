@@ -130,6 +130,13 @@
       </p>
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>root</code>, <code>action</code>, <code>leading</code>, <code>iconBox</code>, <code>icon</code>, <code>check</code>, <code>label</code>, <code>trailingIcon</code>, and the parts inside it under their names: <code>avatarInitials</code>, <code>removeIcon</code>, <code>ripple</code>. On <code>MChipGroup</code>, <code>chip</code> and <code>chipLabel</code> and the like reach every chip in it, also those of the default slot; an option's own <code>ui</code> comes after them.
+      </p>
+      <DocsDemo name="chip/Styling" />
+    </DocsSection>
+
     <DocsApi component="MChip" />
     <DocsApi component="MChipGroup" secondary />
   </DocsPage>

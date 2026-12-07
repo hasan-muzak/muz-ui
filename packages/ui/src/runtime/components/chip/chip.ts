@@ -1,15 +1,21 @@
+import type { ComputedRef, InjectionKey } from 'vue'
 import type { AccentFamily } from '../../color/roles'
+import type { RemoveButtonSlots } from '../../internal/remove-button'
+import type { SpinnerSlots } from '../../internal/spinner'
 import type { Radius } from '../../utils/radius'
 import type { ClassValue } from '../../utils/tv'
-import type { AvatarData } from '../avatar/avatar'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { AvatarData, AvatarSlots } from '../avatar/avatar'
 import type { ChoiceGroupSlots, ChoiceValue } from '../choice/choice'
+import type { RippleSlots } from '../ripple/ripple'
 
 export type ChipVariant = 'outlined' | 'tonal' | 'elevated' | 'text'
 export type ChipSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type ChipGroupLayout = 'wrap' | 'scroll'
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface ChipSlots {
+export type ChipSlots = {
+  /** The chip. `class` goes here too. */
   root?: string
   /** Everything but the remove button: the button, the link, or the label of the native input. */
   action?: string
@@ -17,12 +23,25 @@ export interface ChipSlots {
   input?: string
   /** The element around the icon, the picture and the check mark. */
   leading?: string
+  /** Around the icon or the picture, which fades for the check mark. */
+  iconBox?: string
+  /** The icon, and the spinner in front while it is busy. */
   icon?: string
+  /** The picture. Its own parts follow: `avatarImage`, `avatarInitials`… */
   avatar?: string
+  /** The check mark of a selected chip. */
+  check?: string
   label?: string
   trailingIcon?: string
+  /** The button that takes it away. Its own parts follow: `removeIcon`, `removeRipple`… */
   remove?: string
-}
+} & PrefixedSlots<'avatar', AvatarSlots>
+& PrefixedSlots<'remove', RemoveButtonSlots>
+& PrefixedSlots<'ripple', RippleSlots>
+& PrefixedSlots<'spinner', SpinnerSlots>
+
+/** The `chip*` parts of a group, for every chip in it. */
+export const CHIP_UI: InjectionKey<ComputedRef<ChipSlots | undefined>> = Symbol('mz-chip-ui')
 
 /** Settings a group hands to everything in it. */
 export interface ChipLookProps {
@@ -81,6 +100,8 @@ export interface ChipOption {
   avatar?: string | AvatarData
   loading?: boolean
   disabled?: boolean
+  /** Extra classes for the parts of this chip, after the group's `chip*` ones. */
+  ui?: ChipSlots
   [key: string]: unknown
 }
 
@@ -111,5 +132,5 @@ export interface ChipGroupProps extends ChipLookProps {
   /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */
   class?: ClassValue
   /** Extra classes per part of the group. Set the parts of every chip through the provider's `defaults`. */
-  ui?: ChoiceGroupSlots
+  ui?: ChoiceGroupSlots & PrefixedSlots<'chip', ChipSlots>
 }

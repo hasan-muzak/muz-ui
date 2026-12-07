@@ -10,6 +10,8 @@ export const tagNormal = tv({
       'data-disabled:opacity-50',
     ],
     action: 'flex min-w-0 grow items-center rounded-[inherit] outline-none',
+    /** Around the name and the label: what the remove button is labelled by. Takes no box of its own. */
+    text: 'contents',
     dot: 'size-[0.6em] shrink-0 rounded-full bg-tone forced-color-adjust-none',
     icon: 'shrink-0',
     avatar: '-ms-0.5 [--mz-avatar:var(--mz-avatar-size)]',
@@ -76,8 +78,14 @@ export const tagNormal = tv({
 export const tagGroupNormal = tv({
   slots: {
     root: 'relative m-0 flex min-w-0 list-none flex-wrap items-center p-0',
+    /** One tag's place in the list. */
+    item: 'flex max-w-full min-w-0',
+    /** The place of the tag that says how many more there are. */
+    countItem: 'flex',
     more: '',
     popover: '',
+    /** The list of the rest, in the popover, after the root's classes. */
+    hiddenList: '',
   },
   variants: {
     size: {

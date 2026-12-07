@@ -113,6 +113,13 @@
       <DocsDemo name="switch/Animation" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>rail</code>, <code>thumb</code>, <code>checkedIcon</code>, <code>uncheckedIcon</code>, <code>checkedText</code>, <code>uncheckedText</code>, <code>label</code> and more.
+      </p>
+      <DocsDemo name="switch/Styling" />
+    </DocsSection>
+
     <DocsSection title="Customisation">
       <p>
         <code>class</code> goes to the root, other attributes and listeners to the native input. <code>ui</code> reaches the other parts.

@@ -11,6 +11,8 @@ export const progressCircleNormal = tv({
     track: 'fill-none stroke-tone opacity-20',
     bar: 'fill-none stroke-tone [stroke-linecap:round] forced-colors:stroke-[Highlight]',
     content: 'relative flex items-center justify-center text-[length:calc(var(--mz-circle)*0.25)] leading-none font-medium text-on-surface tabular-nums',
+    /** The hourglass that stands for it while animations are off. */
+    icon: 'relative text-tone',
   },
   variants: {
     unknown: {

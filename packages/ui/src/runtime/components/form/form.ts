@@ -31,6 +31,7 @@ export type FormFieldRules = Record<string, { $type?: string, $active?: boolean 
 
 /** Named parts that accept extra classes through the `ui` prop. */
 export interface FormSlots {
+  /** The `<form>`, with its fields below each other. */
   root?: string
 }
 
@@ -55,6 +56,7 @@ export interface FormProps {
 
 /** Named parts that accept extra classes through the `ui` prop. */
 export interface FormFieldSlots {
+  /** Around the control it hands its state to. */
   root?: string
 }
 

@@ -53,9 +53,9 @@ const caps = computed(() => splitKeys(props.keys ?? []).map((key) => {
       <!-- With an icon it is as wide as it is tall. -->
       <kbd :class="ui.key({ class: [cap.icon && 'px-0', !props.joined && radius, props.ui?.key] })">
         <MIcon v-if="cap.icon" :name="cap.icon" :class="ui.icon({ class: props.ui?.icon })" />
-        <span v-else-if="cap.text !== cap.name" aria-hidden="true">{{ cap.text }}</span>
+        <span v-else-if="cap.text !== cap.name" aria-hidden="true" :class="ui.text({ class: props.ui?.text })">{{ cap.text }}</span>
         <!-- The space keeps two names apart when they are read as one text. -->
-        <span :class="(cap.icon || cap.text !== cap.name) && 'sr-only'">{{ index < caps.length - 1 ? `${cap.name} ` : cap.name }}</span>
+        <span :class="ui.name({ class: [(cap.icon || cap.text !== cap.name) && 'sr-only', props.ui?.name] })">{{ index < caps.length - 1 ? `${cap.name} ` : cap.name }}</span>
       </kbd>
     </template>
   </kbd>

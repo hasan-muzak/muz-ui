@@ -125,6 +125,13 @@
       <DocsDemo name="menu/Animation" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches the panel (<code>root</code>, also of every submenu), <code>header</code>, <code>viewport</code> and <code>footer</code>, and the parts of every row and group in it under their names: <code>itemTitle</code>, <code>itemIcon</code>, <code>itemDescription</code>, <code>groupLabel</code>.
+      </p>
+      <DocsDemo name="menu/Styling" />
+    </DocsSection>
+
     <DocsSection title="Customisation">
       <DocsDemo name="menu/Customization" />
     </DocsSection>

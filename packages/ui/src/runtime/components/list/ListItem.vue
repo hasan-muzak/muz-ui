@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { Component, FunctionalComponent } from 'vue'
+import type { SpinnerSlots } from '../../internal/spinner'
 import type { AvatarSlots } from '../avatar/avatar'
+import type { RippleSlots } from '../ripple/ripple'
 import type { ListItemProps } from './list'
 import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger, DropdownMenuItem, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from 'reka-ui'
 import { computed, getCurrentInstance, h, inject, mergeProps, onMounted, provide, ref, useAttrs, useId, useTemplateRef, watch } from 'vue'
@@ -64,6 +66,9 @@ const list = useList('MListItem')
 /** What the list gives every row (`itemTitle` and so on), then its own `ui`. */
 const parts = computed(() => mergeUi(list.ui?.value.item, props.ui))
 const avatarUi = computed(() => forwardUi<AvatarSlots>(parts.value, 'avatar'))
+const rippleUi = computed(() => forwardUi<RippleSlots>(parts.value, 'ripple'))
+const toggleRippleUi = computed(() => forwardUi<RippleSlots>(parts.value, 'toggleRipple'))
+const spinnerUi = computed(() => forwardUi<SpinnerSlots>(parts.value, 'spinner'))
 const { menu } = list
 const parent = inject(LIST_PARENT, undefined)
 const selection = inject(LIST_SELECTION, undefined)
@@ -348,9 +353,9 @@ const hasLeading = computed(() => !!(slots.leading || props.icon || props.avatar
     >
       <component :is="wrapper.is" v-bind="wrapper.attrs">
         <component :is="tag" v-bind="actionAttrs" :class="ui.action({ class: parts?.action })">
-          <MRipple v-if="!inactive" :disable-animation="still" />
+          <MRipple v-if="!inactive" :disable-animation="still" :ui="rippleUi" />
           <span v-if="hasLeading" :class="ui.leading({ class: parts?.leading })">
-            <Spinner v-if="props.loading" :still="still" />
+            <Spinner v-if="props.loading" :still="still" :ui="spinnerUi" />
             <slot v-else name="leading">
               <MAvatar v-if="props.avatar" v-bind="partAvatarProps(props.avatar, props.title)" :class="ui.avatar({ class: parts?.avatar })" :ui="avatarUi" />
               <MIcon v-else-if="props.icon" :name="props.icon" :class="ui.icon({ class: parts?.icon })" />
@@ -378,7 +383,7 @@ const hasLeading = computed(() => !!(slots.leading || props.icon || props.avatar
       <div v-if="!menu && !inRail && ($slots.actions || splits)" :class="ui.actions({ class: parts?.actions })">
         <slot name="actions" />
         <CollapsibleTrigger v-if="splits" :aria-labelledby="`${id}-title`" :class="ui.toggle({ class: parts?.toggle })">
-          <MRipple :disable-animation="still" />
+          <MRipple :disable-animation="still" :ui="toggleRippleUi" />
           <MIcon name="expand_more" :class="ui.arrow({ class: [isOpen && 'rotate-180', parts?.arrow] })" />
         </CollapsibleTrigger>
       </div>

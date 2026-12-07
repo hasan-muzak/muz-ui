@@ -19,6 +19,13 @@
       <DocsDemo name="ripple/Color" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches both parts: <code>root</code> is the state layer, whose tint is its <code>before:</code>, and <code>wave</code> what spreads from the pointer. Every component with a ripple passes them on as <code>ripple</code> and <code>rippleWave</code>.
+      </p>
+      <DocsDemo name="ripple/Styling" />
+    </DocsSection>
+
     <DocsApi component="MRipple" />
   </DocsPage>
 </template>

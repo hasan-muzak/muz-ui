@@ -1,4 +1,15 @@
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { ButtonSlots } from '../button/button'
+import type { ChoiceSlots } from '../choice/choice'
+import type { EmptyStateSlots } from '../empty-state/empty-state'
+import type { FieldSlots } from '../field/field'
+import type { MenuSlots } from '../menu/menu'
+import type { PaginationSlots } from '../pagination/pagination'
+import type { ProgressBarSlots } from '../progress-bar/progress-bar'
+import type { RippleSlots } from '../ripple/ripple'
+import type { SkeletonSlots } from '../skeleton/skeleton'
+import type { TooltipSlots } from '../tooltip/tooltip'
 
 /** A row of data. Any object. */
 export type TableRow = Record<string, any>
@@ -63,49 +74,117 @@ export interface TableColumn<T extends TableRow = TableRow> {
 }
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface TableSlots {
+export type TableSlots = {
+  /** Around the toolbar, the table and the footer. `class` goes here too. */
   root?: string
   /** What scrolls, with `maxHeight` also up and down. */
   scroller?: string
+  /** The `<table>`. */
   table?: string
+  /** The row of headers. */
   thead?: string
   /** A header. */
   th?: string
+  /** What is in a header: its name or sort button, and the info button. */
+  thContent?: string
+  /** The name of a column, in its header or its sort button. */
+  thLabel?: string
   /** The sort button in a header. */
   sort?: string
   /** The arrow of `sort`. */
   sortIcon?: string
+  /** The place of a column in a sort by more than one. */
+  sortPlace?: string
+  /** The button with a column's description. */
+  info?: string
+  /** The handle that moves a column. */
+  move?: string
   /** A row with its expanded part. Every row has one, which is a card below `stack`. */
   body?: string
+  /** A row of values. */
   tr?: string
+  /** A cell of values. */
   td?: string
+  /** Around the value of a cell. */
+  cell?: string
+  /** The text of a value without a slot. */
+  value?: string
   /** The name of a value in a card. */
   cardLabel?: string
   /** The checkbox or the button to expand. */
   control?: string
+  /** The checkboxes, of the header and of the rows. */
+  checkbox?: string
+  /** The button that expands a row. */
+  expand?: string
+  /** The arrow of `expand`. */
+  expandIcon?: string
   /** The row below one that is expanded. */
   expanded?: string
+  /** Its row. */
+  expandedRow?: string
+  /** What opens and closes. */
+  expandedFrame?: string
+  /** Clips what is inside while it opens. */
+  expandedInner?: string
+  /** Around the `expanded` slot. */
+  expandedContent?: string
   /** The row with `emptyText`. */
   empty?: string
+  /** The `<tbody>` of `empty`. */
+  emptyBody?: string
+  /** The row of `empty`. */
+  emptyRow?: string
+  /** The empty state in it. */
+  emptyState?: string
+  /** The empty cells above and below the rows in view, as high as those not drawn. */
+  spacer?: string
   /** Stands in for a value while it is loading. */
   skeleton?: string
   /** The bar at the top while it is loading. */
   progress?: string
   /** Below the table, with the pagination. */
   footer?: string
+  /** The pagination in the footer. */
+  pagination?: string
   /** The line that shows where a dragged column goes. */
   dropLine?: string
+  /** The name of a column being dragged, beside the pointer. */
+  dragLabel?: string
   /** The edge of a header that changes its width. */
   resizer?: string
   /** The bar above the table: search, filters and actions, or what to do with the selected rows. */
   toolbar?: string
+  /** The toolbar while no rows are selected. */
+  tools?: string
   /** The search field of the toolbar. */
   search?: string
+  /** How many results, in the toolbar. */
+  results?: string
+  /** The end of the toolbar: the columns menu and `toolbar-actions`. */
+  toolbarEnd?: string
   /** The toolbar while rows are selected. */
   bulk?: string
   /** How many are selected, in it. */
   bulkCount?: string
-}
+  /** Around the `bulk-actions` slot. */
+  bulkActions?: string
+  /** The button that clears the selection. */
+  bulkClear?: string
+} & PrefixedSlots<'selectEvery', ButtonSlots>
+& PrefixedSlots<'bulkClear', ButtonSlots>
+& PrefixedSlots<'search', FieldSlots>
+& PrefixedSlots<'columnsMenu', MenuSlots>
+& PrefixedSlots<'columnsButton', ButtonSlots>
+& PrefixedSlots<'headerCheckbox', ChoiceSlots>
+& PrefixedSlots<'rowCheckbox', ChoiceSlots>
+& PrefixedSlots<'tooltip', TooltipSlots>
+& PrefixedSlots<'skeleton', SkeletonSlots>
+& PrefixedSlots<'emptyState', EmptyStateSlots>
+& PrefixedSlots<'progress', ProgressBarSlots>
+& PrefixedSlots<'pagination', PaginationSlots>
+/** The press feedback of the button that opens a row: `expandRipple`, `expandRippleWave`. */
+& PrefixedSlots<'expandRipple', RippleSlots>
 
 export interface TableProps<T extends TableRow = TableRow> {
   /** The rows. With `server` only those of the page that is shown. */

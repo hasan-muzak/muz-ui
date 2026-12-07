@@ -128,6 +128,13 @@
       <DocsDemo name="accordion/Customization" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>trigger</code>, <code>icon</code>, <code>title</code>, <code>description</code>, <code>indicator</code>, <code>content</code> and <code>body</code> are those of every item, and <code>items</code> is around them. An item's own <code>ui</code>, in <code>items</code> or on <code>MAccordionItem</code>, comes after the accordion's and wins a conflict.
+      </p>
+      <DocsDemo name="accordion/Styling" />
+    </DocsSection>
+
     <DocsSection title="Accessibility">
       <p>
         Every trigger is a button inside a heading, so screen reader users can jump between sections. Set <code>heading-level</code> to fit the page's outline; the default is 3.

@@ -50,11 +50,11 @@ const radius = computed(() => props.radius && RADIUS_CLASS[props.radius])
     v-bind="$attrs"
     :aria-hidden="props.label ? undefined : 'true'"
     :role="props.label ? 'status' : undefined"
-    :class="ui.root({ class: [shape !== 'text' && radius, props.class] })"
+    :class="ui.root({ class: [shape !== 'text' && radius, props.ui?.root, props.class] })"
     :data-mz-motion="motionAttr"
   >
     <span v-if="props.label" class="sr-only">{{ props.label }}</span>
-    <span v-if="$slots.default" inert aria-hidden="true" class="invisible block"><slot /></span>
-    <span v-for="line in count" :key="line" aria-hidden="true" :class="ui.bar({ class: shape === 'text' && radius })" />
+    <span v-if="$slots.default" inert aria-hidden="true" :class="ui.content({ class: props.ui?.content })"><slot /></span>
+    <span v-for="line in count" :key="line" aria-hidden="true" :class="ui.bar({ class: [shape === 'text' && radius, props.ui?.bar] })" />
   </span>
 </template>

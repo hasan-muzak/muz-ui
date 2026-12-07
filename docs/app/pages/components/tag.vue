@@ -112,6 +112,13 @@
       </p>
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>root</code>, <code>action</code>, <code>dot</code>, <code>icon</code>, <code>text</code>, <code>name</code>, <code>label</code>, and the parts inside it under their names: <code>avatar</code>, <code>removeIcon</code>, <code>ripple</code>. On <code>MTagGroup</code>, <code>tag</code> and <code>tagLabel</code> and the like reach every tag in it, <code>more</code> and <code>moreLabel</code> the one that counts the rest, <code>item</code> and <code>countItem</code> their places in the list, and <code>popover</code> and <code>hiddenList</code> the rest.
+      </p>
+      <DocsDemo name="tag/Styling" />
+    </DocsSection>
+
     <DocsApi component="MTag" />
     <DocsApi component="MTagGroup" secondary />
   </DocsPage>

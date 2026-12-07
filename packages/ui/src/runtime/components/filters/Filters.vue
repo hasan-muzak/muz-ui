@@ -1,11 +1,15 @@
 <script setup lang="ts">
-import type { FilterDefinition, FiltersProps, FilterValues } from './filters'
+import type { ButtonSlots } from '../button/button'
+import type { PopoverSlots } from '../popover/popover'
+import type { TagSlots } from '../tag/tag'
+import type { FilterDefinition, FilterEditorSlots, FiltersProps, FilterValues } from './filters'
 import { computed, nextTick, ref, useId, useTemplateRef } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useMuzContext } from '../../composables/useMuz'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { appliedFilters, cleanFilterValues, cloneFilterValue, defaultFilterValues, isFilterActive } from '../../utils/filters'
+import { forwardUi } from '../../utils/ui'
 import MButton from '../button/Button.vue'
 import MIcon from '../icon/Icon.vue'
 import MPopover from '../popover/Popover.vue'
@@ -41,6 +45,25 @@ const context = useMuzContext()
 const recipe = useThemeRecipe({ material: filtersMaterial, normal: filtersNormal })
 const ui = computed(() => recipe.value())
 const part = (name: keyof NonNullable<FiltersProps['ui']>) => props.ui?.[name]
+/** The parts of a component inside, under a prefix; without its root when this one's part of that name is its class. */
+function inner<S extends object>(prefix: string, ownRoot = false): S | undefined {
+  const forwarded = forwardUi<S>(props.ui, prefix)
+  return ownRoot
+    ? { ...forwarded, root: undefined } as S
+    : forwarded
+}
+const panelUi = computed(() => inner<PopoverSlots>('panel'))
+const tagPopoverUi = computed(() => inner<PopoverSlots>('tagPopover'))
+const triggerUi = computed(() => inner<ButtonSlots>('trigger', true))
+const resetUi = computed(() => inner<ButtonSlots>('reset', true))
+const clearUi = computed(() => inner<ButtonSlots>('clear', true))
+const footerResetUi = computed(() => inner<ButtonSlots>('footerReset'))
+const footerApplyUi = computed(() => inner<ButtonSlots>('footerApply'))
+const tagResetUi = computed(() => inner<ButtonSlots>('tagReset'))
+const tagApplyUi = computed(() => inner<ButtonSlots>('tagApply'))
+const chipUi = computed(() => inner<TagSlots>('chip', true))
+const addUi = computed(() => inner<TagSlots>('add', true))
+const editorUi = computed(() => inner<FilterEditorSlots>('editor', true))
 const id = useId()
 const root = useTemplateRef<HTMLElement>('root')
 
@@ -173,6 +196,7 @@ const announcement = computed(() => {
   <div ref="root" :class="ui.root({ class: [part('root'), props.class] })" :data-mz-motion="motionAttr">
     <MPopover
       :open="panelOpen"
+      :ui="panelUi"
       :title="props.label"
       size="md"
       align="start"
@@ -189,10 +213,11 @@ const announcement = computed(() => {
           :aria-label="count ? `${props.label}, ${count}` : undefined"
           :disable-animation="animationDisabled"
           :class="ui.trigger({ class: part('trigger') })"
+          :ui="triggerUi"
           data-mz-filters-trigger
         >
           {{ props.label }}
-          <span v-if="count" aria-hidden="true" :class="ui.count({ class: part('count') })"><span class="text-trim-cap">{{ count }}</span></span>
+          <span v-if="count" aria-hidden="true" :class="ui.count({ class: part('count') })"><span :class="ui.countText({ class: part('countText') })">{{ count }}</span></span>
         </MButton>
       </template>
 
@@ -213,13 +238,13 @@ const announcement = computed(() => {
                 :class="ui.toggle({ class: part('toggle') })"
                 @click="toggle(definition.key)"
               >
-                <span class="min-w-0 truncate">{{ definition.label }}</span>
-                <span v-if="chosen(definition)" :class="ui.sectionCount({ class: part('sectionCount') })"><span class="text-trim-cap">{{ chosen(definition) }}</span></span>
-                <MIcon :name="isOpen(definition.key) ? 'expand_less' : 'expand_more'" class="ms-auto" />
+                <span :class="ui.sectionLabel({ class: part('sectionLabel') })">{{ definition.label }}</span>
+                <span v-if="chosen(definition)" :class="ui.sectionCount({ class: part('sectionCount') })"><span :class="ui.sectionCountText({ class: part('sectionCountText') })">{{ chosen(definition) }}</span></span>
+                <MIcon :name="isOpen(definition.key) ? 'expand_less' : 'expand_more'" :class="ui.toggleIcon({ class: part('toggleIcon') })" />
               </button>
               <template v-else>
-                <span class="min-w-0 truncate">{{ definition.label }}</span>
-                <span v-if="chosen(definition)" :class="ui.sectionCount({ class: part('sectionCount') })"><span class="text-trim-cap">{{ chosen(definition) }}</span></span>
+                <span :class="ui.sectionLabel({ class: part('sectionLabel') })">{{ definition.label }}</span>
+                <span v-if="chosen(definition)" :class="ui.sectionCount({ class: part('sectionCount') })"><span :class="ui.sectionCountText({ class: part('sectionCountText') })">{{ chosen(definition) }}</span></span>
               </template>
             </h3>
             <MButton
@@ -229,13 +254,14 @@ const announcement = computed(() => {
               :aria-label="`${props.resetLabel} ${definition.label}`"
               :disable-animation="animationDisabled"
               :class="ui.reset({ class: part('reset') })"
+              :ui="resetUi"
               @click="resetOne(definition)"
             >
               {{ props.resetLabel }}
             </MButton>
           </div>
           <div v-show="isOpen(definition.key)" :id="`${id}-${definition.key}-body`" :class="ui.editor({ class: part('editor') })">
-            <p v-if="definition.description" :class="ui.sectionDescription({ class: [part('sectionDescription'), 'mb-2'] })">
+            <p v-if="definition.description" :class="ui.sectionDescription({ class: part('sectionDescription') })">
               {{ definition.description }}
             </p>
             <slot :name="`filter-${definition.key}`" :value="draft[definition.key]" :update="(value: unknown) => set(definition.key, value)" :definition="definition">
@@ -244,6 +270,7 @@ const announcement = computed(() => {
                 :value="draft[definition.key]"
                 :range-labels="props.rangeLabels"
                 :disable-animation="animationDisabled"
+                :ui="editorUi"
                 @update="set(definition.key, $event)"
               />
             </slot>
@@ -252,10 +279,10 @@ const announcement = computed(() => {
       </div>
 
       <template #actions="{ close }">
-        <MButton variant="text" :disable-animation="animationDisabled" @click="resetAll">
+        <MButton variant="text" :disable-animation="animationDisabled" :ui="footerResetUi" @click="resetAll">
           {{ props.resetAllLabel }}
         </MButton>
-        <MButton v-if="props.mode === 'apply'" variant="filled" :disable-animation="animationDisabled" @click="apply(close)">
+        <MButton v-if="props.mode === 'apply'" variant="filled" :disable-animation="animationDisabled" :ui="footerApplyUi" @click="apply(close)">
           {{ props.applyLabel }}
         </MButton>
       </template>
@@ -278,6 +305,7 @@ const announcement = computed(() => {
         :disable-animation="animationDisabled"
         aria-haspopup="dialog"
         :class="chip.applied ? ui.chip({ class: part('chip') }) : ui.add({ class: part('add') })"
+        :ui="chip.applied ? chipUi : addUi"
         @click="openChip(chip.definition.key, $event)"
         @remove="remove(chip.definition)"
       />
@@ -288,6 +316,7 @@ const announcement = computed(() => {
         :disabled="props.disabled"
         :disable-animation="animationDisabled"
         :class="ui.clear({ class: part('clear') })"
+        :ui="clearUi"
         @click="clearAll"
       >
         {{ props.clearAllLabel }}
@@ -297,13 +326,14 @@ const announcement = computed(() => {
     <MPopover
       v-model:open="chipOpen"
       :anchor="chipAnchor"
+      :ui="tagPopoverUi"
       :title="editing?.label"
       size="sm"
       align="start"
       :disable-animation="animationDisabled"
     >
       <template v-if="editing">
-        <p v-if="editing.description" :class="ui.sectionDescription({ class: [part('sectionDescription'), 'mb-2'] })">
+        <p v-if="editing.description" :class="ui.sectionDescription({ class: part('sectionDescription') })">
           {{ editing.description }}
         </p>
         <slot :name="`filter-${editing.key}`" :value="draft[editing.key]" :update="(value: unknown) => set(editing!.key, value)" :definition="editing">
@@ -312,15 +342,16 @@ const announcement = computed(() => {
             :value="draft[editing.key]"
             :range-labels="props.rangeLabels"
             :disable-animation="animationDisabled"
+            :ui="editorUi"
             @update="set(editing!.key, $event)"
           />
         </slot>
       </template>
       <template #actions="{ close }">
-        <MButton v-if="editing && isFilterActive(editing, draft[editing.key])" variant="text" :disable-animation="animationDisabled" @click="resetOne(editing)">
+        <MButton v-if="editing && isFilterActive(editing, draft[editing.key])" variant="text" :disable-animation="animationDisabled" :ui="tagResetUi" @click="resetOne(editing)">
           {{ props.resetLabel }}
         </MButton>
-        <MButton v-if="props.mode === 'apply'" variant="filled" :disable-animation="animationDisabled" @click="apply(close)">
+        <MButton v-if="props.mode === 'apply'" variant="filled" :disable-animation="animationDisabled" :ui="tagApplyUi" @click="apply(close)">
           {{ props.applyLabel }}
         </MButton>
       </template>

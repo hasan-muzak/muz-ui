@@ -54,7 +54,7 @@ const SPINNER = 59.69
     ]"
     :data-mz-motion="motionAttr"
   >
-    <svg aria-hidden="true" :viewBox="`0 0 ${size} ${size}`" :class="ui.svg()">
+    <svg aria-hidden="true" :viewBox="`0 0 ${size} ${size}`" :class="ui.svg({ class: props.ui?.svg })">
       <circle v-if="!props.hideTrack" :cx="size / 2" :cy="size / 2" :r="radius" :stroke-width="thickness" :class="ui.track({ class: props.ui?.track })" />
       <circle
         v-if="!isStill"
@@ -69,6 +69,6 @@ const SPINNER = 59.69
     <span v-if="$slots.default || (props.showValue && text)" :class="ui.content({ class: props.ui?.content })">
       <slot :text="text" :fraction="fraction">{{ text }}</slot>
     </span>
-    <MIcon v-else-if="isStill" name="hourglass_top" :size="size / 2" class="relative text-tone" />
+    <MIcon v-else-if="isStill" name="hourglass_top" :size="size / 2" :class="ui.icon({ class: props.ui?.icon })" />
   </span>
 </template>

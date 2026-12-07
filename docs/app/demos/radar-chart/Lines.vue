@@ -12,7 +12,7 @@ const data = [
 <template>
   <MRadarChart
     points
-    :filled="false"
+    :ui="{ line: 'fill-none' }"
     label="Plan and reality"
     :data="data"
     x="skill"

@@ -4,6 +4,7 @@ import { tv } from '../../utils/tv'
 export const skeletonMaterial = tv({
   slots: {
     root: 'block max-w-full',
+    content: 'invisible block',
     // Forced colours have no tints.
     bar: 'block bg-current/10 forced-colors:border forced-colors:border-[GrayText]',
   },

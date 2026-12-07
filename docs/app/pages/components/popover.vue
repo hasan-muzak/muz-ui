@@ -107,6 +107,13 @@
       <DocsDemo name="popover/Animation" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>root</code>, <code>header</code>, <code>icon</code>, <code>title</code>, <code>description</code>, <code>body</code>, <code>actions</code>, <code>close</code>, <code>closeIcon</code> and the <code>arrow</code>.
+      </p>
+      <DocsDemo name="popover/Styling" />
+    </DocsSection>
+
     <DocsSection title="Customisation">
       <p>
         <code>class</code> and other attributes go to the popover. <code>ui</code> reaches the other parts.

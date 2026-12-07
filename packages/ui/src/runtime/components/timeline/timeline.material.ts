@@ -87,6 +87,9 @@ export const timelineItemMaterial = tv({
     after: 'relative flex-1 [visibility:var(--mz-line-show)] [mask-image:var(--mz-line-fade)]',
     line: 'absolute [border-color:var(--mz-line,var(--mz-color-outline-variant))]',
     dot: 'relative flex size-(--mz-dot-own) shrink-0 items-center justify-center rounded-pill',
+    spinner: '',
+    avatar: '[--mz-avatar:var(--mz-dot-full)]',
+    icon: '',
     /** In the circle, when nothing else is. */
     core: 'size-1/2 rounded-[inherit] bg-tone forced-colors:bg-[CanvasText]',
     opposite: 'min-w-0 [text-align:var(--mz-side-opposite-text)] text-on-surface-variant',
@@ -96,6 +99,10 @@ export const timelineItemMaterial = tv({
     title: 'min-w-0 grow font-medium',
     description: 'text-on-surface-variant',
     time: 'text-[0.6875rem] text-on-surface-variant tabular-nums',
+    /** Around the time when it is `top` or `bottom`. */
+    timeRow: '',
+    /** Around the default slot. */
+    extra: 'mt-2',
   },
   variants: {
     orientation: {

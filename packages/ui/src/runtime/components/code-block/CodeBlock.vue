@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { CopyButtonSlots } from '../copy-button/copy-button'
 import type { CodeBlockProps } from './code-block'
 import { computed } from 'vue'
 import { highlight } from '../../code/highlighter'
@@ -7,6 +8,7 @@ import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { surfaceClass } from '../../utils/surface'
+import { forwardUi } from '../../utils/ui'
 import MCopyButton from '../copy-button/CopyButton.vue'
 import { codeBlockMaterial } from './code-block.material'
 import { codeBlockNormal } from './code-block.normal'
@@ -22,6 +24,14 @@ const { motionAttr } = useMotionSetting(props)
 
 const recipe = useThemeRecipe({ material: codeBlockMaterial, normal: codeBlockNormal })
 const ui = computed(() => recipe.value())
+/** The copy button, whose own part is `copy`. */
+const copyUi = computed<CopyButtonSlots>(() => ({
+  ...forwardUi<CopyButtonSlots>(props.ui, 'copy'),
+  root: undefined,
+  button: ui.value.button({
+    class: [props.ui?.button, props.ui?.copyButton],
+  }),
+}))
 
 // Synchronous, so the server and the client render the same markup.
 const html = computed(() => highlight(props.code, props.lang))
@@ -42,7 +52,7 @@ const html = computed(() => highlight(props.code, props.lang))
         variant="tonal"
         :tooltip="false"
         :disable-animation="props.disableAnimation"
-        :ui="{ button: 'bg-surface-container-highest text-on-surface' }"
+        :ui="copyUi"
         :class="ui.copy({ class: props.ui?.copy })"
       />
     </div>

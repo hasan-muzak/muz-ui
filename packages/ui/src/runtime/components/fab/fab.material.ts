@@ -16,6 +16,9 @@ export const fabMaterial = tv({
     ],
     icon: 'relative',
     label: 'relative grid grid-cols-[1fr] transition-[grid-template-columns,opacity] motion-300 ease-emphasized data-folded:grid-cols-[0fr] data-folded:opacity-0',
+    /** Clips the text while it folds. */
+    labelClip: 'min-w-0 overflow-hidden',
+    labelText: 'block ps-1',
   },
   variants: {
     variant: {
@@ -56,6 +59,10 @@ export const fabMaterial = tv({
       'top-end': { root: 'end-4 top-[max(1rem,env(safe-area-inset-top))]' },
       'top-start': { root: 'start-4 top-[max(1rem,env(safe-area-inset-top))]' },
       'top': { root: 'inset-x-0 top-[max(1rem,env(safe-area-inset-top))] mx-auto w-fit' },
+    },
+    /** With an icon, the text keeps the gap from it. */
+    iconed: {
+      true: { labelText: 'ps-(--mz-fab-gap)' },
     },
     /** Shrunk away into its middle. */
     hidden: {
@@ -147,8 +154,21 @@ export const fabMenuMaterial = tv({
     ],
     itemIcon: 'relative shrink-0',
     itemLabel: 'relative',
+    /** The FAB that opens it; its own parts follow under `trigger`. */
+    trigger: '',
+    /** The two icons of the FAB, one over the other. */
+    icons: 'relative grid place-items-center',
+    /** The icon while it is closed. */
+    openIcon: 'col-start-1 row-start-1 transition-[rotate,opacity] motion-300 ease-emphasized',
+    /** The icon while it is open. */
+    closeIcon: 'col-start-1 row-start-1 transition-[rotate,opacity] motion-300 ease-emphasized',
   },
   variants: {
+    /** The icons turn into each other. */
+    open: {
+      true: { openIcon: 'rotate-90 opacity-0' },
+      false: { closeIcon: '-rotate-90 opacity-0' },
+    },
     variant: {
       tonal: { item: 'bg-tone-container text-on-tone-container' },
       filled: { item: 'bg-tone text-on-tone' },

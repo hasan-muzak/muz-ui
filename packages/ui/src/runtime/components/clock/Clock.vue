@@ -420,7 +420,7 @@ defineExpose({
     <template v-if="props.variant === 'dial'">
       <div :class="ui.display({ class: props.ui?.display })">
         <!-- Hours come first in every language. -->
-        <div :class="ui.digits()" dir="ltr">
+        <div :class="ui.digits({ class: props.ui?.digits })" dir="ltr">
           <template v-for="(one, index) in units" :key="one">
             <span v-if="index" aria-hidden="true">:</span>
             <button

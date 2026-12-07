@@ -1,8 +1,15 @@
 <script setup lang="ts">
 import type { DateRange } from '../../utils/date'
-import type { FilterDefinition, FilterOptionValue, NumberRange } from './filters'
+import type { ChoiceGroupSlots, ChoiceSlots } from '../choice/choice'
+import type { DateFieldSlots } from '../date-field/date-field'
+import type { FieldSlots } from '../field/field'
+import type { NumberFieldSlots } from '../number-field/number-field'
+import type { SelectSlots } from '../select/select'
+import type { FilterDefinition, FilterEditorSlots, FilterOptionValue, NumberRange } from './filters'
 import { computed } from 'vue'
 import { filterOptions } from '../../utils/filters'
+import { tv } from '../../utils/tv'
+import { forwardUi } from '../../utils/ui'
 import MAutocomplete from '../autocomplete/Autocomplete.vue'
 import MCheckboxGroup from '../checkbox/CheckboxGroup.vue'
 import MDateRangeField from '../date-field/DateRangeField.vue'
@@ -22,10 +29,29 @@ const props = defineProps<{
   rangeLabels: [string, string]
   disabled?: boolean
   disableAnimation?: boolean
+  /** Extra classes per part. */
+  ui?: FilterEditorSlots
 }>()
 const emit = defineEmits<{
   update: [value: unknown]
 }>()
+
+const recipe = tv({
+  slots: {
+    // The two fields of a number range, side by side.
+    range: 'grid grid-cols-2 gap-2',
+  },
+})
+const parts = recipe()
+const radioUi = computed(() => forwardUi<ChoiceGroupSlots>(props.ui, 'radio'))
+const checkboxUi = computed(() => forwardUi<ChoiceGroupSlots>(props.ui, 'checkbox'))
+const selectUi = computed(() => forwardUi<SelectSlots>(props.ui, 'select'))
+const searchUi = computed(() => forwardUi<SelectSlots>(props.ui, 'search'))
+const datesUi = computed(() => forwardUi<DateFieldSlots>(props.ui, 'dates'))
+const minUi = computed(() => forwardUi<NumberFieldSlots>(props.ui, 'min'))
+const maxUi = computed(() => forwardUi<NumberFieldSlots>(props.ui, 'max'))
+const switchUi = computed(() => forwardUi<ChoiceSlots>(props.ui, 'switch'))
+const textUi = computed(() => forwardUi<FieldSlots>(props.ui, 'text'))
 
 /** A few options are all in sight; more go in a list to search. */
 const SHORT = 8
@@ -74,6 +100,7 @@ function setRange(end: 'min' | 'max', value: number | null | undefined): void {
     :aria-label="props.definition.label"
     :disabled="props.disabled"
     :disable-animation="props.disableAnimation"
+    :ui="radioUi"
     @update:model-value="emit('update', $event)"
   />
   <MCheckboxGroup
@@ -84,6 +111,7 @@ function setRange(end: 'min' | 'max', value: number | null | undefined): void {
     :aria-label="props.definition.label"
     :disabled="props.disabled"
     :disable-animation="props.disableAnimation"
+    :ui="checkboxUi"
     @update:model-value="emit('update', $event)"
   />
   <MSelect
@@ -96,6 +124,7 @@ function setRange(end: 'min' | 'max', value: number | null | undefined): void {
     :disabled="props.disabled"
     :disable-animation="props.disableAnimation"
     clearable
+    :ui="selectUi"
     @update:model-value="emit('update', $event)"
   />
   <MAutocomplete
@@ -108,6 +137,7 @@ function setRange(end: 'min' | 'max', value: number | null | undefined): void {
     :disabled="props.disabled"
     :disable-animation="props.disableAnimation"
     clearable
+    :ui="searchUi"
     @update:model-value="emit('update', $event)"
   />
   <MDateRangeField
@@ -117,9 +147,10 @@ function setRange(end: 'min' | 'max', value: number | null | undefined): void {
     :disabled="props.disabled"
     :disable-animation="props.disableAnimation"
     clearable
+    :ui="datesUi"
     @update:model-value="emit('update', $event ?? undefined)"
   />
-  <div v-else-if="props.definition.type === 'numberrange'" class="grid grid-cols-2 gap-2">
+  <div v-else-if="props.definition.type === 'numberrange'" :class="parts.range({ class: props.ui?.range })">
     <MNumberField
       :model-value="range.min ?? null"
       :label="props.rangeLabels[0]"
@@ -130,6 +161,7 @@ function setRange(end: 'min' | 'max', value: number | null | undefined): void {
       :step="props.definition.step"
       :disabled="props.disabled"
       :disable-animation="props.disableAnimation"
+      :ui="minUi"
       @update:model-value="setRange('min', $event)"
     />
     <MNumberField
@@ -142,6 +174,7 @@ function setRange(end: 'min' | 'max', value: number | null | undefined): void {
       :step="props.definition.step"
       :disabled="props.disabled"
       :disable-animation="props.disableAnimation"
+      :ui="maxUi"
       @update:model-value="setRange('max', $event)"
     />
   </div>
@@ -151,6 +184,7 @@ function setRange(end: 'min' | 'max', value: number | null | undefined): void {
     :label="props.definition.placeholder ?? props.definition.label"
     :disabled="props.disabled"
     :disable-animation="props.disableAnimation"
+    :ui="switchUi"
     @update:model-value="emit('update', $event || undefined)"
   />
   <MTextField
@@ -161,6 +195,7 @@ function setRange(end: 'min' | 'max', value: number | null | undefined): void {
     :disabled="props.disabled"
     :disable-animation="props.disableAnimation"
     clearable
+    :ui="textUi"
     @update:model-value="emit('update', $event || undefined)"
   />
 </template>

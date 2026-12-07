@@ -44,6 +44,13 @@
       <DocsDemo name="date-range-field/Limits" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> takes the same parts as a date field, with <code>dash</code> between the ends and <code>split</code> around two fields. The footer's summary is <code>confirmSummary</code>.
+      </p>
+      <DocsDemo name="date-range-field/Styling" />
+    </DocsSection>
+
     <DocsApi component="MDateRangeField" />
   </DocsPage>
 </template>

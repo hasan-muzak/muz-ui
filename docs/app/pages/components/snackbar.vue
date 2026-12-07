@@ -135,6 +135,13 @@ $muz.snackbar.error('The server does not answer')`
       <DocsDemo name="snackbar/Animation" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part, also those of the buttons and the spinner inside it: <code>action</code> is each button of <code>action</code>, <code>actionLabel</code> its text, <code>spinnerArc</code> the turning arc while <code>loading</code>. On <code>MSnackbarHost</code>, <code>snackbarTitle</code> and the like reach every snackbar it shows.
+      </p>
+      <DocsDemo name="snackbar/Styling" />
+    </DocsSection>
+
     <DocsSection title="Customisation">
       <p>
         The host's slots change a part of every snackbar, and its <code>default</code> slot all of it. <code>data</code> is yours.

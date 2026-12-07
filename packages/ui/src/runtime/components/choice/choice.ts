@@ -1,7 +1,11 @@
 import type { AccentFamily } from '../../color/roles'
+import type { SpinnerSlots } from '../../internal/spinner'
 import type { Radius } from '../../utils/radius'
 import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { BadgeSlots } from '../badge/badge'
+import type { RippleSlots } from '../ripple/ripple'
 
 /** What a checkbox or radio button stands for in a list of values. */
 export type ChoiceValue = string | number | boolean
@@ -11,28 +15,63 @@ export type ChoiceSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type ChoiceControlSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type ChoiceControlPosition = 'start' | 'end'
 
-/** Named parts that accept extra classes through the `ui` prop. */
-export interface ChoiceSlots {
+/** Named parts that accept extra classes through the `ui` prop: its own, and the badge's under its name. */
+export type ChoiceSlots = {
+  /** All of it. A card with `variant="card"`. */
   root?: string
   /** The invisible native input. It covers the whole component. */
   input?: string
-  /** The box or circle. */
+  /** The ripple of a card, all over it. */
+  cardRipple?: string
+  /** The box, circle or switch. */
   control?: string
   /** The check mark or dot. */
   mark?: string
+  /** The stroke of the check mark. */
+  check?: string
+  /** The stroke of the dash, when it is `indeterminate`. */
+  dash?: string
+  /** Around the circle while it is `loading`; on a switch, the spinner in the thumb itself. */
+  spinner?: string
+  /** The ripple around the box or circle, or the thumb of a thin switch; on a card, the ripple in `cardRipple`. */
+  ripple?: string
+  /** The track of a switch, along which the thumb moves. */
+  rail?: string
+  /** Where the thumb is. */
+  socket?: string
   /** The moving part of a switch. */
   thumb?: string
-  /** Text inside a switch. */
+  /** The icons in it, one for each state. */
+  checkedIcon?: string
+  uncheckedIcon?: string
+  /** The texts inside a switch together. */
+  track?: string
+  /** Each of them. */
   trackText?: string
+  /** The text of a checked switch. */
+  checkedText?: string
+  /** The text of an unchecked one. */
+  uncheckedText?: string
+  /** The icon of `icon`. */
   icon?: string
+  /** Label, description, error and actions. */
   text?: string
   label?: string
+  /** The `*` of `required`. */
+  required?: string
   sublabel?: string
   badge?: string
   description?: string
+  /** The message of `error`, with its icon. */
   error?: string
+  errorIcon?: string
+  errorText?: string
   actions?: string
-}
+} & PrefixedSlots<'badge', BadgeSlots>
+/** The ripple's own parts: `rippleWave`. */
+& PrefixedSlots<'ripple', RippleSlots>
+/** The spinner's own parts: `spinnerTrack`, `spinnerArc`. */
+& PrefixedSlots<'spinner', SpinnerSlots>
 
 /** Settings a group hands to everything in it. */
 export interface ChoiceLookProps extends SurfaceProps {
@@ -94,14 +133,22 @@ export interface ChoiceOption {
 
 export type ChoiceOrientation = 'vertical' | 'horizontal'
 
-export interface ChoiceGroupSlots {
+/** Named parts of a group that accept extra classes through the `ui` prop: its own, and those of every choice made from `options` under `option`. */
+export type ChoiceGroupSlots = {
   root?: string
+  /** The label and description above the choices. */
+  header?: string
   label?: string
+  /** The `*` of `required`. */
+  required?: string
   description?: string
   /** The element around the choices. */
   items?: string
+  /** The message of `error`, with its icon. */
   error?: string
-}
+  errorIcon?: string
+  errorText?: string
+} & PrefixedSlots<'option', ChoiceSlots>
 
 export interface ChoiceGroupProps extends ChoiceLookProps {
   /** Names the group. Use the `label` slot for markup. Without either, set `aria-label`. */

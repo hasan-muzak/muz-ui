@@ -6,5 +6,5 @@ const search = ref('in')
 </script>
 
 <template>
-  <MCommandCenter v-model:scope="scope" v-model:search="search" :groups="[pages, people, settings, actions]" filters="chips" inline height="20rem" />
+  <MCommandCenter v-model:scope="scope" v-model:search="search" :groups="[pages, people, settings, actions]" filters="chips" inline :ui="{ results: 'max-h-80' }" />
 </template>

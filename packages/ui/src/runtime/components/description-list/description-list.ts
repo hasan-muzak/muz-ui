@@ -1,4 +1,7 @@
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { CopyButtonSlots } from '../copy-button/copy-button'
+import type { SkeletonSlots } from '../skeleton/skeleton'
 
 export type DescriptionListOrientation = 'horizontal' | 'vertical'
 export type DescriptionListSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
@@ -20,20 +23,26 @@ export interface DescriptionItem {
 }
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface DescriptionListSlots {
+export type DescriptionListSlots = {
+  /** Around the list. `class` goes here too. */
   root?: string
   /** The `dl`, a grid of the items. */
   list?: string
   /** A label and its value. */
   item?: string
+  /** The name of an item, a `<dt>`. */
   label?: string
+  /** The value of an item, a `<dd>`. */
   value?: string
   /** The text of a value. */
   text?: string
   /** `emptyText`, in place of a value. */
   empty?: string
+  /** The copy button of an item with `copy`. */
   copy?: string
-}
+  /** The bar in place of a value while `loading`. */
+  skeleton?: string
+} & PrefixedSlots<'copy', CopyButtonSlots> & PrefixedSlots<'skeleton', SkeletonSlots>
 
 export interface DescriptionListProps {
   items?: DescriptionItem[]

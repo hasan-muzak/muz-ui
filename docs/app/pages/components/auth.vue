@@ -101,6 +101,13 @@
       <DocsDemo name="auth/Messages" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part, also those of the components inside under their names: <code>provider</code> are the buttons of the other accounts and <code>providerLabel</code> their text, <code>field</code> and <code>input</code> the form fields and their text fields (<code>inputLabel</code>, <code>inputContainer</code>), <code>code</code> the one-time code, <code>checkbox</code>, <code>submit</code> and <code>magic</code> the buttons, <code>divider</code> the line with “or”, <code>notice</code> and <code>error</code> the alerts, <code>tabs</code> the tabs between signing in and up. The links are <code>link</code>, with <code>forgotLink</code> and <code>backLink</code> for those two.
+      </p>
+      <DocsDemo name="auth/Styling" />
+    </DocsSection>
+
     <DocsSection title="Accessibility">
       <p>
         The fields have the <code>autocomplete</code> that password managers and phones need: <code>username</code>, <code>current-password</code>, <code>new-password</code> and <code>one-time-code</code>; a new password has a hidden <code>username</code> beside it, so a manager knows whose it is. After a step changes, focus goes to its first field, or to its title when it has none, and a live region says the title, and "Signing in…" while the page is busy. Errors are alerts; messages on fields are tied to them. A message from the app goes to the first field it names.

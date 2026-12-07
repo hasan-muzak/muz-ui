@@ -14,11 +14,11 @@
       <DocsDemo name="divider/Label" />
     </DocsSection>
 
-    <DocsSection title="Opacity">
+    <DocsSection title="Styling">
       <p>
-        <code>opacity</code> makes the line quieter, and not the text in it. For all dividers set <code>defaults: { MDivider: { opacity: 0.5 } }</code>.
+        <code>ui</code> reaches both parts: <code>root</code> is the line and <code>label</code> the text in it. A quieter line, and not its text, is <code>[--mz-divider-opacity:0.5]</code> on <code>root</code>; for all dividers set it in <code>defaults: { MDivider: { ui: { root: '…' } } }</code>.
       </p>
-      <DocsDemo name="divider/Opacity" />
+      <DocsDemo name="divider/Styling" />
     </DocsSection>
 
     <DocsSection title="Vertical">

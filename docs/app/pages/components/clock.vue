@@ -43,6 +43,13 @@
       <DocsDemo name="clock/Sizes" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: the <code>column</code>s of the list and their <code>option</code>s, the <code>display</code> and its <code>digits</code>, the <code>dial</code>, its <code>hand</code> and <code>number</code>s.
+      </p>
+      <DocsDemo name="clock/Styling" />
+    </DocsSection>
+
     <DocsSection title="Keyboard">
       <ul>
         <li>In columns, up and down choose, left and right go to the next column.</li>

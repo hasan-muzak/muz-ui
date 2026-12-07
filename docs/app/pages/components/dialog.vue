@@ -113,6 +113,13 @@
       <DocsDemo name="dialog/Animation" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>overlay</code>, <code>root</code>, <code>header</code>, <code>icon</code>, <code>title</code>, <code>description</code>, <code>body</code>, <code>actions</code>, <code>close</code> and its <code>closeIcon</code>.
+      </p>
+      <DocsDemo name="dialog/Styling" />
+    </DocsSection>
+
     <DocsSection title="Customisation">
       <p>
         <code>class</code> and other attributes go to the panel. <code>ui</code> reaches the other parts. The overlay is white in light and black in dark, at 70% with an 8px blur; the tokens <code>overlay</code> and <code>overlay-blur</code> change it for the whole app.

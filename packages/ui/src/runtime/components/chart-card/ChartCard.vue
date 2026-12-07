@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import type { ChartRow, ChartSeries, ChartTooltipScope } from '../chart/chart'
+import type { CardSlots } from '../card/card'
+import type { ChartRow, ChartSeries, ChartSlots, ChartTooltipScope } from '../chart/chart'
 import type { ChartCardProps } from './chart-card'
 import { computed } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
@@ -7,6 +8,7 @@ import { useMuzContext } from '../../composables/useMuz'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { readValue } from '../../utils/chart'
 import { metricText } from '../../utils/metric'
+import { forwardUi } from '../../utils/ui'
 import MCard from '../card/Card.vue'
 import MAreaChart from '../chart/AreaChart.vue'
 import MBarChart from '../chart/BarChart.vue'
@@ -139,6 +141,13 @@ const own = computed(() => props.chart === 'bar'
 
 const ui = computed(() => recipe.value())
 const part = (name: keyof NonNullable<ChartCardProps['ui']>): string | undefined => props.ui?.[name]
+/** The card is the root, and its parts are the chart card's too. */
+const cardUi = computed<CardSlots | undefined>(() => props.ui && { ...props.ui, root: undefined })
+/** The chart's parts, whose own is `chart`. */
+const chartUi = computed(() => ({
+  ...forwardUi<ChartSlots>(props.ui, 'chart'),
+  root: undefined,
+}))
 </script>
 
 <template>
@@ -156,7 +165,7 @@ const part = (name: keyof NonNullable<ChartCardProps['ui']>): string | undefined
     :heading-level="props.headingLevel"
     :info="props.info"
     :info-label="props.infoLabel"
-    :ui="{ info: part('info') }"
+    :ui="cardUi"
     :disable-animation="props.disableAnimation"
     :class="ui.root({ class: [part('root'), props.class] })"
   >
@@ -197,6 +206,7 @@ const part = (name: keyof NonNullable<ChartCardProps['ui']>): string | undefined
       :empty-text="props.emptyText"
       :total-label="props.totalLabel"
       :disable-animation="props.disableAnimation"
+      :ui="chartUi"
       :class="ui.chart({ class: part('chart') })"
       @select="emit('select', $event)"
     >

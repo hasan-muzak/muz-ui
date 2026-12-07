@@ -1,26 +1,38 @@
 import type { AccentFamily } from '../../color/roles'
 import type { Radius } from '../../utils/radius'
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { ButtonSlots } from '../button/button'
+import type { SelectSlots } from '../select/select'
 
 export type { PageItem } from '../../utils/pagination'
 export type PaginationSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface PaginationSlots {
+export type PaginationSlots = {
   root?: string
   /** `Rows per page` with its select. */
   sizes?: string
+  /** The select of the page size. Its own parts come under `select…`, such as `selectLabel`. */
+  select?: string
+  /** The information and the buttons, together at the end. */
+  end?: string
   /** `1-10 of 248`. */
   info?: string
   /** The buttons. */
   list?: string
-  /** A button with a number. */
+  /** The list item around one button or gap. */
+  item?: string
+  /** A button with a number. Its own parts come under `page…`, such as `pageLabel`. */
   page?: string
-  /** The buttons with arrows. */
+  /** The buttons with arrows. Their own parts come under `arrow…`, such as `arrowIcon`. */
   arrow?: string
   /** `…` in place of pages that are left out. */
   gap?: string
 }
+& PrefixedSlots<'select', SelectSlots>
+& PrefixedSlots<'page', ButtonSlots>
+& PrefixedSlots<'arrow', ButtonSlots>
 
 export interface PaginationProps {
   /** The page that is shown, from 1. Use `v-model:page`. @default 1 */

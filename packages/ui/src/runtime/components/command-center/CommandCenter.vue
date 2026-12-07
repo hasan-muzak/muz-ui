@@ -1,6 +1,15 @@
 <script setup lang="ts">
 import type { CommandEntry } from '../../utils/command'
-import type { DialogCloseEvent } from '../dialog/dialog'
+import type { AvatarSlots } from '../avatar/avatar'
+import type { BadgeSlots } from '../badge/badge'
+import type { ButtonSlots } from '../button/button'
+import type { ChoiceGroupSlots } from '../choice/choice'
+import type { DialogCloseEvent, DialogSlots } from '../dialog/dialog'
+import type { EmptyStateSlots } from '../empty-state/empty-state'
+import type { HighlightSlots } from '../highlight/highlight'
+import type { KbdSlots } from '../kbd/kbd'
+import type { ProgressBarSlots } from '../progress-bar/progress-bar'
+import type { RippleSlots } from '../ripple/ripple'
 import type { CommandCenterProps, CommandGroup, CommandItem, CommandValue } from './command-center'
 import { createReusableTemplate, useEventListener } from '@vueuse/core'
 import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue'
@@ -9,8 +18,8 @@ import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { useLinkResolver } from '../../internal/useLink'
 import { commandCounts, commandSections, filterOf, pageGroups } from '../../utils/command'
-import { toLength } from '../../utils/length'
 import { TONE_CLASS } from '../../utils/tone'
+import { forwardUi } from '../../utils/ui'
 import { partAvatarProps } from '../avatar/avatar'
 import MAvatar from '../avatar/Avatar.vue'
 import MBadge from '../badge/Badge.vue'
@@ -33,7 +42,6 @@ defineOptions({ inheritAttrs: false })
 const _props = withDefaults(defineProps<CommandCenterProps>(), {
   shortcut: 'mod+k',
   size: 'lg',
-  height: '24rem',
   color: 'primary',
   placeholder: 'Search or jump to',
   label: 'Command center',
@@ -82,6 +90,36 @@ const ui = computed(() => recipe.value({ inline: !!props.inline, columns: !!prop
 // Its rows are a menu's, at the size of every other control.
 const list = computed(() => listRecipe.value({ kind: 'menu', variant: 'inset', size: 'md' }))
 const part = (name: keyof NonNullable<CommandCenterProps['ui']>) => props.ui?.[name]
+/** The parts of a component inside, under its prefix. `root` goes when a part of this one already styles it. */
+function inner<S extends object>(prefix: string, ownRoot = true): S | undefined {
+  const found = forwardUi<S>(props.ui, prefix)
+  return ownRoot && found
+    ? { ...found, root: undefined }
+    : found
+}
+const backUi = computed(() => inner<ButtonSlots>('back'))
+const closeUi = computed(() => inner<ButtonSlots>('close'))
+const clearUi = computed(() => inner<ButtonSlots>('clear', false))
+const progressUi = computed(() => inner<ProgressBarSlots>('progress'))
+const chipGroupUi = computed(() => inner<ChoiceGroupSlots>('chipGroup', false))
+const chipBadgeUi = computed(() => inner<BadgeSlots>('chipBadge', false))
+const itemAvatarUi = computed(() => inner<AvatarSlots>('itemAvatar'))
+const tileAvatarUi = computed(() => inner<AvatarSlots>('tileAvatar', false))
+const tileRippleUi = computed(() => inner<RippleSlots>('tileRipple', false))
+const itemRippleUi = computed(() => inner<RippleSlots>('itemRipple', false))
+const itemBadgeUi = computed(() => inner<BadgeSlots>('itemBadge', false))
+const itemKbdUi = computed(() => inner<KbdSlots>('itemKbd', false))
+const hintKbdUi = computed(() => inner<KbdSlots>('hintKbd', false))
+const highlightUi = computed(() => inner<HighlightSlots>('itemHighlight', false))
+const emptyStateUi = computed(() => inner<EmptyStateSlots>('emptyState'))
+const dialogUi = computed((): DialogSlots => {
+  const own = forwardUi<DialogSlots>(props.ui, 'dialog')
+  return {
+    ...own,
+    header: ui.value.dialogHeader({ class: own?.header }),
+    body: ui.value.dialogBody({ class: own?.body }),
+  }
+})
 const id = useId()
 
 // ── Pages ─────────────────────────────────────────────────────────────────────────────────
@@ -318,17 +356,16 @@ const [DefineLeading, Leading] = createReusableTemplate<{ item: CommandItem }>()
 
 <template>
   <DefineLeading v-slot="{ item }">
-    <MAvatar v-if="item.avatar" v-bind="partAvatarProps(item.avatar, item.label)" :class="list.avatar()" />
-    <span v-else-if="item.icon && item.color" :class="ui.circle({ class: TONE_CLASS[item.color] })">
-      <MIcon :name="item.icon" />
+    <MAvatar v-if="item.avatar" v-bind="partAvatarProps(item.avatar, item.label)" :class="list.avatar({ class: part('itemAvatar') })" :ui="itemAvatarUi" />
+    <span v-else-if="item.icon && item.color" :class="ui.circle({ class: [TONE_CLASS[item.color], part('circle')] })">
+      <MIcon :name="item.icon" :class="ui.circleSymbol({ class: part('circleSymbol') })" />
     </span>
-    <MIcon v-else-if="item.icon" :name="item.icon" :class="list.icon()" />
+    <MIcon v-else-if="item.icon" :name="item.icon" :class="list.icon({ class: part('itemIcon') })" />
   </DefineLeading>
 
   <DefineBox>
     <section
       :class="ui.root({ class: [TONE_CLASS[props.color], part('root'), props.inline && props.class] })"
-      :style="{ '--mz-command-height': toLength(props.height) }"
       :aria-label="props.inline ? props.label : undefined"
       :data-mz-motion="props.inline ? motionAttr : undefined"
       v-bind="props.inline ? $attrs : {}"
@@ -354,47 +391,47 @@ const [DefineLeading, Leading] = createReusableTemplate<{ item: CommandItem }>()
           @keydown="onKeydown"
         >
         <!-- Before the input on the screen, after it for focus, which goes to the search first. -->
-        <div class="order-first flex min-w-0 shrink-0 items-center">
-          <MButton v-if="page" variant="text" icon="arrow_back" :aria-label="props.backLabel" class="rtl:[&_[data-mz-icon]]:-scale-x-100" @click="back" />
+        <div :class="ui.start({ class: part('start') })">
+          <MButton v-if="page" variant="text" icon="arrow_back" :aria-label="props.backLabel" :class="ui.back({ class: part('back') })" :ui="backUi" @click="back" />
           <template v-else>
-            <MButton v-if="!props.inline" variant="text" icon="arrow_back" :aria-label="props.closeLabel" class="sm:hidden rtl:[&_[data-mz-icon]]:-scale-x-100" @click="open = false" />
-            <span :class="ui.lead({ class: !props.inline && 'max-sm:hidden' })" aria-hidden="true"><MIcon name="search" /></span>
+            <MButton v-if="!props.inline" variant="text" icon="arrow_back" :aria-label="props.closeLabel" :class="ui.close({ class: part('close') })" :ui="closeUi" @click="open = false" />
+            <span :class="ui.lead({ class: [!props.inline && 'max-sm:hidden', part('lead')] })" aria-hidden="true"><MIcon name="search" :class="ui.leadSymbol({ class: part('leadSymbol') })" /></span>
           </template>
-          <span v-if="page?.label" :class="ui.crumb()">
-            <span class="truncate">{{ page.label }}</span>
-            <MIcon name="chevron_right" class="rtl:-scale-x-100" />
+          <span v-if="page?.label" :class="ui.crumb({ class: part('crumb') })">
+            <span :class="ui.crumbLabel({ class: part('crumbLabel') })">{{ page.label }}</span>
+            <MIcon name="chevron_right" :class="ui.crumbIcon({ class: part('crumbIcon') })" />
           </span>
         </div>
-        <div :class="ui.trail()">
-          <MButton v-if="search" variant="text" size="xs" icon="close" :aria-label="props.clearLabel" @click="search = ''; focusInput()" />
+        <div :class="ui.trail({ class: part('trail') })">
+          <MButton v-if="search" variant="text" size="xs" icon="close" :aria-label="props.clearLabel" :ui="clearUi" @click="search = ''; focusInput()" />
         </div>
         <!-- A line on the field's edge, as Material's search: no text, read by screen readers. -->
-        <MProgressBar v-if="props.loading" :aria-label="props.loadingLabel" size="xs" radius="none" :disable-animation="animationDisabled" :class="ui.progress()" />
+        <MProgressBar v-if="props.loading" :aria-label="props.loadingLabel" size="xs" radius="none" :disable-animation="animationDisabled" :class="ui.progress({ class: part('progress') })" :ui="progressUi" />
       </div>
 
       <!-- Filters above the results. Beside them on a wide screen with `side`. -->
-      <div v-if="filtering && filterGroups.length" :class="ui.chips({ class: [part('filters'), props.filters === 'side' && 'sm:hidden'] })">
-        <MChipGroup v-model="chosenScope" :options="filterOptions" layout="scroll" size="sm" :color="props.color" :aria-label="props.label">
+      <div v-if="filtering && filterGroups.length" :class="ui.chips({ class: [part('filters'), props.filters === 'side' && 'sm:hidden', part('chips')] })">
+        <MChipGroup v-model="chosenScope" :options="filterOptions" layout="scroll" size="sm" :color="props.color" :aria-label="props.label" :ui="chipGroupUi">
           <template #optionTrailing="{ option }">
-            <MBadge v-if="countOf(option.value as CommandValue) !== undefined" size="sm" color="neutral" :label="String(countOf(option.value as CommandValue))" />
+            <MBadge v-if="countOf(option.value as CommandValue) !== undefined" size="sm" color="neutral" :label="String(countOf(option.value as CommandValue))" :ui="chipBadgeUi" />
           </template>
         </MChipGroup>
       </div>
 
-      <div :class="ui.body()">
-        <div v-if="filtering && props.filters === 'side' && filterGroups.length" :class="ui.side({ class: part('filters') })" role="group" :aria-label="props.label">
+      <div :class="ui.body({ class: part('body') })">
+        <div v-if="filtering && props.filters === 'side' && filterGroups.length" :class="ui.side({ class: [part('filters'), part('side')] })" role="group" :aria-label="props.label">
           <button
             v-for="option in filterOptions"
             :key="String(option.value)"
             type="button"
-            :class="ui.sideItem()"
+            :class="ui.sideItem({ class: part('sideItem') })"
             :aria-pressed="chosenScope === option.value"
             :data-active="chosenScope === option.value ? '' : undefined"
             @click="chosenScope = option.value"
           >
-            <MIcon :name="option.icon ?? 'apps'" />
-            <span class="truncate">{{ option.label }}</span>
-            <span v-if="countOf(option.value) !== undefined" :class="ui.sideCount()">{{ countOf(option.value) }}</span>
+            <MIcon :name="option.icon ?? 'apps'" :class="ui.sideIcon({ class: part('sideIcon') })" />
+            <span :class="ui.sideLabel({ class: part('sideLabel') })">{{ option.label }}</span>
+            <span v-if="countOf(option.value) !== undefined" :class="ui.sideCount({ class: part('sideCount') })">{{ countOf(option.value) }}</span>
           </button>
         </div>
 
@@ -410,7 +447,7 @@ const [DefineLeading, Leading] = createReusableTemplate<{ item: CommandItem }>()
             role="listbox"
             :aria-label="page?.label ?? props.label"
             :aria-busy="props.loading ? 'true' : undefined"
-            :class="ui.sections({ class: !animationDisabled && pages.length + Number(wentBack) > 0 && ['animate-slide-in', wentBack ? '[--mz-slide-x:-1.5rem] rtl:[--mz-slide-x:1.5rem]' : '[--mz-slide-x:1.5rem] rtl:[--mz-slide-x:-1.5rem]'] })"
+            :class="ui.sections({ class: [!animationDisabled && pages.length + Number(wentBack) > 0 && ['animate-slide-in', wentBack ? '[--mz-slide-x:-1.5rem] rtl:[--mz-slide-x:1.5rem]' : '[--mz-slide-x:1.5rem] rtl:[--mz-slide-x:-1.5rem]'], part('sections')] })"
           >
             <div
               v-for="section in sections"
@@ -425,7 +462,7 @@ const [DefineLeading, Leading] = createReusableTemplate<{ item: CommandItem }>()
               </div>
 
               <!-- Side by side, as quick actions. -->
-              <div v-if="section.layout === 'tiles'" role="presentation" :class="ui.tiles()">
+              <div v-if="section.layout === 'tiles'" role="presentation" :class="ui.tiles({ class: part('tiles') })">
                 <template v-for="{ entry, index } in section.rows" :key="entry.key">
                   <component
                     :is="tagOf(entry.item)"
@@ -441,11 +478,11 @@ const [DefineLeading, Leading] = createReusableTemplate<{ item: CommandItem }>()
                     @pointermove="hover(index)"
                     @click="choose(entry)"
                   >
-                    <MRipple v-if="!entry.item.disabled" :disable-animation="animationDisabled" />
-                    <MAvatar v-if="entry.item.avatar" v-bind="partAvatarProps(entry.item.avatar, entry.item.label)" size="lg" />
-                    <span v-else :class="ui.tileIcon()"><MIcon :name="entry.item.icon ?? 'bolt'" /></span>
-                    <span :class="ui.tileLabel()">{{ entry.item.label }}</span>
-                    <span v-if="entry.item.description" :class="ui.tileDescription()">{{ entry.item.description }}</span>
+                    <MRipple v-if="!entry.item.disabled" :disable-animation="animationDisabled" :ui="tileRippleUi" />
+                    <MAvatar v-if="entry.item.avatar" v-bind="partAvatarProps(entry.item.avatar, entry.item.label)" size="lg" :ui="tileAvatarUi" />
+                    <span v-else :class="ui.tileIcon({ class: part('tileIcon') })"><MIcon :name="entry.item.icon ?? 'bolt'" :class="ui.tileIconSymbol({ class: part('tileIconSymbol') })" /></span>
+                    <span :class="ui.tileLabel({ class: part('tileLabel') })">{{ entry.item.label }}</span>
+                    <span v-if="entry.item.description" :class="ui.tileDescription({ class: part('tileDescription') })">{{ entry.item.description }}</span>
                   </component>
                 </template>
               </div>
@@ -468,30 +505,30 @@ const [DefineLeading, Leading] = createReusableTemplate<{ item: CommandItem }>()
                     :aria-disabled="isDisabled(entry) ? 'true' : undefined"
                     :data-highlighted="active === index ? '' : undefined"
                     :data-disabled="isDisabled(entry) ? '' : undefined"
-                    :class="list.action()"
+                    :class="list.action({ class: part('itemAction') })"
                     @pointermove="hover(index)"
                     @click="choose(entry)"
                   >
-                    <MRipple v-if="!isDisabled(entry)" :disable-animation="animationDisabled" />
+                    <MRipple v-if="!isDisabled(entry)" :disable-animation="animationDisabled" :ui="itemRippleUi" />
                     <template v-if="entry.type === 'more'">
-                      <span :class="list.leading()"><MIcon name="unfold_more" :class="list.icon({ class: ui.more() })" /></span>
-                      <span :class="list.text()"><span :class="list.title({ class: ui.more() })">{{ moreText(entry.count) }}</span></span>
+                      <span :class="list.leading({ class: part('itemLeading') })"><MIcon name="unfold_more" :class="list.icon({ class: [ui.more(), part('itemIcon'), part('more')] })" /></span>
+                      <span :class="list.text({ class: part('itemText') })"><span :class="list.title({ class: [ui.more(), part('itemTitle'), part('more')] })">{{ moreText(entry.count) }}</span></span>
                     </template>
                     <slot v-else name="item" :item="entry.item" :active="active === index" :search="search">
-                      <span v-if="entry.item.avatar || entry.item.icon" :class="list.leading()">
+                      <span v-if="entry.item.avatar || entry.item.icon" :class="list.leading({ class: part('itemLeading') })">
                         <Leading :item="entry.item" />
                       </span>
-                      <span :class="list.text()">
-                        <span :class="list.title()">
-                          <span v-if="entry.path.length" :class="ui.path()">{{ entry.path.join(' › ') }} › </span>
-                          <MHighlight :text="entry.item.label" :query="query" />
+                      <span :class="list.text({ class: part('itemText') })">
+                        <span :class="list.title({ class: part('itemTitle') })">
+                          <span v-if="entry.path.length" :class="ui.path({ class: part('path') })">{{ entry.path.join(' › ') }} › </span>
+                          <MHighlight :text="entry.item.label" :query="query" :ui="highlightUi" />
                         </span>
-                        <span v-if="entry.item.description" :class="list.description()"><MHighlight :text="entry.item.description" :query="query" /></span>
+                        <span v-if="entry.item.description" :class="list.description({ class: part('itemDescription') })"><MHighlight :text="entry.item.description" :query="query" :ui="highlightUi" /></span>
                       </span>
-                      <span v-if="entry.item.badge !== undefined || entry.item.shortcut || hasPage(entry.item)" :class="list.trailing()">
-                        <MBadge v-if="entry.item.badge !== undefined" size="sm" color="neutral" :label="String(entry.item.badge)" />
-                        <MKbd v-if="entry.item.shortcut" :keys="entry.item.shortcut" size="sm" />
-                        <MIcon v-if="hasPage(entry.item)" name="chevron_right" class="rtl:-scale-x-100" />
+                      <span v-if="entry.item.badge !== undefined || entry.item.shortcut || hasPage(entry.item)" :class="list.trailing({ class: part('itemTrailing') })">
+                        <MBadge v-if="entry.item.badge !== undefined" size="sm" color="neutral" :label="String(entry.item.badge)" :ui="itemBadgeUi" />
+                        <MKbd v-if="entry.item.shortcut" :keys="entry.item.shortcut" size="sm" :ui="itemKbdUi" />
+                        <MIcon v-if="hasPage(entry.item)" name="chevron_right" :class="ui.arrow({ class: part('arrow') })" />
                       </span>
                     </slot>
                   </component>
@@ -502,7 +539,7 @@ const [DefineLeading, Leading] = createReusableTemplate<{ item: CommandItem }>()
 
           <!-- Still looking, it holds the place of the results, so nothing jumps and nothing says there are none. -->
           <div v-if="!entries.length && props.loading" role="status" :class="ui.empty({ class: part('empty') })">
-            <MEmptyState size="sm" icon="manage_search" :title="props.loadingLabel" loading :disable-animation="animationDisabled" class="p-0" />
+            <MEmptyState size="sm" icon="manage_search" :title="props.loadingLabel" loading :disable-animation="animationDisabled" :class="ui.emptyState({ class: part('emptyState') })" :ui="emptyStateUi" />
           </div>
           <div v-else-if="!entries.length" role="status" :class="ui.empty({ class: part('empty') })">
             <slot name="empty" :search="search">
@@ -512,7 +549,8 @@ const [DefineLeading, Leading] = createReusableTemplate<{ item: CommandItem }>()
                 :title="props.emptyText"
                 :description="typed ? props.emptyDescription : undefined"
                 :disable-animation="animationDisabled"
-                class="p-0"
+                :class="ui.emptyState({ class: part('emptyState') })"
+                :ui="emptyStateUi"
               />
             </slot>
           </div>
@@ -522,11 +560,11 @@ const [DefineLeading, Leading] = createReusableTemplate<{ item: CommandItem }>()
       <!-- Keys mean nothing on a touch screen, so without a footer of its own the line goes too. -->
       <div v-if="props.hints || $slots.footer" :class="ui.footer({ class: [!$slots.footer && 'pointer-coarse:hidden', part('footer')] })">
         <template v-if="props.hints">
-          <span :class="ui.hint()"><MKbd keys="up" size="sm" /><MKbd keys="down" size="sm" />{{ props.navigateLabel }}</span>
-          <span :class="ui.hint()"><MKbd keys="enter" size="sm" />{{ props.selectLabel }}</span>
-          <span v-if="!props.inline || page" :class="ui.hint()"><MKbd keys="escape" size="sm" />{{ page ? props.backLabel : props.closeLabel }}</span>
+          <span :class="ui.hint({ class: part('hint') })"><MKbd keys="up" size="sm" :ui="hintKbdUi" /><MKbd keys="down" size="sm" :ui="hintKbdUi" />{{ props.navigateLabel }}</span>
+          <span :class="ui.hint({ class: part('hint') })"><MKbd keys="enter" size="sm" :ui="hintKbdUi" />{{ props.selectLabel }}</span>
+          <span v-if="!props.inline || page" :class="ui.hint({ class: part('hint') })"><MKbd keys="escape" size="sm" :ui="hintKbdUi" />{{ page ? props.backLabel : props.closeLabel }}</span>
         </template>
-        <span v-if="$slots.footer" :class="ui.footerEnd()"><slot name="footer" /></span>
+        <span v-if="$slots.footer" :class="ui.footerEnd({ class: part('footerEnd') })"><slot name="footer" /></span>
       </div>
     </section>
   </DefineBox>
@@ -542,7 +580,7 @@ const [DefineLeading, Leading] = createReusableTemplate<{ item: CommandItem }>()
     :closable="false"
     :disable-animation="animationDisabled"
     :class="props.class"
-    :ui="{ header: 'sr-only', body: 'flex flex-col overflow-hidden p-0 first:pt-0 last:pb-0' }"
+    :ui="dialogUi"
     v-bind="$attrs"
     @close="onDialogClose"
   >

@@ -132,11 +132,12 @@ describe('mSkeleton', () => {
 })
 
 describe('mDivider', () => {
-  it('has an opacity', () => {
+  it('takes a quieter line through ui', () => {
     expect(mount(MDivider, {
       ...withMuz(),
-      props: { opacity: 0 },
-    }).attributes('style')).toContain('--mz-divider-opacity: 0')
-    expect(mount(MDivider, withMuz()).attributes('style')).toBeUndefined()
+      props: {
+        ui: { root: '[--mz-divider-opacity:0.5]' },
+      },
+    }).classes()).toContain('[--mz-divider-opacity:0.5]')
   })
 })

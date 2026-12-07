@@ -55,6 +55,13 @@ const data = Array.from({ length: 30 }, (_, day) => ({
       </p>
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part of the chart: the axes (<code>yAxis</code>, <code>xAxis</code>, <code>tick</code>), <code>plot</code>, <code>grid</code>, <code>cursor</code>, <code>area</code>, the ends of its gradient (<code>gradientStart</code>, <code>gradientEnd</code>), <code>line</code>, <code>dot</code>, <code>reference</code>, the empty state (<code>empty</code>, <code>ghost</code>, <code>emptyLabel</code>), the legend (<code>legend</code>, <code>legendItem</code>, <code>swatch</code>, <code>legendName</code>, <code>legendValue</code>) and the tooltip (<code>tooltip</code>, <code>tooltipTitle</code>, <code>tooltipName</code>, <code>tooltipValue</code>, <code>tooltipTotal</code>). A class given there comes after the theme's and wins a conflict.
+      </p>
+      <DocsDemo name="area-chart/Styling" />
+    </DocsSection>
+
     <DocsApi component="MAreaChart" />
   </DocsPage>
 </template>

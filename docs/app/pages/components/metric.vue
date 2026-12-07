@@ -75,6 +75,13 @@ const trend = Array.from({ length: 24 }, (_, hour) => ({
       <DocsDemo name="metric/States" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches the parts of the metric (<code>content</code>, <code>figure</code>, <code>value</code>, <code>unit</code>, <code>limit</code>, <code>change</code>, <code>changeIcon</code>, <code>meter</code>, <code>skeleton</code>, <code>description</code>, <code>chart</code>, <code>empty</code>), the card's as <code>MCard</code> has them (<code>title</code>, <code>info</code>, <code>header</code>…), and those of the components in it under their part: <code>changeTooltip</code>, <code>meterBar</code>, <code>skeletonBar</code>, <code>chartArea</code>.
+      </p>
+      <DocsDemo name="metric/Styling" />
+    </DocsSection>
+
     <DocsApi component="MMetric" />
   </DocsPage>
 </template>

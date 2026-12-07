@@ -15,6 +15,7 @@ export const drawerNormal = tv({
       'transition-transform motion-200 ease-standard data-swiping:transition-none data-swiping:select-none',
     ],
     handle: 'z-1 flex shrink-0 cursor-grab touch-none items-center justify-center before:rounded-full before:bg-on-surface-variant/40 active:cursor-grabbing',
+    content: 'relative flex min-h-0 grow flex-col',
     ...MODAL_PARTS_NORMAL,
     inner: 'flex min-h-0 grow flex-col pb-[env(safe-area-inset-bottom)]',
   },

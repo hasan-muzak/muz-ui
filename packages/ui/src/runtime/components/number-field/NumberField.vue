@@ -256,10 +256,10 @@ defineExpose({
     <template v-if="slots.label" #label>
       <slot name="label" />
     </template>
-    <template v-if="props.controls === 'split'" #start="{ steps: box, step: button }">
+    <template v-if="props.controls === 'split'" #start="{ steps: box, step: button, stepIcon }">
       <div :class="box">
         <button type="button" tabindex="-1" :aria-label="props.decrementLabel" :aria-controls="id" :disabled="!canDecrease" :class="button" v-bind="steps.decrease">
-          <MIcon name="remove" />
+          <MIcon name="remove" :class="stepIcon" />
         </button>
       </div>
     </template>
@@ -275,30 +275,30 @@ defineExpose({
         ref="input"
         type="text"
         :placeholder="props.placeholder ?? (floating ? ' ' : undefined)"
-        class="tabular-nums" :class="[inputClass]"
+        :class="inputClass"
       >
       <input v-if="props.name" type="hidden" :name="props.name" :value="text" :disabled="props.disabled">
     </template>
     <template v-if="slots.suffix" #suffix>
       <slot name="suffix" />
     </template>
-    <template v-if="hasClear" #buttons="{ button }">
+    <template v-if="hasClear" #buttons="{ button, buttonIcon, buttonRipple }">
       <!-- Not a stop for Tab: whoever uses the keys can empty a field with them. -->
       <button type="button" tabindex="-1" :aria-label="props.clearLabel" :class="button" @mousedown.prevent @click="onClear">
-        <MRipple />
-        <MIcon name="close" class="relative" />
+        <MRipple :ui="buttonRipple" />
+        <MIcon name="close" :class="buttonIcon" />
       </button>
     </template>
     <template v-if="slots.trailing" #trailing>
       <slot name="trailing" />
     </template>
-    <template v-if="props.controls !== 'none'" #end="{ steps: box, step: button }">
+    <template v-if="props.controls !== 'none'" #end="{ steps: box, step: button, stepIcon }">
       <div :class="box">
         <button type="button" tabindex="-1" :aria-label="props.incrementLabel" :aria-controls="id" :disabled="!canIncrease" :class="button" v-bind="steps.increase">
-          <MIcon :name="props.controls === 'split' ? 'add' : 'keyboard_arrow_up'" />
+          <MIcon :name="props.controls === 'split' ? 'add' : 'keyboard_arrow_up'" :class="stepIcon" />
         </button>
         <button v-if="props.controls === 'stacked'" type="button" tabindex="-1" :aria-label="props.decrementLabel" :aria-controls="id" :disabled="!canDecrease" :class="button" v-bind="steps.decrease">
-          <MIcon name="keyboard_arrow_down" />
+          <MIcon name="keyboard_arrow_down" :class="stepIcon" />
         </button>
       </div>
     </template>

@@ -62,12 +62,12 @@ const describedBy = computed(() => [
     :data-invalid="invalid ? '' : undefined"
     :data-mz-motion="motionAttr"
   >
-    <div v-if="$slots.label || settings.label || $slots.description || settings.description">
+    <div v-if="$slots.label || settings.label || $slots.description || settings.description" :class="ui.header({ class: settings.ui?.header })">
       <div v-if="$slots.label || settings.label" :id="`${id}-label`" :class="ui.label({ class: settings.ui?.label })">
         <slot name="label">
           {{ settings.label }}
         </slot>
-        <span v-if="settings.required" aria-hidden="true" class="text-error"> *</span>
+        <span v-if="settings.required" aria-hidden="true" :class="ui.required({ class: settings.ui?.required })"> *</span>
       </div>
       <div v-if="$slots.description || settings.description" :id="`${id}-description`" :class="ui.description({ class: settings.ui?.description })">
         <slot name="description">
@@ -81,8 +81,8 @@ const describedBy = computed(() => [
       </MProvider>
     </div>
     <div v-if="settings.error" :id="`${id}-error`" :class="ui.error({ class: settings.ui?.error })">
-      <MIcon name="error" />
-      <span>{{ settings.error }}</span>
+      <MIcon name="error" :class="ui.errorIcon({ class: settings.ui?.errorIcon })" />
+      <span :class="ui.errorText({ class: settings.ui?.errorText })">{{ settings.error }}</span>
     </div>
   </div>
 </template>

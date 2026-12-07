@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import type { AvatarContentProps } from '../avatar/avatar'
+import type { AvatarContentProps, AvatarSlots } from '../avatar/avatar'
 import type { EmptyStateProps } from './empty-state'
 import { computed } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { TONE_CLASS } from '../../utils/tone'
+import { forwardUi } from '../../utils/ui'
 import MAvatar from '../avatar/Avatar.vue'
 import MIcon from '../icon/Icon.vue'
 import { emptyStateMaterial } from './empty-state.material'
@@ -44,6 +45,11 @@ const ui = computed(() => recipe.value({
   loading: !!props.loading && !animationDisabled.value,
 }))
 const part = (name: keyof NonNullable<EmptyStateProps['ui']>) => props.ui?.[name]
+// The avatars' parts. Their root is this one's `person`, given as their class.
+const personUi = computed(() => ({
+  ...forwardUi<AvatarSlots>(props.ui, 'person'),
+  root: undefined,
+}))
 
 /** The picture's unit in px of 16 to the rem: everything in it grows with the size. */
 const SCALE = {
@@ -158,7 +164,8 @@ const titleTag = computed(() => props.level
             alt=""
             color="auto"
             :disable-animation="animationDisabled"
-            :class="ui.person()"
+            :class="ui.person({ class: part('person') })"
+            :ui="personUi"
           />
           <span v-else :class="ui.mark({ class: part('mark') })">
             <MIcon :name="item.icon!" />
@@ -171,26 +178,26 @@ const titleTag = computed(() => props.level
               <MIcon :name="props.icon" fill />
             </span>
 
-            <div v-else-if="props.scene === 'list'" :class="ui.rows()">
+            <div v-else-if="props.scene === 'list'" :class="ui.rows({ class: part('rows') })">
               <div
                 v-for="row in 3"
                 :key="row"
                 :class="ui.row({ class: part('row') })"
                 :data-lit="row === 2 || undefined"
               >
-                <span :class="ui.rowDot()">
+                <span :class="ui.rowDot({ class: part('rowDot') })">
                   <MIcon v-if="row === 2" :name="props.icon" fill />
                 </span>
-                <span :class="ui.rowLines()">
-                  <span :class="ui.rowLine()" />
-                  <span :class="ui.rowLine()" />
+                <span :class="ui.rowLines({ class: part('rowLines') })">
+                  <span :class="ui.rowLine({ class: part('rowLine') })" />
+                  <span :class="ui.rowLine({ class: part('rowLine') })" />
                 </span>
               </div>
             </div>
 
-            <div v-else-if="props.scene === 'chart'" :class="ui.chart()">
-              <span :class="ui.chartTitle()" />
-              <div :class="ui.chartBars()">
+            <div v-else-if="props.scene === 'chart'" :class="ui.chart({ class: part('chart') })">
+              <span :class="ui.chartTitle({ class: part('chartTitle') })" />
+              <div :class="ui.chartBars({ class: part('chartBars') })">
                 <span
                   v-for="(height, index) in BARS"
                   :key="index"

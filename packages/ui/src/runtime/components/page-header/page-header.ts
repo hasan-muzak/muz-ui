@@ -1,30 +1,41 @@
 import type { AccentFamily } from '../../color/roles'
 import type { ClassValue } from '../../utils/tv'
-import type { BreadcrumbItem } from '../breadcrumb/breadcrumb'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { BreadcrumbItem, BreadcrumbSlots } from '../breadcrumb/breadcrumb'
+import type { ButtonSlots } from '../button/button'
 
 export type PageHeaderSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface PageHeaderSlots {
+export type PageHeaderSlots = {
   root?: string
+  /** Around the breadcrumb. Its own parts come under `breadcrumb…`, such as `breadcrumbLink`. */
   breadcrumb?: string
   /** The row with the title and the actions. */
   main?: string
   /** The button that goes back, the icon and the text. */
   lead?: string
+  /** The button that goes back. Its own parts come under `back…`, such as `backIcon`. */
   back?: string
+  /** The box of the icon. */
   icon?: string
+  /** The icon in that box. */
+  iconSymbol?: string
   /** The title, its meta and the description. */
   text?: string
   /** The title and its meta, on one line. */
   heading?: string
   title?: string
+  /** Beside the title, from the `meta` slot. */
   meta?: string
   description?: string
+  /** Around the `actions` slot. */
   actions?: string
   /** What is below: tabs, filters. */
   bottom?: string
 }
+& PrefixedSlots<'breadcrumb', BreadcrumbSlots>
+& PrefixedSlots<'back', ButtonSlots>
 
 export interface PageHeaderProps {
   title?: string
@@ -44,8 +55,6 @@ export interface PageHeaderProps {
   level?: 1 | 2 | 3 | 4 | 5 | 6
   /** Title of 12px (`xs`), 14px, 16px, 20px or 24px (`xl`). The back button and breadcrumb follow: `xs` and `sm` take their own size, `xl` takes `lg`. @default 'md' */
   size?: PageHeaderSize
-  /** A line below it, between the header and the page. */
-  divided?: boolean
   /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
   disableAnimation?: boolean
   /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */

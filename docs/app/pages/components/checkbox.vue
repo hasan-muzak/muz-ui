@@ -128,6 +128,13 @@
       <DocsDemo name="checkbox/Animation" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>control</code>, <code>mark</code>, <code>label</code>, <code>description</code> and more. The badge takes its parts under <code>badge</code> (<code>badgeLabel</code>). A group passes parts to every option under <code>option</code> (<code>optionLabel</code>), and to the one of <code>selectAll</code> under <code>all</code>.
+      </p>
+      <DocsDemo name="checkbox/Styling" />
+    </DocsSection>
+
     <DocsSection title="Customisation">
       <p>
         <code>class</code> goes to the root, other attributes and listeners to the native input. <code>ui</code> reaches the other parts.

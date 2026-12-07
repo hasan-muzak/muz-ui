@@ -42,6 +42,13 @@
       </p>
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part of the layout, such as <code>navigation</code>, <code>header</code>, <code>main</code> and <code>footer</code>, and those of the components inside under their names: the bar it puts at the top is <code>appBar</code>, with <code>appBarTitle</code> and <code>appBarMenuIcon</code>; the drawer of the navigation on small screens is <code>drawer</code>, with <code>drawerContent</code> and the rest of its parts.
+      </p>
+      <DocsDemo name="app-layout/Styling" />
+    </DocsSection>
+
     <DocsSection title="Accessibility">
       <p>
         The first thing a keyboard reaches is a link to the content, shown when it has focus. The content is the page's <code>main</code>, the header its <code>header</code>. The drawer takes focus while open and gives it back to the menu button.

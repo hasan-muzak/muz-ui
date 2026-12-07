@@ -1,7 +1,14 @@
 <script setup lang="ts">
 import type { FunctionalComponent, VNodeChild } from 'vue'
 import type { ComponentDefaults } from '../../config'
-import type { TabValue } from '../tabs/tabs'
+import type { AlertSlots } from '../alert/alert'
+import type { ButtonSlots } from '../button/button'
+import type { ChoiceSlots } from '../choice/choice'
+import type { DividerSlots } from '../divider/divider'
+import type { FieldSlots } from '../field/field'
+import type { FormFieldSlots, FormSlots } from '../form/form'
+import type { OtpFieldSlots } from '../otp-field/otp-field'
+import type { TabsSlots, TabValue } from '../tabs/tabs'
 import type { AuthField, AuthLink, AuthMessages, AuthProps, AuthProvider, AuthResult, AuthStep, AuthValues } from './auth'
 import type { AuthCheck } from './validation'
 import { useEventListener, useIntervalFn } from '@vueuse/core'
@@ -12,6 +19,7 @@ import { useMuzContext } from '../../composables/useMuz'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { useLinkResolver } from '../../internal/useLink'
 import { surfaceClass } from '../../utils/surface'
+import { forwardUi, mergeUi } from '../../utils/ui'
 import MAlert from '../alert/Alert.vue'
 import MButton from '../button/Button.vue'
 import MCheckbox from '../checkbox/Checkbox.vue'
@@ -98,6 +106,26 @@ const ui = computed(() => recipe.value({
   align: props.align,
   providerLayout: providerLayout.value,
 }))
+const part = (name: keyof NonNullable<AuthProps['ui']>) => props.ui?.[name]
+
+/*
+ * The parts of the components inside, under their prefixes. Where this page's own part is the
+ * child's class (`tabs`, `provider`, `form`), the child's root is left out. `fieldProps`,
+ * `otpProps`, `buttonProps` and `providerProps` may bring a `ui` of their own: this one's wins.
+ */
+const without = <S extends object>(ui: S | undefined): S | undefined => ui && { ...ui, root: undefined }
+const tabsUi = computed(() => without(forwardUi<TabsSlots>(props.ui, 'tabs')))
+const providerUi = computed(() => mergeUi(props.providerProps?.ui, without(forwardUi<ButtonSlots>(props.ui, 'provider'))))
+const formUi = computed(() => without(forwardUi<FormSlots>(props.ui, 'form')))
+const fieldUi = computed(() => forwardUi<FormFieldSlots>(props.ui, 'field'))
+const inputUi = computed(() => mergeUi(props.fieldProps?.ui, forwardUi<FieldSlots>(props.ui, 'input')))
+const codeUi = computed(() => mergeUi(props.otpProps?.ui, forwardUi<OtpFieldSlots>(props.ui, 'code')))
+const checkboxUi = computed(() => forwardUi<ChoiceSlots>(props.ui, 'checkbox'))
+const submitUi = computed(() => mergeUi(props.buttonProps?.ui, forwardUi<ButtonSlots>(props.ui, 'submit')))
+const magicUi = computed(() => forwardUi<ButtonSlots>(props.ui, 'magic'))
+const dividerUi = computed(() => forwardUi<DividerSlots>(props.ui, 'divider'))
+const noticeUi = computed(() => forwardUi<AlertSlots>(props.ui, 'notice'))
+const errorUi = computed(() => forwardUi<AlertSlots>(props.ui, 'error'))
 
 /* ── Texts ── */
 
@@ -647,7 +675,10 @@ const Tabbed: FunctionalComponent = (_, { slots: inner }) => tabbed.value
         'stretch': true,
         'nav': tabsAreLinks.value,
         'size': props.size,
-        'class': ui.value.tabs({ class: props.ui?.tabs }),
+        'class': ui.value.tabs({
+          class: part('tabs'),
+        }),
+        'ui': tabsUi.value,
       }, tabsAreLinks.value
         ? {}
         : {
@@ -661,7 +692,9 @@ const Tabbed: FunctionalComponent = (_, { slots: inner }) => tabbed.value
 
 /** The buttons of the providers: "Continue with …" in a list, the names alone in a grid. */
 const Providers: FunctionalComponent = () => h('div', {
-  class: ui.value.providers({ class: props.ui?.providers }),
+  class: ui.value.providers({
+    class: part('providers'),
+  }),
 }, providers.value.map((provider) => {
   const name = provider.label ?? provider.id
   const isLeaving = leaving.value === provider.id
@@ -676,14 +709,22 @@ const Providers: FunctionalComponent = () => h('div', {
     'aria-label': providerLayout.value === 'grid'
       ? fill(messages.value.continueWith, { provider: name })
       : undefined,
-    'class': ui.value.provider({ class: props.providerProps?.class }),
+    'class': ui.value.provider({
+      class: [
+        part('provider'),
+        props.providerProps?.class,
+      ],
+    }),
+    'ui': providerUi.value,
     'data-provider': provider.id,
     'onClick': (event: MouseEvent) => onProvider(provider, event),
   }, {
     ...(!isLeaving && {
       leading: () => h(AuthLogo, {
         provider,
-        class: ui.value.logo(),
+        class: ui.value.logo({
+          class: part('logo'),
+        }),
       }),
     }),
     default: () => providerLayout.value === 'grid'
@@ -694,7 +735,9 @@ const Providers: FunctionalComponent = () => h('div', {
 
 /** The logo and the name, or the `brand` slot. */
 const Brand: FunctionalComponent = () => h('div', {
-  class: ui.value.brand({ class: props.ui?.brand }),
+  class: ui.value.brand({
+    class: part('brand'),
+  }),
 }, slots.brand
   ? slots.brand() as VNodeChild[]
   : [
@@ -702,11 +745,17 @@ const Brand: FunctionalComponent = () => h('div', {
         ? h('img', {
             src: props.logo,
             alt: props.appName ? '' : 'Logo',
-            class: ui.value.brandLogo(),
+            class: ui.value.brandLogo({
+              class: part('brandLogo'),
+            }),
           })
         : null,
       props.appName
-        ? h('span', { class: 'truncate' }, props.appName)
+        ? h('span', {
+            class: ui.value.appName({
+              class: part('appName'),
+            }),
+          }, props.appName)
         : null,
     ])
 
@@ -721,32 +770,32 @@ defineExpose({
 <template>
   <div
     v-bind="$attrs"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="ui.root({ class: [part('root'), props.class] })"
     :data-layout="props.layout"
     :data-step="step"
     :aria-busy="busy ? 'true' : undefined"
     :data-mz-motion="motionAttr"
   >
     <MProvider local :defaults="defaults">
-      <div :class="ui.frame({ class: props.ui?.frame })">
-        <div :class="ui.pane({ class: props.ui?.pane })">
+      <div :class="ui.frame({ class: part('frame') })">
+        <div :class="ui.pane({ class: part('pane') })">
           <MProvider v-if="hasBar && !inBox" local :scheme="barScheme">
-            <header :class="ui.bar({ class: props.ui?.bar })">
+            <header :class="ui.bar({ class: part('bar') })">
               <slot name="bar">
                 <Brand v-if="hasBrand" />
-                <div v-if="$slots.actions" :class="ui.actions({ class: props.ui?.actions })">
+                <div v-if="$slots.actions" :class="ui.actions({ class: part('actions') })">
                   <slot name="actions" />
                 </div>
               </slot>
             </header>
           </MProvider>
 
-          <component :is="props.layout === 'plain' ? 'div' : 'main'" :class="ui.main({ class: props.ui?.main })">
-            <div :class="ui.card({ class: [inBox || props.layout === 'card' ? surfaceClass(props) : undefined, props.ui?.card] })">
-              <div v-if="hasBar && inBox" :class="ui.bar({ class: props.ui?.bar })">
+          <component :is="props.layout === 'plain' ? 'div' : 'main'" :class="ui.main({ class: part('main') })">
+            <div :class="ui.card({ class: [inBox || props.layout === 'card' ? surfaceClass(props) : undefined, part('card')] })">
+              <div v-if="hasBar && inBox" :class="ui.bar({ class: part('bar') })">
                 <slot name="bar">
                   <Brand v-if="hasBrand" />
-                  <div v-if="$slots.actions" :class="ui.actions({ class: props.ui?.actions })">
+                  <div v-if="$slots.actions" :class="ui.actions({ class: part('actions') })">
                     <slot name="actions" />
                   </div>
                 </slot>
@@ -762,19 +811,19 @@ defineExpose({
                   leave-to-class="opacity-0"
                   @after-enter="focusStep"
                 >
-                  <div :key="step" ref="body" :data-step="step" :class="ui.body({ class: props.ui?.body })">
+                  <div :key="step" ref="body" :data-step="step" :class="ui.body({ class: part('body') })">
                     <!-- Title -->
-                    <div :class="ui.header({ class: props.ui?.header })">
+                    <div :class="ui.header({ class: part('header') })">
                       <slot name="header" :step="step" :title="titles.title" :description="titles.description">
-                        <div v-if="mark" :class="ui.mark({ class: props.ui?.mark })" aria-hidden="true">
-                          <MIcon :name="mark" />
+                        <div v-if="mark" :class="ui.mark({ class: part('mark') })" aria-hidden="true">
+                          <MIcon :name="mark" :class="ui.markIcon({ class: part('markIcon') })" />
                         </div>
-                        <component :is="level" tabindex="-1" data-mz-auth-title :class="ui.title({ class: [props.ui?.title, 'outline-none'] })">
+                        <component :is="level" tabindex="-1" data-mz-auth-title :class="ui.title({ class: part('title') })">
                           {{ titles.title }}
                         </component>
-                        <p v-if="titles.description" :class="ui.description({ class: props.ui?.description })">
+                        <p v-if="titles.description" :class="ui.description({ class: part('description') })">
                           <template v-if="descriptionParts">
-                            {{ descriptionParts[0] }}<strong>{{ email }}</strong>{{ descriptionParts[1] }}
+                            {{ descriptionParts[0] }}<strong :class="ui.email({ class: part('email') })">{{ email }}</strong>{{ descriptionParts[1] }}
                           </template>
                           <template v-else>
                             {{ titles.description }}
@@ -783,20 +832,20 @@ defineExpose({
                       </slot>
                     </div>
 
-                    <MAlert v-if="noticeText" color="success" :description="noticeText" />
-                    <MAlert v-if="errorText" color="error" :description="errorText" />
+                    <MAlert v-if="noticeText" color="success" :description="noticeText" :ui="noticeUi" />
+                    <MAlert v-if="errorText" color="error" :description="errorText" :ui="errorUi" />
 
                     <!-- Other accounts, above the form -->
                     <template v-if="showProviders && props.providerPosition === 'top'">
                       <Providers />
-                      <MDivider :label="messages.or" />
+                      <MDivider :label="messages.or" :ui="dividerUi" />
                     </template>
 
                     <!-- A link is on its way -->
                     <template v-if="step === 'check-email'">
-                      <div :class="ui.links({ class: props.ui?.links })">
+                      <div :class="ui.links({ class: part('links') })">
                         <span>{{ messages.notReceived }}
-                          <button type="button" :class="ui.link({ class: props.ui?.link })" :disabled="busy || resendWait.left.value > 0 || undefined" @click="onResend">
+                          <button type="button" :class="ui.link({ class: part('link') })" :disabled="busy || resendWait.left.value > 0 || undefined" @click="onResend">
                             {{ resendWait.left.value ? fill(messages.resendIn, { seconds: String(resendWait.left.value) }) : messages.resend }}
                           </button>
                         </span>
@@ -807,17 +856,18 @@ defineExpose({
                       v-else
                       ref="form"
                       :regle="validation.form"
-                      :class="ui.form({ class: props.ui?.form })"
+                      :class="ui.form({ class: part('form') })"
+                      :ui="formUi"
                       @submit="onSubmit"
                     >
                       <template #default="{ pending: sending }">
                         <!-- For password managers: whose password this is. -->
                         <input v-if="step === 'reset' && email" type="email" name="username" autocomplete="username" :value="email" hidden readonly tabindex="-1">
 
-                        <MFormField v-if="has('name')" :field="validation.field('name')" :error="fieldErrors.name" data-mz-auth-field="name">
-                          <MTextField v-model="values.name" :label="messages.name" name="name" autocomplete="name" />
+                        <MFormField v-if="has('name')" :field="validation.field('name')" :error="fieldErrors.name" data-mz-auth-field="name" :ui="fieldUi">
+                          <MTextField v-model="values.name" :label="messages.name" name="name" autocomplete="name" :ui="inputUi" />
                         </MFormField>
-                        <MFormField v-if="has('email')" :field="validation.field('email')" :error="fieldErrors.email" data-mz-auth-field="email">
+                        <MFormField v-if="has('email')" :field="validation.field('email')" :error="fieldErrors.email" data-mz-auth-field="email" :ui="fieldUi">
                           <MTextField
                             v-model.trim="email"
                             type="email"
@@ -827,12 +877,13 @@ defineExpose({
                             :autocomplete="step === 'sso' ? 'email' : 'username'"
                             autocapitalize="off"
                             spellcheck="false"
+                            :ui="inputUi"
                           />
                         </MFormField>
-                        <MFormField v-if="has('username')" :field="validation.field('username')" :error="fieldErrors.username" data-mz-auth-field="username">
-                          <MTextField v-model.trim="values.username" :label="messages.username" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" />
+                        <MFormField v-if="has('username')" :field="validation.field('username')" :error="fieldErrors.username" data-mz-auth-field="username" :ui="fieldUi">
+                          <MTextField v-model.trim="values.username" :label="messages.username" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" :ui="inputUi" />
                         </MFormField>
-                        <MFormField v-if="has('password')" :field="validation.field('password')" :error="fieldErrors.password" data-mz-auth-field="password">
+                        <MFormField v-if="has('password')" :field="validation.field('password')" :error="fieldErrors.password" data-mz-auth-field="password" :ui="fieldUi">
                           <MTextField
                             v-model="values.password"
                             type="password"
@@ -841,45 +892,46 @@ defineExpose({
                             name="password"
                             :autocomplete="step === 'sign-in' ? 'current-password' : 'new-password'"
                             :minlength="step === 'sign-in' ? undefined : props.passwordMinLength"
+                            :ui="inputUi"
                           />
                         </MFormField>
-                        <MFormField v-if="has('confirm')" :field="validation.field('confirm')" :error="fieldErrors.confirm" data-mz-auth-field="confirm">
-                          <MTextField v-model="values.confirm" type="password" :label="messages.confirmPassword" name="confirm" autocomplete="new-password" />
+                        <MFormField v-if="has('confirm')" :field="validation.field('confirm')" :error="fieldErrors.confirm" data-mz-auth-field="confirm" :ui="fieldUi">
+                          <MTextField v-model="values.confirm" type="password" :label="messages.confirmPassword" name="confirm" autocomplete="new-password" :ui="inputUi" />
                         </MFormField>
-                        <MFormField v-if="has('code')" :field="validation.field('code')" :error="fieldErrors.code" data-mz-auth-field="code">
-                          <MOtpField v-model="values.code" :length="props.otpLength" :aria-label="messages.code" name="code" @complete="onCodeComplete" />
+                        <MFormField v-if="has('code')" :field="validation.field('code')" :error="fieldErrors.code" data-mz-auth-field="code" :ui="fieldUi">
+                          <MOtpField v-model="values.code" :length="props.otpLength" :aria-label="messages.code" name="code" :ui="codeUi" @complete="onCodeComplete" />
                         </MFormField>
 
                         <slot name="fields" :step="step" :values="values" />
 
-                        <div v-if="step === 'sign-in' && (props.remember || (props.password && props.forgotPassword))" :class="ui.row({ class: props.ui?.row })">
-                          <MCheckbox v-if="props.remember" v-model="values.remember" :label="messages.remember" name="remember" />
+                        <div v-if="step === 'sign-in' && (props.remember || (props.password && props.forgotPassword))" :class="ui.row({ class: part('row') })">
+                          <MCheckbox v-if="props.remember" v-model="values.remember" :label="messages.remember" name="remember" :ui="checkboxUi" />
                           <component
                             :is="stepLink('forgot').is"
                             v-if="props.password && props.forgotPassword"
                             v-bind="stepLink('forgot').attrs"
-                            :class="ui.link({ class: [props.ui?.link, 'ms-auto text-xs'] })"
+                            :class="[ui.link({ class: part('link') }), ui.forgotLink({ class: part('forgotLink') })]"
                           >
                             {{ messages.forgotPassword }}
                           </component>
                         </div>
 
-                        <MFormField v-if="has('consent')" :field="validation.field('consent')" :error="fieldErrors.consent" data-mz-auth-field="consent">
-                          <MCheckbox v-model="values.consent" name="consent">
-                            <span class="[&_a]:relative [&_a]:z-2 [&_a]:underline [&_a]:underline-offset-2">
-                              <template v-for="(part, index) in legalParts" :key="index">
-                                <template v-if="typeof part === 'string'">{{ part }}</template>
-                                <component :is="legalLink(part).is" v-else v-bind="legalLink(part).attrs" target="_blank">{{ part.label }}</component>
+                        <MFormField v-if="has('consent')" :field="validation.field('consent')" :error="fieldErrors.consent" data-mz-auth-field="consent" :ui="fieldUi">
+                          <MCheckbox v-model="values.consent" name="consent" :ui="checkboxUi">
+                            <span :class="ui.consent({ class: part('consent') })">
+                              <template v-for="(piece, index) in legalParts" :key="index">
+                                <template v-if="typeof piece === 'string'">{{ piece }}</template>
+                                <component :is="legalLink(piece).is" v-else v-bind="legalLink(piece).attrs" target="_blank" :class="ui.legalLink({ class: part('legalLink') })">{{ piece.label }}</component>
                               </template>
                             </span>
                           </MCheckbox>
                         </MFormField>
 
-                        <MButton v-bind="props.buttonProps" type="submit" block :loading="props.loading || undefined" :disabled="retryWait.left.value > 0 || undefined">
+                        <MButton v-bind="props.buttonProps" type="submit" block :ui="submitUi" :loading="props.loading || undefined" :disabled="retryWait.left.value > 0 || undefined">
                           {{ sending ? submitLabels[1] : submitLabels[0] }}
                         </MButton>
 
-                        <MButton v-if="step === 'sign-in' && props.magicLink" variant="outlined" block icon="link" :disabled="busy || undefined" @click="go('magic-link')">
+                        <MButton v-if="step === 'sign-in' && props.magicLink" variant="outlined" block icon="link" :disabled="busy || undefined" :ui="magicUi" @click="go('magic-link')">
                           {{ messages.useMagicLink }}
                         </MButton>
                       </template>
@@ -887,38 +939,38 @@ defineExpose({
 
                     <!-- Other accounts, below the form -->
                     <template v-if="showProviders && props.providerPosition === 'bottom'">
-                      <MDivider :label="messages.or" />
+                      <MDivider :label="messages.or" :ui="dividerUi" />
                       <Providers />
                     </template>
 
                     <!-- Ways to other steps -->
-                    <div :class="ui.links({ class: props.ui?.links })">
+                    <div :class="ui.links({ class: part('links') })">
                       <span v-if="step === 'otp' && canResend">{{ messages.notReceived }}
-                        <button type="button" :class="ui.link({ class: props.ui?.link })" :disabled="busy || resendWait.left.value > 0 || undefined" @click="onResend">
+                        <button type="button" :class="ui.link({ class: part('link') })" :disabled="busy || resendWait.left.value > 0 || undefined" @click="onResend">
                           {{ resendWait.left.value ? fill(messages.resendIn, { seconds: String(resendWait.left.value) }) : messages.resend }}
                         </button>
                       </span>
                       <span v-if="step === 'sign-in' && props.signUp && !tabbed">{{ messages.noAccount }}
-                        <component :is="stepLink('sign-up').is" v-bind="stepLink('sign-up').attrs" :class="ui.link({ class: props.ui?.link })">{{ messages.signUpLink }}</component>
+                        <component :is="stepLink('sign-up').is" v-bind="stepLink('sign-up').attrs" :class="ui.link({ class: part('link') })">{{ messages.signUpLink }}</component>
                       </span>
                       <span v-if="step === 'sign-up' && !tabbed">{{ messages.haveAccount }}
-                        <component :is="stepLink('sign-in').is" v-bind="stepLink('sign-in').attrs" :class="ui.link({ class: props.ui?.link })">{{ messages.signInLink }}</component>
+                        <component :is="stepLink('sign-in').is" v-bind="stepLink('sign-in').attrs" :class="ui.link({ class: part('link') })">{{ messages.signInLink }}</component>
                       </span>
                       <span v-if="step !== 'sign-in' && step !== 'sign-up'">
-                        <component :is="stepLink('sign-in').is" v-bind="stepLink('sign-in').attrs" :class="ui.link({ class: [props.ui?.link, 'inline-flex items-center gap-1'] })">
-                          <MIcon name="arrow_back" class="[--mz-icon-size:1rem]" />{{ messages.backToSignIn }}
+                        <component :is="stepLink('sign-in').is" v-bind="stepLink('sign-in').attrs" :class="[ui.link({ class: part('link') }), ui.backLink({ class: part('backLink') })]">
+                          <MIcon name="arrow_back" :class="ui.backIcon({ class: part('backIcon') })" />{{ messages.backToSignIn }}
                         </component>
                       </span>
                     </div>
 
-                    <p v-if="showLegal" :class="ui.legal({ class: props.ui?.legal })">
+                    <p v-if="showLegal" :class="ui.legal({ class: part('legal') })">
                       <slot name="legal">
-                        <template v-for="(part, index) in legalParts" :key="index">
-                          <template v-if="typeof part === 'string'">
-                            {{ part }}
+                        <template v-for="(piece, index) in legalParts" :key="index">
+                          <template v-if="typeof piece === 'string'">
+                            {{ piece }}
                           </template>
-                          <component :is="legalLink(part).is" v-else v-bind="legalLink(part).attrs">
-                            {{ part.label }}
+                          <component :is="legalLink(piece).is" v-else v-bind="legalLink(piece).attrs" :class="ui.legalLink({ class: part('legalLink') })">
+                            {{ piece.label }}
                           </component>
                         </template>
                       </slot>
@@ -927,25 +979,25 @@ defineExpose({
                 </Transition>
               </Tabbed>
 
-              <div v-if="inBox && $slots.footer" :class="ui.footer({ class: props.ui?.footer })">
+              <div v-if="inBox && $slots.footer" :class="ui.footer({ class: part('footer') })">
                 <slot name="footer" />
               </div>
             </div>
           </component>
 
           <MProvider v-if="!inBox && $slots.footer" local :scheme="barScheme">
-            <footer :class="ui.footer({ class: props.ui?.footer })">
+            <footer :class="ui.footer({ class: part('footer') })">
               <slot name="footer" />
             </footer>
           </MProvider>
         </div>
 
         <MProvider v-if="hasVisual" local :scheme="props.visualScheme === 'auto' ? undefined : props.visualScheme">
-          <div :class="ui.visual({ class: props.ui?.visual })">
+          <div :class="ui.visual({ class: part('visual') })">
             <slot name="visual">
-              <div :class="ui.art()" />
+              <div :class="ui.art({ class: part('art') })" />
             </slot>
-            <div v-if="$slots.aside" :class="ui.aside({ class: props.ui?.aside })">
+            <div v-if="$slots.aside" :class="ui.aside({ class: part('aside') })">
               <slot name="aside" />
             </div>
           </div>
@@ -953,7 +1005,7 @@ defineExpose({
       </div>
     </MProvider>
 
-    <div :class="ui.live()" role="status">
+    <div :class="ui.live({ class: part('live') })" role="status">
       {{ liveText }}
     </div>
   </div>

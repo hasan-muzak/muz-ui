@@ -1,24 +1,50 @@
 import type { AccentFamily } from '../../color/roles'
+import type { SpinnerSlots } from '../../internal/spinner'
 import type { Radius } from '../../utils/radius'
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
 
 export type OtpFieldVariant = 'outlined' | 'filled' | 'underlined'
 export type OtpFieldSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type OtpCharacters = 'digits' | 'letters' | 'alphanumeric' | RegExp
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface OtpFieldSlots {
+export type OtpFieldSlots = {
+  /** All of it: label, boxes and the row below. */
   root?: string
   label?: string
-  /** The row with the boxes. */
+  /** The `*` after the label of a required code. */
+  required?: string
+  /** The boxes and the spinner after them. */
+  row?: string
+  /** The boxes, together. */
   cells?: string
+  /** The boxes of one group, with `groupSize`. */
+  group?: string
   /** The box of one character. */
   cell?: string
+  /** The cursor in the box that is next. */
+  caret?: string
+  /** The character of `placeholder` in an empty box. */
+  placeholder?: string
+  /** Between groups. */
   separator?: string
+  /** The native input over the boxes, which nobody sees. */
+  input?: string
+  /** Around the spinner of `loading`. */
+  busy?: string
+  /** The spinner itself. */
+  spinner?: string
+  /** The row below the boxes. */
   support?: string
   description?: string
+  /** The message of `error`, with its icon. */
   error?: string
+  errorIcon?: string
+  errorText?: string
 }
+/** The spinner's own parts: `spinnerTrack`, `spinnerArc`. */
+& PrefixedSlots<'spinner', SpinnerSlots>
 
 export interface OtpFieldProps {
   /** Number of characters. @default 6 */

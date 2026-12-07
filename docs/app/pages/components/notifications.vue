@@ -71,6 +71,13 @@ const items = [
       <DocsDemo name="notifications/States" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part, also those of what is inside it under their names: <code>tabsIndicator</code> and <code>tabBadge</code> of the tabs, <code>bellIcon</code> the icon of the bell, <code>popover</code> the popover it opens in. Its width and height are on <code>root</code>: <code>root: 'w-96 max-h-96'</code>.
+      </p>
+      <DocsDemo name="notifications/Styling" />
+    </DocsSection>
+
     <DocsApi component="MNotifications" />
   </DocsPage>
 </template>

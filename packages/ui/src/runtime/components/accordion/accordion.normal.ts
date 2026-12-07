@@ -8,7 +8,10 @@ import { tv } from '../../utils/tv'
 export const accordionNormal = tv({
   slots: {
     root: 'w-full rounded-md text-start text-on-surface',
+    /** Inside the root, around the items: it hands their settings on. */
+    items: 'rounded-[inherit]',
     item: 'min-w-0',
+    inner: 'rounded-[inherit]',
     // Corners are passed down to the trigger, so its state layer and focus ring
     // follow the container without clipping what is inside the panel.
     header: 'flex items-stretch rounded-[inherit] data-[state=open]:rounded-b-none',
@@ -20,8 +23,8 @@ export const accordionNormal = tv({
     ],
     icon: 'flex shrink-0 text-on-surface-variant transition-colors motion-200 group-data-disabled/trigger:text-inherit group-data-[state=open]/trigger:text-tone',
     text: 'min-w-0 grow wrap-break-word',
-    title: 'font-medium',
-    description: 'text-on-surface-variant group-data-disabled/trigger:text-inherit',
+    title: 'block font-medium',
+    description: 'block text-on-surface-variant group-data-disabled/trigger:text-inherit',
     trailing: 'flex shrink-0 items-center gap-2 text-sm text-on-surface-variant group-data-disabled/trigger:text-inherit',
     indicator: 'flex shrink-0 text-on-surface-variant transition-[rotate,color] motion-200 ease-standard group-data-disabled/trigger:text-inherit group-data-[state=open]/trigger:text-tone',
     actions: 'flex shrink-0 items-center gap-1 pe-2',

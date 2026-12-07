@@ -6,6 +6,8 @@ export const fileUploadNormal = tv({
   slots: {
     root: 'group/upload flex w-full min-w-0 flex-col text-sm/5 text-on-surface',
     label: 'mb-1.5 self-start font-medium select-none group-data-disabled/upload:text-on-surface/38 group-data-invalid/upload:text-error',
+    /** The star of a `required` field. */
+    required: 'text-error',
     /** The native input covers it, so every press is one on the input. */
     zone: 'group/zone relative isolate flex focus-ring has-[>input:focus-visible]:outline-(--mz-focus-ring-color)',
     input: 'absolute inset-0 z-1 size-full cursor-pointer opacity-0 file:cursor-pointer disabled:pointer-events-none',
@@ -20,9 +22,15 @@ export const fileUploadNormal = tv({
     list: 'm-0 flex list-none flex-col gap-2 p-0 pt-3',
     file: 'relative flex min-w-0 animate-fade-in items-center gap-3 rounded-md border border-outline-variant',
     thumb: 'flex shrink-0 items-center justify-center overflow-hidden rounded-sm',
+    preview: 'size-full object-cover',
+    // The name and the line below it.
+    details: 'min-w-0 grow',
     name: 'truncate font-medium [a&]:rounded-xs [a&]:focus-ring [a&]:hover:underline',
     meta: 'flex min-w-0 items-center min-h-[1lh] gap-1.5 text-on-surface-variant tabular-nums [--mz-icon-size:0.875rem]',
     size: 'shrink-0 font-mono text-[0.6875rem] whitespace-nowrap',
+    /** What is said of a file instead of its size, such as Waiting. */
+    note: 'truncate',
+    doneIcon: 'text-success',
     actions: 'ms-auto flex shrink-0 items-center',
     progress: 'min-w-9 grow',
     /** The button that takes a file away, with a circle around it. */

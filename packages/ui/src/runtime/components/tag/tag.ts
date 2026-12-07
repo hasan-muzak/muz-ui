@@ -1,23 +1,41 @@
+import type { ComputedRef, InjectionKey } from 'vue'
+import type { RemoveButtonSlots } from '../../internal/remove-button'
+import type { SpinnerSlots } from '../../internal/spinner'
 import type { Radius } from '../../utils/radius'
 import type { LabelColor } from '../../utils/tone'
 import type { ClassValue } from '../../utils/tv'
-import type { AvatarData } from '../avatar/avatar'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { AvatarData, AvatarSlots } from '../avatar/avatar'
+import type { PopoverSlots } from '../popover/popover'
+import type { RippleSlots } from '../ripple/ripple'
 
 export type TagVariant = 'tonal' | 'outlined' | 'filled'
 export type TagSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface TagSlots {
+export type TagSlots = {
+  /** The tag. `class` goes here too. */
   root?: string
   /** Everything but the remove button. The link, if it is one. */
   action?: string
   dot?: string
+  /** The icon, and the spinner while it is busy. */
   icon?: string
+  /** The picture. Its own parts follow: `avatarImage`, `avatarInitials`… */
   avatar?: string
+  /** Around the name and the label. */
+  text?: string
   name?: string
   label?: string
+  /** The button that takes it away. Its own parts follow: `removeIcon`, `removeRipple`… */
   remove?: string
-}
+} & PrefixedSlots<'avatar', AvatarSlots>
+& PrefixedSlots<'remove', RemoveButtonSlots>
+& PrefixedSlots<'ripple', RippleSlots>
+& PrefixedSlots<'spinner', SpinnerSlots>
+
+/** The `tag*` parts of a group, for every tag in it. */
+export const TAG_UI: InjectionKey<ComputedRef<TagSlots | undefined>> = Symbol('mz-tag-ui')
 
 /** Settings a group hands to everything in it. */
 export interface TagLookProps {
@@ -75,16 +93,27 @@ export interface TagData {
   removable?: boolean
   loading?: boolean
   disabled?: boolean
+  /** Extra classes for the parts of this tag, after the group's `tag*` ones. */
+  ui?: TagSlots
   [key: string]: unknown
 }
 
-export interface TagGroupSlots {
+export type TagGroupSlots = {
+  /** The list. `class` goes here too. */
   root?: string
-  /** The tag that says how many more there are. */
+  /** One tag's place in the list. */
+  item?: string
+  /** The place of the tag that says how many more there are. */
+  countItem?: string
+  /** The tag that says how many more there are. Its own parts follow: `moreLabel`… */
   more?: string
-  /** The popover with the rest. */
+  /** The popover with the rest. Its own parts follow: `popoverArrow`… */
   popover?: string
-}
+  /** The list of the rest, in the popover. */
+  hiddenList?: string
+} & PrefixedSlots<'tag', TagSlots>
+& PrefixedSlots<'more', TagSlots>
+& PrefixedSlots<'popover', PopoverSlots>
 
 export interface TagGroupProps extends TagLookProps {
   /** Strings, or objects with a `label` and more. With `v-model:tags`, removed ones are taken out for you. */
@@ -96,6 +125,6 @@ export interface TagGroupProps extends TagLookProps {
   disabled?: boolean
   /** Extra classes for the list. Merged over the theme's classes, so a conflicting class wins. */
   class?: ClassValue
-  /** Extra classes per part of the group. Set the parts of every tag through the provider's `defaults`. */
+  /** Extra classes per part of the group, and of every tag in it under `tag`: `tagLabel`, `tagRemove`… */
   ui?: TagGroupSlots
 }

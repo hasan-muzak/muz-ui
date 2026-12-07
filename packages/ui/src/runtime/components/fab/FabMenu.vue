@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { OverlayCloseEvent } from '../../internal/useOverlay'
-import type { FabMenuCloseReason, FabMenuItem, FabMenuProps } from './fab'
+import type { RippleSlots } from '../ripple/ripple'
+import type { FabMenuCloseReason, FabMenuItem, FabMenuProps, FabSlots } from './fab'
 import { DropdownMenuContent, DropdownMenuItem, DropdownMenuRoot, DropdownMenuTrigger } from 'reka-ui'
 import { computed, watch } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
@@ -11,6 +12,7 @@ import { useDirection } from '../../internal/useDirection'
 import { useLinkResolver } from '../../internal/useLink'
 import { useOverlay } from '../../internal/useOverlay'
 import { TONE_CLASS } from '../../utils/tone'
+import { forwardUi } from '../../utils/ui'
 import MIcon from '../icon/Icon.vue'
 import MRipple from '../ripple/Ripple.vue'
 import { fabMenuMaterial } from './fab.material'
@@ -94,7 +96,14 @@ const ui = computed(() => recipe.value({
   size: itemSize.value,
   side: side.value,
   align: align.value,
+  open: open.value,
 }))
+// The FAB's root is this one's `trigger` part, given as its class.
+const triggerUi = computed(() => ({
+  ...forwardUi<FabSlots>(props.ui, 'trigger'),
+  root: undefined,
+}))
+const itemRippleUi = computed(() => forwardUi<RippleSlots>(props.ui, 'itemRipple'))
 const direction = useDirection()
 
 const linkTo = useLinkResolver()
@@ -135,14 +144,15 @@ function choose(item: FabMenuItem, event: Event): void {
         :disabled="props.disabled"
         :radius="open ? 'full' : undefined"
         :disable-animation="props.disableAnimation"
-        :class="props.ui?.trigger"
+        :class="ui.trigger({ class: props.ui?.trigger })"
+        :ui="triggerUi"
         data-mz-fab-menu
         @scrolled="(away: boolean) => away && (open = false)"
       >
         <template #icon>
-          <span class="relative grid place-items-center">
-            <MIcon :name="props.icon" class="col-start-1 row-start-1 transition-[rotate,opacity] motion-300 ease-emphasized" :class="[open && 'rotate-90 opacity-0']" />
-            <MIcon :name="props.closeIcon" class="col-start-1 row-start-1 transition-[rotate,opacity] motion-300 ease-emphasized" :class="[!open && '-rotate-90 opacity-0']" />
+          <span :class="ui.icons({ class: props.ui?.icons })">
+            <MIcon :name="props.icon" :class="ui.openIcon({ class: props.ui?.openIcon })" />
+            <MIcon :name="props.closeIcon" :class="ui.closeIcon({ class: props.ui?.closeIcon })" />
           </span>
         </template>
       </MFab>
@@ -175,7 +185,7 @@ function choose(item: FabMenuItem, event: Event): void {
               :class="ui.item({ class: props.ui?.item })"
               :style="{ '--mz-delay': entry.delay }"
             >
-              <MRipple :disable-animation="props.disableAnimation" />
+              <MRipple :disable-animation="props.disableAnimation" :ui="itemRippleUi" />
               <MIcon v-if="entry.item.icon" :name="entry.item.icon" :class="ui.itemIcon({ class: props.ui?.itemIcon })" />
               <span :class="ui.itemLabel({ class: props.ui?.itemLabel })">{{ entry.item.label }}</span>
             </component>

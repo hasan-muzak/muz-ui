@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import type { ButtonSlots } from '../button/button'
 import type { AppBarProps } from './app-bar'
 import { computed, inject } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { LAYOUT_NARROW_ONLY } from '../../utils/layout'
+import { forwardUi } from '../../utils/ui'
 import { APP_LAYOUT } from '../app-layout/context'
 import MButton from '../button/Button.vue'
 import { appBarMaterial } from './app-bar.material'
@@ -25,6 +27,11 @@ const { animationDisabled, motionAttr } = useMotionSetting(props)
 const recipe = useThemeRecipe({ material: appBarMaterial, normal: appBarNormal })
 const ui = computed(() => recipe.value())
 const part = (name: keyof NonNullable<AppBarProps['ui']>) => props.ui?.[name]
+// The button's own parts; its root is this one's `menu`, given as its class.
+const menuUi = computed(() => ({
+  ...forwardUi<ButtonSlots>(props.ui, 'menu'),
+  root: undefined,
+}))
 
 /** In a layout with a navigation, a narrow layout opens it from here. */
 const layout = inject(APP_LAYOUT, null)
@@ -54,6 +61,7 @@ function onMenu(event: MouseEvent): void {
         :aria-haspopup="toggles ? undefined : 'dialog'"
         :aria-expanded="toggles ? undefined : layout!.drawer.value"
         :class="ui.menu({ class: [!toggles && LAYOUT_NARROW_ONLY[layout!.breakpoint.value], part('menu')] })"
+        :ui="menuUi"
         @click="onMenu"
       />
     </slot>

@@ -44,6 +44,13 @@
       <DocsDemo name="breadcrumb/Sizes" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>link</code>, <code>icon</code>, <code>label</code>, <code>separator</code> and the arrow in it, <code>separatorIcon</code>, and <code>more</code>, the button with the pages that are left out, with <code>moreIcon</code>. The menu it opens is <code>menu</code>; its parts come under that name, such as <code>menuViewport</code>.
+      </p>
+      <DocsDemo name="breadcrumb/Styling" />
+    </DocsSection>
+
     <DocsApi component="MBreadcrumb" />
   </DocsPage>
 </template>

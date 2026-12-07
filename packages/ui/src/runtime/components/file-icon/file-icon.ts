@@ -3,6 +3,16 @@ import type { ClassValue } from '../../utils/tv'
 
 export type FileIconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
+/** Named parts of a file icon that accept extra classes through the `ui` prop. */
+export interface FileIconSlots {
+  /** The icon, as wide as its height. `class` goes here too. */
+  root?: string
+  /** The sheet of paper, an SVG. */
+  paper?: string
+  /** The format on its band, such as `PDF`. */
+  format?: string
+}
+
 export interface FileIconProps {
   /** Name of the file. Its extension is the text and decides the colour. */
   name?: string
@@ -14,4 +24,6 @@ export interface FileIconProps {
   size?: FileIconSize
   /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */
   class?: ClassValue
+  /** Extra classes per part. */
+  ui?: FileIconSlots
 }

@@ -3,7 +3,8 @@ import type { OverlayCloseEvent } from '../../internal/useOverlay'
 import type { Radius } from '../../utils/radius'
 import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
-import type { DialogSlots } from '../dialog/dialog'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { RippleSlots } from '../ripple/ripple'
 
 export type DrawerSide = 'left' | 'right' | 'top' | 'bottom'
 export type DrawerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'
@@ -23,9 +24,38 @@ export type DrawerCloseReason = 'escape' | 'outside' | 'swipe' | 'button' | 'act
 export type DrawerCloseEvent = OverlayCloseEvent<DrawerCloseReason>
 
 /** Named parts of the drawer that accept extra classes through the `ui` prop. */
-export interface DrawerSlots extends DialogSlots {
+export type DrawerSlots = {
+  /** The faded, blurred page behind it, when it is modal. */
+  overlay?: string
+  /** The drawer itself: its box, colour, corners and size. */
+  root?: string
+  /** The grip to drag it by, at the top of a bottom drawer. */
   handle?: string
+  /** All but the grip: what a drag starts in. */
+  content?: string
+  /** Everything in the box: header, body and actions, one above the other. */
+  inner?: string
+  /** Icon, title and description together. */
+  header?: string
+  /** The box around the icon. */
+  icon?: string
+  /** The icon itself, in `icon`. */
+  iconSymbol?: string
+  /** Title and description together. */
+  text?: string
+  title?: string
+  description?: string
+  /** What scrolls: the default slot. */
+  body?: string
+  /** The row of buttons at the bottom. */
+  actions?: string
+  /** The close button in the corner. */
+  close?: string
+  /** The icon of the close button. */
+  closeIcon?: string
 }
+/** The press feedback of the close button: `closeRipple`, `closeRippleWave`. */
+& PrefixedSlots<'closeRipple', RippleSlots>
 
 export interface DrawerProps extends SurfaceProps {
   /** Headline. It also names the drawer for screen readers, so always set it; `:ui="{ header: 'sr-only' }"` hides it. */

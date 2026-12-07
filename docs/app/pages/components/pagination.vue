@@ -30,6 +30,13 @@
       <DocsDemo name="pagination/Compact" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part and those of the components inside: <code>page</code> are the buttons with numbers and <code>pageLabel</code> their numbers, <code>arrow</code> the buttons with arrows and <code>arrowIcon</code> the arrows, <code>select</code> the select of the page size, with <code>selectLabel</code> and its other parts. <code>end</code> holds the information and the buttons together.
+      </p>
+      <DocsDemo name="pagination/Styling" />
+    </DocsSection>
+
     <DocsApi component="MPagination" />
   </DocsPage>
 </template>

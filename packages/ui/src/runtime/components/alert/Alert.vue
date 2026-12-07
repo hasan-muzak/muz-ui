@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ComponentDefaults, TokenOverrides } from '../../config'
+import type { RippleSlots } from '../ripple/ripple'
 import type { AlertProps } from './alert'
 import { computed } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
@@ -8,6 +9,7 @@ import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { surfaceClass } from '../../utils/surface'
 import { TONE_CLASS } from '../../utils/tone'
+import { forwardUi } from '../../utils/ui'
 import MIcon from '../icon/Icon.vue'
 import MProvider from '../provider/Provider.vue'
 import MRipple from '../ripple/Ripple.vue'
@@ -50,6 +52,7 @@ defineSlots<{
 const open = defineModel<boolean>('open', { default: true })
 
 const props = useDefaults(_props, 'MAlert')
+const closeRippleUi = computed(() => forwardUi<RippleSlots>(props.ui, 'closeRipple'))
 const { animationDisabled, motionAttr } = useMotionSetting(props)
 
 const recipe = useThemeRecipe({ material: alertMaterial, normal: alertNormal })
@@ -168,8 +171,8 @@ function close(): void {
               :class="ui.close({ class: props.ui?.close })"
               @click="close"
             >
-              <MRipple />
-              <MIcon name="close" class="relative" />
+              <MRipple :ui="closeRippleUi" />
+              <MIcon name="close" :class="ui.closeIcon({ class: props.ui?.closeIcon })" />
             </button>
           </slot>
         </MProvider>

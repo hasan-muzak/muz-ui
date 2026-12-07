@@ -83,6 +83,13 @@
       <DocsDemo name="timeline/Sizes" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches the parts of every event under <code>item</code>: <code>itemTitle</code>, <code>itemTime</code>, <code>itemDot</code>, <code>itemIcon</code>, <code>itemLine</code> and the rest, and the picture's under <code>itemAvatar</code>, such as <code>itemAvatarInitials</code>. An event's own <code>ui</code>, in <code>items</code> or on <code>MTimelineItem</code>, takes the same names without <code>item</code> and wins a conflict.
+      </p>
+      <DocsDemo name="timeline/Styling" />
+    </DocsSection>
+
     <DocsApi component="MTimeline" />
     <DocsApi component="MTimelineItem" secondary />
   </DocsPage>

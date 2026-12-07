@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { VNodeChild } from 'vue'
+import type { AvatarSlots } from '../components/avatar/avatar'
 import type { SelectOption } from '../components/select/select'
+import type { TagSlots } from '../components/tag/tag'
 import type { PickerKind, PickerModel, PickerSettings } from './usePicker'
 import { PopoverContent, PopoverRoot } from 'reka-ui'
 import { computed, mergeProps, nextTick, shallowRef, useAttrs, useId, useTemplateRef, watch } from 'vue'
@@ -17,6 +19,7 @@ import { useMotionSetting } from '../composables/useMotionSetting'
 import { useMuzContext } from '../composables/useMuz'
 import { useThemeRecipe } from '../composables/useThemeRecipe'
 import { TONE_CLASS } from '../utils/tone'
+import { forwardUi } from '../utils/ui'
 import Field from './Field.vue'
 import { onFormReset } from './formReset'
 import PickerList from './PickerList.vue'
@@ -174,6 +177,15 @@ const ui = computed(() => menu.value({
     ? 'flush'
     : 'inset',
   animated: !animationDisabled.value,
+}))
+// The tags' and the avatar's parts. Their roots are this one's `tag` and `avatar`.
+const tagUi = computed(() => ({
+  ...forwardUi<TagSlots>(settings.ui, 'tag'),
+  root: undefined,
+}))
+const avatarUi = computed(() => ({
+  ...forwardUi<AvatarSlots>(settings.ui, 'avatar'),
+  root: undefined,
 }))
 const parts = computed(() => select.value({
   size: settings.size,
@@ -383,7 +395,7 @@ defineExpose({
     </template>
     <template v-if="$slots.leading || single?.avatar" #leading>
       <slot name="leading">
-        <MAvatar v-bind="partAvatarProps(single!.avatar!, labelOf(single!))" class="-me-0.5 [--mz-avatar:calc(var(--mz-field-line)+2px)]" />
+        <MAvatar v-bind="partAvatarProps(single!.avatar!, labelOf(single!))" :class="parts.avatar({ class: settings.ui?.avatar })" :ui="avatarUi" />
       </slot>
     </template>
     <template #default="{ control: shared, inputClass, floating, tagClass, placeholderClass }">
@@ -400,12 +412,13 @@ defineExpose({
           :removable="canChange"
           :remove-label="settings.removeLabel"
           :disabled="settings.disabled"
-          :class="[tagClass, settings.ui?.tag]"
+          :class="tagClass"
+          :ui="tagUi"
           :tabindex="-1"
           @mousedown.prevent
           @remove="picker.remove(option.value), focus()"
         />
-        <MTag v-if="tags.more" :size="tagSize" :label="`\u200E+${tags.more}`" :disabled="settings.disabled" :class="[tagClass, settings.ui?.tag]" />
+        <MTag v-if="tags.more" :size="tagSize" :label="`\u200E+${tags.more}`" :disabled="settings.disabled" :class="tagClass" :ui="tagUi" />
       </template>
       <button
         v-if="isSelect"
@@ -439,7 +452,7 @@ defineExpose({
         :disabled="settings.disabled"
         tabindex="-1"
         aria-hidden="true"
-        class="pointer-events-none sr-only bottom-0"
+        :class="parts.native({ class: settings.ui?.native })"
         @invalid="onInvalid"
       >
         <option v-if="!settings.multiple" value="" />
@@ -447,20 +460,20 @@ defineExpose({
       </select>
     </template>
     <!-- Not stops for Tab: whoever uses the keys can do the same with them. -->
-    <template v-if="hasClear" #buttons="{ button: buttonClass }">
+    <template v-if="hasClear" #buttons="{ button: buttonClass, buttonIcon, buttonRipple }">
       <button type="button" tabindex="-1" :aria-label="settings.clearLabel" :class="buttonClass" @mousedown.prevent @click="onClear">
-        <MRipple />
-        <MIcon name="close" class="relative" />
+        <MRipple :ui="buttonRipple" />
+        <MIcon name="close" :class="buttonIcon" />
       </button>
     </template>
-    <template v-if="hasArrow || $slots.trailing" #trailing="{ button: buttonClass }">
+    <template v-if="hasArrow || $slots.trailing" #trailing="{ button: buttonClass, buttonIcon, buttonRipple }">
       <slot name="trailing">
-        <MIcon v-if="settings.trailingIcon" :name="settings.trailingIcon" />
+        <MIcon v-if="settings.trailingIcon" :name="settings.trailingIcon" :class="parts.trailingIcon({ class: settings.ui?.trailingIcon })" />
       </slot>
-      <MIcon v-if="isSelect" name="keyboard_arrow_down" :class="parts.arrow()" />
+      <MIcon v-if="isSelect" name="keyboard_arrow_down" :class="parts.arrow({ class: settings.ui?.arrow })" />
       <button v-else-if="hasArrow" type="button" data-mz-toggle tabindex="-1" :aria-label="settings.toggleLabel" :aria-expanded="isShown" :disabled="!canChange" :class="buttonClass" @mousedown.prevent>
-        <MRipple v-if="canChange" />
-        <MIcon name="keyboard_arrow_down" :class="parts.arrow({ class: 'relative' })" />
+        <MRipple v-if="canChange" :ui="buttonRipple" />
+        <MIcon name="keyboard_arrow_down" :class="parts.arrow({ class: [buttonIcon, settings.ui?.arrow] })" />
       </button>
     </template>
     <template v-if="$slots.description" #description>
@@ -489,7 +502,7 @@ defineExpose({
           :aria-labelledby="undefined"
           :class="ui.root({ class: [TONE_CLASS[settings.color ?? 'primary'], parts.menu(), settings.ui?.menu] })"
         >
-          <div v-if="$slots.header" :class="ui.header()" @mousedown.prevent>
+          <div v-if="$slots.header" :class="ui.header({ class: settings.ui?.header })" @mousedown.prevent>
             <slot name="header" />
           </div>
           <PickerList
@@ -510,7 +523,7 @@ defineExpose({
               <slot name="empty" v-bind="scope" />
             </template>
           </PickerList>
-          <div v-if="$slots.footer" :class="ui.footer()" @mousedown.prevent>
+          <div v-if="$slots.footer" :class="ui.footer({ class: settings.ui?.footer })" @mousedown.prevent>
             <slot name="footer" />
           </div>
         </div>

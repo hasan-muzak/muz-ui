@@ -275,8 +275,11 @@ describe('mCalendar', () => {
     expect(title()).toBe('January2025')
   })
 
-  it('takes the size of its text', () => {
-    expect(calendar({ modelValue: null, fontSize: 14 }).wrapper.attributes('style')).toContain('--mz-day-font: 0.875rem')
+  it('takes the size of its text through ui', () => {
+    expect(calendar({
+      modelValue: null,
+      ui: { day: 'text-[0.9375rem]' },
+    }).wrapper.find('[data-mz-day]').classes()).toContain('text-[0.9375rem]')
   })
 
   it('waits for Apply', async () => {

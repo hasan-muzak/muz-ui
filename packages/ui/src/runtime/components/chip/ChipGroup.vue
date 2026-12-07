@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import type { ChoiceValue } from '../choice/choice'
-import type { ChipGroupProps, ChipOption } from './chip'
+import type { ChipGroupProps, ChipOption, ChipSlots } from './chip'
 import { computed, provide, useTemplateRef } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import ChoiceGroup from '../../internal/ChoiceGroup.vue'
 import { CHIP_GROUP, CHIP_GROUP_KIND, lookDefaults, useChoiceGroup } from '../../internal/useChoiceGroup'
+import { forwardUi } from '../../utils/ui'
+import { CHIP_UI } from './chip'
 import MChip from './Chip.vue'
 
 type Model = ChoiceValue | ChoiceValue[] | undefined
@@ -52,6 +54,8 @@ function list(selected: Model): ChoiceValue[] {
       : [selected]
 }
 
+// Every chip in it, also those of the default slot, takes the `chip*` parts first.
+provide(CHIP_UI, computed(() => forwardUi<ChipSlots>(props.ui, 'chip')))
 provide(CHIP_GROUP_KIND, {
   multiple: () => !!props.multiple,
   clearable: () => !props.required,
@@ -112,6 +116,7 @@ function reveal(event: FocusEvent): void {
         :avatar="option.avatar"
         :loading="option.loading"
         :disabled="option.disabled"
+        :ui="option.ui"
       >
         <template v-if="$slots.optionLabel" #default>
           <slot name="optionLabel" :option="option" :index="index" />

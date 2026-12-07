@@ -3,6 +3,8 @@ import type { OverlayCloseEvent } from '../../internal/useOverlay'
 import type { Radius } from '../../utils/radius'
 import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { RippleSlots } from '../ripple/ripple'
 
 export type DialogSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type DialogPosition = 'center' | 'top'
@@ -20,19 +22,34 @@ export type DialogCloseReason = 'escape' | 'outside' | 'button' | 'action'
 export type DialogCloseEvent = OverlayCloseEvent<DialogCloseReason>
 
 /** Named parts of the dialog that accept extra classes through the `ui` prop. */
-export interface DialogSlots {
+export type DialogSlots = {
+  /** The faded, blurred page behind it. */
   overlay?: string
+  /** The dialog itself: its box, colour, corners and width. */
   root?: string
+  /** Everything in the box: header, body and actions, one above the other. */
   inner?: string
+  /** Icon, title and description together. */
   header?: string
+  /** The box around the icon. */
   icon?: string
+  /** The icon itself, in `icon`. */
+  iconSymbol?: string
+  /** Title and description together. */
   text?: string
   title?: string
   description?: string
+  /** What scrolls: the default slot. */
   body?: string
+  /** The row of buttons at the bottom. */
   actions?: string
+  /** The close button in the corner. */
   close?: string
+  /** The icon of the close button. */
+  closeIcon?: string
 }
+/** The press feedback of the close button: `closeRipple`, `closeRippleWave`. */
+& PrefixedSlots<'closeRipple', RippleSlots>
 
 export interface DialogProps extends SurfaceProps {
   /** Headline. It also names the dialog for screen readers, so always set it; `:ui="{ header: 'sr-only' }"` hides it. */

@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import type { ButtonSlots } from '../button/button'
 import type { ChartTooltipScope } from '../chart/chart'
-import type { HistogramBar, HistogramProps, HistogramRange, HistogramSeries, HistogramTime, HistogramTooltipScope } from './histogram'
+import type { RippleSlots } from '../ripple/ripple'
+import type { HistogramBar, HistogramControlsSlots, HistogramProps, HistogramRange, HistogramSeries, HistogramTime, HistogramTooltipScope } from './histogram'
 import { useElementSize, useIntervalFn } from '@vueuse/core'
 import { computed, onMounted, reactive, ref, useTemplateRef, watch } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
@@ -11,9 +13,11 @@ import ChartLegend from '../../internal/ChartLegend.vue'
 import ChartTooltip from '../../internal/ChartTooltip.vue'
 import { useChartPointer } from '../../internal/useChartPointer'
 import { createScale, offsetOf, readMoment, readSeries, readValue, valueText } from '../../utils/chart'
+import { withParts } from '../../utils/chart-parts'
 import { barStep, clockText, floorTo, gapOf, pickStep, startsBetween, stepLabel, writeLike } from '../../utils/histogram'
 import { toLength } from '../../utils/length'
 import { TONE_CLASS } from '../../utils/tone'
+import { forwardUi, mergeUi } from '../../utils/ui'
 import MButton from '../button/Button.vue'
 import { chartMaterial } from '../chart/chart.material'
 import { chartNormal } from '../chart/chart.normal'
@@ -77,9 +81,20 @@ const { locale } = useMuzContext()
 const { animationDisabled, motionAttr } = useMotionSetting(props)
 const recipe = useThemeRecipe({ material: histogramMaterial, normal: histogramNormal })
 const chartRecipe = useThemeRecipe({ material: chartMaterial, normal: chartNormal })
-const ui = computed(() => recipe.value({ readonly: !!props.readonly, loading: !!props.loading, axisFill: props.axisFill }))
-/** What it shares with the charts: the legend and the tooltip. */
-const chartUi = computed(() => chartRecipe.value({ type: 'bar' }))
+/** Every part with what `ui` adds to it. */
+const ui = computed(() => withParts(recipe.value({ readonly: !!props.readonly, loading: !!props.loading, axisFill: props.axisFill }), props.ui))
+/** What it shares with the charts: the legend and the tooltip, with what `ui` adds to them. */
+const chartUi = computed(() => withParts(chartRecipe.value({ type: 'bar' }), props.ui))
+/** The arrows at the sides, whose own part is `pan`. */
+const panUi = computed(() => ({
+  ...forwardUi<ButtonSlots>(props.ui, 'pan'),
+  root: undefined,
+}))
+/**
+ * The buttons of `controls`: theirs are `controls…`, and `live` and `pulse` are the histogram's own
+ * too. Their box takes no part: the histogram's `controls` is on the box around it.
+ */
+const controlsUi = computed(() => mergeUi<HistogramControlsSlots>({ live: props.ui?.live, pulse: props.ui?.pulse }, forwardUi<HistogramControlsSlots>(props.ui, 'controls')))
 
 /* ── Time ── */
 
@@ -665,7 +680,6 @@ const entries = computed(() => series.value.map((entry, index) => ({
   swatch: swatchOf(entry.key),
   value: text.value.full(sums.value[index]!),
 })))
-const part = (name: keyof NonNullable<HistogramProps['ui']>): string | undefined => props.ui?.[name]
 
 const marker = computed(() => {
   if (props.viewing === null || props.viewing === undefined)
@@ -763,28 +777,28 @@ defineExpose({
 
 <template>
   <figure
-    :class="ui.root({ class: [TONE_CLASS[props.color], part('root'), props.class] })"
+    :class="ui.root({ class: [TONE_CLASS[props.color], props.class] })"
     :aria-busy="props.loading ? 'true' : undefined"
     :data-mz-motion="motionAttr"
   >
-    <div v-if="hasLegend || (props.controls && !props.readonly) || $slots.controls" :class="ui.header({ class: part('header') })">
+    <div v-if="hasLegend || (props.controls && !props.readonly) || $slots.controls" :class="ui.header()">
       <ChartLegend
         v-if="hasLegend"
         v-model:hidden="hidden"
         v-model:picked="picked"
         :entries="entries"
         :ui="chartUi"
+        :ripple="forwardUi<RippleSlots>(props.ui, 'legendRipple')"
         :still="animationDisabled"
-        :item-class="part('legendItem')"
-        :class="chartUi.legend({ class: ['min-w-0 shrink', part('legend')] })"
+        :class="chartUi.legend({ class: 'min-w-0 shrink' })"
       />
-      <div v-if="(props.controls && !props.readonly) || $slots.controls" :class="ui.controls({ class: ['ms-auto', part('controls')] })">
+      <div v-if="(props.controls && !props.readonly) || $slots.controls" :class="ui.controls({ class: 'ms-auto' })">
         <slot name="controls" />
-        <HistogramControls v-if="props.controls && !props.readonly" :for="api" />
+        <HistogramControls v-if="props.controls && !props.readonly" :for="api" :ui="controlsUi" />
       </div>
     </div>
 
-    <div dir="ltr" :class="ui.body({ class: [marker && 'pt-3', part('body')] })">
+    <div dir="ltr" :class="ui.body({ class: marker && 'pt-3' })">
       <MButton
         v-if="!props.readonly"
         size="xs"
@@ -793,20 +807,21 @@ defineExpose({
         icon="chevron_left"
         :aria-label="props.backLabel"
         :disabled="!can.back"
-        :class="ui.pan({ class: part('pan') })"
+        :ui="panUi"
+        :class="ui.pan()"
         :style="{ marginTop: `calc(${toLength(height)} / 2 - 0.875rem)` }"
         @click="back"
       />
       <div v-if="props.yAxis" aria-hidden="true" :class="ui.yAxis()" :style="{ height: toLength(height), width: yRoom }">
         <template v-if="!isEmpty">
-          <span v-for="value in ticks" :key="value" class="absolute end-1 translate-y-1/2" :style="{ bottom: `${scale.at(value)}%` }">{{ text.axis(value) }}</span>
+          <span v-for="value in ticks" :key="value" :class="ui.axisTick()" :style="{ bottom: `${scale.at(value)}%` }">{{ text.axis(value) }}</span>
         </template>
       </div>
 
       <div ref="main" :class="ui.main()">
         <div
           ref="plot"
-          :class="ui.plot({ class: part('plot') })"
+          :class="ui.plot()"
           :style="{ height: toLength(height) }"
           :aria-label="props.label ?? series.map(entry => entry.name).join(', ')"
           v-bind="attributes"
@@ -816,11 +831,11 @@ defineExpose({
           @pointerup="endBrush(true)"
           @pointercancel="endBrush(false)"
         >
-          <div v-for="value in ticks.slice(1)" :key="value" :class="ui.grid({ class: part('grid') })" :style="{ bottom: `${scale.at(value)}%` }" />
+          <div v-for="value in ticks.slice(1)" :key="value" :class="ui.grid()" :style="{ bottom: `${scale.at(value)}%` }" />
           <svg
             v-if="current !== undefined"
             aria-hidden="true"
-            :class="ui.cursor({ class: part('cursor') })"
+            :class="ui.cursor()"
             :style="{ left: `${Math.max(0, Math.min(100, place(bins[current]!.start + interval / 2)))}%` }"
           >
             <line y2="100%" stroke-width="1" stroke-dasharray="4 4" />
@@ -830,7 +845,7 @@ defineExpose({
               <div
                 v-for="bin in drawn"
                 :key="bin.start"
-                :class="ui.bar({ class: [isOutside(bin) ? 'opacity-25' : current !== undefined && bin.start !== activeStart && 'opacity-60', part('bar')] })"
+                :class="ui.bar({ class: [isOutside(bin) ? 'opacity-25' : current !== undefined && bin.start !== activeStart && 'opacity-60'] })"
                 :style="barStyle(bin)"
               >
                 <template v-for="(entry, which) in series" :key="entry.key">
@@ -857,13 +872,13 @@ defineExpose({
           <div v-if="pending" :class="ui.brush()" :style="{ left: `${edges.from}%`, width: `${edges.to - edges.from}%` }" />
         </div>
 
-        <div aria-hidden="true" :class="ui.strip({ class: part('strip') })">
+        <div aria-hidden="true" :class="ui.strip()">
           <template v-if="pending">
             <div :class="ui.rest()" :style="{ left: 0, width: `${edges.from}%` }" />
             <div :class="ui.rest()" :style="{ right: 0, width: `${100 - edges.to}%` }" />
           </template>
           <div :class="ui.clip()">
-            <div :key="`${origin}/${interval}`" class="absolute inset-0" :style="trackStyle">
+            <div :key="`${origin}/${interval}`" :class="ui.ticks()" :style="trackStyle">
               <span v-for="mark in marks" :key="mark.time" :class="ui.tick()" :style="{ left: `${mark.at}%` }">
                 <span :class="ui.tickLabel({ class: !mark.isClear && 'opacity-0' })">{{ mark.text }}</span>
               </span>
@@ -871,7 +886,7 @@ defineExpose({
           </div>
         </div>
 
-        <div v-if="marker" :class="ui.marker({ class: part('marker') })" :style="{ left: `${marker.start}%`, width: `max(${marker.width}%, 2px)` }">
+        <div v-if="marker" :class="ui.marker()" :style="{ left: `${marker.start}%`, width: `max(${marker.width}%, 2px)` }">
           <span :class="ui.markerFlag()" :style="{ transform: `translate(-${marker.start + marker.width / 2}%, -60%)` }">
             <MIcon name="visibility" :size="14" :label="props.viewingLabel" />
           </span>
@@ -883,7 +898,7 @@ defineExpose({
             :key="side"
             role="slider"
             tabindex="0"
-            :class="ui.handle({ class: part('handle') })"
+            :class="ui.handle()"
             :style="{ left: `${edges[side]}%` }"
             :aria-label="side === 'from' ? props.startLabel : props.endLabel"
             :aria-valuemin="view[0]"
@@ -902,7 +917,7 @@ defineExpose({
           >
             <span :class="ui.handleLine()" />
             <span :class="ui.handleKnob()" />
-            <span :class="ui.handleLabel({ class: [(side === 'from') === edges[side === 'from' ? 'isStartOutside' : 'isEndOutside'] ? 'right-1/2' : 'left-1/2', !isWritten(side) && 'pointer-events-none opacity-0', part('handleLabel')] })">
+            <span :class="ui.handleLabel({ class: [(side === 'from') === edges[side === 'from' ? 'isStartOutside' : 'isEndOutside'] ? 'right-1/2' : 'left-1/2', !isWritten(side) && 'pointer-events-none opacity-0'] })">
               {{ endText(pending?.[side] ?? view[side === 'from' ? 0 : 1]) }}
             </span>
           </div>
@@ -917,7 +932,8 @@ defineExpose({
         icon="chevron_right"
         :aria-label="props.forwardLabel"
         :disabled="!can.forward"
-        :class="ui.pan({ class: part('pan') })"
+        :ui="panUi"
+        :class="ui.pan()"
         :style="{ marginTop: `calc(${toLength(height)} / 2 - 0.875rem)` }"
         @click="forward"
       />
@@ -932,7 +948,7 @@ defineExpose({
       :aria-valuemin="LOWEST"
       :aria-valuemax="HIGHEST"
       :aria-valuenow="height"
-      :class="ui.grip({ class: part('grip') })"
+      :class="ui.grip()"
       @pointerdown="onGripDown"
       @pointermove="onGripMove"
       @pointerup="grip = undefined"
@@ -948,7 +964,6 @@ defineExpose({
       :y="pointer.y"
       :still="animationDisabled"
       :ui="chartUi"
-      :look="part('tooltip')"
       :scope="tooltipScope"
       :swatch-of="swatchOf"
       :total-label="props.totalLabel"

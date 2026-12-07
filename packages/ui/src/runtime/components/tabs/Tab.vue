@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import type { SpinnerSlots } from '../../internal/spinner'
+import type { BadgeSlots } from '../badge/badge'
+import type { RippleSlots } from '../ripple/ripple'
 import type { TabProps, TabSlots } from './tabs'
 import { TabsTrigger } from 'reka-ui'
 import { computed, onMounted, useAttrs } from 'vue'
@@ -7,6 +10,7 @@ import { useMotionSetting } from '../../composables/useMotionSetting'
 import Spinner from '../../internal/Spinner.vue'
 import { useLink } from '../../internal/useLink'
 import { RADIUS_CLASS, RADIUS_START_CLASS, RADIUS_TOP_CLASS } from '../../utils/radius'
+import { forwardUi, mergeUi } from '../../utils/ui'
 import MBadge from '../badge/Badge.vue'
 import MIcon from '../icon/Icon.vue'
 import MRipple from '../ripple/Ripple.vue'
@@ -75,6 +79,18 @@ const radius = computed(() => {
 
 /** Classes from the tabs' `ui`, then the tab's own. */
 const part = (name: keyof TabSlots) => [root.ui?.[name], props.ui?.[name]]
+/** The badge's own parts, from the tabs and then this tab. Its root is this one's `badge` box. */
+const badgeUi = computed(() => {
+  const merged = mergeUi(forwardUi<BadgeSlots>(root.ui, 'badge'), forwardUi<BadgeSlots>(props.ui, 'badge'))
+  return merged && { ...merged, root: undefined }
+})
+/** The spinner's parts; its root is this one's `spinner`, given as its class. */
+const spinnerUi = computed(() => {
+  const merged = mergeUi(forwardUi<SpinnerSlots>(root.ui, 'spinner'), forwardUi<SpinnerSlots>(props.ui, 'spinner'))
+  return merged && { ...merged, root: undefined }
+})
+/** The ripple's parts: `ripple` is its root, `rippleWave` the wave. */
+const rippleUi = computed(() => mergeUi(forwardUi<RippleSlots>(root.ui, 'ripple'), forwardUi<RippleSlots>(props.ui, 'ripple')))
 const hasIcon = computed(() => !!(slots.icon || props.icon || props.loading))
 const hasLabel = computed(() => !!(slots.default || props.label))
 const hasBadge = computed(() => !!slots.badge || props.badge !== undefined)
@@ -89,15 +105,15 @@ const hasBadge = computed(() => !!slots.badge || props.badge !== undefined)
     :data-mz-motion="motionAttr"
     data-mz-tab
   >
-    <MRipple v-if="!props.disabled && !isBox && !root.plain" :disable-animation="still" />
+    <MRipple v-if="!props.disabled && !isBox && !root.plain" :disable-animation="still" :ui="rippleUi" />
     <span :class="ui.content({ class: part('content') })">
       <span v-if="hasIcon" :class="ui.icon({ class: part('icon') })">
-        <Spinner v-if="props.loading" :still="still" />
-        <slot v-else name="icon"><MIcon :name="props.icon!" /></slot>
+        <Spinner v-if="props.loading" :still="still" :class="ui.spinner({ class: part('spinner') })" :ui="spinnerUi" />
+        <slot v-else name="icon"><MIcon :name="props.icon!" :class="ui.iconSymbol({ class: part('iconSymbol') })" /></slot>
       </span>
       <span v-if="hasLabel" :class="ui.label({ class: part('label') })"><slot>{{ props.label }}</slot></span>
       <span v-if="hasBadge" :class="ui.badge({ class: part('badge') })">
-        <slot name="badge"><MBadge size="sm" :color="active ? root.color : 'neutral'" :label="String(props.badge)" /></slot>
+        <slot name="badge"><MBadge size="sm" :color="active ? root.color : 'neutral'" :label="String(props.badge)" :ui="badgeUi" /></slot>
       </span>
       <span aria-hidden="true" data-mz-indicator :class="ui.indicator({ class: part('indicator') })" />
     </span>

@@ -52,6 +52,13 @@
       <DocsDemo name="autocomplete/Filter" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> takes the same parts as a select. The marks of what was found take theirs under <code>highlight</code>, as <code>highlightMark</code>.
+      </p>
+      <DocsDemo name="autocomplete/Styling" />
+    </DocsSection>
+
     <DocsSection title="Customisation">
       <p>
         <NuxtLink to="/components/highlight">MHighlight</NuxtLink> marks what was found in your own rows.

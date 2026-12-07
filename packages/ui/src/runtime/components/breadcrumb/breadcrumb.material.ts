@@ -14,7 +14,9 @@ export const breadcrumbMaterial = tv({
     icon: 'shrink-0',
     label: 'truncate',
     separator: 'flex shrink-0 items-center justify-center text-outline select-none rtl:-scale-x-100',
+    separatorIcon: '',
     more: 'relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-xs focus-ring hover:text-on-surface',
+    moreIcon: '',
   },
   variants: {
     size: {

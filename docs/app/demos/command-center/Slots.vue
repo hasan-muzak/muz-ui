@@ -9,7 +9,7 @@ const meetings = [
 </script>
 
 <template>
-  <MCommandCenter :groups="[pages, actions]" inline height="26rem">
+  <MCommandCenter :groups="[pages, actions]" inline :ui="{ results: 'max-h-104' }">
     <template #before="{ search }">
       <div v-if="!search" class="flex gap-2 overflow-x-auto px-4 pt-3 pb-1">
         <div v-for="meeting in meetings" :key="meeting.name" class="flex min-w-40 flex-col items-center gap-1 rounded-md border border-outline-variant p-3 text-center">

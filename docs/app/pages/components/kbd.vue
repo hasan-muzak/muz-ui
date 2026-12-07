@@ -60,6 +60,13 @@
       <DocsDemo name="kbd/Customization" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>root</code>, <code>key</code>, <code>icon</code>, <code>separator</code>, <code>text</code> (a symbol such as ⌘) and <code>name</code> (the key's name, shown when there is no symbol).
+      </p>
+      <DocsDemo name="kbd/Styling" />
+    </DocsSection>
+
     <DocsApi component="MKbd" />
   </DocsPage>
 </template>

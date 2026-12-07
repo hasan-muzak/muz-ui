@@ -8,7 +8,9 @@ export type TooltipAlign = 'start' | 'center' | 'end'
 
 /** Named parts of the tooltip that accept extra classes through the `ui` prop. */
 export interface TooltipSlots {
+  /** The tooltip itself: its box, colour, corners and text. */
   root?: string
+  /** The point towards what it is about, with `arrow`. */
   arrow?: string
 }
 

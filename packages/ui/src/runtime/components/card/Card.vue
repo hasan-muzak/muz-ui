@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import type { ComponentDefaults } from '../../config'
+import type { ProgressBarSlots } from '../progress-bar/progress-bar'
+import type { RippleSlots } from '../ripple/ripple'
+import type { TooltipSlots } from '../tooltip/tooltip'
 import type { CardProps } from './card'
 import { computed, inject, provide, useAttrs, useId, useSlots } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
@@ -10,6 +13,7 @@ import { toLength } from '../../utils/length'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { surfaceClass } from '../../utils/surface'
 import { TONE_CLASS } from '../../utils/tone'
+import { forwardUi } from '../../utils/ui'
 import MIcon from '../icon/Icon.vue'
 import MProgressBar from '../progress-bar/ProgressBar.vue'
 import MProvider from '../provider/Provider.vue'
@@ -100,6 +104,14 @@ const ui = computed(() => recipe.value({
   disabled: !!props.disabled,
   joined: joined.value,
 }))
+/** The line of `loading`, whose own part is `loader`. */
+const loaderUi = computed(() => ({
+  ...forwardUi<ProgressBarSlots>(props.ui, 'loader'),
+  root: undefined,
+}))
+/** The tooltip of `info`. */
+const tooltipUi = computed(() => forwardUi<TooltipSlots>(props.ui, 'tooltip'))
+const coverRippleUi = computed(() => forwardUi<RippleSlots>(props.ui, 'coverRipple'))
 
 /** For the box, which is the root or the panel. */
 const radius = computed(() => {
@@ -180,40 +192,40 @@ const defaults: ComponentDefaults = {
     :data-disabled="props.disabled ? '' : undefined"
     :data-mz-motion="motionAttr"
   >
-    <MProvider local class="rounded-[inherit]" :disable-animation="props.disableAnimation">
-      <component :is="cover.is" v-if="cover" v-bind="cover.attrs" :class="ui.cover()" :data-disabled="props.disabled ? '' : undefined">
-        <MRipple v-if="!props.disabled" />
+    <MProvider local :class="ui.wrapper({ class: props.ui?.wrapper })" :disable-animation="props.disableAnimation">
+      <component :is="cover.is" v-if="cover" v-bind="cover.attrs" :class="ui.cover({ class: props.ui?.cover })" :data-disabled="props.disabled ? '' : undefined">
+        <MRipple v-if="!props.disabled" :ui="coverRippleUi" />
       </component>
-      <MProgressBar v-if="props.loading" size="xs" radius="none" :color="color === 'neutral' ? 'primary' : color" :aria-label="props.loadingLabel" :class="ui.loader()" />
+      <MProgressBar v-if="props.loading" size="xs" radius="none" :color="color === 'neutral' ? 'primary' : color" :aria-label="props.loadingLabel" :ui="loaderUi" :class="ui.loader({ class: props.ui?.loader })" />
 
       <div v-if="hasMedia && layout === 'plain' && props.mediaPlacement !== 'bottom'" :class="ui.media({ class: props.ui?.media })" :style="{ '--mz-card-media': toLength(props.mediaWidth) }">
         <slot name="media" />
       </div>
 
-      <div :id="cover && !hasTitle ? `${id}-main` : undefined" :class="ui.main()">
+      <div :id="cover && !hasTitle ? `${id}-main` : undefined" :class="ui.main({ class: props.ui?.main })">
         <div v-if="hasHeader" :class="ui.header({ class: props.ui?.header })">
           <button
             v-if="props.collapsible"
             type="button"
-            :class="ui.cover({ class: 'pointer-events-auto' })"
+            :class="ui.cover({ class: ['pointer-events-auto', props.ui?.cover] })"
             :aria-labelledby="hasTitle ? `${id}-title` : undefined"
             :aria-expanded="open"
             :aria-controls="`${id}-content`"
             @click="open = !open"
           >
-            <MRipple />
+            <MRipple :ui="coverRippleUi" />
           </button>
           <span v-if="$slots.leading || props.icon" :class="ui.icon({ class: props.ui?.icon })">
-            <slot name="leading"><MIcon :name="props.icon!" /></slot>
+            <slot name="leading"><MIcon :name="props.icon!" :class="ui.iconSymbol({ class: props.ui?.iconSymbol })" /></slot>
           </span>
-          <div :class="ui.text()">
+          <div :class="ui.text({ class: props.ui?.text })">
             <component :is="`h${props.headingLevel}`" v-if="hasTitle" :id="`${id}-title`" :class="ui.title({ class: props.ui?.title })">
               <slot name="title">
                 {{ props.title }}
               </slot>
-              <MTooltip v-if="props.info" :text="props.info">
+              <MTooltip v-if="props.info" :text="props.info" :ui="tooltipUi">
                 <button type="button" :class="ui.info({ class: props.ui?.info })" :aria-label="props.infoLabel">
-                  <MIcon name="info" />
+                  <MIcon name="info" :class="ui.infoSymbol({ class: props.ui?.infoSymbol })" />
                 </button>
               </MTooltip>
             </component>
@@ -228,16 +240,16 @@ const defaults: ComponentDefaults = {
               <slot name="actions" />
             </MProvider>
           </div>
-          <MIcon v-if="props.collapsible" name="expand_more" :class="ui.arrow()" />
+          <MIcon v-if="props.collapsible" name="expand_more" :class="ui.arrow({ class: props.ui?.arrow })" />
         </div>
 
         <div
           v-if="$slots.default || $slots.footer || (hasMedia && (layout !== 'plain' || props.mediaPlacement === 'bottom'))"
           :id="props.collapsible ? `${id}-content` : undefined"
-          :class="ui.fold()"
+          :class="ui.fold({ class: props.ui?.fold })"
           :inert="props.collapsible && !open ? true : undefined"
         >
-          <div :class="ui.inner()">
+          <div :class="ui.inner({ class: props.ui?.inner })">
             <div
               v-if="$slots.default || hasMedia"
               :class="ui.panel({ class: [

@@ -1,15 +1,22 @@
 import type { Radius } from '../../utils/radius'
 import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { CopyButtonSlots } from '../copy-button/copy-button'
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface CodeBlockSlots {
+export type CodeBlockSlots = {
   root?: string
+  /** The bar with `filename`. */
   header?: string
   filename?: string
+  /** The code, and the copy button on it. */
   body?: string
+  /** The copy button. Its parts are `copy…` (`copyButton`, `copyTooltip`, `copyButtonIcon`). */
   copy?: string
-}
+  /** The button inside the copy button, as the theme colours it. `copyButton` reaches it as well. */
+  button?: string
+} & PrefixedSlots<'copy', CopyButtonSlots>
 
 export interface CodeBlockProps extends SurfaceProps {
   /** The source code to show. */

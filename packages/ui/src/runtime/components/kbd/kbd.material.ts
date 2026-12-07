@@ -8,6 +8,10 @@ export const kbdMaterial = tv({
     key: 'inline-flex items-center justify-center rounded-xs border border-transparent font-sans',
     icon: 'shrink-0',
     separator: 'opacity-70',
+    /** A symbol that stands for the key, such as ⌘. */
+    text: '',
+    /** The key's name: what is shown when there is no symbol, else only read out. */
+    name: '',
   },
   variants: {
     variant: {

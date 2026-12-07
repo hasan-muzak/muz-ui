@@ -127,6 +127,13 @@
       </DocsSection>
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>icon</code>, <code>title</code>, <code>description</code>, <code>actions</code>, the <code>close</code> button and its <code>closeIcon</code>.
+      </p>
+      <DocsDemo name="alert/Styling" />
+    </DocsSection>
+
     <DocsSection title="Accessibility">
       <p>
         An <code>error</code> has the role <code>alert</code> and interrupts a screen reader; other colours have the role <code>status</code> and wait. Set <code>live="off"</code> for alerts that are simply part of the page, which gives them the role <code>note</code>.

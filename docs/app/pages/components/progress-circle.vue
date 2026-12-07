@@ -34,6 +34,13 @@
       </p>
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>root</code>, <code>svg</code>, <code>track</code>, <code>bar</code>, <code>content</code> and <code>icon</code>, the hourglass while animations are off.
+      </p>
+      <DocsDemo name="progress-circle/Styling" />
+    </DocsSection>
+
     <DocsApi component="MProgressCircle" />
   </DocsPage>
 </template>

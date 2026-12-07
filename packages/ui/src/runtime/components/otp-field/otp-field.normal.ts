@@ -9,6 +9,10 @@ export const otpFieldNormal = tv({
   slots: {
     root: 'group/field inline-flex max-w-full min-w-0 flex-col items-start gap-1.5 text-start text-on-surface',
     label: 'text-sm/5 font-medium text-on-surface select-none group-data-disabled/field:text-on-surface/38 group-data-invalid/field:text-tone',
+    // The mark of a required code after the label.
+    required: 'text-error',
+    // The boxes and the spinner after them.
+    row: 'flex max-w-full items-center',
     /** A code is written from left to right in every language. */
     cells: 'group/otp relative flex max-w-full min-w-0 items-center [direction:ltr]',
     group: 'flex min-w-0',
@@ -24,9 +28,12 @@ export const otpFieldNormal = tv({
     // Over the boxes and see-through, so that every press, paste and code from a text message arrives in one field.
     input: 'absolute inset-0 z-2 size-full cursor-text appearance-none border-0 bg-transparent p-0 text-base text-transparent caret-transparent outline-none selection:bg-transparent selection:text-transparent disabled:cursor-not-allowed autofill:[-webkit-text-fill-color:transparent] autofill:[transition:background-color_0s_99999s] [&::-ms-reveal]:hidden',
     busy: 'ms-3 flex shrink-0 text-on-surface-variant',
+    spinner: '',
     support: 'text-sm/5 empty:hidden',
     description: ['text-on-surface-variant group-data-disabled/field:text-on-surface/38', ...RICH_TEXT, '[&_a]:text-tone'],
     error: 'flex min-w-0 animate-fade-in items-start gap-1 text-tone [--mz-icon-size:1rem]',
+    errorIcon: '',
+    errorText: '',
   },
   variants: {
     variant: {

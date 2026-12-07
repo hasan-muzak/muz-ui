@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { RippleSlots } from '../ripple/ripple'
 import type { AvatarProps } from './avatar'
 import { computed, onMounted, shallowRef, useSlots, useTemplateRef, watch } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
@@ -10,6 +11,7 @@ import { toLength } from '../../utils/length'
 import { colorOf, initialsOf } from '../../utils/person'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { TONE_CLASS } from '../../utils/tone'
+import { forwardUi } from '../../utils/ui'
 import MIcon from '../icon/Icon.vue'
 import MRipple from '../ripple/Ripple.vue'
 import { avatarMaterial } from './avatar.material'
@@ -30,6 +32,11 @@ defineSlots<{
 }>()
 
 const props = useDefaults(_props, 'MAvatar')
+/** The ripple's parts; its root is this one's `ripple`, given as its class. */
+const rippleUi = computed(() => ({
+  ...forwardUi<RippleSlots>(props.ui, 'ripple'),
+  root: undefined,
+}))
 const slots = useSlots()
 const context = useMuzContext()
 const { motionAttr } = useMotionSetting(props)
@@ -134,7 +141,7 @@ const ui = computed(() => recipe.value({
         <MIcon v-else :name="props.icon ?? 'person'" :label="label || undefined" :class="ui.icon({ class: props.ui?.icon })" />
       </slot>
     </span>
-    <MRipple v-if="isPressable" :class="ui.ripple({ class: props.ui?.ripple })" />
+    <MRipple v-if="isPressable" :class="ui.ripple({ class: props.ui?.ripple })" :ui="rippleUi" />
     <span v-if="$slots.badge" :class="ui.badge({ class: props.ui?.badge })"><slot name="badge" /></span>
     <span
       v-else-if="props.status"

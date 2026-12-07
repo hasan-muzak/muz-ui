@@ -28,6 +28,13 @@
       <DocsDemo name="time-range-field/Dial" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> takes the same parts as a time field, with <code>heading</code> above each clock. On a dial the buttons that choose the end take theirs under <code>end</code>, as <code>endLabel</code>.
+      </p>
+      <DocsDemo name="time-range-field/Styling" />
+    </DocsSection>
+
     <DocsApi component="MTimeRangeField" />
   </DocsPage>
 </template>

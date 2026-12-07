@@ -121,6 +121,13 @@ const columns = [
       <DocsDemo name="table/Sizes" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part, and those of the components inside under their names: <code>search</code> is the search field (<code>searchContainer</code>, <code>searchInput</code>), <code>columnsMenu</code> and <code>columnsButton</code> the menu of columns, <code>headerCheckbox</code> the checkbox that selects every row and <code>rowCheckbox</code> those of the rows, <code>selectEvery</code> and <code>bulkClear</code> the buttons of the selection, <code>tooltip</code> the description of a column, <code>skeleton</code>, <code>emptyState</code>, <code>progress</code> and <code>pagination</code> the rest.
+      </p>
+      <DocsDemo name="table/Styling" />
+    </DocsSection>
+
     <DocsApi component="MTable" />
   </DocsPage>
 </template>

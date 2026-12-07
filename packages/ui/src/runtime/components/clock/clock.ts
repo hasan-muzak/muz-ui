@@ -8,18 +8,27 @@ export type ClockSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** Named parts that accept extra classes through the `ui` prop. */
 export interface ClockSlots {
+  /** Around the columns or the dial. `class` goes here too. */
   root?: string
+  /** A list of hours, minutes, seconds or AM and PM, in `columns`. */
   column?: string
+  /** One time in a column. */
   option?: string
   /** The time above a dial. */
   display?: string
+  /** The digits of the time and the colons between them. */
+  digits?: string
   /** Hour, minute or second in it. */
   part?: string
   /** AM and PM beside it. */
   periods?: string
+  /** AM or PM. */
   period?: string
+  /** The face of the clock. */
   dial?: string
+  /** The hand from the middle to the chosen number. */
   hand?: string
+  /** A number on the face. */
   number?: string
 }
 

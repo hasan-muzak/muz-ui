@@ -78,6 +78,39 @@ export const tableMaterial = tv({
     // In a card the actions go below, so the bar is two lines as the toolbar is.
     bulkActions: 'flex flex-wrap items-center gap-1 stacked:order-last stacked:basis-full',
     bulkClear: 'ms-auto',
+    /** The checkboxes, of the header and of the rows. */
+    checkbox: 'flex',
+    /** What is in a header: its name or sort button, and the info button. */
+    thContent: 'inline-flex max-w-full items-center gap-1 align-middle',
+    /** The name of a column, in its header or its sort button. */
+    thLabel: '',
+    /** The place of a column in a sort by more than one. */
+    sortPlace: 'text-[0.625rem] leading-none tabular-nums',
+    /** The button with a column's description. */
+    info: 'inline-flex shrink-0 cursor-help rounded-pill text-on-surface-variant focus-ring stacked:hidden',
+    /** The handle that moves a column. */
+    move: 'absolute inset-y-0 start-0 flex w-3 cursor-grab items-center justify-center text-on-surface-variant opacity-0 outline-none group-hover/th:opacity-60 focus-visible:opacity-100 focus-visible:text-primary stacked:hidden [--mz-icon-size:0.875rem]',
+    /** The empty cells above and below the rows in view, as high as those not drawn. */
+    spacer: 'border-0 p-0',
+    /** The button that expands a row. */
+    expand: 'relative inline-flex size-7 cursor-pointer items-center justify-center rounded-pill text-on-surface-variant focus-ring',
+    expandIcon: 'transition-[rotate] motion-200 ease-standard rtl:-scale-x-100',
+    /** Around the value of a cell. */
+    cell: 'stacked:whitespace-normal stacked:overflow-visible',
+    /** The text of a value without a slot. */
+    value: '',
+    /** The row of `expanded`. */
+    expandedRow: 'stacked:block',
+    // Opens by its rows growing from nothing, so the height animates.
+    expandedFrame: 'grid transition-[grid-template-rows,visibility] motion-200 ease-standard',
+    expandedInner: 'min-h-0 overflow-hidden',
+    expandedContent: 'px-(--mz-table-inset) py-3 stacked:px-0',
+    emptyBody: 'stacked:block',
+    emptyRow: 'stacked:block',
+    emptyState: 'p-0',
+    pagination: 'w-full',
+    /** The name of a column being dragged, beside the pointer. */
+    dragLabel: 'pointer-events-none fixed z-50 rounded-sm bg-inverse-surface px-2 py-1 text-sm/5 text-inverse-on-surface shadow-elevation-2',
     resizer: [
       // Inside its header: the next one would cover what is past the edge.
       'absolute inset-y-0 end-0 z-1 w-2 cursor-col-resize touch-none outline-none select-none',

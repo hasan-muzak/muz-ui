@@ -59,6 +59,13 @@
       <DocsDemo name="file-field/Sizes" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches the field's parts and its own, such as <code>names</code>, <code>preview</code> and <code>fileSize</code>. The tags take theirs under <code>tag</code> (<code>tagLabel</code>), the circle while files are sent under <code>progress</code>, and the button of <code>browseLabel</code> under <code>browse</code> (<code>browseLabel</code>).
+      </p>
+      <DocsDemo name="file-field/Styling" />
+    </DocsSection>
+
     <DocsSection title="Keyboard">
       <ul>
         <li>Space or Enter opens the window to choose files.</li>

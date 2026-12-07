@@ -1,4 +1,14 @@
 <script setup lang="ts" generic="T extends TableRow">
+import type { ButtonSlots } from '../button/button'
+import type { ChoiceSlots } from '../choice/choice'
+import type { EmptyStateSlots } from '../empty-state/empty-state'
+import type { FieldSlots } from '../field/field'
+import type { MenuSlots } from '../menu/menu'
+import type { PaginationSlots } from '../pagination/pagination'
+import type { ProgressBarSlots } from '../progress-bar/progress-bar'
+import type { RippleSlots } from '../ripple/ripple'
+import type { SkeletonSlots } from '../skeleton/skeleton'
+import type { TooltipSlots } from '../tooltip/tooltip'
 import type { TableAlign, TableColumn, TableFixed, TableKey, TableProps, TableRow, TableSort } from './table'
 import { useVirtualizer } from '@tanstack/vue-virtual'
 import { useResizeObserver } from '@vueuse/core'
@@ -10,6 +20,7 @@ import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { toLength } from '../../utils/length'
 import { pageCount } from '../../utils/pagination'
 import { cellValue, moveColumn, nextSort, orderColumns, rowKeyOf, sortRows } from '../../utils/table'
+import { forwardUi } from '../../utils/ui'
 import MButton from '../button/Button.vue'
 import { CARD } from '../card/context'
 import MCheckbox from '../checkbox/Checkbox.vue'
@@ -107,6 +118,26 @@ const recipe = useThemeRecipe({ material: tableMaterial, normal: tableNormal })
 const size = computed(() => props.size ?? card?.size.value ?? 'md')
 const ui = computed(() => recipe.value({ size: size.value, stack: !!props.stack }))
 const part = (name: keyof NonNullable<TableProps['ui']>): string | undefined => props.ui?.[name]
+/** The parts of a component inside, under a prefix; without its root when this one's part of that name is its class. */
+function inner<S extends object>(prefix: string, ownRoot = false): S | undefined {
+  const forwarded = forwardUi<S>(props.ui, prefix)
+  return ownRoot
+    ? { ...forwarded, root: undefined } as S
+    : forwarded
+}
+const selectEveryUi = computed(() => inner<ButtonSlots>('selectEvery'))
+const bulkClearUi = computed(() => inner<ButtonSlots>('bulkClear', true))
+const searchUi = computed(() => inner<FieldSlots>('search', true))
+const columnsMenuUi = computed(() => inner<MenuSlots>('columnsMenu'))
+const columnsButtonUi = computed(() => inner<ButtonSlots>('columnsButton'))
+const headerCheckboxUi = computed(() => inner<ChoiceSlots>('headerCheckbox'))
+const rowCheckboxUi = computed(() => inner<ChoiceSlots>('rowCheckbox'))
+const tooltipUi = computed(() => inner<TooltipSlots>('tooltip'))
+const skeletonUi = computed(() => inner<SkeletonSlots>('skeleton', true))
+const expandRippleUi = computed(() => inner<RippleSlots>('expandRipple'))
+const emptyStateUi = computed(() => inner<EmptyStateSlots>('emptyState', true))
+const progressUi = computed(() => inner<ProgressBarSlots>('progress', true))
+const paginationUi = computed(() => inner<PaginationSlots>('pagination', true))
 
 // ── Rows ──────────────────────────────────────────────────────────────────────────────────
 
@@ -932,17 +963,17 @@ defineExpose({
         :class="ui.bulk({ class: [!animationDisabled && 'animate-fade-in', part('bulk')] })"
       >
         <span :class="ui.bulkCount({ class: part('bulkCount') })">{{ selectedLabel }}</span>
-        <MButton v-if="canSelectEvery" variant="text" size="xs" :disable-animation="props.disableAnimation" @click="selectEvery">
+        <MButton v-if="canSelectEvery" variant="text" size="xs" :disable-animation="props.disableAnimation" :ui="selectEveryUi" @click="selectEvery">
           {{ selectEveryLabel }}
         </MButton>
-        <div :class="ui.bulkActions()">
+        <div :class="ui.bulkActions({ class: part('bulkActions') })">
           <slot name="bulk-actions" :selected="selected" :all="allSelected" :count="selectedCount" :clear="clearSelection" />
         </div>
-        <MButton variant="text" size="xs" :disable-animation="props.disableAnimation" :class="ui.bulkClear()" @click="clearSelection">
+        <MButton variant="text" size="xs" :disable-animation="props.disableAnimation" :class="ui.bulkClear({ class: part('bulkClear') })" :ui="bulkClearUi" @click="clearSelection">
           {{ props.clearSelectionLabel }}
         </MButton>
       </div>
-      <div v-else :class="ui.tools()">
+      <div v-else :class="ui.tools({ class: part('tools') })">
         <MTextField
           v-if="props.searchable"
           v-model="search"
@@ -954,11 +985,12 @@ defineExpose({
           :aria-label="props.searchPlaceholder"
           :disable-animation="props.disableAnimation"
           :class="ui.search({ class: part('search') })"
+          :ui="searchUi"
         />
         <slot name="toolbar" :total="total">
-          <span :class="ui.results()">{{ resultsLabel }}</span>
+          <span :class="ui.results({ class: part('results') })">{{ resultsLabel }}</span>
         </slot>
-        <div :class="ui.toolbarEnd()">
+        <div :class="ui.toolbarEnd({ class: part('toolbarEnd') })">
           <MMenu
             v-if="props.columnPicker"
             v-model="shownColumns"
@@ -967,9 +999,10 @@ defineExpose({
             :close-on-select="false"
             align="end"
             :disable-animation="props.disableAnimation"
+            :ui="columnsMenuUi"
           >
             <template #trigger>
-              <MButton variant="text" size="xs" icon="view_column" :disable-animation="props.disableAnimation">
+              <MButton variant="text" size="xs" icon="view_column" :disable-animation="props.disableAnimation" :ui="columnsButtonUi">
                 {{ props.columnsLabel }}
               </MButton>
             </template>
@@ -999,7 +1032,8 @@ defineExpose({
                   size="sm"
                   :aria-label="props.selectAllLabel"
                   :disable-animation="props.disableAnimation"
-                  class="flex"
+                  :class="ui.checkbox({ class: part('checkbox') })"
+                  :ui="headerCheckboxUi"
                   @update:model-value="toggleAll"
                 />
                 <span v-else class="sr-only">{{ props.selectLabel }}</span>
@@ -1033,7 +1067,7 @@ defineExpose({
                 :style="{ width: widthOf(cell, index), ...cellStyle(cell) }"
                 @pointerdown="onHeaderPointerdown($event, cell.column!)"
               >
-                <span class="inline-flex max-w-full items-center gap-1 align-middle" :class="alignOf[cell.id] === 'end' && 'flex-row-reverse'">
+                <span :class="ui.thContent({ class: [alignOf[cell.id] === 'end' && 'flex-row-reverse', part('thContent')] })">
                   <button
                     v-if="isSortable(cell.column!)"
                     type="button"
@@ -1042,16 +1076,16 @@ defineExpose({
                     :class="ui.sort({ class: [alignOf[cell.id] === 'end' && 'flex-row-reverse', part('sort')] })"
                     @click="toggleSort(cell.column!, $event)"
                   >
-                    <span :class="isFrozen && 'min-w-0 truncate'"><slot :name="`header-${cell.id}`" :column="cell.column!" :sort="sortOf(cell.id)?.entry">{{ cell.column!.label }}</slot></span>
+                    <span :class="ui.thLabel({ class: [isFrozen && 'min-w-0 truncate', part('thLabel')] })"><slot :name="`header-${cell.id}`" :column="cell.column!" :sort="sortOf(cell.id)?.entry">{{ cell.column!.label }}</slot></span>
                     <MIcon
                       :name="sortOf(cell.id)?.entry.direction === 'desc' ? 'arrow_downward' : 'arrow_upward'"
                       :class="ui.sortIcon({ class: [!sortOf(cell.id) && 'opacity-0 group-hover/sort:opacity-60 group-focus-visible/sort:opacity-60 stacked:hidden', part('sortIcon')] })"
                     />
-                    <span v-if="sort.length > 1 && sortOf(cell.id)" class="text-[0.625rem] leading-none tabular-nums">{{ sortOf(cell.id)!.place + 1 }}</span>
+                    <span v-if="sort.length > 1 && sortOf(cell.id)" :class="ui.sortPlace({ class: part('sortPlace') })">{{ sortOf(cell.id)!.place + 1 }}</span>
                   </button>
-                  <span v-else :class="isFrozen && 'min-w-0 truncate'"><slot :name="`header-${cell.id}`" :column="cell.column!">{{ cell.column!.label }}</slot></span>
-                  <MTooltip v-if="cell.column!.description" :text="cell.column!.description">
-                    <button type="button" class="inline-flex shrink-0 cursor-help rounded-pill text-on-surface-variant focus-ring stacked:hidden" :aria-label="`${props.infoLabel}: ${cell.column!.label ?? cell.id}`">
+                  <span v-else :class="ui.thLabel({ class: [isFrozen && 'min-w-0 truncate', part('thLabel')] })"><slot :name="`header-${cell.id}`" :column="cell.column!">{{ cell.column!.label }}</slot></span>
+                  <MTooltip v-if="cell.column!.description" :text="cell.column!.description" :ui="tooltipUi">
+                    <button type="button" :class="ui.info({ class: part('info') })" :aria-label="`${props.infoLabel}: ${cell.column!.label ?? cell.id}`">
                       <MIcon name="info" />
                     </button>
                   </MTooltip>
@@ -1060,7 +1094,7 @@ defineExpose({
                   v-if="canMove(cell.column!)"
                   type="button"
                   data-mz-move
-                  class="absolute inset-y-0 start-0 flex w-3 cursor-grab items-center justify-center text-on-surface-variant opacity-0 outline-none group-hover/th:opacity-60 focus-visible:opacity-100 focus-visible:text-primary stacked:hidden [--mz-icon-size:0.875rem]"
+                  :class="ui.move({ class: part('move') })"
                   :aria-label="`${props.moveLabel} ${cell.column!.label ?? cell.id}`"
                   @keydown="onMoveKeydown($event, cell.column!)"
                 >
@@ -1088,7 +1122,7 @@ defineExpose({
         </thead>
 
         <tbody v-if="view.before" aria-hidden="true">
-          <tr><td :colspan="span" class="p-0" :style="{ height: `${view.before}px` }" /></tr>
+          <tr><td :colspan="span" :class="ui.spacer({ class: part('spacer') })" :style="{ height: `${view.before}px` }" /></tr>
         </tbody>
 
         <tbody
@@ -1121,7 +1155,8 @@ defineExpose({
                   size="sm"
                   :aria-label="props.selectLabel"
                   :disable-animation="props.disableAnimation"
-                  class="flex"
+                  :class="ui.checkbox({ class: part('checkbox') })"
+                  :ui="rowCheckboxUi"
                   @update:model-value="toggleSelect(entry.row, entry.key, !!$event)"
                 />
               </td>
@@ -1129,13 +1164,13 @@ defineExpose({
                 <button
                   v-if="canExpand(entry.row)"
                   type="button"
-                  class="relative inline-flex size-7 cursor-pointer items-center justify-center rounded-pill text-on-surface-variant focus-ring"
+                  :class="ui.expand({ class: part('expand') })"
                   :aria-label="props.expandLabel"
                   :aria-expanded="expandedSet.has(entry.key)"
                   @click="toggleExpand(entry.row, entry.key)"
                 >
-                  <MRipple />
-                  <MIcon name="chevron_right" class="transition-[rotate] motion-200 ease-standard rtl:-scale-x-100" :class="expandedSet.has(entry.key) && 'rotate-90 rtl:-rotate-90'" />
+                  <MRipple :ui="expandRippleUi" />
+                  <MIcon name="chevron_right" :class="ui.expandIcon({ class: [expandedSet.has(entry.key) && 'rotate-90 rtl:-rotate-90', part('expandIcon')] })" />
                 </button>
               </td>
               <td v-else-if="cell.kind === 'filler'" aria-hidden="true" :class="ui.td({ class: ['p-0 stacked:hidden', part('td')] })" />
@@ -1156,7 +1191,7 @@ defineExpose({
                 :style="cellStyle(cell)"
               >
                 <span aria-hidden="true" :class="ui.cardLabel({ class: part('cardLabel') })">{{ cell.column!.label }}</span>
-                <div class="stacked:whitespace-normal stacked:overflow-visible" :class="[isFrozen && !cell.column!.wrap && 'truncate']">
+                <div :class="ui.cell({ class: [isFrozen && !cell.column!.wrap && 'truncate', part('cell')] })">
                   <slot
                     :name="`cell-${cell.id}`"
                     :row="entry.row"
@@ -1166,20 +1201,17 @@ defineExpose({
                     :selected="selectedSet.has(entry.key)"
                     :expanded="expandedSet.has(entry.key)"
                   >
-                    <span :class="textOf(entry.row, cell.column!) === '-' && !cell.column!.format && 'text-on-surface-variant'">{{ textOf(entry.row, cell.column!) }}</span>
+                    <span :class="ui.value({ class: [textOf(entry.row, cell.column!) === '-' && !cell.column!.format && 'text-on-surface-variant', part('value')] })">{{ textOf(entry.row, cell.column!) }}</span>
                   </slot>
                 </div>
               </td>
             </template>
           </tr>
-          <tr v-if="hasExpand && opened.has(entry.key)" class="stacked:block">
+          <tr v-if="hasExpand && opened.has(entry.key)" :class="ui.expandedRow({ class: part('expandedRow') })">
             <td :colspan="span" :data-open="expandedSet.has(entry.key) || undefined" :class="ui.expanded({ class: part('expanded') })">
-              <div
-                class="grid transition-[grid-template-rows,visibility] motion-200 ease-standard"
-                :class="expandedSet.has(entry.key) ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'"
-              >
-                <div class="min-h-0 overflow-hidden">
-                  <div class="px-(--mz-table-inset) py-3 stacked:px-0">
+              <div :class="ui.expandedFrame({ class: [expandedSet.has(entry.key) ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]', part('expandedFrame')] })">
+                <div :class="ui.expandedInner({ class: part('expandedInner') })">
+                  <div :class="ui.expandedContent({ class: part('expandedContent') })">
                     <slot name="expanded" :row="entry.row" :index="entry.index" />
                   </div>
                 </div>
@@ -1195,16 +1227,16 @@ defineExpose({
                 <td v-if="cell.kind === 'data'" :class="ui.td({ class: [ALIGN_CLASS[alignOf[cell.id] ?? 'start'], cell.column!.hideInCard && 'stacked:hidden', pinClass(cell, false), part('td')] })" :style="cellStyle(cell)">
                   <span aria-hidden="true" :class="ui.cardLabel({ class: part('cardLabel') })">{{ cell.column!.label }}</span>
                   <!-- A bar is a block, which the cell's text alignment does not move. -->
-                  <MSkeleton :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: ['stacked:justify-self-end', SKELETON_SHIFT[alignOf[cell.id] ?? 'start'], SKELETON_WIDTHS[(line + column) % SKELETON_WIDTHS.length], 'max-w-32', part('skeleton')] })" />
+                  <MSkeleton :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: ['stacked:justify-self-end', SKELETON_SHIFT[alignOf[cell.id] ?? 'start'], SKELETON_WIDTHS[(line + column) % SKELETON_WIDTHS.length], 'max-w-32', part('skeleton')] })" :ui="skeletonUi" />
                 </td>
-                <td v-else :class="ui.td({ class: [cell.kind !== 'filler' && ui.control(), cell.kind === 'filler' ? 'p-0 stacked:hidden' : 'stacked:hidden', pinClass(cell, false), part('td')] })" :style="cellStyle(cell)" />
+                <td v-else :class="ui.td({ class: [cell.kind !== 'filler' && ui.control({ class: part('control') }), cell.kind === 'filler' ? 'p-0 stacked:hidden' : 'stacked:hidden', pinClass(cell, false), part('td')] })" :style="cellStyle(cell)" />
               </template>
             </tr>
           </tbody>
         </template>
 
-        <tbody v-if="isEmpty" class="stacked:block">
-          <tr class="stacked:block">
+        <tbody v-if="isEmpty" :class="ui.emptyBody({ class: part('emptyBody') })">
+          <tr :class="ui.emptyRow({ class: part('emptyRow') })">
             <td :colspan="span" :class="ui.empty({ class: part('empty') })">
               <slot name="empty">
                 <MEmptyState
@@ -1212,7 +1244,8 @@ defineExpose({
                   :title="props.emptyText"
                   :description="props.emptyDescription"
                   :disable-animation="animationDisabled"
-                  class="p-0"
+                  :class="ui.emptyState({ class: part('emptyState') })"
+                  :ui="emptyStateUi"
                 >
                   <template v-if="$slots['empty-actions']" #actions>
                     <slot name="empty-actions" />
@@ -1224,7 +1257,7 @@ defineExpose({
         </tbody>
 
         <tbody v-if="view.after" aria-hidden="true">
-          <tr><td :colspan="span" class="border-0 p-0" :style="{ height: `${view.after}px` }" /></tr>
+          <tr><td :colspan="span" :class="ui.spacer({ class: part('spacer') })" :style="{ height: `${view.after}px` }" /></tr>
         </tbody>
       </table>
     </div>
@@ -1236,6 +1269,7 @@ defineExpose({
       radius="none"
       :disable-animation="props.disableAnimation"
       :class="ui.progress({ class: part('progress') })"
+      :ui="progressUi"
       :style="{ top: `${headerHeight}px` }"
     />
 
@@ -1250,7 +1284,8 @@ defineExpose({
         :size="paginationSize"
         :disable-animation="props.disableAnimation"
         :aria-disabled="isLocked || undefined"
-        class="w-full" :class="[isLocked && 'cursor-progress opacity-60']"
+        :class="ui.pagination({ class: [isLocked && 'cursor-progress opacity-60', part('pagination')] })"
+        :ui="paginationUi"
         @update:page="setPage"
         @update:page-size="setPageSize"
       >
@@ -1263,8 +1298,7 @@ defineExpose({
     <div
       v-if="drag?.active"
       aria-hidden="true"
-      class="pointer-events-none fixed z-50 rounded-sm bg-inverse-surface px-2 py-1 text-sm/5 text-inverse-on-surface shadow-elevation-2"
-      :class="!animationDisabled && 'animate-pop-in'"
+      :class="ui.dragLabel({ class: [!animationDisabled && 'animate-pop-in', part('dragLabel')] })"
       :style="{ left: `${drag.x + 12}px`, top: `${drag.y + 12}px` }"
     >
       {{ drag.column.label ?? drag.column.key }}

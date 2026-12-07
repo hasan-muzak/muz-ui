@@ -55,6 +55,13 @@ const data = Array.from({ length: 24 }, (_, hour) => ({
       <DocsDemo name="chart-card/States" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches the card's parts as <code>MCard</code> has them (<code>title</code>, <code>info</code>, <code>header</code>, <code>tooltip</code>…), and the chart's under <code>chart</code>: <code>chartLine</code>, <code>chartTick</code>, <code>chartLegendItem</code>, <code>chartTooltipTitle</code> and every other part of the <NuxtLink to="/components/line-chart">chart</NuxtLink>.
+      </p>
+      <DocsDemo name="chart-card/Styling" />
+    </DocsSection>
+
     <DocsApi component="MChartCard" />
   </DocsPage>
 </template>

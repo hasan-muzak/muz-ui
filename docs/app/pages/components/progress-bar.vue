@@ -41,6 +41,13 @@
       </p>
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>root</code>, <code>header</code>, <code>label</code>, <code>value</code>, <code>track</code>, <code>bar</code>, <code>buffer</code>, <code>mover</code>, <code>rest</code> and <code>stop</code>, and the two bars that run while nobody knows how long it takes, <code>longBar</code> and <code>shortBar</code>.
+      </p>
+      <DocsDemo name="progress-bar/Styling" />
+    </DocsSection>
+
     <DocsApi component="MProgressBar" />
   </DocsPage>
 </template>

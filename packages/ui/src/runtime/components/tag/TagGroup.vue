@@ -1,13 +1,16 @@
 <script setup lang="ts">
-import type { TagData, TagGroupProps } from './tag'
+import type { PopoverSlots } from '../popover/popover'
+import type { TagData, TagGroupProps, TagSlots } from './tag'
 import { createReusableTemplate } from '@vueuse/core'
-import { computed } from 'vue'
+import { computed, provide } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { lookDefaults } from '../../internal/useChoiceGroup'
+import { forwardUi } from '../../utils/ui'
 import MPopover from '../popover/Popover.vue'
 import MProvider from '../provider/Provider.vue'
+import { TAG_UI } from './tag'
 import { tagGroupMaterial } from './tag.material'
 import { tagGroupNormal } from './tag.normal'
 import MTag from './Tag.vue'
@@ -34,6 +37,17 @@ const props = useDefaults(_props, 'MTagGroup')
 const { animationDisabled, motionAttr } = useMotionSetting(props)
 const recipe = useThemeRecipe({ material: tagGroupMaterial, normal: tagGroupNormal })
 const ui = computed(() => recipe.value({ size: props.size }))
+// Every tag in it, also those of the `tag` slot, takes the `tag*` parts first.
+provide(TAG_UI, computed(() => forwardUi<TagSlots>(props.ui, 'tag')))
+// Their roots are this one's `more` and `popover` parts.
+const moreUi = computed(() => ({
+  ...forwardUi<TagSlots>(props.ui, 'more'),
+  root: undefined,
+}))
+const popoverUi = computed<PopoverSlots>(() => ({
+  ...forwardUi<PopoverSlots>(props.ui, 'popover'),
+  root: ui.value.popover({ class: props.ui?.popover }),
+}))
 const defaults = computed(() => lookDefaults('MTag', props, [
   'variant',
   'color',
@@ -89,6 +103,7 @@ function pin(el: Element): void {
         :removable="tag.removable"
         :loading="tag.loading"
         :disabled="tag.disabled || props.disabled"
+        :ui="tag.ui"
         @remove="remove(index)"
       />
     </slot>
@@ -109,19 +124,19 @@ function pin(el: Element): void {
       leave-to-class="scale-90 opacity-0"
       @before-leave="pin"
     >
-      <li v-for="item in shown" :key="item.key" class="flex max-w-full min-w-0">
+      <li v-for="item in shown" :key="item.key" :class="ui.item({ class: props.ui?.item })">
         <Item :tag="item.tag" :index="item.index" />
       </li>
-      <li v-if="hidden.length" key="mz-more" class="flex">
-        <MPopover :ui="{ root: ui.popover({ class: props.ui?.popover }) }">
+      <li v-if="hidden.length" key="mz-more" :class="ui.countItem({ class: props.ui?.countItem })">
+        <MPopover :ui="popoverUi">
           <template #trigger>
-            <MTag as="button" :removable="false" color="neutral" :class="ui.more({ class: props.ui?.more })">
+            <MTag as="button" :removable="false" color="neutral" :class="ui.more({ class: props.ui?.more })" :ui="moreUi">
               +{{ hidden.length }}<span class="sr-only">&nbsp;{{ props.moreLabel }}</span>
             </MTag>
           </template>
           <MProvider local :defaults="defaults">
-            <ul role="list" :class="ui.root()">
-              <li v-for="item in hidden" :key="item.key" class="flex max-w-full min-w-0">
+            <ul role="list" :class="ui.root({ class: ui.hiddenList({ class: props.ui?.hiddenList }) })">
+              <li v-for="item in hidden" :key="item.key" :class="ui.item({ class: props.ui?.item })">
                 <Item :tag="item.tag" :index="item.index" />
               </li>
             </ul>

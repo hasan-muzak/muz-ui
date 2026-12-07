@@ -324,6 +324,7 @@ const ui = computed(() => recipe.value({
     ? 'side'
     : props.valuePlacement,
   dragging: dragged.value !== undefined,
+  marked: marks.value.some(mark => mark.label),
 }))
 const radius = computed(() => props.radius && RADIUS_CLASS[props.radius])
 
@@ -385,13 +386,13 @@ defineExpose({
       <span v-if="$slots.value || props.showValue" aria-hidden="true" :class="ui.value({ class: props.ui?.value })"><slot name="value" :text="text"><bdi>{{ text }}</bdi></slot></span>
     </div>
 
-    <div :class="ui.row()">
+    <div :class="ui.row({ class: props.ui?.row })">
       <slot name="leading">
-        <MIcon v-if="props.icon" :name="props.icon" :class="ui.icon()" />
+        <MIcon v-if="props.icon" :name="props.icon" :class="ui.icon({ class: props.ui?.icon })" />
       </slot>
       <div
         ref="control"
-        :class="ui.control({ class: [marks.some(mark => mark.label) && (isVertical ? 'me-12' : 'mb-5'), props.ui?.control] })"
+        :class="ui.control({ class: props.ui?.control })"
         :style="measures"
         :data-disabled="props.disabled ? '' : undefined"
         :data-readonly="props.readonly ? '' : undefined"
@@ -401,7 +402,7 @@ defineExpose({
         @pointerup="onPointerup"
         @pointercancel="onPointercancel"
       >
-        <div ref="rail" :class="ui.rail()">
+        <div ref="rail" :class="ui.rail({ class: props.ui?.rail })">
           <div
             v-for="(segment, index) in segments"
             :key="index"
@@ -443,7 +444,7 @@ defineExpose({
               :aria-readonly="props.readonly ? 'true' : undefined"
               :aria-invalid="isInvalid ? 'true' : undefined"
               :aria-describedby="[attrs['aria-describedby'], `${id}-support`].filter(Boolean).join(' ')"
-              :class="ui.input()"
+              :class="ui.input({ class: props.ui?.input })"
               @keydown="onKeydown($event, index)"
               @input="onInput($event, index)"
               @change.stop
@@ -457,14 +458,14 @@ defineExpose({
         </div>
       </div>
       <slot name="trailing">
-        <MIcon v-if="props.trailingIcon" :name="props.trailingIcon" :class="ui.icon()" />
+        <MIcon v-if="props.trailingIcon" :name="props.trailingIcon" :class="ui.icon({ class: props.ui?.icon })" />
       </slot>
     </div>
 
     <div :id="`${id}-support`" :class="ui.support({ class: props.ui?.support })">
       <div v-if="props.error" :class="ui.error({ class: props.ui?.error })">
-        <MIcon name="error" />
-        <span>{{ props.error }}</span>
+        <MIcon name="error" :class="ui.errorIcon({ class: props.ui?.errorIcon })" />
+        <span :class="ui.errorText({ class: props.ui?.errorText })">{{ props.error }}</span>
       </div>
       <div v-else-if="$slots.description || props.description" :class="ui.description({ class: props.ui?.description })">
         <slot name="description">

@@ -1,6 +1,10 @@
 import type { AccentFamily } from '../../color/roles'
-import type { AvatarData } from '../avatar/avatar'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { AvatarData, AvatarSlots } from '../avatar/avatar'
 import type { FieldProps, FieldSlots } from '../field/field'
+import type { HighlightSlots } from '../highlight/highlight'
+import type { RippleSlots } from '../ripple/ripple'
+import type { TagSlots } from '../tag/tag'
 
 export type SelectValue = string | number | boolean
 
@@ -34,18 +38,67 @@ export interface SelectDivider {
 }
 export type SelectEntry = SelectOption | SelectGroup | SelectDivider | string | number
 
-/** Named parts that accept extra classes through the `ui` prop. */
-export interface SelectSlots extends FieldSlots {
+/**
+ * Named parts that accept extra classes through the `ui` prop: the field's, the panel's and
+ * its rows', and those of the tags, avatars and marks of what was found under their names.
+ */
+export type SelectSlots = FieldSlots & {
+  /** The native control for the form and the browser's checks, which nobody sees. */
+  native?: string
+  /** The picture of the selected option, before it. */
+  avatar?: string
+  /** The icon of `trailingIcon`. */
+  trailingIcon?: string
+  /** The arrow at the end, which turns while it is open. */
+  arrow?: string
+  /** One selected option, with `multiple`. */
+  tag?: string
   /** The panel with the options. It is as wide as the field, unless a class such as `w-80` says otherwise. */
   menu?: string
+  /** Above the options, with the `header` slot. */
+  header?: string
   /** The part of it that scrolls. */
   list?: string
-  option?: string
+  /** The rows, together, inside what scrolls. */
+  listbox?: string
+  /** The name of a group. */
   group?: string
+  /** Around a divider. */
+  dividerRow?: string
+  /** A line between options. */
+  divider?: string
+  /** The row of one option. */
+  option?: string
+  /** What is pressed in it: all of the row. */
+  optionAction?: string
+  /** Around the check box, icon or picture before the text. */
+  optionLeading?: string
+  /** The check box of an option, with `multiple`. */
+  box?: string
+  /** The icon of an option, or of the row that adds one. */
+  optionIcon?: string
+  /** The picture of an option. */
+  optionAvatar?: string
+  /** Its title and description. */
+  optionText?: string
+  optionTitle?: string
+  optionDescription?: string
+  /** The `trailing` text of an option. */
+  optionTrailing?: string
+  /** Where the check mark of the selected option is. */
+  optionCheck?: string
+  /** The check mark itself. */
+  optionCheckIcon?: string
   /** The text when there are no options. */
   empty?: string
-  tag?: string
-}
+  /** Below the options, with the `footer` slot. */
+  footer?: string
+} & PrefixedSlots<'avatar', AvatarSlots>
+& PrefixedSlots<'tag', TagSlots>
+& PrefixedSlots<'optionAvatar', AvatarSlots>
+& PrefixedSlots<'highlight', HighlightSlots>
+/** The press feedback of an option: `optionRipple`, `optionRippleWave`. */
+& PrefixedSlots<'optionRipple', RippleSlots>
 
 /** What a select has in common with an autocomplete and a combobox. */
 export interface PickerProps extends Omit<FieldProps, 'ui'> {

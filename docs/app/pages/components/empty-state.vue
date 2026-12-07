@@ -49,6 +49,13 @@
       </p>
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: the <code>rings</code>, the marks of <code>orbit</code>, each scene (<code>tile</code>, <code>rows</code> and <code>rowDot</code>, <code>chart</code> and <code>chartBars</code>), <code>title</code>, <code>description</code>, <code>actions</code>. The avatars of <code>orbit</code> come under <code>person</code>: <code>personInitials</code>, <code>personImage</code>.
+      </p>
+      <DocsDemo name="empty-state/Styling" />
+    </DocsSection>
+
     <DocsApi component="MEmptyState" />
   </DocsPage>
 </template>

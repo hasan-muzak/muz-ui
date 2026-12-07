@@ -55,6 +55,13 @@
       <DocsDemo name="textarea/Sizes" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches the field's parts, and its own: <code>area</code>, <code>mirror</code> and <code>input</code>. The mirror measures the text, so give it the same font as the input.
+      </p>
+      <DocsDemo name="textarea/Styling" />
+    </DocsSection>
+
     <DocsSection title="Customisation">
       <p>
         Attributes and listeners go to the native textarea.

@@ -24,6 +24,10 @@ export const chipMaterial = tv({
     icon: 'text-(--mz-chip-icon,var(--mz-tone))',
     avatar: '[--mz-avatar:var(--mz-avatar-size)]',
     label: 'truncate',
+    /** Around the icon or the picture, which fades for the check mark. */
+    iconBox: 'flex transition-opacity motion-150',
+    /** The check mark of a selected chip. */
+    check: 'opacity-(--mz-checked,0) transition-opacity motion-150',
     trailingIcon: '-me-1 shrink-0',
     remove: [
       'relative inline-flex shrink-0 cursor-pointer items-center justify-center self-center rounded-full',
@@ -31,6 +35,10 @@ export const chipMaterial = tv({
     ],
   },
   variants: {
+    /** A check mark takes the icon's place when it is selected. */
+    checkable: {
+      true: { iconBox: 'opacity-[calc(1-var(--mz-checked,0))]' },
+    },
     variant: {
       outlined: { root: 'border-outline-variant text-on-surface selected:border-tone/40 selected:bg-tone-tint selected:text-tone' },
       tonal: { root: 'bg-surface-container-highest text-on-surface selected:bg-tone selected:text-on-tone selected:[--mz-chip-icon:var(--mz-on-tone)]' },

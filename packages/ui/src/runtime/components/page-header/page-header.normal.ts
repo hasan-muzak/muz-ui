@@ -9,6 +9,7 @@ export const pageHeaderNormal = tv({
     lead: 'flex min-w-0 grow basis-72 items-start gap-3',
     back: '-ms-2 rtl:[&_[data-mz-icon]]:-scale-x-100',
     icon: 'flex shrink-0 items-center justify-center rounded-sm bg-tone-tint text-tone',
+    iconSymbol: '',
     text: 'flex min-w-0 grow flex-col gap-1',
     heading: 'flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1',
     title: 'min-w-0 font-semibold wrap-break-word',
@@ -54,9 +55,6 @@ export const pageHeaderNormal = tv({
         description: 'text-base/6',
         actions: '-my-2',
       },
-    },
-    divided: {
-      true: { root: 'border-b border-outline-variant pb-4' },
     },
   },
 })

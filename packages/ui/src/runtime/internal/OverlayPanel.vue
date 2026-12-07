@@ -1,24 +1,27 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
+import type { RippleSlots } from '../components/ripple/ripple'
 import type { ComponentDefaults } from '../config'
 import type { ClassValue } from '../utils/tv'
+import type { PrefixedSlots } from '../utils/ui'
 import { useIntersectionObserver } from '@vueuse/core'
 import { computed, ref, useTemplateRef } from 'vue'
 import MIcon from '../components/icon/Icon.vue'
 import MProvider from '../components/provider/Provider.vue'
 import MRipple from '../components/ripple/Ripple.vue'
+import { forwardUi } from '../utils/ui'
 
 /**
  * The inside of a dialog, drawer or popover: a header and actions that stay, content
  * that scrolls between them, and the close button. Not exported.
  */
-type Part = 'inner' | 'header' | 'icon' | 'text' | 'title' | 'description' | 'body' | 'actions' | 'close'
+type Part = 'inner' | 'header' | 'icon' | 'text' | 'title' | 'description' | 'body' | 'actions' | 'close' | 'closeIcon' | 'iconSymbol'
 
 const props = defineProps<{
   /** The component's recipe. */
   recipe: Record<Part, (options?: { class?: ClassValue, hasIcon?: boolean, hasClose?: boolean }) => string>
   /** The component's `ui` prop. */
-  ui?: Partial<Record<Part, string>>
+  ui?: Partial<Record<Part, string>> & PrefixedSlots<'closeRipple', RippleSlots>
   title?: string
   description?: string
   icon?: string
@@ -36,7 +39,7 @@ const slots = defineSlots<{
   icon?: () => unknown
   actions?: (props: { close: () => void }) => unknown
 }>()
-
+const closeRippleUi = computed(() => forwardUi<RippleSlots>(props.ui, 'closeRipple'))
 const ACTION_DEFAULTS: ComponentDefaults = {
   MButton: { variant: 'text' },
 }
@@ -69,7 +72,7 @@ useIntersectionObserver(end, ([entry]) => {
     >
       <div v-if="$slots.icon || props.icon" :class="props.recipe.icon({ class: props.ui?.icon })">
         <slot name="icon">
-          <MIcon :name="props.icon!" />
+          <MIcon :name="props.icon!" :class="props.recipe.iconSymbol({ class: props.ui?.iconSymbol })" />
         </slot>
       </div>
       <div :class="props.recipe.text({ class: props.ui?.text })">
@@ -87,6 +90,7 @@ useIntersectionObserver(end, ([entry]) => {
     </div>
 
     <div v-if="$slots.default" ref="body" :class="props.recipe.body({ hasClose: props.closable && !hasHeader, class: props.ui?.body })">
+      <!-- Invisible lines that tell when the body is scrolled to either end: nothing to style. -->
       <div ref="start" class="-mb-px h-px" />
       <slot :close="close" />
       <div ref="end" class="-mt-px h-px" />
@@ -111,7 +115,7 @@ useIntersectionObserver(end, ([entry]) => {
     :class="props.recipe.close({ class: props.ui?.close })"
     @click="emit('close', 'button')"
   >
-    <MRipple />
-    <MIcon name="close" class="relative" />
+    <MRipple :ui="closeRippleUi" />
+    <MIcon name="close" :class="props.recipe.closeIcon({ class: props.ui?.closeIcon })" />
   </button>
 </template>

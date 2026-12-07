@@ -1,33 +1,78 @@
 import type { AccentFamily } from '../../color/roles'
+import type { SpinnerSlots } from '../../internal/spinner'
 import type { Radius } from '../../utils/radius'
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { RippleSlots } from '../ripple/ripple'
 
 export type FieldVariant = 'outlined' | 'filled' | 'underlined' | 'text'
 export type FieldSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type FieldLabelPlacement = 'floating' | 'top' | 'start'
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface FieldSlots {
+export type FieldSlots = {
+  /** All of it: label, box and the row below. */
   root?: string
+  /** The name of the field, above, beside or inside the box. */
   label?: string
+  /** The `*` after a label above or beside the box, on a required field. */
+  required?: string
+  /** The box and the row below it, beside a label at the `start`. */
+  main?: string
   /** The box with everything that is on one line. */
   container?: string
   /** The line around the box, or below it. */
   outline?: string
+  /** The gap in the line that a floating label sits in. */
+  notch?: string
+  /** The label's text in that gap, which is not seen and only makes the gap. */
+  notchLabel?: string
   /** Icon or slot before the text. */
   leading?: string
+  /** The icon of `icon`. */
+  leadingIcon?: string
+  /** Prefix, control and suffix. */
+  content?: string
+  /** Text before the value, such as a currency. */
   prefix?: string
   /** The native input. */
   input?: string
+  /** What a field that is a button shows in place of a value. */
+  placeholder?: string
+  /** Each tag of a field with tags. */
+  tag?: string
+  /** Text after the value, such as a unit. */
   suffix?: string
   /** Buttons, spinner, icon and slot after the text. */
   trailing?: string
+  /** The icon of `trailingIcon`. */
+  trailingIcon?: string
+  /** The spinner of `loading`. */
+  spinner?: string
+  /** A button of the field's own in `trailing`, such as clear or show password. */
+  button?: string
+  /** The icon of such a button. */
+  buttonIcon?: string
+  /** The buttons of a number at the edge of the box, together. */
+  steps?: string
+  /** One of those buttons. */
+  step?: string
+  /** The icon of such a button. */
+  stepIcon?: string
   /** The row below the box. */
   support?: string
   description?: string
+  /** The message of `error`, with its icon. */
   error?: string
+  errorIcon?: string
+  errorText?: string
+  /** How many characters there are, and can be. */
   counter?: string
 }
+/** The spinner while `loading`: `spinnerTrack`, `spinnerArc`. */
+& PrefixedSlots<'spinner', SpinnerSlots>
+/** The press feedback of its buttons (clear, reveal, the picker's): `buttonRipple`, `buttonRippleWave`. */
+& PrefixedSlots<'buttonRipple', RippleSlots>
 
 /** What every field has, whatever is filled in. */
 export interface FieldProps {

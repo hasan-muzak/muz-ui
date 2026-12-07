@@ -128,6 +128,13 @@
       </DocsSection>
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>root</code>, <code>label</code>, <code>icon</code> (both icons and the spinner), <code>leadingIcon</code> and <code>trailingIcon</code> on their own, and the parts inside it under their names: <code>ripple</code> and <code>rippleWave</code> for the state layer, <code>spinnerArc</code> and <code>spinnerTrack</code> for the busy mark.
+      </p>
+      <DocsDemo name="button/Styling" />
+    </DocsSection>
+
     <DocsApi component="MButton" />
   </DocsPage>
 </template>

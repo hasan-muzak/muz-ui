@@ -18,6 +18,7 @@ export const tabsMaterial = tv({
       'rtl:[--mz-fade:linear-gradient(to_left,transparent_calc(var(--mz-fade-start,0px)*0.6),black_var(--mz-fade-start,0px),black_calc(100%-var(--mz-fade-end,0px)),transparent_calc(100%-var(--mz-fade-end,0px)*0.6))]',
     ],
     scroll: 'absolute inset-y-0 my-auto flex size-6 cursor-pointer items-center justify-center rounded-pill text-on-surface-variant transition-colors motion-150 [--mz-icon-size:1.125rem] hover:bg-row-hover hover:text-on-surface rtl:-scale-x-100 pointer-coarse:hidden',
+    scrollIcon: '',
     actions: 'ms-auto flex shrink-0 items-center gap-1',
     tab: [
       'group/tab relative flex shrink-0 cursor-pointer items-center justify-center font-medium whitespace-nowrap text-on-surface-variant select-none',
@@ -26,6 +27,8 @@ export const tabsMaterial = tv({
     ],
     content: 'flex h-full items-center justify-center rounded-[inherit]',
     icon: 'flex shrink-0',
+    iconSymbol: '',
+    spinner: '',
     label: '',
     badge: 'flex shrink-0',
     indicator: 'pointer-events-none absolute -z-10 opacity-0 group-current/tab:opacity-100 group-data-disabled/tab:grayscale forced-colors:z-auto',

@@ -18,6 +18,10 @@ export const progressBarNormal = tv({
     rest: 'hidden',
     buffer: 'absolute inset-y-0 start-0 end-[calc((1-var(--mz-buffer))*100%)] rounded-[inherit] bg-tone/25 transition-[inset-inline-start,inset-inline-end] motion-300 ease-standard',
     stop: 'hidden',
+    /** The long one of the two bars that run while nobody knows how long it takes. */
+    longBar: 'animate-progress-long',
+    /** The short one, after it. */
+    shortBar: 'animate-progress-short motion-reduce:hidden',
   },
   variants: {
     size: {

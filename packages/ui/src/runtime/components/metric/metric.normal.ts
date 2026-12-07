@@ -7,11 +7,14 @@ import { tv } from '../../utils/tv'
 export const metricNormal = tv({
   slots: {
     root: '',
+    /** Around the numbers, the meter and the description, in the card's padding. */
+    content: 'px-(--mz-card-pad) pb-(--mz-card-pad)',
     figure: 'flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1',
     value: 'min-w-0 font-medium tracking-tight text-on-surface',
     unit: 'ms-1 text-on-surface-variant',
     limit: 'text-on-surface-variant tabular-nums',
     change: 'inline-flex items-center gap-0.5 font-medium whitespace-nowrap tabular-nums',
+    changeIcon: '',
     meter: 'mt-3',
     /** Stands in for the value and the change while `loader` is `skeleton`. */
     skeleton: 'inline-block h-[0.75lh] align-middle',

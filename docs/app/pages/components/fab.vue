@@ -76,6 +76,13 @@
       <DocsDemo name="fab/Link" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>root</code>, <code>icon</code>, <code>label</code> with <code>labelClip</code> and <code>labelText</code> inside it, and the state layer and spinner as <code>ripple</code> and <code>spinner</code>. In <code>MFabMenu</code>, <code>trigger</code> is the FAB and <code>triggerLabelText</code> and the like its parts, <code>openIcon</code> and <code>closeIcon</code> its two icons, and <code>list</code>, <code>item</code>, <code>itemIcon</code>, <code>itemLabel</code> and <code>itemRipple</code> the actions.
+      </p>
+      <DocsDemo name="fab/Styling" />
+    </DocsSection>
+
     <DocsApi component="MFab" />
     <DocsApi component="MFabMenu" />
   </DocsPage>

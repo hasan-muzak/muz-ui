@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { ProgressBarSlots } from '../progress-bar/progress-bar'
+import type { SkeletonSlots } from '../skeleton/skeleton'
 import type { CohortCell, CohortPeriod, CohortRow, CohortTableProps } from './cohort-table'
 import { computed, getCurrentInstance, inject, nextTick, ref, useTemplateRef } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
@@ -8,6 +10,7 @@ import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { cohortHeat, cohortMeans, cohortShown } from '../../utils/cohort'
 import { toLength } from '../../utils/length'
 import { TONE_CLASS } from '../../utils/tone'
+import { forwardUi } from '../../utils/ui'
 import { CARD } from '../card/context'
 import MProgressBar from '../progress-bar/ProgressBar.vue'
 import MSkeleton from '../skeleton/Skeleton.vue'
@@ -51,6 +54,15 @@ const card = inject(CARD, undefined)
 const recipe = useThemeRecipe({ material: cohortTableMaterial, normal: cohortTableNormal })
 const ui = computed(() => recipe.value({ size: props.size ?? card?.size.value ?? 'md' }))
 const part = (name: keyof NonNullable<CohortTableProps['ui']>): string | undefined => props.ui?.[name]
+// The parts of the bar and the skeletons inside. Their roots are this one's `progress` and `skeleton`, given as their class.
+const progressUi = computed(() => ({
+  ...forwardUi<ProgressBarSlots>(props.ui, 'progress'),
+  root: undefined,
+}))
+const skeletonUi = computed(() => ({
+  ...forwardUi<SkeletonSlots>(props.ui, 'skeleton'),
+  root: undefined,
+}))
 const instance = getCurrentInstance()
 const isPressable = computed(() => !!instance?.vnode.props?.onSelect)
 
@@ -250,8 +262,12 @@ const style = computed(() => ({
 /** The last of the columns that stay at the start has the shadow. */
 const labelEdge = computed(() => hasSize.value
   ? undefined
-  : ui.value.edge())
-const sizeEdge = computed(() => ui.value.edge())
+  : ui.value.edge({
+      class: part('edge'),
+    }))
+const sizeEdge = computed(() => ui.value.edge({
+  class: part('edge'),
+}))
 </script>
 
 <template>
@@ -263,13 +279,20 @@ const sizeEdge = computed(() => ui.value.edge())
   >
     <div v-if="props.legend" aria-hidden="true" :class="ui.legend({ class: part('legend') })">
       {{ props.lowLabel }}
-      <span :class="ui.legendBar()" />
+      <span :class="ui.legendBar({ class: part('legendBar') })" />
       {{ props.highLabel }}
     </div>
 
     <!-- The bar is outside what scrolls, so it stays at the top. -->
-    <div class="relative min-w-0">
-      <MProgressBar v-if="props.loading && !isSkeleton" size="xs" radius="none" :color="props.color === 'neutral' ? 'primary' : props.color" class="absolute inset-x-0 top-0 z-3" />
+    <div :class="ui.frame({ class: part('frame') })">
+      <MProgressBar
+        v-if="props.loading && !isSkeleton"
+        size="xs"
+        radius="none"
+        :color="props.color === 'neutral' ? 'primary' : props.color"
+        :class="ui.progress({ class: part('progress') })"
+        :ui="progressUi"
+      />
       <div
         :class="ui.scroller({ class: part('scroller') })"
         :data-scrolled="scrolled ? '' : undefined"
@@ -286,9 +309,9 @@ const sizeEdge = computed(() => ui.value.edge())
           <colgroup>
             <col>
             <col v-if="hasSize">
-            <col v-for="(period, index) in periods" :key="period.key ?? period.label" :class="ui.col()" :data-active="active?.column === index ? '' : undefined">
+            <col v-for="(period, index) in periods" :key="period.key ?? period.label" :class="ui.col({ class: part('col') })" :data-active="active?.column === index ? '' : undefined">
           </colgroup>
-          <thead :class="ui.head()">
+          <thead :class="ui.head({ class: part('head') })">
             <tr>
               <th scope="col" :class="ui.label({ class: ['text-on-surface-variant', labelEdge, part('th')] })">
                 {{ props.cohortLabel }}
@@ -308,7 +331,7 @@ const sizeEdge = computed(() => ui.value.edge())
                 </slot>
               </th>
             </tr>
-            <tr v-if="means" :class="ui.summaryRow()">
+            <tr v-if="means" :class="ui.summaryRow({ class: part('summaryRow') })">
               <th scope="row" :class="ui.label({ class: ['font-medium', labelEdge, part('label')] })">
                 {{ props.summaryLabel }}
               </th>
@@ -323,18 +346,18 @@ const sizeEdge = computed(() => ui.value.edge())
 
           <tbody v-if="isSkeleton">
             <tr v-for="line in props.placeholderRows" :key="line">
-              <th scope="row" :class="ui.label({ class: labelEdge })">
-                <MSkeleton :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: ['max-w-24', part('skeleton')] })" />
+              <th scope="row" :class="ui.label({ class: [labelEdge, part('label')] })">
+                <MSkeleton :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: ['max-w-24', part('skeleton')] })" :ui="skeletonUi" />
               </th>
-              <td v-for="column in skeletonColumns" :key="column" :class="ui.cell()">
-                <MSkeleton v-if="column <= Math.max(1, skeletonColumns - line + 1)" :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: part('skeleton') })" />
+              <td v-for="column in skeletonColumns" :key="column" :class="ui.cell({ class: part('cell') })">
+                <MSkeleton v-if="column <= Math.max(1, skeletonColumns - line + 1)" :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: part('skeleton') })" :ui="skeletonUi" />
               </td>
             </tr>
           </tbody>
           <tbody v-else-if="!rows.length" aria-hidden="true">
             <tr v-for="line in props.placeholderRows" :key="line">
-              <th scope="row" :class="ui.label({ class: labelEdge })" />
-              <td v-for="column in skeletonColumns" :key="column" :class="ui.cell({ class: column <= Math.max(1, skeletonColumns - line + 1) && ui.ghost() })" />
+              <th scope="row" :class="ui.label({ class: [labelEdge, part('label')] })" />
+              <td v-for="column in skeletonColumns" :key="column" :class="ui.cell({ class: [column <= Math.max(1, skeletonColumns - line + 1) && ui.ghost({ class: part('ghost') }), part('cell')] })" />
             </tr>
           </tbody>
           <tbody

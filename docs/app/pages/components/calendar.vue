@@ -93,6 +93,13 @@
       </p>
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part, such as <code>weekday</code>, <code>day</code> and <code>title</code>, and the buttons inside under their names: <code>nav</code> are those to the months before and after, <code>shortcut</code> the shortcuts, and <code>confirm</code> the line of <code>confirm</code> with its <code>confirmSummary</code> and its buttons <code>confirmCancel</code> and <code>confirmApply</code>. The size of the days is <code>day</code>'s text.
+      </p>
+      <DocsDemo name="calendar/Styling" />
+    </DocsSection>
+
     <DocsSection title="Keyboard">
       <ul>
         <li>Arrow keys go to the next day and week, Home and End to the ends of the week.</li>

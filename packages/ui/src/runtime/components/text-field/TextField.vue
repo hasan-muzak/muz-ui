@@ -144,15 +144,15 @@ defineExpose({
     <template v-if="$slots.suffix" #suffix>
       <slot name="suffix" />
     </template>
-    <template v-if="hasClear || hasReveal" #buttons="{ button }">
+    <template v-if="hasClear || hasReveal" #buttons="{ button, buttonIcon, buttonRipple }">
       <!-- Not a stop for Tab: whoever uses the keys can empty a field with them. -->
       <button v-if="hasClear" type="button" tabindex="-1" :aria-label="props.clearLabel" :class="button" @mousedown.prevent @click="onClear">
-        <MRipple />
-        <MIcon name="close" class="relative" />
+        <MRipple :ui="buttonRipple" />
+        <MIcon name="close" :class="buttonIcon" />
       </button>
       <button v-if="hasReveal" type="button" :aria-label="props.revealLabel" :aria-pressed="isRevealed" :aria-controls="id" :class="button" @mousedown.prevent @click="isRevealed = !isRevealed">
-        <MRipple />
-        <MIcon :name="isRevealed ? 'visibility_off' : 'visibility'" class="relative" />
+        <MRipple :ui="buttonRipple" />
+        <MIcon :name="isRevealed ? 'visibility_off' : 'visibility'" :class="buttonIcon" />
       </button>
     </template>
     <template v-if="$slots.trailing" #trailing>

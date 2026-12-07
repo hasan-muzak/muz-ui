@@ -106,7 +106,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `block` | `boolean` |  | Stretch to the container's width. |
 | `to` | `string \| object` |  | Makes it a link of the app: `NuxtLink` in Nuxt, `RouterLink` in a Vue app with vue-router, an anchor without a router. An address such as `https://…` is an external link. |
 | `href` | `string` |  | Renders an anchor instead of a button. |
-| `type` | `'reset' \| 'submit' \| 'button'` | `'button'` | Native button type. |
+| `type` | `'reset' \| 'button' \| 'submit'` | `'button'` | Native button type. |
 | `as` | `string \| object` |  | Element or component to render. Defaults to `button`, or the link that `to` or `href` makes. |
 | `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
@@ -118,7 +118,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `leading` | Replaces the leading icon. |
 | `trailing` | Replaces the trailing icon. |
 
-Parts for `ui`: `root`, `label`, `icon`.
+Parts for `ui`: `root`, `label`, `icon`, `leadingIcon`, `trailingIcon`, `ripple`, `rippleWave`, `spinner`, `spinnerTrack`, `spinnerArc`.
 
 ### Chip
 
@@ -168,7 +168,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:modelValue` | `[value: boolean \| undefined]` |  |
 | `remove` | `[]` |  |
 
-Parts for `ui`: `root`, `action`, `input`, `leading`, `icon`, `avatar`, `label`, `trailingIcon`, `remove`.
+Parts for `ui`: `root`, `action`, `input`, `leading`, `iconBox`, `icon`, `avatar`, `check`, `label`, `trailingIcon`, `remove`, `avatarRipple`, `avatarRippleWave`, `avatarIcon`, `avatarBadge`, `avatarBox`, `avatarImage`, `avatarInitials`, `avatarSecondInitial`, `removeRipple`, `removeRippleWave`, `removeIcon`, `removeSpinner`, `removeSpinnerTrack`, `removeSpinnerArc`, `ripple`, `rippleWave`, `spinner`, `spinnerTrack`, `spinnerArc`.
 
 #### MChipGroup
 
@@ -185,14 +185,14 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `options` | `ChipOption[]` |  | The chips, when they come from data. Otherwise put them in the default slot. |
 | `multiple` | `boolean` |  | Any number can be selected, and `v-model` is a list. Otherwise one, or none. |
 | `max` | `number` |  | With `multiple`: how many can be selected. The others are disabled after that. |
-| `layout` | `'wrap' \| 'scroll'` | `'wrap'` | `scroll` keeps them in one row that scrolls sideways. |
+| `layout` | `'scroll' \| 'wrap'` | `'wrap'` | `scroll` keeps them in one row that scrolls sideways. |
 | `error` | `string` |  | Message below the chips. Also marks the group as invalid. |
 | `invalid` | `boolean` |  | Marks the group as invalid without a message. |
 | `required` | `boolean` |  | One has to be selected. A single selection can then not be taken back by pressing it again. |
 | `loading` | `boolean` |  | Blocks changes, with a spinner on the chip that was just changed, or on all of them if none was. |
 | `disabled` | `boolean` |  |  |
 | `name` | `string` |  | Name in a submitted form. |
-| `ui` | `ChoiceGroupSlots` |  | Extra classes per part of the group. Set the parts of every chip through the provider's `defaults`. |
+| `ui` | `({ root?: string \| undefined; header?: string \| undefined; label?: string \| undefined; required?: string \| undefined; description?: string \| undefined; items?: string \| undefined; error?: string \| undefined; errorIcon?: string \| undefined; errorText?: string \| undefined; } & PrefixedSlots<'option', ChoiceSlots> & PrefixedSlots<'chip', ChipSlots>)` |  | Extra classes per part of the group. Set the parts of every chip through the provider's `defaults`. |
 | `variant` | `'outlined' \| 'tonal' \| 'elevated' \| 'text'` | `'outlined'` | Emphasis. `text` has no container until it is selected. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` |  | Accent family. Not set, a chip is grey with a `primary` icon and selection. An unselected filter shows it on the icon, and with `tonal` as a tint. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 20px, `sm` 24px, `md` 28px, `lg` 36px, `xl` 44px tall. |
@@ -213,7 +213,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|
 | `update:modelValue` | `[value: Model]` |  |
 
-Parts for `ui`: `root`, `label`, `description`, `items`, `error`.
+Parts for `ui`: `root`, `header`, `label`, `required`, `description`, `items`, `error`, `errorIcon`, `errorText`, `optionText`, `optionError`, `optionRipple`, `option`, `optionRippleWave`, `optionDescription`, `optionIcon`, `optionSpinner`, `optionTrack`, `optionSpinnerTrack`, `optionSpinnerArc`, `optionLabel`, `optionActions`, `optionBadge`, `optionBadgeIcon`, `optionBadgeLabel`, `optionBadgeDot`, `optionInput`, `optionRequired`, `optionErrorIcon`, `optionErrorText`, `optionCardRipple`, `optionControl`, `optionMark`, `optionCheck`, `optionDash`, `optionRail`, `optionSocket`, `optionThumb`, `optionCheckedIcon`, `optionUncheckedIcon`, `optionTrackText`, `optionCheckedText`, `optionUncheckedText`, `optionSublabel`, `chipRipple`, `chip`, `chipRippleWave`, `chipIcon`, `chipSpinner`, `chipSpinnerTrack`, `chipSpinnerArc`, `chipLabel`, `chipTrailingIcon`, `chipInput`, `chipLeading`, `chipCheck`, `chipAvatar`, `chipRemove`, `chipAvatarRipple`, `chipAvatarRippleWave`, `chipAvatarIcon`, `chipAvatarBadge`, `chipAvatarBox`, `chipAvatarImage`, `chipAvatarInitials`, `chipAvatarSecondInitial`, `chipRemoveRipple`, `chipRemoveRippleWave`, `chipRemoveIcon`, `chipRemoveSpinner`, `chipRemoveSpinnerTrack`, `chipRemoveSpinnerArc`, `chipAction`, `chipIconBox`.
 
 ### Copy button
 
@@ -248,7 +248,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|
 | `copy` | `[value: string]` |  |
 
-Parts for `ui`: `root`, `button`.
+Parts for `ui`: `root`, `button`, `buttonRipple`, `buttonRippleWave`, `buttonIcon`, `buttonSpinner`, `buttonSpinnerTrack`, `buttonSpinnerArc`, `buttonLabel`, `buttonLeadingIcon`, `buttonTrailingIcon`, `tooltip`, `tooltipArrow`.
 
 ### FAB
 
@@ -280,7 +280,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `disabled` | `boolean` |  |  |
 | `to` | `string \| object` |  | Makes it a link of the app: `NuxtLink` in Nuxt, `RouterLink` in a Vue app, an anchor without a router. |
 | `href` | `string` |  | Renders an anchor instead of a button. |
-| `type` | `'reset' \| 'submit' \| 'button'` | `'button'` | Native button type. |
+| `type` | `'reset' \| 'button' \| 'submit'` | `'button'` | Native button type. |
 | `as` | `string \| object` |  | Element or component to render. Defaults to `button`, or the link that `to` or `href` makes. |
 | `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The size decides when not set. Always square in `sharp` mode. |
 | `elevation` | `0 \| 1 \| 2 \| 3 \| 4 \| 5` | `3` | Shadow depth, from the theme's scale; hover raises it one level. `0` removes it. |
@@ -296,7 +296,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|
 | `scrolled` | `[away: boolean]` |  |
 
-Parts for `ui`: `root`, `icon`, `label`.
+Parts for `ui`: `root`, `icon`, `label`, `labelClip`, `labelText`, `ripple`, `rippleWave`, `spinner`, `spinnerTrack`, `spinnerArc`.
 
 #### MFabMenu
 
@@ -335,7 +335,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `closed` | `[]` |  |
 | `select` | `[item: FabMenuItem, event: Event]` |  |
 
-Parts for `ui`: `list`, `item`, `itemIcon`, `itemLabel`, `trigger`.
+Parts for `ui`: `list`, `item`, `itemIcon`, `itemLabel`, `trigger`, `icons`, `openIcon`, `closeIcon`, `triggerRipple`, `triggerRippleWave`, `triggerIcon`, `triggerSpinner`, `triggerSpinnerTrack`, `triggerSpinnerArc`, `triggerLabel`, `triggerLabelClip`, `triggerLabelText`, `itemRipple`, `itemRippleWave`.
 
 ### Menu
 
@@ -392,7 +392,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:modelValue` | `[value: T \| undefined]` |  |
 | `update:open` | `[value: boolean]` |  |
 
-Parts for `ui`: `root`, `header`, `viewport`, `footer`, `itemItems`, `itemText`, `itemTitle`, `itemDescription`, `itemIcon`, `itemAvatar`, `itemActions`, `itemArrow`, `itemAvatarIcon`, `itemAvatarInitials`, `itemAvatarBox`, `itemAvatarImage`, `itemAvatarBadge`, `itemAvatarSecondInitial`, `itemAvatarRipple`, `itemCheck`, `itemAction`, `itemRow`, `itemItem`, `itemLeading`, `itemTrailing`, `itemToggle`, `itemPanel`, `groupItems`, `groupLabel`, `group`, `groupArrow`, `groupPanel`.
+Parts for `ui`: `root`, `header`, `viewport`, `footer`, `itemItems`, `itemText`, `itemRipple`, `itemRippleWave`, `itemTitle`, `itemDescription`, `itemIcon`, `itemSpinner`, `itemSpinnerTrack`, `itemSpinnerArc`, `itemActions`, `itemPanel`, `itemLeading`, `itemTrailing`, `itemRow`, `itemCheck`, `itemAvatar`, `itemAvatarRipple`, `itemAvatarRippleWave`, `itemAvatarIcon`, `itemAvatarBadge`, `itemAvatarBox`, `itemAvatarImage`, `itemAvatarInitials`, `itemAvatarSecondInitial`, `itemAction`, `itemArrow`, `itemItem`, `itemToggleRipple`, `itemToggleRippleWave`, `itemToggle`, `groupItems`, `group`, `groupLabel`, `groupPanel`, `groupArrow`.
 
 ## Forms
 
@@ -434,15 +434,15 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
-| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
+| `trailingIcon` | `string` |  | Material Symbols icon after the text. |
+| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
+| `required` | `boolean` |  |  |
 | `name` | `string` |  | Name in a submitted form. |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
 | `invalid` | `boolean` |  | Marks it as invalid without a message. |
 | `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
-| `required` | `boolean` |  |  |
-| `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `modelValue` | `T` |  | Value of the selected option, or `null`. With `multiple` a list of values. |
 | `open` | `boolean` | `false` | Whether the list is shown. Works without `v-model` too. |
 | `search` | `string` | `''` | What was typed since the field has focus. Empty again when something was chosen and when it is left. |
@@ -466,7 +466,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:open` | `[value: boolean]` |  |
 | `update:search` | `[value: string]` |  |
 
-Parts for `ui`: `menu`, `list`, `option`, `group`, `empty`, `tag`, `root`, `label`, `container`, `outline`, `leading`, `prefix`, `input`, `suffix`, `trailing`, `support`, `description`, `error`, `counter`.
+Parts for `ui`: `root`, `label`, `required`, `main`, `container`, `outline`, `notch`, `notchLabel`, `leading`, `leadingIcon`, `content`, `prefix`, `input`, `placeholder`, `tag`, `suffix`, `trailing`, `trailingIcon`, `spinner`, `button`, `buttonIcon`, `steps`, `step`, `stepIcon`, `support`, `description`, `error`, `errorIcon`, `errorText`, `counter`, `spinnerTrack`, `spinnerArc`, `buttonRipple`, `buttonRippleWave`, `native`, `avatar`, `arrow`, `menu`, `header`, `list`, `listbox`, `group`, `dividerRow`, `divider`, `option`, `optionAction`, `optionLeading`, `box`, `optionIcon`, `optionAvatar`, `optionText`, `optionTitle`, `optionDescription`, `optionTrailing`, `optionCheck`, `optionCheckIcon`, `empty`, `footer`, `avatarRipple`, `avatarRippleWave`, `avatarIcon`, `avatarBadge`, `avatarBox`, `avatarImage`, `avatarInitials`, `avatarSecondInitial`, `tagText`, `tagRipple`, `tagRippleWave`, `tagIcon`, `tagSpinner`, `tagSpinnerTrack`, `tagSpinnerArc`, `tagLabel`, `tagDot`, `tagName`, `tagAvatar`, `tagRemove`, `tagAvatarRipple`, `tagAvatarRippleWave`, `tagAvatarIcon`, `tagAvatarBadge`, `tagAvatarBox`, `tagAvatarImage`, `tagAvatarInitials`, `tagAvatarSecondInitial`, `tagRemoveRipple`, `tagRemoveRippleWave`, `tagRemoveIcon`, `tagRemoveSpinner`, `tagRemoveSpinnerTrack`, `tagRemoveSpinnerArc`, `tagAction`, `optionAvatarRipple`, `optionAvatarRippleWave`, `optionAvatarIcon`, `optionAvatarBadge`, `optionAvatarBox`, `optionAvatarImage`, `optionAvatarInitials`, `optionAvatarSecondInitial`, `highlight`, `highlightMark`, `optionRipple`, `optionRippleWave`.
 
 ### Checkbox
 
@@ -520,7 +520,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:modelValue` | `[value: boolean \| ChoiceValue[]]` |  |
 | `update:indeterminate` | `[value: boolean]` |  |
 
-Parts for `ui`: `root`, `input`, `control`, `mark`, `thumb`, `trackText`, `icon`, `text`, `label`, `sublabel`, `badge`, `description`, `error`, `actions`.
+Parts for `ui`: `root`, `input`, `cardRipple`, `control`, `mark`, `check`, `dash`, `spinner`, `ripple`, `rail`, `socket`, `thumb`, `checkedIcon`, `uncheckedIcon`, `track`, `trackText`, `checkedText`, `uncheckedText`, `icon`, `text`, `label`, `required`, `sublabel`, `badge`, `description`, `error`, `errorIcon`, `errorText`, `actions`, `badgeIcon`, `badgeLabel`, `badgeDot`, `rippleWave`, `spinnerTrack`, `spinnerArc`.
 
 #### MCheckboxGroup
 
@@ -532,6 +532,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `ui` | `CheckboxGroupSlots` |  | Extra classes per part of the group, of each option and of the checkbox that selects all. |
 | `max` | `number` |  | The most that can be checked. The others are disabled at that point. |
 | `selectAll` | `string` |  | Label of a checkbox that checks all `options`. Not shown together with `max`. |
 | `label` | `string` |  | Names the group. Use the `label` slot for markup. Without either, set `aria-label`. |
@@ -545,7 +546,6 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `loading` | `boolean` |  | Blocks changes, with a spinner on the choice that was just changed, or on all of them if none was. |
 | `disabled` | `boolean` |  |  |
 | `name` | `string` |  | Name in a submitted form. |
-| `ui` | `ChoiceGroupSlots` |  | Extra classes per part of the group. Set the parts of every choice through the provider's `defaults`. |
 | `variant` | `'plain' \| 'card'` | `'plain'` | `card` puts it in a container that shows the selection. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Size of the text, the spacing and the control: 12px text at `xs` and `sm`, 14px at `md`, 16px at `lg`, 18px at `xl`. |
@@ -571,7 +571,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|
 | `update:modelValue` | `[value: ChoiceValue[]]` |  |
 
-Parts for `ui`: `root`, `label`, `description`, `items`, `error`.
+Parts for `ui`: `root`, `header`, `label`, `required`, `description`, `items`, `error`, `errorIcon`, `errorText`, `optionText`, `optionError`, `optionRipple`, `option`, `optionRippleWave`, `optionDescription`, `optionIcon`, `optionSpinner`, `optionTrack`, `optionSpinnerTrack`, `optionSpinnerArc`, `optionLabel`, `optionActions`, `optionBadge`, `optionBadgeIcon`, `optionBadgeLabel`, `optionBadgeDot`, `optionInput`, `optionRequired`, `optionErrorIcon`, `optionErrorText`, `optionCardRipple`, `optionControl`, `optionMark`, `optionCheck`, `optionDash`, `optionRail`, `optionSocket`, `optionThumb`, `optionCheckedIcon`, `optionUncheckedIcon`, `optionTrackText`, `optionCheckedText`, `optionUncheckedText`, `optionSublabel`, `allText`, `allError`, `allRipple`, `all`, `allRippleWave`, `allDescription`, `allIcon`, `allSpinner`, `allTrack`, `allSpinnerTrack`, `allSpinnerArc`, `allLabel`, `allActions`, `allBadge`, `allBadgeIcon`, `allBadgeLabel`, `allBadgeDot`, `allInput`, `allRequired`, `allErrorIcon`, `allErrorText`, `allCardRipple`, `allControl`, `allMark`, `allCheck`, `allDash`, `allRail`, `allSocket`, `allThumb`, `allCheckedIcon`, `allUncheckedIcon`, `allTrackText`, `allCheckedText`, `allUncheckedText`, `allSublabel`.
 
 ### Combobox
 
@@ -613,15 +613,15 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
-| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
+| `trailingIcon` | `string` |  | Material Symbols icon after the text. |
+| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
+| `required` | `boolean` |  |  |
 | `name` | `string` |  | Name in a submitted form. |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
 | `invalid` | `boolean` |  | Marks it as invalid without a message. |
 | `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
-| `required` | `boolean` |  |  |
-| `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `modelValue` | `T` |  | Value of the selected option, or the text when it is none of them. `null` when empty, and with `multiple` a list. |
 | `open` | `boolean` | `false` | Whether the list is shown. Works without `v-model` too. |
 | `search` | `string` | `''` | What was typed since the field has focus. Empty again when something was chosen and when it is left. |
@@ -645,7 +645,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:open` | `[value: boolean]` |  |
 | `update:search` | `[value: string]` |  |
 
-Parts for `ui`: `menu`, `list`, `option`, `group`, `empty`, `tag`, `root`, `label`, `container`, `outline`, `leading`, `prefix`, `input`, `suffix`, `trailing`, `support`, `description`, `error`, `counter`.
+Parts for `ui`: `root`, `label`, `required`, `main`, `container`, `outline`, `notch`, `notchLabel`, `leading`, `leadingIcon`, `content`, `prefix`, `input`, `placeholder`, `tag`, `suffix`, `trailing`, `trailingIcon`, `spinner`, `button`, `buttonIcon`, `steps`, `step`, `stepIcon`, `support`, `description`, `error`, `errorIcon`, `errorText`, `counter`, `spinnerTrack`, `spinnerArc`, `buttonRipple`, `buttonRippleWave`, `native`, `avatar`, `arrow`, `menu`, `header`, `list`, `listbox`, `group`, `dividerRow`, `divider`, `option`, `optionAction`, `optionLeading`, `box`, `optionIcon`, `optionAvatar`, `optionText`, `optionTitle`, `optionDescription`, `optionTrailing`, `optionCheck`, `optionCheckIcon`, `empty`, `footer`, `avatarRipple`, `avatarRippleWave`, `avatarIcon`, `avatarBadge`, `avatarBox`, `avatarImage`, `avatarInitials`, `avatarSecondInitial`, `tagText`, `tagRipple`, `tagRippleWave`, `tagIcon`, `tagSpinner`, `tagSpinnerTrack`, `tagSpinnerArc`, `tagLabel`, `tagDot`, `tagName`, `tagAvatar`, `tagRemove`, `tagAvatarRipple`, `tagAvatarRippleWave`, `tagAvatarIcon`, `tagAvatarBadge`, `tagAvatarBox`, `tagAvatarImage`, `tagAvatarInitials`, `tagAvatarSecondInitial`, `tagRemoveRipple`, `tagRemoveRippleWave`, `tagRemoveIcon`, `tagRemoveSpinner`, `tagRemoveSpinnerTrack`, `tagRemoveSpinnerArc`, `tagAction`, `optionAvatarRipple`, `optionAvatarRippleWave`, `optionAvatarIcon`, `optionAvatarBadge`, `optionAvatarBox`, `optionAvatarImage`, `optionAvatarInitials`, `optionAvatarSecondInitial`, `highlight`, `highlightMark`, `optionRipple`, `optionRippleWave`.
 
 ### File field
 
@@ -681,15 +681,15 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
 | `description` | `string` |  | Text below the field. |
-| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
+| `trailingIcon` | `string` |  | Material Symbols icon after the text. |
+| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
+| `required` | `boolean` |  |  |
 | `name` | `string` |  | Name in a submitted form. |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
 | `invalid` | `boolean` |  | Marks it as invalid without a message. |
 | `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
-| `required` | `boolean` |  |  |
-| `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `multiple` | `boolean` |  | More than one file. `v-model` is then a list. |
 | `accept` | `string` |  | Types that are possible, as for a file input: `image/*`, `.pdf,.docx`. Dropped files are checked as well. |
 | `maxSize` | `number` |  | Largest size of a file, in bytes. |
@@ -716,7 +716,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `uploading` | `[uploading: boolean]` |  |
 | `update:modelValue` | `[value: T \| undefined]` |  |
 
-Parts for `ui`: `tag`, `size`, `root`, `label`, `container`, `outline`, `leading`, `prefix`, `input`, `suffix`, `trailing`, `support`, `description`, `error`, `counter`.
+Parts for `ui`: `root`, `label`, `required`, `main`, `container`, `outline`, `notch`, `notchLabel`, `leading`, `leadingIcon`, `content`, `prefix`, `input`, `placeholder`, `tag`, `suffix`, `trailing`, `trailingIcon`, `spinner`, `button`, `buttonIcon`, `steps`, `step`, `stepIcon`, `support`, `description`, `error`, `errorIcon`, `errorText`, `counter`, `spinnerTrack`, `spinnerArc`, `buttonRipple`, `buttonRippleWave`, `native`, `preview`, `text`, `name`, `start`, `end`, `names`, `size`, `fileText`, `fileSize`, `progress`, `browse`, `tagText`, `tagRipple`, `tagRippleWave`, `tagIcon`, `tagSpinner`, `tagSpinnerTrack`, `tagSpinnerArc`, `tagLabel`, `tagDot`, `tagName`, `tagAvatar`, `tagRemove`, `tagAvatarRipple`, `tagAvatarRippleWave`, `tagAvatarIcon`, `tagAvatarBadge`, `tagAvatarBox`, `tagAvatarImage`, `tagAvatarInitials`, `tagAvatarSecondInitial`, `tagRemoveRipple`, `tagRemoveRippleWave`, `tagRemoveIcon`, `tagRemoveSpinner`, `tagRemoveSpinnerTrack`, `tagRemoveSpinnerArc`, `tagAction`, `progressIcon`, `progressContent`, `progressTrack`, `progressBar`, `progressSvg`, `browseRipple`, `browseRippleWave`, `browseIcon`, `browseSpinner`, `browseSpinnerTrack`, `browseSpinnerArc`, `browseLabel`, `browseLeadingIcon`, `browseTrailingIcon`.
 
 ### File upload
 
@@ -732,7 +732,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `variant` | `'button' \| 'area' \| 'row'` | `'area'` | `area` is a large box, `row` a low one, `button` only a button. Files can be dropped on each. |
+| `variant` | `'button' \| 'row' \| 'area'` | `'area'` | `area` is a large box, `row` a low one, `button` only a button. Files can be dropped on each. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family, while files are over it. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Space, text and the picker's button, from `xs` to `xl`. |
 | `label` | `string` |  | Name of the field, above it. Use the `label` slot for markup. Without either, set `aria-label`. |
@@ -748,7 +748,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `readonly` | `boolean` |  | The files can be seen, not changed. |
 | `disabled` | `boolean` |  |  |
 | `name` | `string` |  | Name in a submitted form. It has the files that were chosen, not those that are on the server. Not used with `upload`. |
-| `progress` | `'circle' \| 'bar'` | `'bar'` | While a file is sent: a `bar` below its name, or a `circle` around the button that stops it. |
+| `progress` | `'bar' \| 'circle'` | `'bar'` | While a file is sent: a `bar` below its name, or a `circle` around the button that stops it. |
 | `hideFiles` | `boolean` |  | Leave the list of files out, to show them your own way. |
 | `removeLabel` | `string` | `'Remove'` | Accessible name of the button that removes a file. |
 | `retryLabel` | `string` | `'Try again'` | Text of the button that sends a file again. |
@@ -780,7 +780,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `uploading` | `[uploading: boolean]` |  |
 | `update:modelValue` | `[value: T \| undefined]` |  |
 
-Parts for `ui`: `root`, `label`, `zone`, `icon`, `title`, `hint`, `support`, `description`, `error`, `list`, `file`, `thumb`, `name`, `meta`, `size`.
+Parts for `ui`: `root`, `label`, `required`, `zone`, `input`, `icon`, `text`, `title`, `hint`, `button`, `support`, `description`, `error`, `list`, `file`, `thumb`, `preview`, `details`, `name`, `meta`, `size`, `note`, `doneIcon`, `progress`, `actions`, `remove`, `circle`, `buttonRipple`, `buttonRippleWave`, `buttonIcon`, `buttonSpinner`, `buttonSpinnerTrack`, `buttonSpinnerArc`, `buttonLabel`, `buttonLeadingIcon`, `buttonTrailingIcon`, `retryRipple`, `retry`, `retryRippleWave`, `retryIcon`, `retrySpinner`, `retrySpinnerTrack`, `retrySpinnerArc`, `retryLabel`, `retryLeadingIcon`, `retryTrailingIcon`, `removeButtonRipple`, `removeButton`, `removeButtonRippleWave`, `removeButtonIcon`, `removeButtonSpinner`, `removeButtonSpinnerTrack`, `removeButtonSpinnerArc`, `removeButtonLabel`, `removeButtonLeadingIcon`, `removeButtonTrailingIcon`, `fileIcon`, `fileIconFormat`, `fileIconPaper`, `progressValue`, `progressTrack`, `progressLabel`, `progressHeader`, `progressBar`, `progressBuffer`, `progressMover`, `progressRest`, `progressStop`, `progressLongBar`, `progressShortBar`, `circleIcon`, `circleContent`, `circleTrack`, `circleBar`, `circleSvg`.
 
 #### MFileIcon
 
@@ -796,6 +796,9 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `format` | `string` |  | Text in place of the extension, such as `CSV`. Up to four letters fit. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` |  | By the kind of file when not set. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 20px, `sm` 24px, `md` 32px, `lg` 40px, `xl` 48px. |
+| `ui` | `FileIconSlots` |  | Extra classes per part. |
+
+Parts for `ui`: `root`, `paper`, `format`.
 
 ### Form
 
@@ -867,12 +870,12 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `format` | `Intl.NumberFormatOptions` |  | Options of `Intl.NumberFormat`, such as `{ style: 'currency', currency: 'TRY' }`. A currency, unit or percent sign is shown beside the number. |
 | `locale` | `string` |  | Language tag that decides the separators. Inherits from the provider. |
 | `clamp` | `boolean` | `true` | A number outside `min` and `max` becomes the nearest one when the field is left. Turn it off to show an error instead. |
-| `controls` | `'none' \| 'stacked' \| 'split'` | `'stacked'` | `stacked` has two small buttons at the end, `split` one on each side. |
+| `controls` | `'none' \| 'split' \| 'stacked'` | `'stacked'` | `stacked` has two small buttons at the end, `split` one on each side. |
 | `incrementLabel` | `string` | `'Increase'` | Accessible name of the button that makes it larger. |
 | `decrementLabel` | `string` | `'Decrease'` | Accessible name of the button that makes it smaller. |
 | `prefix` | `string` |  | Text before the number. Replaces what `format` puts there. |
 | `suffix` | `string` |  | Text after the number. Replaces what `format` puts there. |
-| `ui` | `NumberFieldSlots` |  | Extra classes per part. |
+| `ui` | `FieldSlots` |  | Extra classes per part. |
 | `disabled` | `boolean` |  |  |
 | `variant` | `'outlined' \| 'text' \| 'filled' \| 'underlined'` | `'outlined'` | `outlined` has a line around it, `filled` a background, `underlined` a line below. `text` has nothing until the pointer or focus is there, for editing in place. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family, while it has focus. |
@@ -882,15 +885,15 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
-| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
+| `trailingIcon` | `string` |  | Material Symbols icon after the text. |
+| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
+| `required` | `boolean` |  |  |
 | `name` | `string` |  | Name in a submitted form. |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
 | `invalid` | `boolean` |  | Marks it as invalid without a message. |
 | `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
-| `required` | `boolean` |  |  |
-| `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `placeholder` | `string` |  | Example of what to fill in. With a floating label it shows while the field has focus. |
 | `clearable` | `boolean` |  | Shows a button that empties it. |
 | `clearLabel` | `string` | `'Clear'` | Accessible name of that button. |
@@ -911,7 +914,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:modelValue` | `[value: number \| null \| undefined]` |  |
 | `clear` | `[]` |  |
 
-Parts for `ui`: `steps`, `step`, `root`, `label`, `container`, `outline`, `leading`, `prefix`, `input`, `suffix`, `trailing`, `support`, `description`, `error`, `counter`.
+Parts for `ui`: `root`, `label`, `required`, `main`, `container`, `outline`, `notch`, `notchLabel`, `leading`, `leadingIcon`, `content`, `prefix`, `input`, `placeholder`, `tag`, `suffix`, `trailing`, `trailingIcon`, `spinner`, `button`, `buttonIcon`, `steps`, `step`, `stepIcon`, `support`, `description`, `error`, `errorIcon`, `errorText`, `counter`, `spinnerTrack`, `spinnerArc`, `buttonRipple`, `buttonRippleWave`.
 
 ### OTP field
 
@@ -963,7 +966,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:modelValue` | `[value: string \| null \| undefined]` |  |
 | `complete` | `[code: string]` |  |
 
-Parts for `ui`: `root`, `label`, `cells`, `cell`, `separator`, `support`, `description`, `error`.
+Parts for `ui`: `root`, `label`, `required`, `row`, `cells`, `group`, `cell`, `caret`, `placeholder`, `separator`, `input`, `busy`, `spinner`, `support`, `description`, `error`, `errorIcon`, `errorText`, `spinnerTrack`, `spinnerArc`.
 
 ### Radio
 
@@ -1016,7 +1019,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|
 | `update:modelValue` | `[value: ChoiceValue \| undefined]` |  |
 
-Parts for `ui`: `root`, `label`, `description`, `items`, `error`.
+Parts for `ui`: `root`, `header`, `label`, `required`, `description`, `items`, `error`, `errorIcon`, `errorText`, `optionText`, `optionError`, `optionRipple`, `option`, `optionRippleWave`, `optionDescription`, `optionIcon`, `optionSpinner`, `optionTrack`, `optionSpinnerTrack`, `optionSpinnerArc`, `optionLabel`, `optionActions`, `optionBadge`, `optionBadgeIcon`, `optionBadgeLabel`, `optionBadgeDot`, `optionInput`, `optionRequired`, `optionErrorIcon`, `optionErrorText`, `optionCardRipple`, `optionControl`, `optionMark`, `optionCheck`, `optionDash`, `optionRail`, `optionSocket`, `optionThumb`, `optionCheckedIcon`, `optionUncheckedIcon`, `optionTrackText`, `optionCheckedText`, `optionUncheckedText`, `optionSublabel`.
 
 #### MRadio
 
@@ -1064,7 +1067,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|
 | `update:modelValue` | `[value: ChoiceValue \| undefined]` |  |
 
-Parts for `ui`: `root`, `input`, `control`, `mark`, `thumb`, `trackText`, `icon`, `text`, `label`, `sublabel`, `badge`, `description`, `error`, `actions`.
+Parts for `ui`: `root`, `input`, `cardRipple`, `control`, `mark`, `check`, `dash`, `spinner`, `ripple`, `rail`, `socket`, `thumb`, `checkedIcon`, `uncheckedIcon`, `track`, `trackText`, `checkedText`, `uncheckedText`, `icon`, `text`, `label`, `required`, `sublabel`, `badge`, `description`, `error`, `errorIcon`, `errorText`, `actions`, `badgeIcon`, `badgeLabel`, `badgeDot`, `rippleWave`, `spinnerTrack`, `spinnerArc`.
 
 ### Select
 
@@ -1103,15 +1106,15 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
-| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
+| `trailingIcon` | `string` |  | Material Symbols icon after the text. |
+| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
+| `required` | `boolean` |  |  |
 | `name` | `string` |  | Name in a submitted form. |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
 | `invalid` | `boolean` |  | Marks it as invalid without a message. |
 | `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
-| `required` | `boolean` |  |  |
-| `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `modelValue` | `T` |  | Value of the selected option, or `null`. With `multiple` a list of values. |
 | `open` | `boolean` | `false` | Whether the list is shown. Works without `v-model` too. |
 
@@ -1134,7 +1137,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:modelValue` | `[value: T \| undefined]` |  |
 | `update:open` | `[value: boolean]` |  |
 
-Parts for `ui`: `menu`, `list`, `option`, `group`, `empty`, `tag`, `root`, `label`, `container`, `outline`, `leading`, `prefix`, `input`, `suffix`, `trailing`, `support`, `description`, `error`, `counter`.
+Parts for `ui`: `root`, `label`, `required`, `main`, `container`, `outline`, `notch`, `notchLabel`, `leading`, `leadingIcon`, `content`, `prefix`, `input`, `placeholder`, `tag`, `suffix`, `trailing`, `trailingIcon`, `spinner`, `button`, `buttonIcon`, `steps`, `step`, `stepIcon`, `support`, `description`, `error`, `errorIcon`, `errorText`, `counter`, `spinnerTrack`, `spinnerArc`, `buttonRipple`, `buttonRippleWave`, `native`, `avatar`, `arrow`, `menu`, `header`, `list`, `listbox`, `group`, `dividerRow`, `divider`, `option`, `optionAction`, `optionLeading`, `box`, `optionIcon`, `optionAvatar`, `optionText`, `optionTitle`, `optionDescription`, `optionTrailing`, `optionCheck`, `optionCheckIcon`, `empty`, `footer`, `avatarRipple`, `avatarRippleWave`, `avatarIcon`, `avatarBadge`, `avatarBox`, `avatarImage`, `avatarInitials`, `avatarSecondInitial`, `tagText`, `tagRipple`, `tagRippleWave`, `tagIcon`, `tagSpinner`, `tagSpinnerTrack`, `tagSpinnerArc`, `tagLabel`, `tagDot`, `tagName`, `tagAvatar`, `tagRemove`, `tagAvatarRipple`, `tagAvatarRippleWave`, `tagAvatarIcon`, `tagAvatarBadge`, `tagAvatarBox`, `tagAvatarImage`, `tagAvatarInitials`, `tagAvatarSecondInitial`, `tagRemoveRipple`, `tagRemoveRippleWave`, `tagRemoveIcon`, `tagRemoveSpinner`, `tagRemoveSpinnerTrack`, `tagRemoveSpinnerArc`, `tagAction`, `optionAvatarRipple`, `optionAvatarRippleWave`, `optionAvatarIcon`, `optionAvatarBadge`, `optionAvatarBox`, `optionAvatarImage`, `optionAvatarInitials`, `optionAvatarSecondInitial`, `highlight`, `highlightMark`, `optionRipple`, `optionRippleWave`.
 
 ### Slider
 
@@ -1156,7 +1159,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `marks` | `boolean \| (number \| SliderMark)[]` |  | Dots on the line: `true` for each step, or a list of values, with a `label` if they should have one. |
 | `origin` | `number` |  | Where the filled part starts, such as `0` from -50 to 50. `min` when not set. Not for a range. |
 | `minDistance` | `number` | `0` | For a range: how close the two can come to each other. |
-| `variant` | `'line' \| 'bar'` | `'line'` | `line` is thin with a round thumb, `bar` thick with an upright one. |
+| `variant` | `'bar' \| 'line'` | `'line'` | `line` is thin with a round thumb, `bar` thick with an upright one. |
 | `orientation` | `'vertical' \| 'horizontal'` | `'horizontal'` | A vertical one is 12rem tall, unless a class says something else. |
 | `valueLabel` | `'auto' \| 'always' \| 'never'` | `'auto'` | The value above the thumb: while it is used, always or never. |
 | `valuePlacement` | `'top' \| 'bottom'` | `'top'` | Whether the value is above or below the thumb. At a vertical one it is always beside it. |
@@ -1197,7 +1200,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `change` | `[value: T]` |  |
 | `update:modelValue` | `[value: T \| undefined]` |  |
 
-Parts for `ui`: `root`, `header`, `label`, `value`, `control`, `track`, `thumb`, `bubble`, `mark`, `markLabel`, `support`, `description`, `error`.
+Parts for `ui`: `root`, `header`, `label`, `value`, `row`, `icon`, `control`, `rail`, `track`, `thumb`, `input`, `bubble`, `mark`, `markLabel`, `support`, `description`, `error`, `errorIcon`, `errorText`.
 
 ### Switch
 
@@ -1255,7 +1258,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|
 | `update:modelValue` | `[value: boolean]` |  |
 
-Parts for `ui`: `root`, `input`, `control`, `mark`, `thumb`, `trackText`, `icon`, `text`, `label`, `sublabel`, `badge`, `description`, `error`, `actions`.
+Parts for `ui`: `root`, `input`, `cardRipple`, `control`, `mark`, `check`, `dash`, `spinner`, `ripple`, `rail`, `socket`, `thumb`, `checkedIcon`, `uncheckedIcon`, `track`, `trackText`, `checkedText`, `uncheckedText`, `icon`, `text`, `label`, `required`, `sublabel`, `badge`, `description`, `error`, `errorIcon`, `errorText`, `actions`, `badgeIcon`, `badgeLabel`, `badgeDot`, `rippleWave`, `spinnerTrack`, `spinnerArc`.
 
 ### Text field
 
@@ -1271,7 +1274,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `type` | `'text' \| 'password' \| 'email' \| 'search' \| 'tel' \| 'url'` | `'text'` | `password` hides the text and has a button to show it, `search` has an icon and a button to empty it. |
+| `type` | `'text' \| 'search' \| 'password' \| 'email' \| 'tel' \| 'url'` | `'text'` | `password` hides the text and has a button to show it, `search` has an icon and a button to empty it. |
 | `mask` | `TextMask` |  | Pattern for what is filled in: `#` is a digit, `@` a letter, `*` either, and the rest is put in by itself. `!` before one of these makes it an ordinary character. With a list, the shortest that fits is used. A function gets what was filled in and returns a pattern. |
 | `unmasked` | `boolean` |  | With `mask`: the model gets only what was filled in, without the characters of the pattern. |
 | `prefix` | `string` |  | Text before what is filled in, such as `https://`. Not part of the value. |
@@ -1319,7 +1322,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:modelValue` | `[value: string \| null \| undefined]` |  |
 | `clear` | `[]` |  |
 
-Parts for `ui`: `root`, `label`, `container`, `outline`, `leading`, `prefix`, `input`, `suffix`, `trailing`, `support`, `description`, `error`, `counter`.
+Parts for `ui`: `root`, `label`, `required`, `main`, `container`, `outline`, `notch`, `notchLabel`, `leading`, `leadingIcon`, `content`, `prefix`, `input`, `placeholder`, `tag`, `suffix`, `trailing`, `trailingIcon`, `spinner`, `button`, `buttonIcon`, `steps`, `step`, `stepIcon`, `support`, `description`, `error`, `errorIcon`, `errorText`, `counter`, `spinnerTrack`, `spinnerArc`, `buttonRipple`, `buttonRippleWave`.
 
 ### Textarea
 
@@ -1335,6 +1338,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `ui` | `TextareaSlots` |  | Extra classes per part. |
 | `rows` | `number` | `3` | Lines it has room for, whatever is in it. |
 | `maxRows` | `number` |  | Lines it grows to. After that the text scrolls. |
 | `resize` | `'none' \| 'auto' \| 'vertical'` | `'auto'` | `auto` grows with the text, `vertical` has a handle to pull. |
@@ -1361,7 +1365,6 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode, and when `underlined`. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
-| `ui` | `FieldSlots` |  | Extra classes per part. |
 | `modelValue` | `string \| null` |  | The text. `v-model.trim` and `v-model.lazy` work as on a native textarea. |
 | `modelModifiers` | `Partial<Record<'trim' \| 'lazy', true>>` |  |  |
 
@@ -1377,7 +1380,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:modelValue` | `[value: string \| null \| undefined]` |  |
 | `clear` | `[]` |  |
 
-Parts for `ui`: `root`, `label`, `container`, `outline`, `leading`, `prefix`, `input`, `suffix`, `trailing`, `support`, `description`, `error`, `counter`.
+Parts for `ui`: `root`, `label`, `required`, `main`, `container`, `outline`, `notch`, `notchLabel`, `leading`, `leadingIcon`, `content`, `prefix`, `input`, `placeholder`, `tag`, `suffix`, `trailing`, `trailingIcon`, `spinner`, `button`, `buttonIcon`, `steps`, `step`, `stepIcon`, `support`, `description`, `error`, `errorIcon`, `errorText`, `counter`, `spinnerTrack`, `spinnerArc`, `buttonRipple`, `buttonRippleWave`, `area`, `mirror`.
 
 ## Date and time
 
@@ -1398,7 +1401,6 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `selection` | `'multiple' \| 'single' \| 'range'` | `'single'` | One date, a list of them, or a first and last one. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` |  |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Day cells are 24px (`xs`), 28px, 34px, 40px or 48px (`xl`) square. |
-| `fontSize` | `string \| number` |  | Text of the days, months and years: a number (`14` is `0.875rem`) or any CSS length. `size` decides when not set. |
 | `readonly` | `boolean` |  | It looks the same and nothing can be chosen. |
 | `disabled` | `boolean` |  |  |
 | `name` | `string` |  | Name in a submitted form. More than one date has more than one value. |
@@ -1445,7 +1447,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:modelValue` | `[value: T \| undefined]` |  |
 | `update:month` | `[value: string \| undefined]` |  |
 
-Parts for `ui`: `root`, `shortcuts`, `shortcut`, `months`, `month`, `header`, `title`, `nav`, `weekday`, `weekNumber`, `cell`, `day`, `footer`.
+Parts for `ui`: `root`, `shortcuts`, `shortcut`, `main`, `months`, `month`, `header`, `titles`, `title`, `titleText`, `nav`, `body`, `grid`, `weekday`, `weekNumber`, `cell`, `day`, `footer`, `shortcutRipple`, `shortcutRippleWave`, `shortcutIcon`, `shortcutSpinner`, `shortcutSpinnerTrack`, `shortcutSpinnerArc`, `shortcutLabel`, `shortcutLeadingIcon`, `shortcutTrailingIcon`, `navRipple`, `navRippleWave`, `navIcon`, `navSpinner`, `navSpinnerTrack`, `navSpinnerArc`, `navLabel`, `navLeadingIcon`, `navTrailingIcon`, `confirm`, `confirmCancel`, `confirmSummary`, `confirmCancelLabel`, `confirmApplyLabel`, `confirmApply`, `confirmCancelRipple`, `confirmCancelRippleWave`, `confirmCancelIcon`, `confirmCancelSpinner`, `confirmCancelSpinnerTrack`, `confirmCancelSpinnerArc`, `confirmCancelLeadingIcon`, `confirmCancelTrailingIcon`, `confirmApplyRipple`, `confirmApplyRippleWave`, `confirmApplyIcon`, `confirmApplySpinner`, `confirmApplySpinnerTrack`, `confirmApplySpinnerArc`, `confirmApplyLeadingIcon`, `confirmApplyTrailingIcon`.
 
 ### Clock
 
@@ -1485,7 +1487,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|
 | `update:modelValue` | `[value: string \| null \| undefined]` |  |
 
-Parts for `ui`: `root`, `column`, `option`, `display`, `part`, `periods`, `period`, `dial`, `hand`, `number`.
+Parts for `ui`: `root`, `column`, `option`, `display`, `digits`, `part`, `periods`, `period`, `dial`, `hand`, `number`.
 
 ### Date field
 
@@ -1520,15 +1522,15 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
-| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
+| `trailingIcon` | `string` |  | Material Symbols icon after the text. |
+| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
+| `required` | `boolean` |  |  |
 | `name` | `string` |  | Name in a submitted form. |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
 | `invalid` | `boolean` |  | Marks it as invalid without a message. |
 | `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
-| `required` | `boolean` |  |  |
-| `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `time` | `boolean` |  | A time as well: the value is `2026-12-05T14:30`. |
 | `clock` | `'columns' \| 'dial'` | `'columns'` | How a time is chosen. |
 | `timeZone` | `string` |  | With `time`: the value is a moment, as `2026-12-05T11:30:00.000Z`, and is shown as the clocks in this zone do. `Europe/Istanbul`, or `local` for the visitor's. |
@@ -1574,7 +1576,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `select` | `[value: string \| null]` |  |
 | `clear` | `[]` |  |
 
-Parts for `ui`: `panel`, `calendar`, `clock`, `footer`, `root`, `label`, `container`, `outline`, `leading`, `prefix`, `input`, `suffix`, `trailing`, `support`, `description`, `error`, `counter`.
+Parts for `ui`: `root`, `label`, `required`, `main`, `container`, `outline`, `notch`, `notchLabel`, `leading`, `leadingIcon`, `content`, `prefix`, `input`, `placeholder`, `tag`, `suffix`, `trailing`, `trailingIcon`, `spinner`, `button`, `buttonIcon`, `steps`, `step`, `stepIcon`, `support`, `description`, `error`, `errorIcon`, `errorText`, `counter`, `spinnerTrack`, `spinnerArc`, `buttonRipple`, `buttonRippleWave`, `split`, `dash`, `panel`, `parts`, `times`, `ends`, `end`, `clocks`, `time`, `heading`, `headingText`, `nextDay`, `calendar`, `clock`, `footer`, `panelText`, `panelTitle`, `panelDescription`, `panelIcon`, `panelCloseRipple`, `panelCloseRippleWave`, `panelClose`, `panelActions`, `panelInner`, `panelHeader`, `panelIconSymbol`, `panelBody`, `panelCloseIcon`, `panelArrow`, `calendarTitle`, `calendarHeader`, `calendarBody`, `calendarMain`, `calendarCell`, `calendarGrid`, `calendarFooter`, `calendarMonths`, `calendarShortcuts`, `calendarConfirm`, `calendarMonth`, `calendarShortcut`, `calendarNav`, `calendarDay`, `calendarShortcutRipple`, `calendarShortcutRippleWave`, `calendarShortcutIcon`, `calendarShortcutSpinner`, `calendarShortcutSpinnerTrack`, `calendarShortcutSpinnerArc`, `calendarShortcutLabel`, `calendarShortcutLeadingIcon`, `calendarShortcutTrailingIcon`, `calendarNavRipple`, `calendarNavRippleWave`, `calendarNavIcon`, `calendarNavSpinner`, `calendarNavSpinnerTrack`, `calendarNavSpinnerArc`, `calendarNavLabel`, `calendarNavLeadingIcon`, `calendarNavTrailingIcon`, `calendarConfirmCancel`, `calendarConfirmSummary`, `calendarConfirmCancelLabel`, `calendarConfirmApplyLabel`, `calendarConfirmApply`, `calendarConfirmCancelRipple`, `calendarConfirmCancelRippleWave`, `calendarConfirmCancelIcon`, `calendarConfirmCancelSpinner`, `calendarConfirmCancelSpinnerTrack`, `calendarConfirmCancelSpinnerArc`, `calendarConfirmCancelLeadingIcon`, `calendarConfirmCancelTrailingIcon`, `calendarConfirmApplyRipple`, `calendarConfirmApplyRippleWave`, `calendarConfirmApplyIcon`, `calendarConfirmApplySpinner`, `calendarConfirmApplySpinnerTrack`, `calendarConfirmApplySpinnerArc`, `calendarConfirmApplyLeadingIcon`, `calendarConfirmApplyTrailingIcon`, `calendarTitles`, `calendarTitleText`, `calendarWeekday`, `calendarWeekNumber`, `clockNumber`, `clockColumn`, `clockOption`, `clockDial`, `clockPeriods`, `clockPeriod`, `clockDisplay`, `clockDigits`, `clockPart`, `clockHand`, `endRipple`, `endRippleWave`, `endIcon`, `endSpinner`, `endSpinnerTrack`, `endSpinnerArc`, `endLabel`, `endLeadingIcon`, `endTrailingIcon`, `confirm`, `confirmCancel`, `confirmSummary`, `confirmCancelLabel`, `confirmApplyLabel`, `confirmApply`, `confirmCancelRipple`, `confirmCancelRippleWave`, `confirmCancelIcon`, `confirmCancelSpinner`, `confirmCancelSpinnerTrack`, `confirmCancelSpinnerArc`, `confirmCancelLeadingIcon`, `confirmCancelTrailingIcon`, `confirmApplyRipple`, `confirmApplyRippleWave`, `confirmApplyIcon`, `confirmApplySpinner`, `confirmApplySpinnerTrack`, `confirmApplySpinnerArc`, `confirmApplyLeadingIcon`, `confirmApplyTrailingIcon`.
 
 ### Date range field
 
@@ -1610,15 +1612,15 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
-| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
+| `trailingIcon` | `string` |  | Material Symbols icon after the text. |
+| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
+| `required` | `boolean` |  |  |
 | `name` | `string` |  | Name in a submitted form. |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
 | `invalid` | `boolean` |  | Marks it as invalid without a message. |
 | `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
-| `required` | `boolean` |  |  |
-| `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `split` | `boolean` |  | A field for each end, beside each other. `startLabel` and `endLabel` are then their labels. |
 | `startLabel` | `string` | `'Start'` | Name of the first end. |
 | `endLabel` | `string` | `'End'` | Name of the second end. |
@@ -1669,7 +1671,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `select` | `[value: DateRange \| null]` |  |
 | `clear` | `[]` |  |
 
-Parts for `ui`: `panel`, `calendar`, `clock`, `footer`, `root`, `label`, `container`, `outline`, `leading`, `prefix`, `input`, `suffix`, `trailing`, `support`, `description`, `error`, `counter`.
+Parts for `ui`: `root`, `label`, `required`, `main`, `container`, `outline`, `notch`, `notchLabel`, `leading`, `leadingIcon`, `content`, `prefix`, `input`, `placeholder`, `tag`, `suffix`, `trailing`, `trailingIcon`, `spinner`, `button`, `buttonIcon`, `steps`, `step`, `stepIcon`, `support`, `description`, `error`, `errorIcon`, `errorText`, `counter`, `spinnerTrack`, `spinnerArc`, `buttonRipple`, `buttonRippleWave`, `split`, `dash`, `panel`, `parts`, `times`, `ends`, `end`, `clocks`, `time`, `heading`, `headingText`, `nextDay`, `calendar`, `clock`, `footer`, `panelText`, `panelTitle`, `panelDescription`, `panelIcon`, `panelCloseRipple`, `panelCloseRippleWave`, `panelClose`, `panelActions`, `panelInner`, `panelHeader`, `panelIconSymbol`, `panelBody`, `panelCloseIcon`, `panelArrow`, `calendarTitle`, `calendarHeader`, `calendarBody`, `calendarMain`, `calendarCell`, `calendarGrid`, `calendarFooter`, `calendarMonths`, `calendarShortcuts`, `calendarConfirm`, `calendarMonth`, `calendarShortcut`, `calendarNav`, `calendarDay`, `calendarShortcutRipple`, `calendarShortcutRippleWave`, `calendarShortcutIcon`, `calendarShortcutSpinner`, `calendarShortcutSpinnerTrack`, `calendarShortcutSpinnerArc`, `calendarShortcutLabel`, `calendarShortcutLeadingIcon`, `calendarShortcutTrailingIcon`, `calendarNavRipple`, `calendarNavRippleWave`, `calendarNavIcon`, `calendarNavSpinner`, `calendarNavSpinnerTrack`, `calendarNavSpinnerArc`, `calendarNavLabel`, `calendarNavLeadingIcon`, `calendarNavTrailingIcon`, `calendarConfirmCancel`, `calendarConfirmSummary`, `calendarConfirmCancelLabel`, `calendarConfirmApplyLabel`, `calendarConfirmApply`, `calendarConfirmCancelRipple`, `calendarConfirmCancelRippleWave`, `calendarConfirmCancelIcon`, `calendarConfirmCancelSpinner`, `calendarConfirmCancelSpinnerTrack`, `calendarConfirmCancelSpinnerArc`, `calendarConfirmCancelLeadingIcon`, `calendarConfirmCancelTrailingIcon`, `calendarConfirmApplyRipple`, `calendarConfirmApplyRippleWave`, `calendarConfirmApplyIcon`, `calendarConfirmApplySpinner`, `calendarConfirmApplySpinnerTrack`, `calendarConfirmApplySpinnerArc`, `calendarConfirmApplyLeadingIcon`, `calendarConfirmApplyTrailingIcon`, `calendarTitles`, `calendarTitleText`, `calendarWeekday`, `calendarWeekNumber`, `clockNumber`, `clockColumn`, `clockOption`, `clockDial`, `clockPeriods`, `clockPeriod`, `clockDisplay`, `clockDigits`, `clockPart`, `clockHand`, `endRipple`, `endRippleWave`, `endIcon`, `endSpinner`, `endSpinnerTrack`, `endSpinnerArc`, `endLabel`, `endLeadingIcon`, `endTrailingIcon`, `confirm`, `confirmCancel`, `confirmSummary`, `confirmCancelLabel`, `confirmApplyLabel`, `confirmApply`, `confirmCancelRipple`, `confirmCancelRippleWave`, `confirmCancelIcon`, `confirmCancelSpinner`, `confirmCancelSpinnerTrack`, `confirmCancelSpinnerArc`, `confirmCancelLeadingIcon`, `confirmCancelTrailingIcon`, `confirmApplyRipple`, `confirmApplyRippleWave`, `confirmApplyIcon`, `confirmApplySpinner`, `confirmApplySpinnerTrack`, `confirmApplySpinnerArc`, `confirmApplyLeadingIcon`, `confirmApplyTrailingIcon`.
 
 ### Time field
 
@@ -1711,15 +1713,15 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
-| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
+| `trailingIcon` | `string` |  | Material Symbols icon after the text. |
+| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
+| `required` | `boolean` |  |  |
 | `name` | `string` |  | Name in a submitted form. |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
 | `invalid` | `boolean` |  | Marks it as invalid without a message. |
 | `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
-| `required` | `boolean` |  |  |
-| `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `hour12` | `boolean` |  | Twelve hours with AM and PM, or 24. The language decides when not set. |
 | `step` | `number` |  | Minutes from one to the next that is offered. 5 in columns and 1 on a dial when not set. |
 | `seconds` | `boolean` |  | Seconds as well. |
@@ -1744,7 +1746,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `select` | `[value: string \| null]` |  |
 | `clear` | `[]` |  |
 
-Parts for `ui`: `panel`, `calendar`, `clock`, `footer`, `root`, `label`, `container`, `outline`, `leading`, `prefix`, `input`, `suffix`, `trailing`, `support`, `description`, `error`, `counter`.
+Parts for `ui`: `root`, `label`, `required`, `main`, `container`, `outline`, `notch`, `notchLabel`, `leading`, `leadingIcon`, `content`, `prefix`, `input`, `placeholder`, `tag`, `suffix`, `trailing`, `trailingIcon`, `spinner`, `button`, `buttonIcon`, `steps`, `step`, `stepIcon`, `support`, `description`, `error`, `errorIcon`, `errorText`, `counter`, `spinnerTrack`, `spinnerArc`, `buttonRipple`, `buttonRippleWave`, `split`, `dash`, `panel`, `parts`, `times`, `ends`, `end`, `clocks`, `time`, `heading`, `headingText`, `nextDay`, `calendar`, `clock`, `footer`, `panelText`, `panelTitle`, `panelDescription`, `panelIcon`, `panelCloseRipple`, `panelCloseRippleWave`, `panelClose`, `panelActions`, `panelInner`, `panelHeader`, `panelIconSymbol`, `panelBody`, `panelCloseIcon`, `panelArrow`, `calendarTitle`, `calendarHeader`, `calendarBody`, `calendarMain`, `calendarCell`, `calendarGrid`, `calendarFooter`, `calendarMonths`, `calendarShortcuts`, `calendarConfirm`, `calendarMonth`, `calendarShortcut`, `calendarNav`, `calendarDay`, `calendarShortcutRipple`, `calendarShortcutRippleWave`, `calendarShortcutIcon`, `calendarShortcutSpinner`, `calendarShortcutSpinnerTrack`, `calendarShortcutSpinnerArc`, `calendarShortcutLabel`, `calendarShortcutLeadingIcon`, `calendarShortcutTrailingIcon`, `calendarNavRipple`, `calendarNavRippleWave`, `calendarNavIcon`, `calendarNavSpinner`, `calendarNavSpinnerTrack`, `calendarNavSpinnerArc`, `calendarNavLabel`, `calendarNavLeadingIcon`, `calendarNavTrailingIcon`, `calendarConfirmCancel`, `calendarConfirmSummary`, `calendarConfirmCancelLabel`, `calendarConfirmApplyLabel`, `calendarConfirmApply`, `calendarConfirmCancelRipple`, `calendarConfirmCancelRippleWave`, `calendarConfirmCancelIcon`, `calendarConfirmCancelSpinner`, `calendarConfirmCancelSpinnerTrack`, `calendarConfirmCancelSpinnerArc`, `calendarConfirmCancelLeadingIcon`, `calendarConfirmCancelTrailingIcon`, `calendarConfirmApplyRipple`, `calendarConfirmApplyRippleWave`, `calendarConfirmApplyIcon`, `calendarConfirmApplySpinner`, `calendarConfirmApplySpinnerTrack`, `calendarConfirmApplySpinnerArc`, `calendarConfirmApplyLeadingIcon`, `calendarConfirmApplyTrailingIcon`, `calendarTitles`, `calendarTitleText`, `calendarWeekday`, `calendarWeekNumber`, `clockNumber`, `clockColumn`, `clockOption`, `clockDial`, `clockPeriods`, `clockPeriod`, `clockDisplay`, `clockDigits`, `clockPart`, `clockHand`, `endRipple`, `endRippleWave`, `endIcon`, `endSpinner`, `endSpinnerTrack`, `endSpinnerArc`, `endLabel`, `endLeadingIcon`, `endTrailingIcon`, `confirm`, `confirmCancel`, `confirmSummary`, `confirmCancelLabel`, `confirmApplyLabel`, `confirmApply`, `confirmCancelRipple`, `confirmCancelRippleWave`, `confirmCancelIcon`, `confirmCancelSpinner`, `confirmCancelSpinnerTrack`, `confirmCancelSpinnerArc`, `confirmCancelLeadingIcon`, `confirmCancelTrailingIcon`, `confirmApplyRipple`, `confirmApplyRippleWave`, `confirmApplyIcon`, `confirmApplySpinner`, `confirmApplySpinnerTrack`, `confirmApplySpinnerArc`, `confirmApplyLeadingIcon`, `confirmApplyTrailingIcon`.
 
 ### Time range field
 
@@ -1787,15 +1789,15 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `error` | `string` |  | Message in place of the description. Also marks it as invalid. |
 | `description` | `string` |  | Text below the field. |
 | `icon` | `string \| false` |  | Material Symbols icon before the text. |
-| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
 | `label` | `string` |  | Name of the field. Use the `label` slot for markup. Without either, set `aria-label`. |
+| `trailingIcon` | `string` |  | Material Symbols icon after the text. |
+| `loading` | `boolean` |  | Shows a spinner at the end. It can still be changed; add `readonly` to prevent that. |
+| `required` | `boolean` |  |  |
 | `name` | `string` |  | Name in a submitted form. |
 | `readonly` | `boolean` |  | Can be read and copied, not changed. Still part of a submitted form. |
 | `invalid` | `boolean` |  | Marks it as invalid without a message. |
 | `surface` | `boolean` |  | A light, see-through background that fits on anything: a dialog, a card, the page. It replaces the variant's own background and keeps its line. With `variant="text"` there is no line until it has focus. |
 | `labelPlacement` | `'start' \| 'top' \| 'floating'` |  | `floating` is inside and moves out of the way, `top` is above, `start` is beside. Material's are floating, Normal's above, when not set. |
-| `required` | `boolean` |  |  |
-| `trailingIcon` | `string` |  | Material Symbols icon after the text. |
 | `hour12` | `boolean` |  | Twelve hours with AM and PM, or 24. The language decides when not set. |
 | `step` | `number` |  | Minutes from one to the next that is offered. 5 in columns and 1 on a dial when not set. |
 | `seconds` | `boolean` |  | Seconds as well. |
@@ -1823,7 +1825,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `select` | `[value: DateRange \| null]` |  |
 | `clear` | `[]` |  |
 
-Parts for `ui`: `panel`, `calendar`, `clock`, `footer`, `root`, `label`, `container`, `outline`, `leading`, `prefix`, `input`, `suffix`, `trailing`, `support`, `description`, `error`, `counter`.
+Parts for `ui`: `root`, `label`, `required`, `main`, `container`, `outline`, `notch`, `notchLabel`, `leading`, `leadingIcon`, `content`, `prefix`, `input`, `placeholder`, `tag`, `suffix`, `trailing`, `trailingIcon`, `spinner`, `button`, `buttonIcon`, `steps`, `step`, `stepIcon`, `support`, `description`, `error`, `errorIcon`, `errorText`, `counter`, `spinnerTrack`, `spinnerArc`, `buttonRipple`, `buttonRippleWave`, `split`, `dash`, `panel`, `parts`, `times`, `ends`, `end`, `clocks`, `time`, `heading`, `headingText`, `nextDay`, `calendar`, `clock`, `footer`, `panelText`, `panelTitle`, `panelDescription`, `panelIcon`, `panelCloseRipple`, `panelCloseRippleWave`, `panelClose`, `panelActions`, `panelInner`, `panelHeader`, `panelIconSymbol`, `panelBody`, `panelCloseIcon`, `panelArrow`, `calendarTitle`, `calendarHeader`, `calendarBody`, `calendarMain`, `calendarCell`, `calendarGrid`, `calendarFooter`, `calendarMonths`, `calendarShortcuts`, `calendarConfirm`, `calendarMonth`, `calendarShortcut`, `calendarNav`, `calendarDay`, `calendarShortcutRipple`, `calendarShortcutRippleWave`, `calendarShortcutIcon`, `calendarShortcutSpinner`, `calendarShortcutSpinnerTrack`, `calendarShortcutSpinnerArc`, `calendarShortcutLabel`, `calendarShortcutLeadingIcon`, `calendarShortcutTrailingIcon`, `calendarNavRipple`, `calendarNavRippleWave`, `calendarNavIcon`, `calendarNavSpinner`, `calendarNavSpinnerTrack`, `calendarNavSpinnerArc`, `calendarNavLabel`, `calendarNavLeadingIcon`, `calendarNavTrailingIcon`, `calendarConfirmCancel`, `calendarConfirmSummary`, `calendarConfirmCancelLabel`, `calendarConfirmApplyLabel`, `calendarConfirmApply`, `calendarConfirmCancelRipple`, `calendarConfirmCancelRippleWave`, `calendarConfirmCancelIcon`, `calendarConfirmCancelSpinner`, `calendarConfirmCancelSpinnerTrack`, `calendarConfirmCancelSpinnerArc`, `calendarConfirmCancelLeadingIcon`, `calendarConfirmCancelTrailingIcon`, `calendarConfirmApplyRipple`, `calendarConfirmApplyRippleWave`, `calendarConfirmApplyIcon`, `calendarConfirmApplySpinner`, `calendarConfirmApplySpinnerTrack`, `calendarConfirmApplySpinnerArc`, `calendarConfirmApplyLeadingIcon`, `calendarConfirmApplyTrailingIcon`, `calendarTitles`, `calendarTitleText`, `calendarWeekday`, `calendarWeekNumber`, `clockNumber`, `clockColumn`, `clockOption`, `clockDial`, `clockPeriods`, `clockPeriod`, `clockDisplay`, `clockDigits`, `clockPart`, `clockHand`, `endRipple`, `endRippleWave`, `endIcon`, `endSpinner`, `endSpinnerTrack`, `endSpinnerArc`, `endLabel`, `endLeadingIcon`, `endTrailingIcon`, `confirm`, `confirmCancel`, `confirmSummary`, `confirmCancelLabel`, `confirmApplyLabel`, `confirmApply`, `confirmCancelRipple`, `confirmCancelRippleWave`, `confirmCancelIcon`, `confirmCancelSpinner`, `confirmCancelSpinnerTrack`, `confirmCancelSpinnerArc`, `confirmCancelLeadingIcon`, `confirmCancelTrailingIcon`, `confirmApplyRipple`, `confirmApplyRippleWave`, `confirmApplyIcon`, `confirmApplySpinner`, `confirmApplySpinnerTrack`, `confirmApplySpinnerArc`, `confirmApplyLeadingIcon`, `confirmApplyTrailingIcon`.
 
 ## Charts
 
@@ -1887,7 +1889,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:active` | `[value: number \| null]` |  |
 | `update:hidden` | `[value: string[]]` |  |
 
-Parts for `ui`: `root`, `legend`, `legendItem`, `body`, `xAxis`, `yAxis`, `plot`, `grid`, `cursor`, `line`, `area`, `bar`, `dot`, `empty`, `tooltip`.
+Parts for `ui`: `root`, `body`, `yAxis`, `tick`, `xAxis`, `rowName`, `rowNameText`, `plot`, `grid`, `cursor`, `marks`, `band`, `column`, `bar`, `value`, `shapes`, `area`, `gradientStart`, `gradientEnd`, `line`, `dot`, `reference`, `referenceLabel`, `empty`, `ghost`, `emptyLabel`, `swatch`, `tooltip`, `legendRipple`, `legendRippleWave`, `legend`, `legendTotal`, `legendEntry`, `legendItem`, `legendName`, `legendValue`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`.
 
 ### Bar chart
 
@@ -1948,7 +1950,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:active` | `[value: number \| null]` |  |
 | `update:hidden` | `[value: string[]]` |  |
 
-Parts for `ui`: `root`, `legend`, `legendItem`, `body`, `xAxis`, `yAxis`, `plot`, `grid`, `cursor`, `line`, `area`, `bar`, `dot`, `empty`, `tooltip`.
+Parts for `ui`: `root`, `body`, `yAxis`, `tick`, `xAxis`, `rowName`, `rowNameText`, `plot`, `grid`, `cursor`, `marks`, `band`, `column`, `bar`, `value`, `shapes`, `area`, `gradientStart`, `gradientEnd`, `line`, `dot`, `reference`, `referenceLabel`, `empty`, `ghost`, `emptyLabel`, `swatch`, `tooltip`, `legendRipple`, `legendRippleWave`, `legend`, `legendTotal`, `legendEntry`, `legendItem`, `legendName`, `legendValue`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`.
 
 ### Bar list
 
@@ -1987,7 +1989,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `select` | `[item: BarListItem, event: MouseEvent]` |  |
 | `update:active` | `[value: string \| number \| null]` |  |
 
-Parts for `ui`: `root`, `row`, `icon`, `label`, `track`, `bar`, `value`, `empty`, `emptyText`, `skeleton`.
+Parts for `ui`: `root`, `item`, `row`, `icon`, `label`, `track`, `bar`, `value`, `empty`, `ghost`, `ghostLabel`, `emptyLabel`, `emptyText`, `skeleton`, `skeletonContent`, `skeletonBar`, `rowRipple`, `rowRippleWave`.
 
 ### Chart card
 
@@ -2007,7 +2009,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `description` | `string` |  | Smaller text below the title. |
 | `info` | `string` |  | Text of a tooltip on an icon beside the title, to say how it is counted. |
 | `icon` | `string` |  | Material Symbols name before the title. |
-| `chart` | `'line' \| 'area' \| 'bar'` | `'line'` | What the chart is. |
+| `chart` | `'bar' \| 'line' \| 'area'` | `'line'` | What the chart is. |
 | `curve` | `'step' \| 'smooth' \| 'linear'` | `'linear'` | Between the values of a line or an area. Straight, as a dashboard has many values that go up and down, and a curve would make waves of them. |
 | `summary` | `false \| ChartCardSummary \| ((values: number[], key: string) => number)` | `'sum'` | What the legend shows beside each name: of all values in `data`, or a function of them. A series with its own `value` keeps it. `false` shows names only. |
 | `total` | `boolean` |  | The legend begins with the sum of all values of all series, such as all requests of a stack. Written with `format`. |
@@ -2026,13 +2028,14 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `layout` | `'plain' \| 'layered' \| 'outside'` | `'plain'` | `layered` puts the header and footer on a tray around the content, `outside` has them without a box. |
 | `fill` | `'gradient' \| 'solid'` | `'gradient'` | What is below the line. `solid` when `stacked`. |
 | `stacked` | `ChartStack` |  | Put the series on each other. `percent` shows the share each has. |
+| `label` | `string` |  | Name for screen readers, such as `Requests per day`. |
 | `loading` | `boolean` |  | New values are on their way. What is there stays. |
 | `grid` | `boolean` | `true` | Show the lines behind. |
-| `label` | `string` |  | Name for screen readers, such as `Requests per day`. |
 | `emptyText` | `string` | `'No data'` | Shown without values. |
 | `max` | `number \| 'auto'` |  | Where the values end. A bit above the largest one when not set. |
 | `format` | `ChartFormat` |  | How values are written: options for `Intl.NumberFormat`, or a function. Large numbers are short on the axis: `12.5K`. |
 | `min` | `number \| 'auto'` | `0` | Where the values begin. `auto` is close to the smallest one. |
+| `tooltip` | `boolean` | `true` | Show the values while pointing at the chart. |
 | `lineWidth` | `number` | `2` | How thick the lines are, in pixels. A series can have its own `width`. |
 | `points` | `boolean` |  | Show a dot at every value. |
 | `connect` | `boolean` |  | Draw the line on where a value is missing. |
@@ -2045,7 +2048,6 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `ticks` | `number` | `4` | About how many lines there are for the values. |
 | `xAxis` | `boolean` | `true` | Show the axis with the rows. |
 | `yAxis` | `boolean` | `true` | Show the axis with the values. |
-| `tooltip` | `boolean` | `true` | Show the values while pointing at the chart. |
 | `references` | `ChartReference[]` |  | Lines at a value or a row. |
 | `totalLabel` | `string` | `'Total'` | Name of the sum in the tooltip of a stack. |
 | `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Bars from the start to the end, for names that need room. |
@@ -2068,7 +2070,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:active` | `[value: number \| null]` |  |
 | `update:hidden` | `[value: string[]]` |  |
 
-Parts for `ui`: `root`, `info`, `chart`.
+Parts for `ui`: `root`, `chart`, `text`, `info`, `title`, `description`, `icon`, `actions`, `inner`, `header`, `iconSymbol`, `body`, `panel`, `main`, `cover`, `arrow`, `footer`, `loader`, `tooltip`, `coverRipple`, `loaderValue`, `loaderTrack`, `loaderLabel`, `loaderHeader`, `loaderBar`, `loaderBuffer`, `loaderMover`, `loaderRest`, `loaderStop`, `loaderLongBar`, `loaderShortBar`, `tooltipArrow`, `coverRippleWave`, `wrapper`, `media`, `infoSymbol`, `fold`, `chartValue`, `chartBody`, `chartDot`, `chartBar`, `chartGrid`, `chartTooltip`, `chartCursor`, `chartXAxis`, `chartYAxis`, `chartLegend`, `chartLegendTotal`, `chartLine`, `chartBand`, `chartLegendValue`, `chartTick`, `chartRowName`, `chartRowNameText`, `chartPlot`, `chartMarks`, `chartColumn`, `chartShapes`, `chartArea`, `chartGradientStart`, `chartGradientEnd`, `chartReference`, `chartReferenceLabel`, `chartEmpty`, `chartGhost`, `chartEmptyLabel`, `chartSwatch`, `chartLegendRipple`, `chartLegendRippleWave`, `chartLegendEntry`, `chartLegendItem`, `chartLegendName`, `chartTooltipTitle`, `chartTooltipItems`, `chartTooltipName`, `chartTooltipValue`, `chartTooltipTotal`, `chartTooltipTotalValue`.
 
 ### Cohort table
 
@@ -2118,7 +2120,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|
 | `select` | `[cell: CohortCell, event: MouseEvent \| KeyboardEvent]` |  |
 
-Parts for `ui`: `root`, `scroller`, `table`, `th`, `label`, `size`, `cell`, `summary`, `legend`, `empty`, `emptyText`, `skeleton`.
+Parts for `ui`: `root`, `frame`, `scroller`, `table`, `col`, `head`, `th`, `label`, `size`, `edge`, `cell`, `summaryRow`, `summary`, `legend`, `legendBar`, `progress`, `empty`, `emptyText`, `ghost`, `skeleton`, `progressValue`, `progressTrack`, `progressLabel`, `progressHeader`, `progressBar`, `progressBuffer`, `progressMover`, `progressRest`, `progressStop`, `progressLongBar`, `progressShortBar`, `skeletonContent`, `skeletonBar`.
 
 ### Donut chart
 
@@ -2170,7 +2172,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:active` | `[value: string \| null]` |  |
 | `update:hidden` | `[value: string[]]` |  |
 
-Parts for `ui`: `root`, `plot`, `slice`, `center`, `legend`, `legendItem`, `tooltip`.
+Parts for `ui`: `root`, `plot`, `canvas`, `sweep`, `slice`, `emptyShape`, `center`, `centerValue`, `centerLabel`, `emptyLabel`, `legendShare`, `legendRow`, `legendRipple`, `legendRippleWave`, `legend`, `legendTotal`, `legendEntry`, `legendItem`, `swatch`, `legendName`, `legendValue`, `tooltip`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`.
 
 ### Geo chart
 
@@ -2201,7 +2203,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `min` | `number` |  | Where the colours begin. The smallest value, or 0 when none is below it. |
 | `max` | `number` |  | Where the colours end. The largest value. |
 | `selected` | `GeoKey \| GeoKey[] \| null` |  | Places to mark, such as the one chosen in a list. |
-| `legend` | `boolean \| 'gradient' \| 'steps'` | `true` | The scale below. `true` is steps with `steps` or `quantile`, and a gradient without. |
+| `legend` | `boolean \| 'steps' \| 'gradient'` | `true` | The scale below. `true` is steps with `steps` or `quantile`, and a gradient without. |
 | `tooltip` | `boolean` | `true` | Show the value while pointing at a place. |
 | `height` | `string \| number` |  | Of the map: a number or any CSS length. As high as its shape at the full width when not set. |
 | `label` | `string` |  | Name for screen readers, such as `Visitors by country`. |
@@ -2222,7 +2224,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `select` | `[point: GeoChartPoint]` |  |
 | `update:active` | `[value: GeoKey \| null]` |  |
 
-Parts for `ui`: `root`, `plot`, `region`, `legend`, `empty`, `tooltip`.
+Parts for `ui`: `root`, `plot`, `map`, `region`, `regionMark`, `regionHalo`, `empty`, `emptyLabel`, `legend`, `legendMissing`, `missingSwatch`, `legendScale`, `ramp`, `rampMark`, `rampLabels`, `legendSteps`, `legendTile`, `stepLabels`, `stepLabel`, `tooltip`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`, `swatch`.
 
 ### Heatmap chart
 
@@ -2278,7 +2280,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `select` | `[point: HeatmapPoint]` |  |
 | `update:active` | `[value: number \| null]` |  |
 
-Parts for `ui`: `root`, `plot`, `tile`, `xAxis`, `yAxis`, `legend`, `empty`, `tooltip`.
+Parts for `ui`: `root`, `body`, `plot`, `tile`, `xAxis`, `yAxis`, `empty`, `emptyLabel`, `legend`, `legendLow`, `legendHigh`, `legendTile`, `tooltip`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`, `swatch`.
 
 ### Histogram
 
@@ -2350,7 +2352,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:live` | `[value: boolean \| undefined]` |  |
 | `update:height` | `[value: number]` |  |
 
-Parts for `ui`: `root`, `header`, `controls`, `legend`, `legendItem`, `body`, `pan`, `plot`, `bar`, `grid`, `cursor`, `strip`, `handle`, `handleLabel`, `marker`, `grip`, `tooltip`.
+Parts for `ui`: `root`, `header`, `controls`, `live`, `pulse`, `body`, `pan`, `yAxis`, `axisTick`, `main`, `plot`, `grid`, `clip`, `track`, `bar`, `segment`, `cursor`, `ghost`, `empty`, `brush`, `strip`, `rest`, `ticks`, `tick`, `tickLabel`, `marker`, `markerFlag`, `handle`, `handleLine`, `handleKnob`, `handleLabel`, `grip`, `gripBar`, `legendRipple`, `legendRippleWave`, `legend`, `legendTotal`, `legendEntry`, `legendItem`, `swatch`, `legendName`, `legendValue`, `tooltip`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`, `panRipple`, `panRippleWave`, `panIcon`, `panSpinner`, `panSpinnerTrack`, `panSpinnerArc`, `panLabel`, `panLeadingIcon`, `panTrailingIcon`, `controlsLive`, `controlsLiveLabel`, `controlsZoomInLabel`, `controlsZoomOutLabel`, `controlsZoomOut`, `controlsZoomIn`, `controlsLiveRipple`, `controlsLiveRippleWave`, `controlsLiveIcon`, `controlsLiveSpinner`, `controlsLiveSpinnerTrack`, `controlsLiveSpinnerArc`, `controlsLiveLeadingIcon`, `controlsLiveTrailingIcon`, `controlsZoomOutRipple`, `controlsZoomOutRippleWave`, `controlsZoomOutIcon`, `controlsZoomOutSpinner`, `controlsZoomOutSpinnerTrack`, `controlsZoomOutSpinnerArc`, `controlsZoomOutLeadingIcon`, `controlsZoomOutTrailingIcon`, `controlsZoomInRipple`, `controlsZoomInRippleWave`, `controlsZoomInIcon`, `controlsZoomInSpinner`, `controlsZoomInSpinnerTrack`, `controlsZoomInSpinnerArc`, `controlsZoomInLeadingIcon`, `controlsZoomInTrailingIcon`, `controlsPulse`.
 
 #### MHistogramControls
 
@@ -2365,6 +2367,9 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `for` (required) | `HistogramApi \| null` |  | Template ref of the histogram they belong to. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'xs'` | Size of the buttons. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`). Inherits from the provider. |
+| `ui` | `HistogramControlsSlots` |  | Extra classes per part. |
+
+Parts for `ui`: `controls`, `live`, `pulse`, `liveRipple`, `liveRippleWave`, `liveIcon`, `liveSpinner`, `liveSpinnerTrack`, `liveSpinnerArc`, `liveLabel`, `liveLeadingIcon`, `liveTrailingIcon`, `zoomOutRipple`, `zoomOut`, `zoomOutRippleWave`, `zoomOutIcon`, `zoomOutSpinner`, `zoomOutSpinnerTrack`, `zoomOutSpinnerArc`, `zoomOutLabel`, `zoomOutLeadingIcon`, `zoomOutTrailingIcon`, `zoomInRipple`, `zoomIn`, `zoomInRippleWave`, `zoomInIcon`, `zoomInSpinner`, `zoomInSpinnerTrack`, `zoomInSpinnerArc`, `zoomInLabel`, `zoomInLeadingIcon`, `zoomInTrailingIcon`.
 
 ### Line chart
 
@@ -2424,7 +2429,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:active` | `[value: number \| null]` |  |
 | `update:hidden` | `[value: string[]]` |  |
 
-Parts for `ui`: `root`, `legend`, `legendItem`, `body`, `xAxis`, `yAxis`, `plot`, `grid`, `cursor`, `line`, `area`, `bar`, `dot`, `empty`, `tooltip`.
+Parts for `ui`: `root`, `body`, `yAxis`, `tick`, `xAxis`, `rowName`, `rowNameText`, `plot`, `grid`, `cursor`, `marks`, `band`, `column`, `bar`, `value`, `shapes`, `area`, `gradientStart`, `gradientEnd`, `line`, `dot`, `reference`, `referenceLabel`, `empty`, `ghost`, `emptyLabel`, `swatch`, `tooltip`, `legendRipple`, `legendRippleWave`, `legend`, `legendTotal`, `legendEntry`, `legendItem`, `legendName`, `legendValue`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`.
 
 ### Metric
 
@@ -2454,7 +2459,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `trend` | `ChartRow[] \| (number \| null)[]` |  | Values for a small chart below: numbers, or rows with `x` and `y`. It shows the shape only, without a tooltip: the value is above it. Empty, it says `emptyText`. |
 | `x` | `string` | `'time'` | Field of a row of `trend` with the time. |
 | `y` | `string` | `'value'` | Field of a row of `trend` with the value. |
-| `chart` | `'line' \| 'area' \| 'bar'` | `'area'` | What the chart is. |
+| `chart` | `'bar' \| 'line' \| 'area'` | `'area'` | What the chart is. |
 | `chartHeight` | `string \| number` | `48` | Of the chart: a number or any CSS length. |
 | `lineWidth` | `number` | `2` | How thick the line of `line` and `area` is, in pixels, from 1 to 4. |
 | `curve` | `'step' \| 'smooth' \| 'linear'` | `'smooth'` | How the line of `line` and `area` goes from value to value. `smooth` never goes past one. |
@@ -2468,7 +2473,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `barRadius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corners at the end of a bar of `bar`, from the theme's shape scale. The theme decides when not set. |
 | `color` | `ChartColor` | `'primary'` | Of the chart and the bar of `max`. |
 | `loading` | `boolean` |  | New values are on their way. See `loader`. |
-| `loader` | `'progress' \| 'skeleton'` | `'skeleton'` | How `loading` looks. |
+| `loader` | `'skeleton' \| 'progress'` | `'skeleton'` | How `loading` looks. |
 | `emptyText` | `string` | `'No data'` | On a chart without values. |
 | `previousLabel` | `string` | `'Before'` | In the tooltip of the change, before the old value. |
 | `upLabel` | `string` | `'Up'` | Read by screen readers for a rise. |
@@ -2495,7 +2500,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `default` | Below the value and the description. |
 | `chart` | Replaces the chart, from edge to edge at the bottom. |
 
-Parts for `ui`: `root`, `info`, `figure`, `value`, `unit`, `limit`, `change`, `meter`, `skeleton`, `description`, `chart`, `empty`.
+Parts for `ui`: `root`, `content`, `figure`, `value`, `unit`, `limit`, `change`, `changeIcon`, `meter`, `skeleton`, `description`, `chart`, `empty`, `text`, `info`, `title`, `icon`, `actions`, `inner`, `header`, `iconSymbol`, `body`, `panel`, `main`, `cover`, `arrow`, `footer`, `loader`, `tooltip`, `coverRipple`, `loaderValue`, `loaderTrack`, `loaderLabel`, `loaderHeader`, `loaderBar`, `loaderBuffer`, `loaderMover`, `loaderRest`, `loaderStop`, `loaderLongBar`, `loaderShortBar`, `tooltipArrow`, `coverRippleWave`, `wrapper`, `media`, `infoSymbol`, `fold`, `changeTooltip`, `changeTooltipArrow`, `meterValue`, `meterTrack`, `meterLabel`, `meterHeader`, `meterBar`, `meterBuffer`, `meterMover`, `meterRest`, `meterStop`, `meterLongBar`, `meterShortBar`, `skeletonContent`, `skeletonBar`, `chartValue`, `chartBody`, `chartDot`, `chartBar`, `chartGrid`, `chartTooltip`, `chartCursor`, `chartXAxis`, `chartYAxis`, `chartLegend`, `chartLegendTotal`, `chartLine`, `chartBand`, `chartLegendValue`, `chartTick`, `chartRowName`, `chartRowNameText`, `chartPlot`, `chartMarks`, `chartColumn`, `chartShapes`, `chartArea`, `chartGradientStart`, `chartGradientEnd`, `chartReference`, `chartReferenceLabel`, `chartEmpty`, `chartGhost`, `chartEmptyLabel`, `chartSwatch`, `chartLegendRipple`, `chartLegendRippleWave`, `chartLegendEntry`, `chartLegendItem`, `chartLegendName`, `chartTooltipTitle`, `chartTooltipItems`, `chartTooltipName`, `chartTooltipValue`, `chartTooltipTotal`, `chartTooltipTotalValue`.
 
 ### Radar chart
 
@@ -2517,22 +2522,21 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `ticks` | `number` | `5` | About how many lines there are around the middle. |
 | `grid` | `false \| 'polygon' \| 'circle'` | `'polygon'` | The lines behind: from name to name, or round. |
 | `yAxis` | `boolean` |  | Show the values of the lines. |
-| `filled` | `boolean` | `true` | Fill what is inside a line. |
 | `lineWidth` | `number` | `2` | How thick the lines are, in pixels. A series can have its own `width`. |
 | `points` | `boolean` |  | Show a dot at every value. |
 | `cursor` | `boolean` | `true` | A line to the row that is pointed at. |
 | `legend` | `ChartLegend` | `shown for more than one series` | Names of the series. Pressing one hides it. |
 | `ui` | `RadarChartSlots` |  | Extra classes per part. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`). Inherits from the provider. |
-| `loading` | `boolean` |  | New values are on their way. What is there stays. |
 | `label` | `string` |  | Name for screen readers, such as `Requests per day`. |
+| `loading` | `boolean` |  | New values are on their way. What is there stays. |
 | `emptyText` | `string` | `'No data'` | Shown without values. |
 | `max` | `number \| 'auto'` |  | Where the values end. A bit above the largest one when not set. |
 | `format` | `ChartFormat` |  | How values are written: options for `Intl.NumberFormat`, or a function. Large numbers are short on the axis: `12.5K`. |
 | `min` | `number \| 'auto'` | `0` | Where the values begin. `auto` is close to the smallest one. |
+| `tooltip` | `boolean` | `true` | Show the values while pointing at the chart. |
 | `data` (required) | `ChartRow[] \| null` |  | Rows in the order they are shown. Can be missing while they are on their way. |
 | `xFormat` | `((value: any, place: 'tooltip' \| 'axis') => string)` |  | How `x` is written, in place of what fits the language and the time between the rows. |
-| `tooltip` | `boolean` | `true` | Show the values while pointing at the chart. |
 | `active` | `number \| null` | `null` | The row that is pointed at. |
 | `hidden` | `string[]` | `[]` | Keys of the series that are hidden in the legend. Works without `v-model` too. |
 
@@ -2546,6 +2550,8 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `select` | `[point: { index: number; row: Record<string, any>; }]` |  |
 | `update:active` | `[value: number \| null]` |  |
 | `update:hidden` | `[value: string[]]` |  |
+
+Parts for `ui`: `root`, `frame`, `plot`, `canvas`, `grid`, `cursor`, `marks`, `line`, `dot`, `empty`, `ghost`, `emptyLabel`, `yAxis`, `xAxis`, `legendRipple`, `legendRippleWave`, `legend`, `legendTotal`, `legendEntry`, `legendItem`, `swatch`, `legendName`, `legendValue`, `tooltip`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`.
 
 ## Layout
 
@@ -2588,7 +2594,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:collapsed` | `[value: boolean \| undefined]` |  |
 | `update:drawer` | `[value: boolean]` |  |
 
-Parts for `ui`: `root`, `navigation`, `column`, `pane`, `header`, `main`, `footer`.
+Parts for `ui`: `root`, `skip`, `frame`, `navigation`, `column`, `pane`, `header`, `main`, `footer`, `appBar`, `appBarTitle`, `appBarMenuLabel`, `appBarMenu`, `appBarMenuRipple`, `appBarMenuRippleWave`, `appBarMenuIcon`, `appBarMenuSpinner`, `appBarMenuSpinnerTrack`, `appBarMenuSpinnerArc`, `appBarMenuLeadingIcon`, `appBarMenuTrailingIcon`, `appBarActions`, `drawerText`, `drawer`, `drawerTitle`, `drawerDescription`, `drawerIcon`, `drawerContent`, `drawerCloseRipple`, `drawerCloseRippleWave`, `drawerClose`, `drawerActions`, `drawerOverlay`, `drawerHandle`, `drawerInner`, `drawerHeader`, `drawerIconSymbol`, `drawerBody`, `drawerCloseIcon`.
 
 ### App bar
 
@@ -2615,7 +2621,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `leading` | Replaces the button that opens the navigation, such as with a logo or a way back. |
 | `actions` | Buttons at the end, such as help, notifications and who is signed in. |
 
-Parts for `ui`: `root`, `menu`, `title`, `actions`.
+Parts for `ui`: `root`, `menu`, `title`, `actions`, `menuRipple`, `menuRippleWave`, `menuIcon`, `menuSpinner`, `menuSpinnerTrack`, `menuSpinnerArc`, `menuLabel`, `menuLeadingIcon`, `menuTrailingIcon`.
 
 ### Page header
 
@@ -2640,7 +2646,6 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family of the icon's box. |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` | Level of the title's heading. One page has one `h1`. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Title of 12px (`xs`), 14px, 16px, 20px or 24px (`xl`). The back button and breadcrumb follow: `xs` and `sm` take their own size, `xl` takes `lg`. |
-| `divided` | `boolean` |  | A line below it, between the header and the page. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `ui` | `PageHeaderSlots` |  | Extra classes per part. |
 
@@ -2654,7 +2659,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `actions` | Buttons at the end, below the title when there is no room. |
 | `default` | Below the rest, such as tabs or filters. |
 
-Parts for `ui`: `root`, `breadcrumb`, `main`, `lead`, `back`, `icon`, `text`, `heading`, `title`, `meta`, `description`, `actions`, `bottom`.
+Parts for `ui`: `root`, `breadcrumb`, `main`, `lead`, `back`, `icon`, `iconSymbol`, `text`, `heading`, `title`, `meta`, `description`, `actions`, `bottom`, `breadcrumbLink`, `breadcrumbIcon`, `breadcrumbMenu`, `breadcrumbLabel`, `breadcrumbList`, `breadcrumbSeparator`, `breadcrumbMore`, `breadcrumbMoreRipple`, `breadcrumbMoreRippleWave`, `breadcrumbMoreIcon`, `breadcrumbItem`, `breadcrumbMenuHeader`, `breadcrumbMenuGroup`, `breadcrumbMenuItemItems`, `breadcrumbMenuItemText`, `breadcrumbMenuItemRipple`, `breadcrumbMenuItemRippleWave`, `breadcrumbMenuItemTitle`, `breadcrumbMenuItemDescription`, `breadcrumbMenuItemIcon`, `breadcrumbMenuItemSpinner`, `breadcrumbMenuItemSpinnerTrack`, `breadcrumbMenuItemSpinnerArc`, `breadcrumbMenuItemActions`, `breadcrumbMenuItemPanel`, `breadcrumbMenuItemLeading`, `breadcrumbMenuItemTrailing`, `breadcrumbMenuItemRow`, `breadcrumbMenuItemCheck`, `breadcrumbMenuItemAvatar`, `breadcrumbMenuItemAvatarRipple`, `breadcrumbMenuItemAvatarRippleWave`, `breadcrumbMenuItemAvatarIcon`, `breadcrumbMenuItemAvatarBadge`, `breadcrumbMenuItemAvatarBox`, `breadcrumbMenuItemAvatarImage`, `breadcrumbMenuItemAvatarInitials`, `breadcrumbMenuItemAvatarSecondInitial`, `breadcrumbMenuItemAction`, `breadcrumbMenuItemArrow`, `breadcrumbMenuItemItem`, `breadcrumbMenuItemToggleRipple`, `breadcrumbMenuItemToggleRippleWave`, `breadcrumbMenuItemToggle`, `breadcrumbMenuGroupItems`, `breadcrumbMenuGroupLabel`, `breadcrumbMenuGroupPanel`, `breadcrumbMenuGroupArrow`, `breadcrumbMenuViewport`, `breadcrumbMenuFooter`, `breadcrumbSeparatorIcon`, `backRipple`, `backRippleWave`, `backIcon`, `backSpinner`, `backSpinnerTrack`, `backSpinnerArc`, `backLabel`, `backLeadingIcon`, `backTrailingIcon`.
 
 ### Accordion
 
@@ -2702,7 +2707,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|
 | `update:modelValue` | `[value: T \| undefined]` |  |
 
-Parts for `ui`: `root`, `item`, `header`, `trigger`, `icon`, `text`, `title`, `description`, `trailing`, `indicator`, `actions`, `content`, `body`.
+Parts for `ui`: `root`, `items`, `item`, `inner`, `header`, `trigger`, `icon`, `text`, `title`, `description`, `trailing`, `indicator`, `actions`, `content`, `body`, `ripple`, `rippleWave`.
 
 #### MAccordionItem
 
@@ -2733,7 +2738,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `indicator` | Replaces the indicator. |
 | `actions` | Buttons next to the header. They are outside the trigger, so they do not toggle the item. |
 
-Parts for `ui`: `item`, `header`, `trigger`, `icon`, `text`, `title`, `description`, `trailing`, `indicator`, `actions`, `content`, `body`.
+Parts for `ui`: `item`, `inner`, `header`, `trigger`, `icon`, `text`, `title`, `description`, `trailing`, `indicator`, `actions`, `content`, `body`, `ripple`, `rippleWave`.
 
 ### Card
 
@@ -2795,7 +2800,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|
 | `update:open` | `[value: boolean]` |  |
 
-Parts for `ui`: `root`, `media`, `header`, `icon`, `title`, `info`, `description`, `actions`, `panel`, `body`, `footer`.
+Parts for `ui`: `root`, `wrapper`, `cover`, `loader`, `media`, `main`, `header`, `icon`, `iconSymbol`, `text`, `title`, `info`, `infoSymbol`, `description`, `actions`, `arrow`, `fold`, `inner`, `panel`, `body`, `footer`, `loaderValue`, `loaderTrack`, `loaderLabel`, `loaderHeader`, `loaderBar`, `loaderBuffer`, `loaderMover`, `loaderRest`, `loaderStop`, `loaderLongBar`, `loaderShortBar`, `tooltip`, `tooltipArrow`, `coverRipple`, `coverRippleWave`.
 
 #### MCardSection
 
@@ -2820,7 +2825,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `description` | Replaces `description`. |
 | `actions` | At the end of the header. |
 
-Parts for `ui`: `root`, `header`, `title`, `description`, `actions`.
+Parts for `ui`: `root`, `header`, `title`, `text`, `description`, `actions`, `body`.
 
 #### MCardGroup
 
@@ -2868,7 +2873,6 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `orientation` | `'vertical' \| 'horizontal'` | `'horizontal'` | A vertical one is as tall as the flex row it is in. |
 | `label` | `string` |  | Text in the line. Use the default slot for markup. |
 | `align` | `'start' \| 'end' \| 'center'` | `'center'` | Where the text is. |
-| `opacity` | `number` | `1` | How strong the line is, from 0 to 1. The text in it stays as it is. |
 | `ui` | `DividerSlots` |  | Extra classes per part. |
 
 | Slot | Description |
@@ -2917,7 +2921,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `default` | Replaces the picture, for an image component such as `NuxtImg`, or a few characters. |
 | `badge` | Something at the corner, such as an icon or a small avatar. It is made to fit. |
 
-Parts for `ui`: `root`, `box`, `image`, `initials`, `icon`, `badge`, `secondInitial`, `ripple`.
+Parts for `ui`: `root`, `box`, `image`, `initials`, `icon`, `badge`, `secondInitial`, `ripple`, `rippleWave`.
 
 #### MAvatarGroup
 
@@ -2948,7 +2952,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `avatar` | Replaces each avatar, to put a tooltip around it for example. `avatar` is the entry. |
 | `more` | Replaces the avatar with the number and its popover. Receives how many are hidden, and those that are known. |
 
-Parts for `ui`: `root`, `count`, `list`, `listItem`, `name`, `rest`, `avatarIcon`, `avatarInitials`, `avatar`, `avatarBox`, `avatarImage`, `avatarBadge`, `avatarSecondInitial`, `avatarRipple`, `moreIcon`, `moreInitials`, `more`, `moreBox`, `moreImage`, `moreBadge`, `moreSecondInitial`, `moreRipple`, `popoverText`, `popoverTitle`, `popoverDescription`, `popoverIcon`, `popoverClose`, `popover`, `popoverInner`, `popoverHeader`, `popoverBody`, `popoverActions`, `popoverArrow`.
+Parts for `ui`: `root`, `count`, `list`, `listItem`, `name`, `rest`, `avatarRipple`, `avatar`, `avatarRippleWave`, `avatarIcon`, `avatarBadge`, `avatarBox`, `avatarImage`, `avatarInitials`, `avatarSecondInitial`, `moreRipple`, `more`, `moreRippleWave`, `moreIcon`, `moreBadge`, `moreBox`, `moreImage`, `moreInitials`, `moreSecondInitial`, `popoverText`, `popover`, `popoverTitle`, `popoverDescription`, `popoverIcon`, `popoverCloseRipple`, `popoverCloseRippleWave`, `popoverClose`, `popoverActions`, `popoverInner`, `popoverHeader`, `popoverIconSymbol`, `popoverBody`, `popoverCloseIcon`, `popoverArrow`.
 
 ### Badge
 
@@ -3010,7 +3014,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|
 | `value` | Replaces every value that has no slot of its own. |
 
-Parts for `ui`: `root`, `list`, `item`, `label`, `value`, `text`, `empty`, `copy`.
+Parts for `ui`: `root`, `list`, `item`, `label`, `value`, `text`, `empty`, `copy`, `skeleton`, `copyButtonRipple`, `copyButtonRippleWave`, `copyButton`, `copyButtonIcon`, `copyTooltip`, `copyTooltipArrow`, `copyButtonSpinner`, `copyButtonSpinnerTrack`, `copyButtonSpinnerArc`, `copyButtonLabel`, `copyButtonLeadingIcon`, `copyButtonTrailingIcon`, `skeletonContent`, `skeletonBar`.
 
 ### Filters
 
@@ -3049,7 +3053,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|
 | `update:modelValue` | `[value: FilterValues]` |  |
 
-Parts for `ui`: `root`, `trigger`, `count`, `chip`, `add`, `clear`, `sections`, `section`, `sectionHeader`, `sectionTitle`, `toggle`, `sectionCount`, `sectionDescription`, `reset`, `editor`.
+Parts for `ui`: `root`, `trigger`, `count`, `countText`, `chip`, `add`, `clear`, `sections`, `section`, `sectionHeader`, `sectionTitle`, `sectionLabel`, `toggle`, `toggleIcon`, `sectionCount`, `sectionCountText`, `sectionDescription`, `reset`, `editor`, `panelText`, `panel`, `panelTitle`, `panelDescription`, `panelIcon`, `panelCloseRipple`, `panelCloseRippleWave`, `panelClose`, `panelActions`, `panelInner`, `panelHeader`, `panelIconSymbol`, `panelBody`, `panelCloseIcon`, `panelArrow`, `tagPopoverText`, `tagPopover`, `tagPopoverTitle`, `tagPopoverDescription`, `tagPopoverIcon`, `tagPopoverCloseRipple`, `tagPopoverCloseRippleWave`, `tagPopoverClose`, `tagPopoverActions`, `tagPopoverInner`, `tagPopoverHeader`, `tagPopoverIconSymbol`, `tagPopoverBody`, `tagPopoverCloseIcon`, `tagPopoverArrow`, `triggerRipple`, `triggerRippleWave`, `triggerIcon`, `triggerSpinner`, `triggerSpinnerTrack`, `triggerSpinnerArc`, `triggerLabel`, `triggerLeadingIcon`, `triggerTrailingIcon`, `resetRipple`, `resetRippleWave`, `resetIcon`, `resetSpinner`, `resetSpinnerTrack`, `resetSpinnerArc`, `resetLabel`, `resetLeadingIcon`, `resetTrailingIcon`, `clearRipple`, `clearRippleWave`, `clearIcon`, `clearSpinner`, `clearSpinnerTrack`, `clearSpinnerArc`, `clearLabel`, `clearLeadingIcon`, `clearTrailingIcon`, `footerResetRipple`, `footerReset`, `footerResetRippleWave`, `footerResetIcon`, `footerResetSpinner`, `footerResetSpinnerTrack`, `footerResetSpinnerArc`, `footerResetLabel`, `footerResetLeadingIcon`, `footerResetTrailingIcon`, `footerApplyRipple`, `footerApply`, `footerApplyRippleWave`, `footerApplyIcon`, `footerApplySpinner`, `footerApplySpinnerTrack`, `footerApplySpinnerArc`, `footerApplyLabel`, `footerApplyLeadingIcon`, `footerApplyTrailingIcon`, `tagResetRipple`, `tagReset`, `tagResetRippleWave`, `tagResetIcon`, `tagResetSpinner`, `tagResetSpinnerTrack`, `tagResetSpinnerArc`, `tagResetLabel`, `tagResetLeadingIcon`, `tagResetTrailingIcon`, `tagApplyRipple`, `tagApply`, `tagApplyRippleWave`, `tagApplyIcon`, `tagApplySpinner`, `tagApplySpinnerTrack`, `tagApplySpinnerArc`, `tagApplyLabel`, `tagApplyLeadingIcon`, `tagApplyTrailingIcon`, `chipText`, `chipRipple`, `chipRippleWave`, `chipIcon`, `chipSpinner`, `chipSpinnerTrack`, `chipSpinnerArc`, `chipLabel`, `chipDot`, `chipName`, `chipAvatar`, `chipRemove`, `chipAvatarRipple`, `chipAvatarRippleWave`, `chipAvatarIcon`, `chipAvatarBadge`, `chipAvatarBox`, `chipAvatarImage`, `chipAvatarInitials`, `chipAvatarSecondInitial`, `chipRemoveRipple`, `chipRemoveRippleWave`, `chipRemoveIcon`, `chipRemoveSpinner`, `chipRemoveSpinnerTrack`, `chipRemoveSpinnerArc`, `chipAction`, `addText`, `addRipple`, `addRippleWave`, `addIcon`, `addSpinner`, `addSpinnerTrack`, `addSpinnerArc`, `addLabel`, `addDot`, `addName`, `addAvatar`, `addRemove`, `addAvatarRipple`, `addAvatarRippleWave`, `addAvatarIcon`, `addAvatarBadge`, `addAvatarBox`, `addAvatarImage`, `addAvatarInitials`, `addAvatarSecondInitial`, `addRemoveRipple`, `addRemoveRippleWave`, `addRemoveIcon`, `addRemoveSpinner`, `addRemoveSpinnerTrack`, `addRemoveSpinnerArc`, `addAction`, `editorText`, `editorSearch`, `editorCheckbox`, `editorCheckboxError`, `editorCheckboxDescription`, `editorCheckboxLabel`, `editorCheckboxRequired`, `editorCheckboxErrorIcon`, `editorCheckboxErrorText`, `editorSelect`, `editorMax`, `editorMin`, `editorRange`, `editorSelectLabel`, `editorRadio`, `editorDates`, `editorSwitch`, `editorRadioItems`, `editorRadioError`, `editorRadioDescription`, `editorRadioLabel`, `editorRadioHeader`, `editorRadioRequired`, `editorRadioErrorIcon`, `editorRadioErrorText`, `editorRadioOptionRipple`, `editorRadioOptionRippleWave`, `editorRadioOption`, `editorRadioOptionText`, `editorRadioOptionError`, `editorRadioOptionDescription`, `editorRadioOptionIcon`, `editorRadioOptionSpinner`, `editorRadioOptionTrack`, `editorRadioOptionSpinnerTrack`, `editorRadioOptionSpinnerArc`, `editorRadioOptionLabel`, `editorRadioOptionActions`, `editorRadioOptionBadge`, `editorRadioOptionBadgeIcon`, `editorRadioOptionBadgeLabel`, `editorRadioOptionBadgeDot`, `editorRadioOptionInput`, `editorRadioOptionRequired`, `editorRadioOptionErrorIcon`, `editorRadioOptionErrorText`, `editorRadioOptionCardRipple`, `editorRadioOptionControl`, `editorRadioOptionMark`, `editorRadioOptionCheck`, `editorRadioOptionDash`, `editorRadioOptionRail`, `editorRadioOptionSocket`, `editorRadioOptionThumb`, `editorRadioOptionCheckedIcon`, `editorRadioOptionUncheckedIcon`, `editorRadioOptionTrackText`, `editorRadioOptionCheckedText`, `editorRadioOptionUncheckedText`, `editorRadioOptionSublabel`, `editorCheckboxItems`, `editorCheckboxHeader`, `editorCheckboxOptionRipple`, `editorCheckboxOptionRippleWave`, `editorCheckboxOption`, `editorCheckboxOptionText`, `editorCheckboxOptionError`, `editorCheckboxOptionDescription`, `editorCheckboxOptionIcon`, `editorCheckboxOptionSpinner`, `editorCheckboxOptionTrack`, `editorCheckboxOptionSpinnerTrack`, `editorCheckboxOptionSpinnerArc`, `editorCheckboxOptionLabel`, `editorCheckboxOptionActions`, `editorCheckboxOptionBadge`, `editorCheckboxOptionBadgeIcon`, `editorCheckboxOptionBadgeLabel`, `editorCheckboxOptionBadgeDot`, `editorCheckboxOptionInput`, `editorCheckboxOptionRequired`, `editorCheckboxOptionErrorIcon`, `editorCheckboxOptionErrorText`, `editorCheckboxOptionCardRipple`, `editorCheckboxOptionControl`, `editorCheckboxOptionMark`, `editorCheckboxOptionCheck`, `editorCheckboxOptionDash`, `editorCheckboxOptionRail`, `editorCheckboxOptionSocket`, `editorCheckboxOptionThumb`, `editorCheckboxOptionCheckedIcon`, `editorCheckboxOptionUncheckedIcon`, `editorCheckboxOptionTrackText`, `editorCheckboxOptionCheckedText`, `editorCheckboxOptionUncheckedText`, `editorCheckboxOptionSublabel`, `editorSelectError`, `editorSelectDescription`, `editorSelectContent`, `editorSelectMenu`, `editorSelectSpinner`, `editorSelectSpinnerTrack`, `editorSelectSpinnerArc`, `editorSelectLeadingIcon`, `editorSelectTrailingIcon`, `editorSelectHeader`, `editorSelectStep`, `editorSelectList`, `editorSelectInput`, `editorSelectButtonRipple`, `editorSelectButtonRippleWave`, `editorSelectRequired`, `editorSelectMain`, `editorSelectContainer`, `editorSelectOutline`, `editorSelectNotch`, `editorSelectNotchLabel`, `editorSelectLeading`, `editorSelectPrefix`, `editorSelectPlaceholder`, `editorSelectTag`, `editorSelectSuffix`, `editorSelectTrailing`, `editorSelectButton`, `editorSelectButtonIcon`, `editorSelectSteps`, `editorSelectStepIcon`, `editorSelectSupport`, `editorSelectErrorIcon`, `editorSelectErrorText`, `editorSelectCounter`, `editorSelectGroup`, `editorSelectDivider`, `editorSelectAvatar`, `editorSelectBox`, `editorSelectAvatarRipple`, `editorSelectAvatarRippleWave`, `editorSelectAvatarIcon`, `editorSelectAvatarBadge`, `editorSelectAvatarBox`, `editorSelectAvatarImage`, `editorSelectAvatarInitials`, `editorSelectAvatarSecondInitial`, `editorSelectOptionAvatar`, `editorSelectHighlight`, `editorSelectOptionRipple`, `editorSelectTagText`, `editorSelectTagRipple`, `editorSelectTagRippleWave`, `editorSelectTagIcon`, `editorSelectTagSpinner`, `editorSelectTagSpinnerTrack`, `editorSelectTagSpinnerArc`, `editorSelectTagLabel`, `editorSelectTagDot`, `editorSelectTagName`, `editorSelectTagAvatar`, `editorSelectTagRemove`, `editorSelectTagAvatarRipple`, `editorSelectTagAvatarRippleWave`, `editorSelectTagAvatarIcon`, `editorSelectTagAvatarBadge`, `editorSelectTagAvatarBox`, `editorSelectTagAvatarImage`, `editorSelectTagAvatarInitials`, `editorSelectTagAvatarSecondInitial`, `editorSelectTagRemoveRipple`, `editorSelectTagRemoveRippleWave`, `editorSelectTagRemoveIcon`, `editorSelectTagRemoveSpinner`, `editorSelectTagRemoveSpinnerTrack`, `editorSelectTagRemoveSpinnerArc`, `editorSelectTagAction`, `editorSelectOptionAvatarRipple`, `editorSelectOptionAvatarRippleWave`, `editorSelectOptionAvatarIcon`, `editorSelectOptionAvatarBadge`, `editorSelectOptionAvatarBox`, `editorSelectOptionAvatarImage`, `editorSelectOptionAvatarInitials`, `editorSelectOptionAvatarSecondInitial`, `editorSelectHighlightMark`, `editorSelectOptionRippleWave`, `editorSelectArrow`, `editorSelectFooter`, `editorSelectEmpty`, `editorSelectOption`, `editorSelectOptionText`, `editorSelectOptionDescription`, `editorSelectOptionIcon`, `editorSelectOptionCheck`, `editorSelectNative`, `editorSelectListbox`, `editorSelectDividerRow`, `editorSelectOptionAction`, `editorSelectOptionLeading`, `editorSelectOptionTitle`, `editorSelectOptionTrailing`, `editorSelectOptionCheckIcon`, `editorSearchError`, `editorSearchDescription`, `editorSearchContent`, `editorSearchMenu`, `editorSearchSpinner`, `editorSearchSpinnerTrack`, `editorSearchSpinnerArc`, `editorSearchLabel`, `editorSearchLeadingIcon`, `editorSearchTrailingIcon`, `editorSearchHeader`, `editorSearchStep`, `editorSearchList`, `editorSearchInput`, `editorSearchButtonRipple`, `editorSearchButtonRippleWave`, `editorSearchRequired`, `editorSearchMain`, `editorSearchContainer`, `editorSearchOutline`, `editorSearchNotch`, `editorSearchNotchLabel`, `editorSearchLeading`, `editorSearchPrefix`, `editorSearchPlaceholder`, `editorSearchTag`, `editorSearchSuffix`, `editorSearchTrailing`, `editorSearchButton`, `editorSearchButtonIcon`, `editorSearchSteps`, `editorSearchStepIcon`, `editorSearchSupport`, `editorSearchErrorIcon`, `editorSearchErrorText`, `editorSearchCounter`, `editorSearchGroup`, `editorSearchDivider`, `editorSearchAvatar`, `editorSearchBox`, `editorSearchAvatarRipple`, `editorSearchAvatarRippleWave`, `editorSearchAvatarIcon`, `editorSearchAvatarBadge`, `editorSearchAvatarBox`, `editorSearchAvatarImage`, `editorSearchAvatarInitials`, `editorSearchAvatarSecondInitial`, `editorSearchOptionAvatar`, `editorSearchHighlight`, `editorSearchOptionRipple`, `editorSearchTagText`, `editorSearchTagRipple`, `editorSearchTagRippleWave`, `editorSearchTagIcon`, `editorSearchTagSpinner`, `editorSearchTagSpinnerTrack`, `editorSearchTagSpinnerArc`, `editorSearchTagLabel`, `editorSearchTagDot`, `editorSearchTagName`, `editorSearchTagAvatar`, `editorSearchTagRemove`, `editorSearchTagAvatarRipple`, `editorSearchTagAvatarRippleWave`, `editorSearchTagAvatarIcon`, `editorSearchTagAvatarBadge`, `editorSearchTagAvatarBox`, `editorSearchTagAvatarImage`, `editorSearchTagAvatarInitials`, `editorSearchTagAvatarSecondInitial`, `editorSearchTagRemoveRipple`, `editorSearchTagRemoveRippleWave`, `editorSearchTagRemoveIcon`, `editorSearchTagRemoveSpinner`, `editorSearchTagRemoveSpinnerTrack`, `editorSearchTagRemoveSpinnerArc`, `editorSearchTagAction`, `editorSearchOptionAvatarRipple`, `editorSearchOptionAvatarRippleWave`, `editorSearchOptionAvatarIcon`, `editorSearchOptionAvatarBadge`, `editorSearchOptionAvatarBox`, `editorSearchOptionAvatarImage`, `editorSearchOptionAvatarInitials`, `editorSearchOptionAvatarSecondInitial`, `editorSearchHighlightMark`, `editorSearchOptionRippleWave`, `editorSearchArrow`, `editorSearchFooter`, `editorSearchEmpty`, `editorSearchOption`, `editorSearchOptionText`, `editorSearchOptionDescription`, `editorSearchOptionIcon`, `editorSearchOptionCheck`, `editorSearchNative`, `editorSearchListbox`, `editorSearchDividerRow`, `editorSearchOptionAction`, `editorSearchOptionLeading`, `editorSearchOptionTitle`, `editorSearchOptionTrailing`, `editorSearchOptionCheckIcon`, `editorDatesError`, `editorDatesEnd`, `editorDatesSplit`, `editorDatesDescription`, `editorDatesContent`, `editorDatesSpinner`, `editorDatesSpinnerTrack`, `editorDatesSpinnerArc`, `editorDatesLabel`, `editorDatesLeadingIcon`, `editorDatesTrailingIcon`, `editorDatesStep`, `editorDatesPanel`, `editorDatesInput`, `editorDatesButtonRipple`, `editorDatesButtonRippleWave`, `editorDatesRequired`, `editorDatesMain`, `editorDatesContainer`, `editorDatesOutline`, `editorDatesNotch`, `editorDatesNotchLabel`, `editorDatesLeading`, `editorDatesPrefix`, `editorDatesPlaceholder`, `editorDatesTag`, `editorDatesSuffix`, `editorDatesTrailing`, `editorDatesButton`, `editorDatesButtonIcon`, `editorDatesSteps`, `editorDatesStepIcon`, `editorDatesSupport`, `editorDatesErrorIcon`, `editorDatesErrorText`, `editorDatesCounter`, `editorDatesDash`, `editorDatesFooter`, `editorDatesConfirm`, `editorDatesConfirmCancel`, `editorDatesConfirmSummary`, `editorDatesConfirmCancelLabel`, `editorDatesConfirmApplyLabel`, `editorDatesConfirmApply`, `editorDatesConfirmCancelRipple`, `editorDatesConfirmCancelRippleWave`, `editorDatesConfirmCancelIcon`, `editorDatesConfirmCancelSpinner`, `editorDatesConfirmCancelSpinnerTrack`, `editorDatesConfirmCancelSpinnerArc`, `editorDatesConfirmCancelLeadingIcon`, `editorDatesConfirmCancelTrailingIcon`, `editorDatesConfirmApplyRipple`, `editorDatesConfirmApplyRippleWave`, `editorDatesConfirmApplyIcon`, `editorDatesConfirmApplySpinner`, `editorDatesConfirmApplySpinnerTrack`, `editorDatesConfirmApplySpinnerArc`, `editorDatesConfirmApplyLeadingIcon`, `editorDatesConfirmApplyTrailingIcon`, `editorDatesTime`, `editorDatesClock`, `editorDatesCalendar`, `editorDatesPanelText`, `editorDatesPanelTitle`, `editorDatesPanelDescription`, `editorDatesPanelIcon`, `editorDatesPanelCloseRipple`, `editorDatesPanelCloseRippleWave`, `editorDatesPanelClose`, `editorDatesPanelActions`, `editorDatesPanelInner`, `editorDatesPanelHeader`, `editorDatesPanelIconSymbol`, `editorDatesPanelBody`, `editorDatesPanelCloseIcon`, `editorDatesPanelArrow`, `editorDatesCalendarTitle`, `editorDatesCalendarHeader`, `editorDatesCalendarBody`, `editorDatesCalendarMain`, `editorDatesCalendarCell`, `editorDatesCalendarGrid`, `editorDatesCalendarFooter`, `editorDatesCalendarMonths`, `editorDatesCalendarShortcuts`, `editorDatesCalendarConfirm`, `editorDatesCalendarMonth`, `editorDatesCalendarShortcut`, `editorDatesCalendarNav`, `editorDatesCalendarDay`, `editorDatesCalendarShortcutRipple`, `editorDatesCalendarShortcutRippleWave`, `editorDatesCalendarShortcutIcon`, `editorDatesCalendarShortcutSpinner`, `editorDatesCalendarShortcutSpinnerTrack`, `editorDatesCalendarShortcutSpinnerArc`, `editorDatesCalendarShortcutLabel`, `editorDatesCalendarShortcutLeadingIcon`, `editorDatesCalendarShortcutTrailingIcon`, `editorDatesCalendarNavRipple`, `editorDatesCalendarNavRippleWave`, `editorDatesCalendarNavIcon`, `editorDatesCalendarNavSpinner`, `editorDatesCalendarNavSpinnerTrack`, `editorDatesCalendarNavSpinnerArc`, `editorDatesCalendarNavLabel`, `editorDatesCalendarNavLeadingIcon`, `editorDatesCalendarNavTrailingIcon`, `editorDatesCalendarConfirmCancel`, `editorDatesCalendarConfirmSummary`, `editorDatesCalendarConfirmCancelLabel`, `editorDatesCalendarConfirmApplyLabel`, `editorDatesCalendarConfirmApply`, `editorDatesCalendarConfirmCancelRipple`, `editorDatesCalendarConfirmCancelRippleWave`, `editorDatesCalendarConfirmCancelIcon`, `editorDatesCalendarConfirmCancelSpinner`, `editorDatesCalendarConfirmCancelSpinnerTrack`, `editorDatesCalendarConfirmCancelSpinnerArc`, `editorDatesCalendarConfirmCancelLeadingIcon`, `editorDatesCalendarConfirmCancelTrailingIcon`, `editorDatesCalendarConfirmApplyRipple`, `editorDatesCalendarConfirmApplyRippleWave`, `editorDatesCalendarConfirmApplyIcon`, `editorDatesCalendarConfirmApplySpinner`, `editorDatesCalendarConfirmApplySpinnerTrack`, `editorDatesCalendarConfirmApplySpinnerArc`, `editorDatesCalendarConfirmApplyLeadingIcon`, `editorDatesCalendarConfirmApplyTrailingIcon`, `editorDatesCalendarTitles`, `editorDatesCalendarTitleText`, `editorDatesCalendarWeekday`, `editorDatesCalendarWeekNumber`, `editorDatesClockNumber`, `editorDatesClockColumn`, `editorDatesClockOption`, `editorDatesClockDial`, `editorDatesClockPeriods`, `editorDatesClockPeriod`, `editorDatesClockDisplay`, `editorDatesClockDigits`, `editorDatesClockPart`, `editorDatesClockHand`, `editorDatesEndRipple`, `editorDatesEndRippleWave`, `editorDatesEndIcon`, `editorDatesEndSpinner`, `editorDatesEndSpinnerTrack`, `editorDatesEndSpinnerArc`, `editorDatesEndLabel`, `editorDatesEndLeadingIcon`, `editorDatesEndTrailingIcon`, `editorDatesParts`, `editorDatesTimes`, `editorDatesEnds`, `editorDatesClocks`, `editorDatesHeading`, `editorDatesHeadingText`, `editorDatesNextDay`, `editorMinError`, `editorMinDescription`, `editorMinContent`, `editorMinSpinner`, `editorMinSpinnerTrack`, `editorMinSpinnerArc`, `editorMinLabel`, `editorMinLeadingIcon`, `editorMinTrailingIcon`, `editorMinStep`, `editorMinInput`, `editorMinButtonRipple`, `editorMinButtonRippleWave`, `editorMinRequired`, `editorMinMain`, `editorMinContainer`, `editorMinOutline`, `editorMinNotch`, `editorMinNotchLabel`, `editorMinLeading`, `editorMinPrefix`, `editorMinPlaceholder`, `editorMinTag`, `editorMinSuffix`, `editorMinTrailing`, `editorMinButton`, `editorMinButtonIcon`, `editorMinSteps`, `editorMinStepIcon`, `editorMinSupport`, `editorMinErrorIcon`, `editorMinErrorText`, `editorMinCounter`, `editorMaxError`, `editorMaxDescription`, `editorMaxContent`, `editorMaxSpinner`, `editorMaxSpinnerTrack`, `editorMaxSpinnerArc`, `editorMaxLabel`, `editorMaxLeadingIcon`, `editorMaxTrailingIcon`, `editorMaxStep`, `editorMaxInput`, `editorMaxButtonRipple`, `editorMaxButtonRippleWave`, `editorMaxRequired`, `editorMaxMain`, `editorMaxContainer`, `editorMaxOutline`, `editorMaxNotch`, `editorMaxNotchLabel`, `editorMaxLeading`, `editorMaxPrefix`, `editorMaxPlaceholder`, `editorMaxTag`, `editorMaxSuffix`, `editorMaxTrailing`, `editorMaxButton`, `editorMaxButtonIcon`, `editorMaxSteps`, `editorMaxStepIcon`, `editorMaxSupport`, `editorMaxErrorIcon`, `editorMaxErrorText`, `editorMaxCounter`, `editorSwitchText`, `editorSwitchError`, `editorSwitchRipple`, `editorSwitchRippleWave`, `editorSwitchDescription`, `editorSwitchIcon`, `editorSwitchSpinner`, `editorSwitchTrack`, `editorSwitchSpinnerTrack`, `editorSwitchSpinnerArc`, `editorSwitchLabel`, `editorSwitchActions`, `editorSwitchBadge`, `editorSwitchBadgeIcon`, `editorSwitchBadgeLabel`, `editorSwitchBadgeDot`, `editorSwitchInput`, `editorSwitchRequired`, `editorSwitchErrorIcon`, `editorSwitchErrorText`, `editorSwitchCardRipple`, `editorSwitchControl`, `editorSwitchMark`, `editorSwitchCheck`, `editorSwitchDash`, `editorSwitchRail`, `editorSwitchSocket`, `editorSwitchThumb`, `editorSwitchCheckedIcon`, `editorSwitchUncheckedIcon`, `editorSwitchTrackText`, `editorSwitchCheckedText`, `editorSwitchUncheckedText`, `editorSwitchSublabel`, `editorTextError`, `editorTextDescription`, `editorTextContent`, `editorTextSpinner`, `editorTextSpinnerTrack`, `editorTextSpinnerArc`, `editorTextLabel`, `editorTextLeadingIcon`, `editorTextTrailingIcon`, `editorTextStep`, `editorTextInput`, `editorTextButtonRipple`, `editorTextButtonRippleWave`, `editorTextRequired`, `editorTextMain`, `editorTextContainer`, `editorTextOutline`, `editorTextNotch`, `editorTextNotchLabel`, `editorTextLeading`, `editorTextPrefix`, `editorTextPlaceholder`, `editorTextTag`, `editorTextSuffix`, `editorTextTrailing`, `editorTextButton`, `editorTextButtonIcon`, `editorTextSteps`, `editorTextStepIcon`, `editorTextSupport`, `editorTextErrorIcon`, `editorTextErrorText`, `editorTextCounter`.
 
 ### Code block
 
@@ -3075,7 +3079,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `ui` | `CodeBlockSlots` |  | Extra classes per part. |
 
-Parts for `ui`: `root`, `header`, `filename`, `body`, `copy`.
+Parts for `ui`: `root`, `header`, `filename`, `body`, `copy`, `button`, `copyButtonRipple`, `copyButtonRippleWave`, `copyButton`, `copyButtonIcon`, `copyTooltip`, `copyTooltipArrow`, `copyButtonSpinner`, `copyButtonSpinnerTrack`, `copyButtonSpinnerArc`, `copyButtonLabel`, `copyButtonLeadingIcon`, `copyButtonTrailingIcon`.
 
 ### Highlight
 
@@ -3145,7 +3149,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `separator` | `string` |  | Text between the keys, such as `+`. |
 | `icons` | `boolean` | `true` | Icons for the keys that have one, such as Enter and Shift. Otherwise their names. |
 | `platform` | `'mac' \| 'other'` |  | Whose keyboard it is. Without it that of the visitor, which the server does not know: it sends `other`. |
-| `labels` | `Partial<Record<'end' \| 'shift' \| 'alt' \| 'escape' \| 'right' \| 'left' \| 'command' \| 'option' \| 'control' \| 'windows' \| 'capslock' \| 'enter' \| 'tab' \| 'backspace' \| 'space' \| 'up' \| 'down' \| 'delete' \| 'insert' \| 'home' \| 'pageup' \| 'pagedown' \| 'plus', string>>` |  | Names of keys in another language: `{ control: 'Strg' }`. Also read for those with an icon. |
+| `labels` | `Partial<Record<'end' \| 'shift' \| 'tab' \| 'control' \| 'alt' \| 'option' \| 'escape' \| 'right' \| 'left' \| 'command' \| 'windows' \| 'capslock' \| 'enter' \| 'backspace' \| 'space' \| 'up' \| 'down' \| 'delete' \| 'insert' \| 'home' \| 'pageup' \| 'pagedown' \| 'plus', string>>` |  | Names of keys in another language: `{ control: 'Strg' }`. Also read for those with an icon. |
 | `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode. |
 | `ui` | `KbdSlots` |  | Extra classes per part. |
 
@@ -3153,7 +3157,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|
 | `default` | One key with something else on it. Replaces `keys`. |
 
-Parts for `ui`: `root`, `key`, `icon`, `separator`.
+Parts for `ui`: `root`, `key`, `icon`, `separator`, `text`, `name`.
 
 ### List
 
@@ -3202,7 +3206,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:modelValue` | `[value: T \| undefined]` |  |
 | `update:opened` | `[value: ListValue[] \| undefined]` |  |
 
-Parts for `ui`: `root`, `itemItems`, `itemText`, `itemTitle`, `itemDescription`, `itemIcon`, `itemAvatar`, `itemActions`, `itemArrow`, `itemAvatarIcon`, `itemAvatarInitials`, `itemAvatarBox`, `itemAvatarImage`, `itemAvatarBadge`, `itemAvatarSecondInitial`, `itemAvatarRipple`, `itemCheck`, `itemAction`, `itemRow`, `itemItem`, `itemLeading`, `itemTrailing`, `itemToggle`, `itemPanel`, `groupItems`, `groupLabel`, `group`, `groupArrow`, `groupPanel`.
+Parts for `ui`: `root`, `itemItems`, `itemText`, `itemRipple`, `itemRippleWave`, `itemTitle`, `itemDescription`, `itemIcon`, `itemSpinner`, `itemSpinnerTrack`, `itemSpinnerArc`, `itemActions`, `itemPanel`, `itemLeading`, `itemTrailing`, `itemRow`, `itemCheck`, `itemAvatar`, `itemAvatarRipple`, `itemAvatarRippleWave`, `itemAvatarIcon`, `itemAvatarBadge`, `itemAvatarBox`, `itemAvatarImage`, `itemAvatarInitials`, `itemAvatarSecondInitial`, `itemAction`, `itemArrow`, `itemItem`, `itemToggleRipple`, `itemToggleRippleWave`, `itemToggle`, `groupItems`, `group`, `groupLabel`, `groupPanel`, `groupArrow`.
 
 #### MListItem
 
@@ -3250,7 +3254,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:modelValue` | `[value: boolean \| undefined]` |  |
 | `update:open` | `[value: boolean \| undefined]` |  |
 
-Parts for `ui`: `item`, `row`, `action`, `leading`, `icon`, `avatar`, `text`, `title`, `description`, `trailing`, `check`, `arrow`, `actions`, `toggle`, `panel`, `items`, `avatarIcon`, `avatarInitials`, `avatarBox`, `avatarImage`, `avatarBadge`, `avatarSecondInitial`, `avatarRipple`.
+Parts for `ui`: `item`, `row`, `action`, `leading`, `icon`, `avatar`, `text`, `title`, `description`, `trailing`, `check`, `arrow`, `actions`, `toggle`, `panel`, `items`, `avatarRipple`, `avatarRippleWave`, `avatarIcon`, `avatarBadge`, `avatarBox`, `avatarImage`, `avatarInitials`, `avatarSecondInitial`, `ripple`, `rippleWave`, `toggleRipple`, `toggleRippleWave`, `spinner`, `spinnerTrack`, `spinnerArc`.
 
 #### MListGroup
 
@@ -3327,7 +3331,6 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `detail` | `((entry: T) => unknown)` | `the whole entry` | What is shown of an entry when it is expanded. |
 | `expandable` | `boolean` | `true` | Entries can be expanded. |
 | `wrap` | `boolean` | `false` | Long messages wrap in place of being cut. A choice in Configure. Use `v-model:wrap`. |
-| `mono` | `boolean` | `true` | Messages in the monospace font, as timestamps always are. |
 | `fullscreen` | `boolean` | `false` | Fills the window. Use `v-model:fullscreen`; Escape leaves it. |
 | `fullscreenButton` | `boolean` | `true` | A button in the header for `fullscreen`. |
 | `configurable` | `boolean` | `true` | A Configure menu in the header: columns, time zone, wrapping. |
@@ -3399,7 +3402,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:fullscreen` | `[value: boolean]` |  |
 | `update:detailView` | `[value: LogDetailView]` |  |
 
-Parts for `ui`: `root`, `header`, `title`, `count`, `actions`, `search`, `columns`, `scroller`, `entry`, `row`, `cell`, `chevron`, `severity`, `time`, `summary`, `source`, `message`, `detail`, `detailBar`, `detailTab`, `fields`, `field`, `fieldKey`, `fieldValue`, `json`, `edge`, `jump`, `footer`, `progress`, `empty`.
+Parts for `ui`: `root`, `header`, `heading`, `title`, `count`, `actions`, `search`, `columns`, `column`, `body`, `scroller`, `list`, `entry`, `row`, `cell`, `chevronBox`, `chevron`, `severity`, `time`, `date`, `summary`, `source`, `message`, `detail`, `detailFrame`, `detailInner`, `detailBar`, `detailTab`, `detailActions`, `fields`, `field`, `fieldKey`, `fieldValue`, `noFields`, `json`, `jsonKey`, `jsonString`, `jsonNumber`, `jsonLiteral`, `edge`, `edgeIcon`, `liveDot`, `jump`, `footer`, `progress`, `skeleton`, `empty`, `emptyState`, `searchError`, `searchDescription`, `searchContent`, `searchSpinner`, `searchSpinnerTrack`, `searchSpinnerArc`, `searchLabel`, `searchLeadingIcon`, `searchTrailingIcon`, `searchStep`, `searchInput`, `searchButtonRipple`, `searchButtonRippleWave`, `searchRequired`, `searchMain`, `searchContainer`, `searchOutline`, `searchNotch`, `searchNotchLabel`, `searchLeading`, `searchPrefix`, `searchPlaceholder`, `searchTag`, `searchSuffix`, `searchTrailing`, `searchButton`, `searchButtonIcon`, `searchSteps`, `searchStepIcon`, `searchSupport`, `searchErrorIcon`, `searchErrorText`, `searchCounter`, `severityMenu`, `severityMenuHeader`, `severityMenuGroup`, `severityMenuItemItems`, `severityMenuItemText`, `severityMenuItemRipple`, `severityMenuItemRippleWave`, `severityMenuItemTitle`, `severityMenuItemDescription`, `severityMenuItemIcon`, `severityMenuItemSpinner`, `severityMenuItemSpinnerTrack`, `severityMenuItemSpinnerArc`, `severityMenuItemActions`, `severityMenuItemPanel`, `severityMenuItemLeading`, `severityMenuItemTrailing`, `severityMenuItemRow`, `severityMenuItemCheck`, `severityMenuItemAvatar`, `severityMenuItemAvatarRipple`, `severityMenuItemAvatarRippleWave`, `severityMenuItemAvatarIcon`, `severityMenuItemAvatarBadge`, `severityMenuItemAvatarBox`, `severityMenuItemAvatarImage`, `severityMenuItemAvatarInitials`, `severityMenuItemAvatarSecondInitial`, `severityMenuItemAction`, `severityMenuItemArrow`, `severityMenuItemItem`, `severityMenuItemToggleRipple`, `severityMenuItemToggleRippleWave`, `severityMenuItemToggle`, `severityMenuGroupItems`, `severityMenuGroupLabel`, `severityMenuGroupPanel`, `severityMenuGroupArrow`, `severityMenuViewport`, `severityMenuFooter`, `severityButtonRipple`, `severityButton`, `severityButtonRippleWave`, `severityButtonIcon`, `severityButtonSpinner`, `severityButtonSpinnerTrack`, `severityButtonSpinnerArc`, `severityButtonLabel`, `severityButtonLeadingIcon`, `severityButtonTrailingIcon`, `severityItemItems`, `severityItemText`, `severityItemRipple`, `severityItemRippleWave`, `severityItemTitle`, `severityItemDescription`, `severityItemIcon`, `severityItemSpinner`, `severityItemSpinnerTrack`, `severityItemSpinnerArc`, `severityItemActions`, `severityItemPanel`, `severityItemLeading`, `severityItemTrailing`, `severityItemRow`, `severityItemCheck`, `severityItemAvatar`, `severityItemAvatarRipple`, `severityItemAvatarRippleWave`, `severityItemAvatarIcon`, `severityItemAvatarBadge`, `severityItemAvatarBox`, `severityItemAvatarImage`, `severityItemAvatarInitials`, `severityItemAvatarSecondInitial`, `severityItemAction`, `severityItemArrow`, `severityItemItem`, `severityItemToggleRipple`, `severityItemToggleRippleWave`, `severityItemToggle`, `liveButtonRipple`, `liveButton`, `liveButtonRippleWave`, `liveButtonIcon`, `liveButtonSpinner`, `liveButtonSpinnerTrack`, `liveButtonSpinnerArc`, `liveButtonLabel`, `liveButtonLeadingIcon`, `liveButtonTrailingIcon`, `nowButtonRipple`, `nowButton`, `nowButtonRippleWave`, `nowButtonIcon`, `nowButtonSpinner`, `nowButtonSpinnerTrack`, `nowButtonSpinnerArc`, `nowButtonLabel`, `nowButtonLeadingIcon`, `nowButtonTrailingIcon`, `configMenu`, `configMenuHeader`, `configMenuGroup`, `configMenuItemItems`, `configMenuItemText`, `configMenuItemRipple`, `configMenuItemRippleWave`, `configMenuItemTitle`, `configMenuItemDescription`, `configMenuItemIcon`, `configMenuItemSpinner`, `configMenuItemSpinnerTrack`, `configMenuItemSpinnerArc`, `configMenuItemActions`, `configMenuItemPanel`, `configMenuItemLeading`, `configMenuItemTrailing`, `configMenuItemRow`, `configMenuItemCheck`, `configMenuItemAvatar`, `configMenuItemAvatarRipple`, `configMenuItemAvatarRippleWave`, `configMenuItemAvatarIcon`, `configMenuItemAvatarBadge`, `configMenuItemAvatarBox`, `configMenuItemAvatarImage`, `configMenuItemAvatarInitials`, `configMenuItemAvatarSecondInitial`, `configMenuItemAction`, `configMenuItemArrow`, `configMenuItemItem`, `configMenuItemToggleRipple`, `configMenuItemToggleRippleWave`, `configMenuItemToggle`, `configMenuGroupItems`, `configMenuGroupLabel`, `configMenuGroupPanel`, `configMenuGroupArrow`, `configMenuViewport`, `configMenuFooter`, `configButtonRipple`, `configButton`, `configButtonRippleWave`, `configButtonIcon`, `configButtonSpinner`, `configButtonSpinnerTrack`, `configButtonSpinnerArc`, `configButtonLabel`, `configButtonLeadingIcon`, `configButtonTrailingIcon`, `configGroupItems`, `configGroup`, `configGroupLabel`, `configGroupPanel`, `configGroupArrow`, `configItemItems`, `configItemText`, `configItemRipple`, `configItemRippleWave`, `configItemTitle`, `configItemDescription`, `configItemIcon`, `configItemSpinner`, `configItemSpinnerTrack`, `configItemSpinnerArc`, `configItemActions`, `configItemPanel`, `configItemLeading`, `configItemTrailing`, `configItemRow`, `configItemCheck`, `configItemAvatar`, `configItemAvatarRipple`, `configItemAvatarRippleWave`, `configItemAvatarIcon`, `configItemAvatarBadge`, `configItemAvatarBox`, `configItemAvatarImage`, `configItemAvatarInitials`, `configItemAvatarSecondInitial`, `configItemAction`, `configItemArrow`, `configItemItem`, `configItemToggleRipple`, `configItemToggleRippleWave`, `configItemToggle`, `configDivider`, `configDividerLabel`, `fullscreenButtonRipple`, `fullscreenButton`, `fullscreenButtonRippleWave`, `fullscreenButtonIcon`, `fullscreenButtonSpinner`, `fullscreenButtonSpinnerTrack`, `fullscreenButtonSpinnerArc`, `fullscreenButtonLabel`, `fullscreenButtonLeadingIcon`, `fullscreenButtonTrailingIcon`, `progressValue`, `progressTrack`, `progressLabel`, `progressHeader`, `progressBar`, `progressBuffer`, `progressMover`, `progressRest`, `progressStop`, `progressLongBar`, `progressShortBar`, `skeletonContent`, `skeletonBar`, `emptyStateText`, `emptyStateWave`, `emptyStateTitle`, `emptyStateDescription`, `emptyStateActions`, `emptyStateBar`, `emptyStateRow`, `emptyStateMark`, `emptyStatePerson`, `emptyStateFooter`, `emptyStateChart`, `emptyStateRows`, `emptyStatePersonRipple`, `emptyStatePersonRippleWave`, `emptyStatePersonIcon`, `emptyStatePersonBadge`, `emptyStatePersonBox`, `emptyStatePersonImage`, `emptyStatePersonInitials`, `emptyStatePersonSecondInitial`, `emptyStateArt`, `emptyStateRings`, `emptyStateRing`, `emptyStateSatellite`, `emptyStateScene`, `emptyStateTile`, `emptyStateRowDot`, `emptyStateRowLines`, `emptyStateRowLine`, `emptyStateChartTitle`, `emptyStateChartBars`, `retryRipple`, `retry`, `retryRippleWave`, `retryIcon`, `retrySpinner`, `retrySpinnerTrack`, `retrySpinnerArc`, `retryLabel`, `retryLeadingIcon`, `retryTrailingIcon`, `highlight`, `highlightMark`, `copy`, `copyButtonRipple`, `copyButtonRippleWave`, `copyButton`, `copyButtonIcon`, `copyTooltip`, `copyTooltipArrow`, `copyButtonSpinner`, `copyButtonSpinnerTrack`, `copyButtonSpinnerArc`, `copyButtonLabel`, `copyButtonLeadingIcon`, `copyButtonTrailingIcon`, `jumpRipple`, `jumpRippleWave`, `jumpIcon`, `jumpSpinner`, `jumpSpinnerTrack`, `jumpSpinnerArc`, `jumpLabel`, `jumpLeadingIcon`, `jumpTrailingIcon`, `loadSpinner`, `loadSpinnerTrack`, `loadSpinnerArc`.
 
 ### Table
 
@@ -3491,7 +3494,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:allSelected` | `[value: boolean]` |  |
 | `update:widths` | `[value: Record<string, number>]` |  |
 
-Parts for `ui`: `root`, `scroller`, `table`, `thead`, `th`, `sort`, `sortIcon`, `body`, `tr`, `td`, `cardLabel`, `control`, `expanded`, `empty`, `skeleton`, `progress`, `footer`, `dropLine`, `resizer`, `toolbar`, `search`, `bulk`, `bulkCount`.
+Parts for `ui`: `root`, `scroller`, `table`, `thead`, `th`, `thContent`, `thLabel`, `sort`, `sortIcon`, `sortPlace`, `info`, `move`, `body`, `tr`, `td`, `cell`, `value`, `cardLabel`, `control`, `checkbox`, `expand`, `expandIcon`, `expanded`, `expandedRow`, `expandedFrame`, `expandedInner`, `expandedContent`, `empty`, `emptyBody`, `emptyRow`, `emptyState`, `spacer`, `skeleton`, `progress`, `footer`, `pagination`, `dropLine`, `dragLabel`, `resizer`, `toolbar`, `tools`, `search`, `results`, `toolbarEnd`, `bulk`, `bulkCount`, `bulkActions`, `bulkClear`, `selectEveryRipple`, `selectEvery`, `selectEveryRippleWave`, `selectEveryIcon`, `selectEverySpinner`, `selectEverySpinnerTrack`, `selectEverySpinnerArc`, `selectEveryLabel`, `selectEveryLeadingIcon`, `selectEveryTrailingIcon`, `bulkClearRipple`, `bulkClearRippleWave`, `bulkClearIcon`, `bulkClearSpinner`, `bulkClearSpinnerTrack`, `bulkClearSpinnerArc`, `bulkClearLabel`, `bulkClearLeadingIcon`, `bulkClearTrailingIcon`, `searchError`, `searchDescription`, `searchContent`, `searchSpinner`, `searchSpinnerTrack`, `searchSpinnerArc`, `searchLabel`, `searchLeadingIcon`, `searchTrailingIcon`, `searchStep`, `searchInput`, `searchButtonRipple`, `searchButtonRippleWave`, `searchRequired`, `searchMain`, `searchContainer`, `searchOutline`, `searchNotch`, `searchNotchLabel`, `searchLeading`, `searchPrefix`, `searchPlaceholder`, `searchTag`, `searchSuffix`, `searchTrailing`, `searchButton`, `searchButtonIcon`, `searchSteps`, `searchStepIcon`, `searchSupport`, `searchErrorIcon`, `searchErrorText`, `searchCounter`, `columnsMenu`, `columnsMenuHeader`, `columnsMenuGroup`, `columnsMenuItemItems`, `columnsMenuItemText`, `columnsMenuItemRipple`, `columnsMenuItemRippleWave`, `columnsMenuItemTitle`, `columnsMenuItemDescription`, `columnsMenuItemIcon`, `columnsMenuItemSpinner`, `columnsMenuItemSpinnerTrack`, `columnsMenuItemSpinnerArc`, `columnsMenuItemActions`, `columnsMenuItemPanel`, `columnsMenuItemLeading`, `columnsMenuItemTrailing`, `columnsMenuItemRow`, `columnsMenuItemCheck`, `columnsMenuItemAvatar`, `columnsMenuItemAvatarRipple`, `columnsMenuItemAvatarRippleWave`, `columnsMenuItemAvatarIcon`, `columnsMenuItemAvatarBadge`, `columnsMenuItemAvatarBox`, `columnsMenuItemAvatarImage`, `columnsMenuItemAvatarInitials`, `columnsMenuItemAvatarSecondInitial`, `columnsMenuItemAction`, `columnsMenuItemArrow`, `columnsMenuItemItem`, `columnsMenuItemToggleRipple`, `columnsMenuItemToggleRippleWave`, `columnsMenuItemToggle`, `columnsMenuGroupItems`, `columnsMenuGroupLabel`, `columnsMenuGroupPanel`, `columnsMenuGroupArrow`, `columnsMenuViewport`, `columnsMenuFooter`, `columnsButtonRipple`, `columnsButton`, `columnsButtonRippleWave`, `columnsButtonIcon`, `columnsButtonSpinner`, `columnsButtonSpinnerTrack`, `columnsButtonSpinnerArc`, `columnsButtonLabel`, `columnsButtonLeadingIcon`, `columnsButtonTrailingIcon`, `headerCheckboxText`, `headerCheckboxError`, `headerCheckboxRipple`, `headerCheckbox`, `headerCheckboxRippleWave`, `headerCheckboxDescription`, `headerCheckboxIcon`, `headerCheckboxSpinner`, `headerCheckboxTrack`, `headerCheckboxSpinnerTrack`, `headerCheckboxSpinnerArc`, `headerCheckboxLabel`, `headerCheckboxActions`, `headerCheckboxBadge`, `headerCheckboxBadgeIcon`, `headerCheckboxBadgeLabel`, `headerCheckboxBadgeDot`, `headerCheckboxInput`, `headerCheckboxRequired`, `headerCheckboxErrorIcon`, `headerCheckboxErrorText`, `headerCheckboxCardRipple`, `headerCheckboxControl`, `headerCheckboxMark`, `headerCheckboxCheck`, `headerCheckboxDash`, `headerCheckboxRail`, `headerCheckboxSocket`, `headerCheckboxThumb`, `headerCheckboxCheckedIcon`, `headerCheckboxUncheckedIcon`, `headerCheckboxTrackText`, `headerCheckboxCheckedText`, `headerCheckboxUncheckedText`, `headerCheckboxSublabel`, `rowCheckboxText`, `rowCheckboxError`, `rowCheckboxRipple`, `rowCheckbox`, `rowCheckboxRippleWave`, `rowCheckboxDescription`, `rowCheckboxIcon`, `rowCheckboxSpinner`, `rowCheckboxTrack`, `rowCheckboxSpinnerTrack`, `rowCheckboxSpinnerArc`, `rowCheckboxLabel`, `rowCheckboxActions`, `rowCheckboxBadge`, `rowCheckboxBadgeIcon`, `rowCheckboxBadgeLabel`, `rowCheckboxBadgeDot`, `rowCheckboxInput`, `rowCheckboxRequired`, `rowCheckboxErrorIcon`, `rowCheckboxErrorText`, `rowCheckboxCardRipple`, `rowCheckboxControl`, `rowCheckboxMark`, `rowCheckboxCheck`, `rowCheckboxDash`, `rowCheckboxRail`, `rowCheckboxSocket`, `rowCheckboxThumb`, `rowCheckboxCheckedIcon`, `rowCheckboxUncheckedIcon`, `rowCheckboxTrackText`, `rowCheckboxCheckedText`, `rowCheckboxUncheckedText`, `rowCheckboxSublabel`, `tooltip`, `tooltipArrow`, `skeletonContent`, `skeletonBar`, `emptyStateText`, `emptyStateWave`, `emptyStateTitle`, `emptyStateDescription`, `emptyStateActions`, `emptyStateBar`, `emptyStateRow`, `emptyStateMark`, `emptyStatePerson`, `emptyStateFooter`, `emptyStateChart`, `emptyStateRows`, `emptyStatePersonRipple`, `emptyStatePersonRippleWave`, `emptyStatePersonIcon`, `emptyStatePersonBadge`, `emptyStatePersonBox`, `emptyStatePersonImage`, `emptyStatePersonInitials`, `emptyStatePersonSecondInitial`, `emptyStateArt`, `emptyStateRings`, `emptyStateRing`, `emptyStateSatellite`, `emptyStateScene`, `emptyStateTile`, `emptyStateRowDot`, `emptyStateRowLines`, `emptyStateRowLine`, `emptyStateChartTitle`, `emptyStateChartBars`, `progressValue`, `progressTrack`, `progressLabel`, `progressHeader`, `progressBar`, `progressBuffer`, `progressMover`, `progressRest`, `progressStop`, `progressLongBar`, `progressShortBar`, `paginationInfo`, `paginationEnd`, `paginationList`, `paginationSelect`, `paginationArrow`, `paginationItem`, `paginationGap`, `paginationSelectLabel`, `paginationSelectError`, `paginationSelectDescription`, `paginationSelectContent`, `paginationSelectMenu`, `paginationSelectSpinner`, `paginationSelectSpinnerTrack`, `paginationSelectSpinnerArc`, `paginationSelectLeadingIcon`, `paginationSelectTrailingIcon`, `paginationSelectHeader`, `paginationSelectStep`, `paginationSelectList`, `paginationSelectInput`, `paginationSelectButtonRipple`, `paginationSelectButtonRippleWave`, `paginationSelectRequired`, `paginationSelectMain`, `paginationSelectContainer`, `paginationSelectOutline`, `paginationSelectNotch`, `paginationSelectNotchLabel`, `paginationSelectLeading`, `paginationSelectPrefix`, `paginationSelectPlaceholder`, `paginationSelectTag`, `paginationSelectSuffix`, `paginationSelectTrailing`, `paginationSelectButton`, `paginationSelectButtonIcon`, `paginationSelectSteps`, `paginationSelectStepIcon`, `paginationSelectSupport`, `paginationSelectErrorIcon`, `paginationSelectErrorText`, `paginationSelectCounter`, `paginationSelectGroup`, `paginationSelectDivider`, `paginationSelectAvatar`, `paginationSelectBox`, `paginationSelectAvatarRipple`, `paginationSelectAvatarRippleWave`, `paginationSelectAvatarIcon`, `paginationSelectAvatarBadge`, `paginationSelectAvatarBox`, `paginationSelectAvatarImage`, `paginationSelectAvatarInitials`, `paginationSelectAvatarSecondInitial`, `paginationSelectOptionAvatar`, `paginationSelectHighlight`, `paginationSelectOptionRipple`, `paginationSelectTagText`, `paginationSelectTagRipple`, `paginationSelectTagRippleWave`, `paginationSelectTagIcon`, `paginationSelectTagSpinner`, `paginationSelectTagSpinnerTrack`, `paginationSelectTagSpinnerArc`, `paginationSelectTagLabel`, `paginationSelectTagDot`, `paginationSelectTagName`, `paginationSelectTagAvatar`, `paginationSelectTagRemove`, `paginationSelectTagAvatarRipple`, `paginationSelectTagAvatarRippleWave`, `paginationSelectTagAvatarIcon`, `paginationSelectTagAvatarBadge`, `paginationSelectTagAvatarBox`, `paginationSelectTagAvatarImage`, `paginationSelectTagAvatarInitials`, `paginationSelectTagAvatarSecondInitial`, `paginationSelectTagRemoveRipple`, `paginationSelectTagRemoveRippleWave`, `paginationSelectTagRemoveIcon`, `paginationSelectTagRemoveSpinner`, `paginationSelectTagRemoveSpinnerTrack`, `paginationSelectTagRemoveSpinnerArc`, `paginationSelectTagAction`, `paginationSelectOptionAvatarRipple`, `paginationSelectOptionAvatarRippleWave`, `paginationSelectOptionAvatarIcon`, `paginationSelectOptionAvatarBadge`, `paginationSelectOptionAvatarBox`, `paginationSelectOptionAvatarImage`, `paginationSelectOptionAvatarInitials`, `paginationSelectOptionAvatarSecondInitial`, `paginationSelectHighlightMark`, `paginationSelectOptionRippleWave`, `paginationSelectArrow`, `paginationSelectFooter`, `paginationSelectEmpty`, `paginationSelectOption`, `paginationSelectOptionText`, `paginationSelectOptionDescription`, `paginationSelectOptionIcon`, `paginationSelectOptionCheck`, `paginationSelectNative`, `paginationSelectListbox`, `paginationSelectDividerRow`, `paginationSelectOptionAction`, `paginationSelectOptionLeading`, `paginationSelectOptionTitle`, `paginationSelectOptionTrailing`, `paginationSelectOptionCheckIcon`, `paginationPage`, `paginationPageLabel`, `paginationPageRipple`, `paginationPageRippleWave`, `paginationPageIcon`, `paginationPageSpinner`, `paginationPageSpinnerTrack`, `paginationPageSpinnerArc`, `paginationPageLeadingIcon`, `paginationPageTrailingIcon`, `paginationArrowRipple`, `paginationArrowRippleWave`, `paginationArrowIcon`, `paginationArrowSpinner`, `paginationArrowSpinnerTrack`, `paginationArrowSpinnerArc`, `paginationArrowLabel`, `paginationArrowLeadingIcon`, `paginationArrowTrailingIcon`, `paginationSizes`, `expandRipple`, `expandRippleWave`.
 
 ### Tag
 
@@ -3534,7 +3537,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|
 | `remove` | `[]` |  |
 
-Parts for `ui`: `root`, `action`, `dot`, `icon`, `avatar`, `name`, `label`, `remove`.
+Parts for `ui`: `root`, `action`, `dot`, `icon`, `avatar`, `text`, `name`, `label`, `remove`, `avatarRipple`, `avatarRippleWave`, `avatarIcon`, `avatarBadge`, `avatarBox`, `avatarImage`, `avatarInitials`, `avatarSecondInitial`, `removeRipple`, `removeRippleWave`, `removeIcon`, `removeSpinner`, `removeSpinnerTrack`, `removeSpinnerArc`, `ripple`, `rippleWave`, `spinner`, `spinnerTrack`, `spinnerArc`.
 
 #### MTagGroup
 
@@ -3550,7 +3553,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `max` | `number` |  | Show this many, and the rest in a popover behind a `+3`. |
 | `moreLabel` | `string` | `'more'` | Read after the number of hidden tags. |
 | `disabled` | `boolean` |  |  |
-| `ui` | `TagGroupSlots` |  | Extra classes per part of the group. Set the parts of every tag through the provider's `defaults`. |
+| `ui` | `TagGroupSlots` |  | Extra classes per part of the group, and of every tag in it under `tag`: `tagLabel`, `tagRemove`… |
 | `variant` | `'outlined' \| 'tonal' \| 'filled'` | `'tonal'` | Emphasis. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` | `'neutral'` | Accent family, or `neutral` for grey. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 18px, `sm` 20px, `md` 24px, `lg` 28px, `xl` 32px tall. |
@@ -3568,7 +3571,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `remove` | `[tag: string \| TagData, index: number]` |  |
 | `update:tags` | `[tags: (string \| TagData)[]]` |  |
 
-Parts for `ui`: `root`, `more`, `popover`.
+Parts for `ui`: `root`, `item`, `countItem`, `more`, `popover`, `hiddenList`, `tagText`, `tagRipple`, `tag`, `tagRippleWave`, `tagIcon`, `tagSpinner`, `tagSpinnerTrack`, `tagSpinnerArc`, `tagLabel`, `tagDot`, `tagName`, `tagAvatar`, `tagRemove`, `tagAvatarRipple`, `tagAvatarRippleWave`, `tagAvatarIcon`, `tagAvatarBadge`, `tagAvatarBox`, `tagAvatarImage`, `tagAvatarInitials`, `tagAvatarSecondInitial`, `tagRemoveRipple`, `tagRemoveRippleWave`, `tagRemoveIcon`, `tagRemoveSpinner`, `tagRemoveSpinnerTrack`, `tagRemoveSpinnerArc`, `tagAction`, `moreText`, `moreRipple`, `moreRippleWave`, `moreIcon`, `moreSpinner`, `moreSpinnerTrack`, `moreSpinnerArc`, `moreLabel`, `moreDot`, `moreName`, `moreAvatar`, `moreRemove`, `moreAvatarRipple`, `moreAvatarRippleWave`, `moreAvatarIcon`, `moreAvatarBadge`, `moreAvatarBox`, `moreAvatarImage`, `moreAvatarInitials`, `moreAvatarSecondInitial`, `moreRemoveRipple`, `moreRemoveRippleWave`, `moreRemoveIcon`, `moreRemoveSpinner`, `moreRemoveSpinnerTrack`, `moreRemoveSpinnerArc`, `moreAction`, `popoverText`, `popoverTitle`, `popoverDescription`, `popoverIcon`, `popoverCloseRipple`, `popoverCloseRippleWave`, `popoverClose`, `popoverActions`, `popoverInner`, `popoverHeader`, `popoverIconSymbol`, `popoverBody`, `popoverCloseIcon`, `popoverArrow`.
 
 ### Timeline
 
@@ -3613,7 +3616,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `time` | With `items`: replaces each time. |
 | `content` | With `items`: below the text of each event. |
 
-Parts for `ui`: `root`, `list`.
+Parts for `ui`: `root`, `list`, `item`, `itemTitle`, `itemDescription`, `itemIcon`, `itemContent`, `itemSpinner`, `itemSpinnerTrack`, `itemSpinnerArc`, `itemBody`, `itemDot`, `itemRail`, `itemAvatar`, `itemAvatarRipple`, `itemAvatarRippleWave`, `itemAvatarIcon`, `itemAvatarBadge`, `itemAvatarBox`, `itemAvatarImage`, `itemAvatarInitials`, `itemAvatarSecondInitial`, `itemLine`, `itemTime`, `itemBefore`, `itemBeforeLine`, `itemAfter`, `itemCore`, `itemOpposite`, `itemHead`, `itemTimeRow`, `itemExtra`.
 
 #### MTimelineItem
 
@@ -3654,7 +3657,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `description` | Replaces the description. |
 | `time` | Replaces the time, wherever it is. |
 
-Parts for `ui`: `root`, `dot`, `line`, `content`, `title`, `description`, `time`.
+Parts for `ui`: `root`, `rail`, `before`, `beforeLine`, `after`, `line`, `dot`, `spinner`, `avatar`, `icon`, `core`, `opposite`, `body`, `content`, `head`, `title`, `description`, `time`, `timeRow`, `extra`, `avatarRipple`, `avatarRippleWave`, `avatarIcon`, `avatarBadge`, `avatarBox`, `avatarImage`, `avatarInitials`, `avatarSecondInitial`, `spinnerTrack`, `spinnerArc`.
 
 ## Feedback
 
@@ -3704,7 +3707,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `close` | `[event: Event]` |  |
 | `closed` | `[]` |  |
 
-Parts for `ui`: `root`, `inner`, `icon`, `body`, `content`, `title`, `description`, `actions`, `close`.
+Parts for `ui`: `root`, `inner`, `icon`, `body`, `content`, `title`, `description`, `actions`, `close`, `closeIcon`, `closeRipple`, `closeRippleWave`.
 
 ### Empty state
 
@@ -3742,7 +3745,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `actions` | Buttons below the text: what can be done about it. |
 | `default` | Below the actions, such as a link to the docs. |
 
-Parts for `ui`: `root`, `art`, `rings`, `ring`, `wave`, `satellite`, `mark`, `scene`, `tile`, `row`, `bar`, `text`, `title`, `description`, `actions`, `footer`.
+Parts for `ui`: `root`, `art`, `rings`, `ring`, `wave`, `satellite`, `person`, `mark`, `scene`, `tile`, `rows`, `row`, `rowDot`, `rowLines`, `rowLine`, `chart`, `chartTitle`, `chartBars`, `bar`, `text`, `title`, `description`, `actions`, `footer`, `personRipple`, `personRippleWave`, `personIcon`, `personBadge`, `personBox`, `personImage`, `personInitials`, `personSecondInitial`.
 
 ### Notifications
 
@@ -3763,8 +3766,6 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `title` | `string` | `'Notifications'` | Heading of the box. |
 | `tabs` | `boolean` | `true` | `All` and `Unread` above the list. |
 | `detail` | `boolean` | `true` | A notification opens in the box, with a button back. Without it only `@select` is sent. |
-| `width` | `string \| number` | `'26rem'` | Of the box: a number or any CSS length. |
-| `height` | `string \| number` | `'34rem'` | Most the box is tall: a number or any CSS length. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family of what is not read, and of the circles without a `color`. |
 | `loading` | `boolean` |  | New ones are on their way. What is there stays. |
 | `placeholderRows` | `number` | `3` | Rows of skeletons while loading without notifications. |
@@ -3801,7 +3802,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:tab` | `[value: "all" \| "unread"]` |  |
 | `read` | `[ids: (string \| number)[]]` |  |
 
-Parts for `ui`: `root`, `trigger`, `header`, `title`, `actions`, `tabs`, `body`, `item`, `leading`, `meta`, `itemTitle`, `description`, `dot`, `footer`, `empty`, `detail`, `detailTitle`, `detailBody`, `detailActions`.
+Parts for `ui`: `root`, `trigger`, `triggerBadge`, `header`, `back`, `title`, `actions`, `tabs`, `tabsList`, `tabsActions`, `progress`, `body`, `list`, `item`, `leading`, `leadingSymbol`, `avatar`, `text`, `meta`, `category`, `time`, `itemTitle`, `description`, `dot`, `footer`, `empty`, `emptySymbol`, `skeleton`, `skeletonAvatar`, `skeletonLines`, `skeletonMeta`, `skeletonTitle`, `skeletonText`, `detail`, `detailHead`, `detailTitle`, `detailBody`, `detailActions`, `popover`, `popoverBody`, `tab`, `bellRipple`, `bell`, `bellRippleWave`, `bellIcon`, `bellSpinner`, `bellSpinnerTrack`, `bellSpinnerArc`, `bellLabel`, `bellLeadingIcon`, `bellTrailingIcon`, `triggerBadgeIcon`, `triggerBadgeLabel`, `triggerBadgeDot`, `backRipple`, `backRippleWave`, `backIcon`, `backSpinner`, `backSpinnerTrack`, `backSpinnerArc`, `backLabel`, `backLeadingIcon`, `backTrailingIcon`, `markAllRipple`, `markAll`, `markAllRippleWave`, `markAllIcon`, `markAllSpinner`, `markAllSpinnerTrack`, `markAllSpinnerArc`, `markAllLabel`, `markAllLeadingIcon`, `markAllTrailingIcon`, `tabsIndicator`, `tabsRipple`, `tabsRippleWave`, `tabsIcon`, `tabsContent`, `tabsSpinner`, `tabsSpinnerTrack`, `tabsSpinnerArc`, `tabsLabel`, `tabsHeader`, `tabsIconSymbol`, `tabsBadge`, `tabsBadgeIcon`, `tabsBadgeLabel`, `tabsBadgeDot`, `tabsBar`, `tabsScroll`, `tabsScrollIcon`, `tabsTab`, `tabsPanel`, `tabIndicator`, `tabRipple`, `tabRippleWave`, `tabIcon`, `tabContent`, `tabSpinner`, `tabSpinnerTrack`, `tabSpinnerArc`, `tabLabel`, `tabIconSymbol`, `tabBadge`, `tabBadgeIcon`, `tabBadgeLabel`, `tabBadgeDot`, `tabTab`, `skeletonAvatarContent`, `skeletonAvatarBar`, `skeletonMetaContent`, `skeletonMetaBar`, `skeletonTitleContent`, `skeletonTitleBar`, `skeletonTextContent`, `skeletonTextBar`, `progressValue`, `progressTrack`, `progressLabel`, `progressHeader`, `progressBar`, `progressBuffer`, `progressMover`, `progressRest`, `progressStop`, `progressLongBar`, `progressShortBar`, `avatarRipple`, `avatarRippleWave`, `avatarIcon`, `avatarBadge`, `avatarBox`, `avatarImage`, `avatarInitials`, `avatarSecondInitial`, `detailActionRipple`, `detailAction`, `detailActionRippleWave`, `detailActionIcon`, `detailActionSpinner`, `detailActionSpinnerTrack`, `detailActionSpinnerArc`, `detailActionLabel`, `detailActionLeadingIcon`, `detailActionTrailingIcon`, `popoverText`, `popoverTitle`, `popoverDescription`, `popoverIcon`, `popoverCloseRipple`, `popoverCloseRippleWave`, `popoverClose`, `popoverActions`, `popoverInner`, `popoverHeader`, `popoverIconSymbol`, `popoverCloseIcon`, `popoverArrow`.
 
 ### Progress bar
 
@@ -3834,7 +3835,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `label` | Replaces the label text. |
 | `value` | Replaces the text of the value. Receives the `text`, and the `fraction` from 0 to 1. |
 
-Parts for `ui`: `root`, `header`, `label`, `value`, `track`, `bar`, `buffer`.
+Parts for `ui`: `root`, `header`, `label`, `value`, `track`, `bar`, `buffer`, `mover`, `rest`, `stop`, `longBar`, `shortBar`.
 
 ### Progress circle
 
@@ -3865,7 +3866,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|
 | `default` | What is in the middle. Receives the `text` of the value, and the `fraction` from 0 to 1. |
 
-Parts for `ui`: `root`, `track`, `bar`, `content`.
+Parts for `ui`: `root`, `svg`, `track`, `bar`, `content`, `icon`.
 
 ### Skeleton
 
@@ -3888,10 +3889,13 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `label` | `string` |  | Read by screen readers, such as `Loading`. Once for everything that is loading is enough. |
 | `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`). Inherits from the provider. |
+| `ui` | `SkeletonSlots` |  | Extra classes per part. |
 
 | Slot | Description |
 |---|---|
 | `default` | What is loading. It gives the skeleton its size, and takes its place when `loading` is `false`. |
+
+Parts for `ui`: `root`, `content`, `bar`.
 
 ### Snackbar
 
@@ -3934,7 +3938,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|
 | `close` | `[reason: "action" \| "dismiss"]` |  |
 
-Parts for `ui`: `root`, `icon`, `body`, `content`, `title`, `description`, `actions`, `close`.
+Parts for `ui`: `root`, `icon`, `iconSymbol`, `body`, `content`, `title`, `description`, `actions`, `close`, `closeIcon`, `actionRipple`, `action`, `actionRippleWave`, `actionIcon`, `actionSpinner`, `actionSpinnerTrack`, `actionSpinnerArc`, `actionLabel`, `actionLeadingIcon`, `actionTrailingIcon`, `spinner`, `spinnerTrack`, `spinnerArc`, `closeRipple`, `closeRippleWave`.
 
 #### MSnackbarHost
 
@@ -3962,7 +3966,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `icon` | Replaces the icon of each. |
 | `actions` | Replaces the actions of each. |
 
-Parts for `ui`: `root`, `item`.
+Parts for `ui`: `root`, `live`, `item`, `swipe`, `snackbar`, `snackbarTitle`, `snackbarDescription`, `snackbarIcon`, `snackbarContent`, `snackbarCloseRipple`, `snackbarCloseRippleWave`, `snackbarClose`, `snackbarSpinner`, `snackbarSpinnerTrack`, `snackbarSpinnerArc`, `snackbarActions`, `snackbarIconSymbol`, `snackbarBody`, `snackbarCloseIcon`, `snackbarAction`, `snackbarActionRipple`, `snackbarActionRippleWave`, `snackbarActionIcon`, `snackbarActionSpinner`, `snackbarActionSpinnerTrack`, `snackbarActionSpinnerArc`, `snackbarActionLabel`, `snackbarActionLeadingIcon`, `snackbarActionTrailingIcon`.
 
 ## Navigation
 
@@ -3981,7 +3985,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `items` | `BreadcrumbItem[]` |  | The pages from the top to the current one, which is last. |
-| `separator` | `'arrow' \| 'dot' \| 'slash'` | `'arrow'` | What is between them. |
+| `separator` | `'dot' \| 'arrow' \| 'slash'` | `'arrow'` | What is between them. |
 | `max` | `number` |  | Show this many, at least two: the first and the last ones. The others are in a menu behind `…`. |
 | `moreLabel` | `string` | `'Show more'` | Accessible name of the button with that menu. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` and `sm` 11px, `md` and `lg` 14px, `xl` 16px text; the gaps and icons grow at every step. |
@@ -3994,7 +3998,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `after` | After each page, such as a menu to change to another project. |
 | `separator` | Replaces what is between the pages. |
 
-Parts for `ui`: `root`, `list`, `item`, `link`, `icon`, `label`, `separator`, `more`.
+Parts for `ui`: `root`, `list`, `item`, `link`, `icon`, `label`, `separator`, `separatorIcon`, `more`, `moreIcon`, `menu`, `menuHeader`, `menuGroup`, `menuItemItems`, `menuItemText`, `menuItemRipple`, `menuItemRippleWave`, `menuItemTitle`, `menuItemDescription`, `menuItemIcon`, `menuItemSpinner`, `menuItemSpinnerTrack`, `menuItemSpinnerArc`, `menuItemActions`, `menuItemPanel`, `menuItemLeading`, `menuItemTrailing`, `menuItemRow`, `menuItemCheck`, `menuItemAvatar`, `menuItemAvatarRipple`, `menuItemAvatarRippleWave`, `menuItemAvatarIcon`, `menuItemAvatarBadge`, `menuItemAvatarBox`, `menuItemAvatarImage`, `menuItemAvatarInitials`, `menuItemAvatarSecondInitial`, `menuItemAction`, `menuItemArrow`, `menuItemItem`, `menuItemToggleRipple`, `menuItemToggleRippleWave`, `menuItemToggle`, `menuGroupItems`, `menuGroupLabel`, `menuGroupPanel`, `menuGroupArrow`, `menuViewport`, `menuFooter`, `moreRipple`, `moreRippleWave`.
 
 ### Navigation rail
 
@@ -4032,7 +4036,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `select` | `[item: NavigationRailItem]` |  |
 | `update:selected` | `[value: ListValue \| undefined]` |  |
 
-Parts for `ui`: `root`, `header`, `items`, `place`, `item`, `indicator`, `label`, `footer`, `end`, `icon`, `badgeIcon`, `badgeLabel`, `badge`, `badgeDot`, `menu`, `menuHeader`, `menuGroup`, `menuItemItems`, `menuItemText`, `menuItemTitle`, `menuItemDescription`, `menuItemIcon`, `menuItemAvatar`, `menuItemActions`, `menuItemArrow`, `menuItemAvatarIcon`, `menuItemAvatarInitials`, `menuItemAvatarBox`, `menuItemAvatarImage`, `menuItemAvatarBadge`, `menuItemAvatarSecondInitial`, `menuItemAvatarRipple`, `menuItemCheck`, `menuItemAction`, `menuItemRow`, `menuItemItem`, `menuItemLeading`, `menuItemTrailing`, `menuItemToggle`, `menuItemPanel`, `menuGroupItems`, `menuGroupLabel`, `menuGroupArrow`, `menuGroupPanel`, `menuViewport`, `menuFooter`, `accountText`, `accountDescription`, `accountIcon`, `accountName`, `accountAvatar`, `account`, `accountAvatarIcon`, `accountAvatarInitials`, `accountAvatarBox`, `accountAvatarImage`, `accountAvatarBadge`, `accountAvatarSecondInitial`, `accountAvatarRipple`, `accountMenu`, `accountMenuHeader`, `accountMenuGroup`, `accountMenuItemItems`, `accountMenuItemText`, `accountMenuItemTitle`, `accountMenuItemDescription`, `accountMenuItemIcon`, `accountMenuItemAvatar`, `accountMenuItemActions`, `accountMenuItemArrow`, `accountMenuItemAvatarIcon`, `accountMenuItemAvatarInitials`, `accountMenuItemAvatarBox`, `accountMenuItemAvatarImage`, `accountMenuItemAvatarBadge`, `accountMenuItemAvatarSecondInitial`, `accountMenuItemAvatarRipple`, `accountMenuItemCheck`, `accountMenuItemAction`, `accountMenuItemRow`, `accountMenuItemItem`, `accountMenuItemLeading`, `accountMenuItemTrailing`, `accountMenuItemToggle`, `accountMenuItemPanel`, `accountMenuGroupItems`, `accountMenuGroupLabel`, `accountMenuGroupArrow`, `accountMenuGroupPanel`, `accountMenuViewport`, `accountMenuFooter`, `accountHeading`.
+Parts for `ui`: `root`, `header`, `items`, `place`, `item`, `indicator`, `label`, `footer`, `end`, `icon`, `badge`, `badgeIcon`, `badgeLabel`, `badgeDot`, `menu`, `menuHeader`, `menuGroup`, `menuItemItems`, `menuItemText`, `menuItemRipple`, `menuItemRippleWave`, `menuItemTitle`, `menuItemDescription`, `menuItemIcon`, `menuItemSpinner`, `menuItemSpinnerTrack`, `menuItemSpinnerArc`, `menuItemActions`, `menuItemPanel`, `menuItemLeading`, `menuItemTrailing`, `menuItemRow`, `menuItemCheck`, `menuItemAvatar`, `menuItemAvatarRipple`, `menuItemAvatarRippleWave`, `menuItemAvatarIcon`, `menuItemAvatarBadge`, `menuItemAvatarBox`, `menuItemAvatarImage`, `menuItemAvatarInitials`, `menuItemAvatarSecondInitial`, `menuItemAction`, `menuItemArrow`, `menuItemItem`, `menuItemToggleRipple`, `menuItemToggleRippleWave`, `menuItemToggle`, `menuGroupItems`, `menuGroupLabel`, `menuGroupPanel`, `menuGroupArrow`, `menuViewport`, `menuFooter`, `accountText`, `account`, `accountDescription`, `accountIcon`, `accountMenu`, `accountName`, `accountAvatar`, `accountAvatarRipple`, `accountAvatarRippleWave`, `accountAvatarIcon`, `accountAvatarBadge`, `accountAvatarBox`, `accountAvatarImage`, `accountAvatarInitials`, `accountAvatarSecondInitial`, `accountMenuHeader`, `accountMenuGroup`, `accountMenuItemItems`, `accountMenuItemText`, `accountMenuItemRipple`, `accountMenuItemRippleWave`, `accountMenuItemTitle`, `accountMenuItemDescription`, `accountMenuItemIcon`, `accountMenuItemSpinner`, `accountMenuItemSpinnerTrack`, `accountMenuItemSpinnerArc`, `accountMenuItemActions`, `accountMenuItemPanel`, `accountMenuItemLeading`, `accountMenuItemTrailing`, `accountMenuItemRow`, `accountMenuItemCheck`, `accountMenuItemAvatar`, `accountMenuItemAvatarRipple`, `accountMenuItemAvatarRippleWave`, `accountMenuItemAvatarIcon`, `accountMenuItemAvatarBadge`, `accountMenuItemAvatarBox`, `accountMenuItemAvatarImage`, `accountMenuItemAvatarInitials`, `accountMenuItemAvatarSecondInitial`, `accountMenuItemAction`, `accountMenuItemArrow`, `accountMenuItemItem`, `accountMenuItemToggleRipple`, `accountMenuItemToggleRippleWave`, `accountMenuItemToggle`, `accountMenuGroupItems`, `accountMenuGroupLabel`, `accountMenuGroupPanel`, `accountMenuGroupArrow`, `accountMenuViewport`, `accountMenuFooter`, `accountHeading`.
 
 ### Pagination
 
@@ -4081,7 +4085,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:page` | `[value: number]` |  |
 | `update:pageSize` | `[value: number]` |  |
 
-Parts for `ui`: `root`, `sizes`, `info`, `list`, `page`, `arrow`, `gap`.
+Parts for `ui`: `root`, `sizes`, `select`, `end`, `info`, `list`, `item`, `page`, `arrow`, `gap`, `selectError`, `selectDescription`, `selectContent`, `selectMenu`, `selectSpinner`, `selectSpinnerTrack`, `selectSpinnerArc`, `selectLabel`, `selectLeadingIcon`, `selectTrailingIcon`, `selectHeader`, `selectStep`, `selectList`, `selectInput`, `selectButtonRipple`, `selectButtonRippleWave`, `selectRequired`, `selectMain`, `selectContainer`, `selectOutline`, `selectNotch`, `selectNotchLabel`, `selectLeading`, `selectPrefix`, `selectPlaceholder`, `selectTag`, `selectSuffix`, `selectTrailing`, `selectButton`, `selectButtonIcon`, `selectSteps`, `selectStepIcon`, `selectSupport`, `selectErrorIcon`, `selectErrorText`, `selectCounter`, `selectGroup`, `selectDivider`, `selectAvatar`, `selectBox`, `selectAvatarRipple`, `selectAvatarRippleWave`, `selectAvatarIcon`, `selectAvatarBadge`, `selectAvatarBox`, `selectAvatarImage`, `selectAvatarInitials`, `selectAvatarSecondInitial`, `selectOptionAvatar`, `selectHighlight`, `selectOptionRipple`, `selectTagText`, `selectTagRipple`, `selectTagRippleWave`, `selectTagIcon`, `selectTagSpinner`, `selectTagSpinnerTrack`, `selectTagSpinnerArc`, `selectTagLabel`, `selectTagDot`, `selectTagName`, `selectTagAvatar`, `selectTagRemove`, `selectTagAvatarRipple`, `selectTagAvatarRippleWave`, `selectTagAvatarIcon`, `selectTagAvatarBadge`, `selectTagAvatarBox`, `selectTagAvatarImage`, `selectTagAvatarInitials`, `selectTagAvatarSecondInitial`, `selectTagRemoveRipple`, `selectTagRemoveRippleWave`, `selectTagRemoveIcon`, `selectTagRemoveSpinner`, `selectTagRemoveSpinnerTrack`, `selectTagRemoveSpinnerArc`, `selectTagAction`, `selectOptionAvatarRipple`, `selectOptionAvatarRippleWave`, `selectOptionAvatarIcon`, `selectOptionAvatarBadge`, `selectOptionAvatarBox`, `selectOptionAvatarImage`, `selectOptionAvatarInitials`, `selectOptionAvatarSecondInitial`, `selectHighlightMark`, `selectOptionRippleWave`, `selectArrow`, `selectFooter`, `selectEmpty`, `selectOption`, `selectOptionText`, `selectOptionDescription`, `selectOptionIcon`, `selectOptionCheck`, `selectNative`, `selectListbox`, `selectDividerRow`, `selectOptionAction`, `selectOptionLeading`, `selectOptionTitle`, `selectOptionTrailing`, `selectOptionCheckIcon`, `pageRipple`, `pageRippleWave`, `pageIcon`, `pageSpinner`, `pageSpinnerTrack`, `pageSpinnerArc`, `pageLabel`, `pageLeadingIcon`, `pageTrailingIcon`, `arrowRipple`, `arrowRippleWave`, `arrowIcon`, `arrowSpinner`, `arrowSpinnerTrack`, `arrowSpinnerArc`, `arrowLabel`, `arrowLeadingIcon`, `arrowTrailingIcon`.
 
 ### Sidebar
 
@@ -4128,7 +4132,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:collapsed` | `[value: boolean \| undefined]` |  |
 | `update:section` | `[value: ListValue \| undefined]` |  |
 
-Parts for `ui`: `root`, `panel`, `header`, `headerContent`, `toggle`, `title`, `body`, `list`, `footer`, `account`, `railItems`, `railIndicator`, `railEnd`, `railIcon`, `railLabel`, `rail`, `railBadge`, `railHeader`, `railItem`, `railAccount`, `railMenu`, `railFooter`, `railMenuHeader`, `railMenuGroup`, `railMenuItemItems`, `railMenuItemText`, `railMenuItemTitle`, `railMenuItemDescription`, `railMenuItemIcon`, `railMenuItemAvatar`, `railMenuItemActions`, `railMenuItemArrow`, `railMenuItemAvatarIcon`, `railMenuItemAvatarInitials`, `railMenuItemAvatarBox`, `railMenuItemAvatarImage`, `railMenuItemAvatarBadge`, `railMenuItemAvatarSecondInitial`, `railMenuItemAvatarRipple`, `railMenuItemCheck`, `railMenuItemAction`, `railMenuItemRow`, `railMenuItemItem`, `railMenuItemLeading`, `railMenuItemTrailing`, `railMenuItemToggle`, `railMenuItemPanel`, `railMenuGroupItems`, `railMenuGroupLabel`, `railMenuGroupArrow`, `railMenuGroupPanel`, `railMenuViewport`, `railMenuFooter`, `railBadgeIcon`, `railBadgeLabel`, `railBadgeDot`, `railAccountText`, `railAccountDescription`, `railAccountIcon`, `railAccountName`, `railAccountAvatar`, `railAccountAvatarIcon`, `railAccountAvatarInitials`, `railAccountAvatarBox`, `railAccountAvatarImage`, `railAccountAvatarBadge`, `railAccountAvatarSecondInitial`, `railAccountAvatarRipple`, `railAccountMenu`, `railAccountMenuHeader`, `railAccountMenuGroup`, `railAccountMenuItemItems`, `railAccountMenuItemText`, `railAccountMenuItemTitle`, `railAccountMenuItemDescription`, `railAccountMenuItemIcon`, `railAccountMenuItemAvatar`, `railAccountMenuItemActions`, `railAccountMenuItemArrow`, `railAccountMenuItemAvatarIcon`, `railAccountMenuItemAvatarInitials`, `railAccountMenuItemAvatarBox`, `railAccountMenuItemAvatarImage`, `railAccountMenuItemAvatarBadge`, `railAccountMenuItemAvatarSecondInitial`, `railAccountMenuItemAvatarRipple`, `railAccountMenuItemCheck`, `railAccountMenuItemAction`, `railAccountMenuItemRow`, `railAccountMenuItemItem`, `railAccountMenuItemLeading`, `railAccountMenuItemTrailing`, `railAccountMenuItemToggle`, `railAccountMenuItemPanel`, `railAccountMenuGroupItems`, `railAccountMenuGroupLabel`, `railAccountMenuGroupArrow`, `railAccountMenuGroupPanel`, `railAccountMenuViewport`, `railAccountMenuFooter`, `railAccountHeading`, `railPlace`, `listGroup`, `listItemItems`, `listItemText`, `listItemTitle`, `listItemDescription`, `listItemIcon`, `listItemAvatar`, `listItemActions`, `listItemArrow`, `listItemAvatarIcon`, `listItemAvatarInitials`, `listItemAvatarBox`, `listItemAvatarImage`, `listItemAvatarBadge`, `listItemAvatarSecondInitial`, `listItemAvatarRipple`, `listItemCheck`, `listItemAction`, `listItemRow`, `listItemItem`, `listItemLeading`, `listItemTrailing`, `listItemToggle`, `listItemPanel`, `listGroupItems`, `listGroupLabel`, `listGroupArrow`, `listGroupPanel`, `toggleIcon`, `toggleLabel`, `accountText`, `accountDescription`, `accountIcon`, `accountName`, `accountAvatar`, `accountAvatarIcon`, `accountAvatarInitials`, `accountAvatarBox`, `accountAvatarImage`, `accountAvatarBadge`, `accountAvatarSecondInitial`, `accountAvatarRipple`, `accountMenu`, `accountMenuHeader`, `accountMenuGroup`, `accountMenuItemItems`, `accountMenuItemText`, `accountMenuItemTitle`, `accountMenuItemDescription`, `accountMenuItemIcon`, `accountMenuItemAvatar`, `accountMenuItemActions`, `accountMenuItemArrow`, `accountMenuItemAvatarIcon`, `accountMenuItemAvatarInitials`, `accountMenuItemAvatarBox`, `accountMenuItemAvatarImage`, `accountMenuItemAvatarBadge`, `accountMenuItemAvatarSecondInitial`, `accountMenuItemAvatarRipple`, `accountMenuItemCheck`, `accountMenuItemAction`, `accountMenuItemRow`, `accountMenuItemItem`, `accountMenuItemLeading`, `accountMenuItemTrailing`, `accountMenuItemToggle`, `accountMenuItemPanel`, `accountMenuGroupItems`, `accountMenuGroupLabel`, `accountMenuGroupArrow`, `accountMenuGroupPanel`, `accountMenuViewport`, `accountMenuFooter`, `accountHeading`.
+Parts for `ui`: `root`, `panel`, `header`, `headerContent`, `toggle`, `title`, `body`, `list`, `footer`, `account`, `railItems`, `railIndicator`, `railEnd`, `rail`, `railIcon`, `railMenu`, `railLabel`, `railHeader`, `railBadge`, `railBadgeIcon`, `railBadgeLabel`, `railBadgeDot`, `railItem`, `railFooter`, `railMenuHeader`, `railMenuGroup`, `railMenuItemItems`, `railMenuItemText`, `railMenuItemRipple`, `railMenuItemRippleWave`, `railMenuItemTitle`, `railMenuItemDescription`, `railMenuItemIcon`, `railMenuItemSpinner`, `railMenuItemSpinnerTrack`, `railMenuItemSpinnerArc`, `railMenuItemActions`, `railMenuItemPanel`, `railMenuItemLeading`, `railMenuItemTrailing`, `railMenuItemRow`, `railMenuItemCheck`, `railMenuItemAvatar`, `railMenuItemAvatarRipple`, `railMenuItemAvatarRippleWave`, `railMenuItemAvatarIcon`, `railMenuItemAvatarBadge`, `railMenuItemAvatarBox`, `railMenuItemAvatarImage`, `railMenuItemAvatarInitials`, `railMenuItemAvatarSecondInitial`, `railMenuItemAction`, `railMenuItemArrow`, `railMenuItemItem`, `railMenuItemToggleRipple`, `railMenuItemToggleRippleWave`, `railMenuItemToggle`, `railMenuGroupItems`, `railMenuGroupLabel`, `railMenuGroupPanel`, `railMenuGroupArrow`, `railMenuViewport`, `railMenuFooter`, `railAccount`, `railAccountText`, `railAccountDescription`, `railAccountIcon`, `railAccountMenu`, `railAccountName`, `railAccountAvatar`, `railAccountAvatarRipple`, `railAccountAvatarRippleWave`, `railAccountAvatarIcon`, `railAccountAvatarBadge`, `railAccountAvatarBox`, `railAccountAvatarImage`, `railAccountAvatarInitials`, `railAccountAvatarSecondInitial`, `railAccountMenuHeader`, `railAccountMenuGroup`, `railAccountMenuItemItems`, `railAccountMenuItemText`, `railAccountMenuItemRipple`, `railAccountMenuItemRippleWave`, `railAccountMenuItemTitle`, `railAccountMenuItemDescription`, `railAccountMenuItemIcon`, `railAccountMenuItemSpinner`, `railAccountMenuItemSpinnerTrack`, `railAccountMenuItemSpinnerArc`, `railAccountMenuItemActions`, `railAccountMenuItemPanel`, `railAccountMenuItemLeading`, `railAccountMenuItemTrailing`, `railAccountMenuItemRow`, `railAccountMenuItemCheck`, `railAccountMenuItemAvatar`, `railAccountMenuItemAvatarRipple`, `railAccountMenuItemAvatarRippleWave`, `railAccountMenuItemAvatarIcon`, `railAccountMenuItemAvatarBadge`, `railAccountMenuItemAvatarBox`, `railAccountMenuItemAvatarImage`, `railAccountMenuItemAvatarInitials`, `railAccountMenuItemAvatarSecondInitial`, `railAccountMenuItemAction`, `railAccountMenuItemArrow`, `railAccountMenuItemItem`, `railAccountMenuItemToggleRipple`, `railAccountMenuItemToggleRippleWave`, `railAccountMenuItemToggle`, `railAccountMenuGroupItems`, `railAccountMenuGroupLabel`, `railAccountMenuGroupPanel`, `railAccountMenuGroupArrow`, `railAccountMenuViewport`, `railAccountMenuFooter`, `railAccountHeading`, `railPlace`, `listGroup`, `listItemItems`, `listItemText`, `listItemRipple`, `listItemRippleWave`, `listItemTitle`, `listItemDescription`, `listItemIcon`, `listItemSpinner`, `listItemSpinnerTrack`, `listItemSpinnerArc`, `listItemActions`, `listItemPanel`, `listItemLeading`, `listItemTrailing`, `listItemRow`, `listItemCheck`, `listItemAvatar`, `listItemAvatarRipple`, `listItemAvatarRippleWave`, `listItemAvatarIcon`, `listItemAvatarBadge`, `listItemAvatarBox`, `listItemAvatarImage`, `listItemAvatarInitials`, `listItemAvatarSecondInitial`, `listItemAction`, `listItemArrow`, `listItemItem`, `listItemToggleRipple`, `listItemToggleRippleWave`, `listItemToggle`, `listGroupItems`, `listGroupLabel`, `listGroupPanel`, `listGroupArrow`, `toggleRipple`, `toggleRippleWave`, `toggleIcon`, `toggleSpinner`, `toggleSpinnerTrack`, `toggleSpinnerArc`, `toggleLabel`, `toggleLeadingIcon`, `toggleTrailingIcon`, `accountText`, `accountDescription`, `accountIcon`, `accountMenu`, `accountName`, `accountAvatar`, `accountAvatarRipple`, `accountAvatarRippleWave`, `accountAvatarIcon`, `accountAvatarBadge`, `accountAvatarBox`, `accountAvatarImage`, `accountAvatarInitials`, `accountAvatarSecondInitial`, `accountMenuHeader`, `accountMenuGroup`, `accountMenuItemItems`, `accountMenuItemText`, `accountMenuItemRipple`, `accountMenuItemRippleWave`, `accountMenuItemTitle`, `accountMenuItemDescription`, `accountMenuItemIcon`, `accountMenuItemSpinner`, `accountMenuItemSpinnerTrack`, `accountMenuItemSpinnerArc`, `accountMenuItemActions`, `accountMenuItemPanel`, `accountMenuItemLeading`, `accountMenuItemTrailing`, `accountMenuItemRow`, `accountMenuItemCheck`, `accountMenuItemAvatar`, `accountMenuItemAvatarRipple`, `accountMenuItemAvatarRippleWave`, `accountMenuItemAvatarIcon`, `accountMenuItemAvatarBadge`, `accountMenuItemAvatarBox`, `accountMenuItemAvatarImage`, `accountMenuItemAvatarInitials`, `accountMenuItemAvatarSecondInitial`, `accountMenuItemAction`, `accountMenuItemArrow`, `accountMenuItemItem`, `accountMenuItemToggleRipple`, `accountMenuItemToggleRippleWave`, `accountMenuItemToggle`, `accountMenuGroupItems`, `accountMenuGroupLabel`, `accountMenuGroupPanel`, `accountMenuGroupArrow`, `accountMenuViewport`, `accountMenuFooter`, `accountHeading`.
 
 ### Stepper
 
@@ -4172,7 +4176,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `finish` | `[]` |  |
 | `update:modelValue` | `[value: T \| undefined]` |  |
 
-Parts for `ui`: `root`, `list`, `item`, `step`, `indicator`, `text`, `label`, `description`, `connector`, `panel`.
+Parts for `ui`: `root`, `layout`, `list`, `item`, `step`, `indicator`, `indicatorIcon`, `number`, `text`, `label`, `description`, `connector`, `connectorIcon`, `progress`, `collapse`, `clip`, `panels`, `panel`, `ripple`, `rippleWave`, `spinner`, `spinnerTrack`, `spinnerArc`.
 
 ### Tabs
 
@@ -4218,7 +4222,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|
 | `update:modelValue` | `[value: T \| undefined]` |  |
 
-Parts for `ui`: `root`, `header`, `bar`, `list`, `scroll`, `actions`, `panel`, `tab`, `content`, `icon`, `label`, `badge`, `indicator`.
+Parts for `ui`: `root`, `header`, `bar`, `list`, `scroll`, `scrollIcon`, `actions`, `tab`, `content`, `icon`, `iconSymbol`, `spinner`, `label`, `badge`, `indicator`, `panel`, `badgeIcon`, `badgeLabel`, `badgeDot`, `spinnerTrack`, `spinnerArc`, `ripple`, `rippleWave`.
 
 #### MTab
 
@@ -4249,7 +4253,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `icon` | Replaces the icon. |
 | `badge` | Replaces the badge. |
 
-Parts for `ui`: `tab`, `content`, `icon`, `label`, `badge`, `indicator`.
+Parts for `ui`: `tab`, `content`, `icon`, `iconSymbol`, `spinner`, `label`, `badge`, `indicator`, `badgeIcon`, `badgeLabel`, `badgeDot`, `spinnerTrack`, `spinnerArc`, `ripple`, `rippleWave`.
 
 #### MTabPanel
 
@@ -4291,7 +4295,6 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `filters` | `'chips' \| 'side'` |  | Groups to choose from: chips above the results, or a list beside them. Leave out for neither. |
 | `columns` | `boolean` |  | Groups side by side, two by two, where there is room. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'lg'` | Width, as a dialog's: `xs` 320px, `sm` 384px, `md` 480px, `lg` 640px, `xl` 896px. |
-| `height` | `string \| number` | `'24rem'` | Most the results are tall, with `inline`: a number or any CSS length. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family of the chosen filter and the icons in circles. |
 | `loading` | `boolean` |  | Results are on their way. What is there stays. |
 | `ignoreFilter` | `boolean` |  | The app finds the results, such as on a server: what is typed does not hide any. |
@@ -4329,7 +4332,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:search` | `[value: string]` |  |
 | `update:scope` | `[value: CommandValue \| null]` |  |
 
-Parts for `ui`: `root`, `header`, `input`, `filters`, `results`, `group`, `groupLabel`, `item`, `tile`, `empty`, `footer`.
+Parts for `ui`: `root`, `header`, `input`, `start`, `back`, `close`, `lead`, `leadSymbol`, `crumb`, `crumbLabel`, `crumbIcon`, `trail`, `progress`, `filters`, `chips`, `body`, `side`, `sideItem`, `sideIcon`, `sideLabel`, `sideCount`, `results`, `sections`, `group`, `groupLabel`, `item`, `itemAction`, `itemLeading`, `itemIcon`, `circle`, `circleSymbol`, `itemText`, `itemTitle`, `path`, `itemDescription`, `itemTrailing`, `arrow`, `more`, `tiles`, `tile`, `tileIcon`, `tileIconSymbol`, `tileLabel`, `tileDescription`, `empty`, `emptyState`, `footer`, `hint`, `footerEnd`, `dialogHeader`, `dialogBody`, `dialogText`, `dialog`, `dialogTitle`, `dialogDescription`, `dialogIcon`, `dialogCloseRipple`, `dialogCloseRippleWave`, `dialogClose`, `dialogActions`, `dialogOverlay`, `dialogInner`, `dialogIconSymbol`, `dialogCloseIcon`, `backRipple`, `backRippleWave`, `backIcon`, `backSpinner`, `backSpinnerTrack`, `backSpinnerArc`, `backLabel`, `backLeadingIcon`, `backTrailingIcon`, `closeRipple`, `closeRippleWave`, `closeIcon`, `closeSpinner`, `closeSpinnerTrack`, `closeSpinnerArc`, `closeLabel`, `closeLeadingIcon`, `closeTrailingIcon`, `clearRipple`, `clear`, `clearRippleWave`, `clearIcon`, `clearSpinner`, `clearSpinnerTrack`, `clearSpinnerArc`, `clearLabel`, `clearLeadingIcon`, `clearTrailingIcon`, `progressValue`, `progressTrack`, `progressLabel`, `progressHeader`, `progressBar`, `progressBuffer`, `progressMover`, `progressRest`, `progressStop`, `progressLongBar`, `progressShortBar`, `chipGroupItems`, `chipGroupError`, `chipGroup`, `chipGroupDescription`, `chipGroupLabel`, `chipGroupHeader`, `chipGroupRequired`, `chipGroupErrorIcon`, `chipGroupErrorText`, `chipGroupOptionRipple`, `chipGroupOptionRippleWave`, `chipGroupOption`, `chipGroupOptionText`, `chipGroupOptionError`, `chipGroupOptionDescription`, `chipGroupOptionIcon`, `chipGroupOptionSpinner`, `chipGroupOptionTrack`, `chipGroupOptionSpinnerTrack`, `chipGroupOptionSpinnerArc`, `chipGroupOptionLabel`, `chipGroupOptionActions`, `chipGroupOptionBadge`, `chipGroupOptionBadgeIcon`, `chipGroupOptionBadgeLabel`, `chipGroupOptionBadgeDot`, `chipGroupOptionInput`, `chipGroupOptionRequired`, `chipGroupOptionErrorIcon`, `chipGroupOptionErrorText`, `chipGroupOptionCardRipple`, `chipGroupOptionControl`, `chipGroupOptionMark`, `chipGroupOptionCheck`, `chipGroupOptionDash`, `chipGroupOptionRail`, `chipGroupOptionSocket`, `chipGroupOptionThumb`, `chipGroupOptionCheckedIcon`, `chipGroupOptionUncheckedIcon`, `chipGroupOptionTrackText`, `chipGroupOptionCheckedText`, `chipGroupOptionUncheckedText`, `chipGroupOptionSublabel`, `chipBadge`, `chipBadgeIcon`, `chipBadgeLabel`, `chipBadgeDot`, `itemAvatarRipple`, `itemAvatar`, `itemAvatarRippleWave`, `itemAvatarIcon`, `itemAvatarBadge`, `itemAvatarBox`, `itemAvatarImage`, `itemAvatarInitials`, `itemAvatarSecondInitial`, `tileAvatarRipple`, `tileAvatar`, `tileAvatarRippleWave`, `tileAvatarIcon`, `tileAvatarBadge`, `tileAvatarBox`, `tileAvatarImage`, `tileAvatarInitials`, `tileAvatarSecondInitial`, `itemBadge`, `itemBadgeIcon`, `itemBadgeLabel`, `itemBadgeDot`, `itemKbdText`, `itemKbd`, `itemKbdIcon`, `itemKbdSeparator`, `itemKbdName`, `itemKbdKey`, `hintKbdText`, `hintKbd`, `hintKbdIcon`, `hintKbdSeparator`, `hintKbdName`, `hintKbdKey`, `itemHighlight`, `itemHighlightMark`, `emptyStateText`, `emptyStateWave`, `emptyStateTitle`, `emptyStateDescription`, `emptyStateActions`, `emptyStateBar`, `emptyStateRow`, `emptyStateMark`, `emptyStatePerson`, `emptyStateFooter`, `emptyStateChart`, `emptyStateRows`, `emptyStatePersonRipple`, `emptyStatePersonRippleWave`, `emptyStatePersonIcon`, `emptyStatePersonBadge`, `emptyStatePersonBox`, `emptyStatePersonImage`, `emptyStatePersonInitials`, `emptyStatePersonSecondInitial`, `emptyStateArt`, `emptyStateRings`, `emptyStateRing`, `emptyStateSatellite`, `emptyStateScene`, `emptyStateTile`, `emptyStateRowDot`, `emptyStateRowLines`, `emptyStateRowLine`, `emptyStateChartTitle`, `emptyStateChartBars`, `tileRipple`, `tileRippleWave`, `itemRipple`, `itemRippleWave`.
 
 ### Dialog
 
@@ -4377,7 +4380,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `close` | `[event: DialogCloseEvent]` |  |
 | `closed` | `[]` |  |
 
-Parts for `ui`: `overlay`, `root`, `inner`, `header`, `icon`, `text`, `title`, `description`, `body`, `actions`, `close`.
+Parts for `ui`: `overlay`, `root`, `inner`, `header`, `icon`, `iconSymbol`, `text`, `title`, `description`, `body`, `actions`, `close`, `closeIcon`, `closeRipple`, `closeRippleWave`.
 
 ### Drawer
 
@@ -4427,7 +4430,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `close` | `[event: DrawerCloseEvent]` |  |
 | `closed` | `[]` |  |
 
-Parts for `ui`: `handle`, `overlay`, `root`, `inner`, `header`, `icon`, `text`, `title`, `description`, `body`, `actions`, `close`.
+Parts for `ui`: `overlay`, `root`, `handle`, `content`, `inner`, `header`, `icon`, `iconSymbol`, `text`, `title`, `description`, `body`, `actions`, `close`, `closeIcon`, `closeRipple`, `closeRippleWave`.
 
 ### Popover
 
@@ -4479,7 +4482,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `close` | `[event: PopoverCloseEvent]` |  |
 | `closed` | `[]` |  |
 
-Parts for `ui`: `root`, `inner`, `header`, `icon`, `text`, `title`, `description`, `body`, `actions`, `close`, `arrow`.
+Parts for `ui`: `root`, `inner`, `header`, `icon`, `iconSymbol`, `text`, `title`, `description`, `body`, `actions`, `close`, `closeIcon`, `arrow`, `closeRipple`, `closeRippleWave`.
 
 ### Tooltip
 
@@ -4540,7 +4543,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `elevation` | `0 \| 1 \| 2 \| 3 \| 4 \| 5` |  | Shadow depth, from the theme's scale. `0` removes the shadow. The theme decides when not set. |
 | `bordered` | `boolean` |  | Draw a thin line around it, or remove the theme's with `false`. Goes well with `:elevation="0"`. The theme decides when not set. |
 | `step` | `'sign-in' \| 'sign-up' \| 'forgot' \| 'reset' \| 'otp' \| 'magic-link' \| 'check-email' \| 'sso'` | `'sign-in'` | Where to start; `v-model:step` follows it. The screen that is shown. |
-| `layout` | `'plain' \| 'card' \| 'split' \| 'cover'` | `'card'` |  |
+| `layout` | `'split' \| 'plain' \| 'card' \| 'cover'` | `'card'` |  |
 | `visualSide` | `'start' \| 'end'` | `'end'` | With `split`: the side of the visual. |
 | `visualScheme` | `'dark' \| 'auto' \| 'light'` | `'dark'` | The colour scheme of the visual and what is over it. `auto` follows the page. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Fields and buttons: `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall. The title grows with them. |
@@ -4599,7 +4602,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:step` | `[value: AuthStep]` |  |
 | `update:email` | `[value: string]` |  |
 
-Parts for `ui`: `root`, `frame`, `visual`, `aside`, `pane`, `bar`, `brand`, `actions`, `main`, `card`, `body`, `header`, `mark`, `title`, `description`, `tabs`, `providers`, `form`, `row`, `links`, `link`, `legal`, `footer`.
+Parts for `ui`: `root`, `frame`, `visual`, `art`, `aside`, `pane`, `bar`, `brand`, `brandLogo`, `appName`, `actions`, `main`, `card`, `body`, `header`, `mark`, `markIcon`, `title`, `description`, `email`, `tabs`, `providers`, `provider`, `logo`, `form`, `row`, `links`, `link`, `forgotLink`, `backLink`, `backIcon`, `consent`, `legal`, `legalLink`, `footer`, `live`, `tabsIndicator`, `tabsRipple`, `tabsRippleWave`, `tabsIcon`, `tabsContent`, `tabsSpinner`, `tabsSpinnerTrack`, `tabsSpinnerArc`, `tabsLabel`, `tabsActions`, `tabsHeader`, `tabsIconSymbol`, `tabsBadge`, `tabsBadgeIcon`, `tabsBadgeLabel`, `tabsBadgeDot`, `tabsBar`, `tabsList`, `tabsScroll`, `tabsScrollIcon`, `tabsTab`, `tabsPanel`, `providerRipple`, `providerRippleWave`, `providerIcon`, `providerSpinner`, `providerSpinnerTrack`, `providerSpinnerArc`, `providerLabel`, `providerLeadingIcon`, `providerTrailingIcon`, `field`, `inputError`, `input`, `inputDescription`, `inputContent`, `inputSpinner`, `inputSpinnerTrack`, `inputSpinnerArc`, `inputLabel`, `inputLeadingIcon`, `inputTrailingIcon`, `inputStep`, `inputInput`, `inputButtonRipple`, `inputButtonRippleWave`, `inputRequired`, `inputMain`, `inputContainer`, `inputOutline`, `inputNotch`, `inputNotchLabel`, `inputLeading`, `inputPrefix`, `inputPlaceholder`, `inputTag`, `inputSuffix`, `inputTrailing`, `inputButton`, `inputButtonIcon`, `inputSteps`, `inputStepIcon`, `inputSupport`, `inputErrorIcon`, `inputErrorText`, `inputCounter`, `codeError`, `code`, `codeDescription`, `codeSpinner`, `codeSpinnerTrack`, `codeSpinnerArc`, `codeLabel`, `codeInput`, `codeRequired`, `codePlaceholder`, `codeSupport`, `codeErrorIcon`, `codeErrorText`, `codeRow`, `codeCells`, `codeGroup`, `codeCell`, `codeCaret`, `codeSeparator`, `codeBusy`, `checkboxText`, `checkboxError`, `checkboxRipple`, `checkbox`, `checkboxRippleWave`, `checkboxDescription`, `checkboxIcon`, `checkboxSpinner`, `checkboxTrack`, `checkboxSpinnerTrack`, `checkboxSpinnerArc`, `checkboxLabel`, `checkboxActions`, `checkboxBadge`, `checkboxBadgeIcon`, `checkboxBadgeLabel`, `checkboxBadgeDot`, `checkboxInput`, `checkboxRequired`, `checkboxErrorIcon`, `checkboxErrorText`, `checkboxCardRipple`, `checkboxControl`, `checkboxMark`, `checkboxCheck`, `checkboxDash`, `checkboxRail`, `checkboxSocket`, `checkboxThumb`, `checkboxCheckedIcon`, `checkboxUncheckedIcon`, `checkboxTrackText`, `checkboxCheckedText`, `checkboxUncheckedText`, `checkboxSublabel`, `submitRipple`, `submit`, `submitRippleWave`, `submitIcon`, `submitSpinner`, `submitSpinnerTrack`, `submitSpinnerArc`, `submitLabel`, `submitLeadingIcon`, `submitTrailingIcon`, `magicRipple`, `magic`, `magicRippleWave`, `magicIcon`, `magicSpinner`, `magicSpinnerTrack`, `magicSpinnerArc`, `magicLabel`, `magicLeadingIcon`, `magicTrailingIcon`, `divider`, `dividerLabel`, `notice`, `noticeTitle`, `noticeDescription`, `noticeIcon`, `noticeContent`, `noticeCloseRipple`, `noticeCloseRippleWave`, `noticeClose`, `noticeActions`, `noticeInner`, `noticeBody`, `noticeCloseIcon`, `error`, `errorTitle`, `errorDescription`, `errorIcon`, `errorContent`, `errorCloseRipple`, `errorCloseRippleWave`, `errorClose`, `errorActions`, `errorInner`, `errorBody`, `errorCloseIcon`.
 
 ## Theming
 
@@ -4649,3 +4652,6 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|---|---|
 | `mode` | `'none' \| 'wave' \| 'sweep'` |  | Override the provider's ripple mode for this control. |
 | `disableAnimation` | `boolean` |  | Show plain hover and press states without movement. Inherits from the provider. |
+| `ui` | `RippleSlots` |  | Extra classes per part. |
+
+Parts for `ui`: `root`, `wave`.

@@ -91,6 +91,13 @@ const data = Array.from({ length: 30 }, (_, day) => ({
       <DocsDemo name="line-chart/States" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part of the chart: the axes (<code>yAxis</code>, <code>xAxis</code>, <code>tick</code>), <code>plot</code>, <code>grid</code>, <code>cursor</code>, <code>line</code>, <code>dot</code>, <code>reference</code>, <code>referenceLabel</code>, the empty state (<code>empty</code>, <code>ghost</code>, <code>emptyLabel</code>), the legend (<code>legend</code>, <code>legendItem</code>, <code>swatch</code>, <code>legendName</code>, <code>legendValue</code>) and the tooltip (<code>tooltip</code>, <code>tooltipTitle</code>, <code>tooltipName</code>, <code>tooltipValue</code>, <code>tooltipTotal</code>).
+      </p>
+      <DocsDemo name="line-chart/Styling" />
+    </DocsSection>
+
     <DocsApi component="MLineChart" />
   </DocsPage>
 </template>

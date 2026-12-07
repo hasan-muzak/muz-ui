@@ -4,6 +4,8 @@ import { tv } from '../../utils/tv'
 export const stepperNormal = tv({
   slots: {
     root: '@container w-full min-w-0 text-on-surface',
+    /** The list and the panels beside it, or only a box. */
+    layout: '',
     list: 'm-0 flex min-w-0 list-none p-0',
     item: 'relative flex min-w-0',
     step: 'relative flex min-w-0 items-center rounded-md text-start',
@@ -11,14 +13,19 @@ export const stepperNormal = tv({
       'relative flex size-(--mz-step) shrink-0 items-center justify-center rounded-pill border border-transparent font-medium tabular-nums',
       'transition-[background-color,border-color,color] motion-200 ease-standard',
     ],
+    indicatorIcon: '',
     // As in avatars: the line is cut to the digits, so that they are in the middle.
     number: '[text-box:trim-both_cap_alphabetic] not-supports-[text-box:trim-both_cap_alphabetic]:pt-[0.1em]',
     text: 'flex min-w-0 flex-col',
     label: 'truncate font-medium transition-colors motion-200 ease-standard',
     description: 'text-on-surface-variant',
     connector: '',
+    connectorIcon: '',
     /** The part of a line that is done. */
     progress: 'absolute inset-0 bg-tone transition-[scale] motion-300 ease-standard forced-colors:bg-[Highlight]',
+    collapse: 'grid transition-[grid-template-rows,visibility] motion-200 ease-standard',
+    clip: 'min-h-0 min-w-0 overflow-clip [overflow-clip-margin:0.25rem]',
+    panels: 'min-w-0',
     panel: 'min-w-0 focus-visible:outline-none',
   },
   variants: {

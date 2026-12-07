@@ -40,7 +40,7 @@ const series = ['now', 'before']
 
     <DocsSection title="Lines">
       <p>
-        Without <code>filled</code> there are only lines. A series can be <code>dashed</code> and have its own <code>width</code>.
+        With <code>ui: { line: 'fill-none' }</code> there are only lines. A series can be <code>dashed</code> and have its own <code>width</code>.
       </p>
       <DocsDemo name="radar-chart/Lines" />
     </DocsSection>
@@ -50,6 +50,13 @@ const series = ['now', 'before']
         While <code>loading</code>, what is there stays.
       </p>
       <DocsDemo name="radar-chart/States" />
+    </DocsSection>
+
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>frame</code>, <code>plot</code>, <code>canvas</code>, <code>grid</code> (the web), <code>cursor</code>, <code>marks</code>, <code>line</code>, <code>dot</code>, the values and names (<code>yAxis</code>, <code>xAxis</code>), the empty state (<code>empty</code>, <code>ghost</code>, <code>emptyLabel</code>), the legend (<code>legend</code>, <code>legendItem</code>, <code>swatch</code>, <code>legendName</code>, <code>legendValue</code>) and the tooltip (<code>tooltip</code>, <code>tooltipTitle</code>, <code>tooltipName</code>, <code>tooltipValue</code>, <code>tooltipTotal</code>).
+      </p>
+      <DocsDemo name="radar-chart/Styling" />
     </DocsSection>
 
     <DocsApi component="MRadarChart" />

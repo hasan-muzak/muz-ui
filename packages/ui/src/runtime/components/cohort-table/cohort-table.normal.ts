@@ -7,6 +7,9 @@ import { tv } from '../../utils/tv'
 export const cohortTableNormal = tv({
   slots: {
     root: 'flex min-w-0 flex-col gap-3 text-on-surface [--mz-cohort-bg:var(--mz-card-bg,var(--mz-color-background))] [--mz-cohort-inset:var(--mz-list-inset,0rem)]',
+    // Around what scrolls and the bar on it, so the bar stays at the top.
+    frame: 'relative min-w-0',
+    progress: 'absolute inset-x-0 top-0 z-3',
     scroller: 'group/cohort relative min-w-0 overflow-auto overscroll-x-contain',
     // Tiles are apart by their clear borders, so what scrolls below the header does not show through gaps.
     table: 'border-separate border-spacing-0 tabular-nums',
@@ -17,7 +20,6 @@ export const cohortTableNormal = tv({
       'after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-pill after:bg-on-surface after:opacity-0',
       'data-active:text-on-surface data-active:after:opacity-100',
     ],
-    corner: 'sticky start-0 z-1 bg-(--mz-cohort-bg)',
     label: [
       'relative box-border w-(--mz-cohort-label) max-w-(--mz-cohort-label) min-w-(--mz-cohort-label) truncate border border-transparent ps-[calc(var(--mz-cohort-inset)+0.625rem)] pe-3 text-start font-normal whitespace-nowrap',
       'sticky start-0 z-1 bg-(--mz-cohort-bg)',

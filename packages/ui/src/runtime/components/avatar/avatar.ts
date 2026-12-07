@@ -3,6 +3,7 @@ import type { LabelColor } from '../../utils/tone'
 import type { ClassValue } from '../../utils/tv'
 import type { PrefixedSlots } from '../../utils/ui'
 import type { PopoverSlots } from '../popover/popover'
+import type { RippleSlots } from '../ripple/ripple'
 
 export type AvatarVariant = 'tonal' | 'outlined' | 'filled'
 /** `auto` gives every name a colour of its own, `inherit` takes the one of the text around it. */
@@ -10,7 +11,7 @@ export type AvatarColor = LabelColor | 'auto' | 'inherit'
 export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface AvatarSlots {
+export type AvatarSlots = {
   root?: string
   /** The shape around the picture, the letters or the icon. */
   box?: string
@@ -24,6 +25,8 @@ export interface AvatarSlots {
   /** The ripple of an avatar that is a button or a link. */
   ripple?: string
 }
+/** The ripple's own parts: `rippleWave`. */
+& PrefixedSlots<'ripple', RippleSlots>
 
 /** Settings a group hands to everything in it. */
 export interface AvatarLookProps {

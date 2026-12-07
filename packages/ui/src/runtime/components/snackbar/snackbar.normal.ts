@@ -9,12 +9,14 @@ export const snackbarNormal = tv({
   slots: {
     root: 'relative flex w-full min-w-0 items-start rounded-md border border-transparent text-start shadow-elevation-4',
     icon: 'flex shrink-0 items-center',
+    iconSymbol: '',
     body: 'flex min-w-0 grow flex-wrap items-start gap-x-3',
     content: 'min-w-0 grow basis-40 wrap-break-word',
     title: RICH_TEXT,
     description: ['opacity-80', ...RICH_TEXT],
     actions: 'ms-auto flex shrink-0 flex-wrap items-center gap-1',
     close: 'relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm hover:bg-current/5 focus-ring select-none',
+    closeIcon: 'relative',
   },
   variants: {
     variant: {
@@ -81,6 +83,8 @@ export const snackbarNormal = tv({
  */
 export const snackbarHostNormal = tv({
   slots: {
+    // A wrapper that draws nothing: it carries `aria-live`.
+    live: 'contents',
     // Above dialogs, which are `z-50`. Only the snackbars take the pointer.
     root: 'pointer-events-none fixed inset-x-0 z-60 flex list-none p-3 outline-hidden',
     item: 'group/snackbar pointer-events-auto my-1 grid w-full grid-cols-1 grid-rows-[1fr] outline-hidden data-[state=closed]:pointer-events-none sm:w-fit sm:max-w-md sm:min-w-80',

@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import type { ChoiceOption, ChoiceValue } from '../choice/choice'
+import type { ChoiceOption, ChoiceSlots, ChoiceValue } from '../choice/choice'
 import type { CheckboxGroupProps } from './checkbox'
 import { computed, useTemplateRef } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import ChoiceGroup from '../../internal/ChoiceGroup.vue'
 import { ALL, CHECKBOX_GROUP, lookDefaults, useChoiceGroup } from '../../internal/useChoiceGroup'
+import { forwardUi } from '../../utils/ui'
 import MCheckbox from './Checkbox.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -38,6 +39,9 @@ const model = defineModel<ChoiceValue[]>({
 })
 
 const props = useDefaults(_props, 'MCheckboxGroup')
+// The parts of each choice made from `options`, and of the one that selects all.
+const optionUi = computed(() => forwardUi<ChoiceSlots>(props.ui, 'option'))
+const allUi = computed(() => forwardUi<ChoiceSlots>(props.ui, 'all'))
 const { motionAttr } = useMotionSetting(props)
 const defaults = computed(() => lookDefaults('MCheckbox', props))
 const root = useTemplateRef<InstanceType<typeof ChoiceGroup>>('root')
@@ -92,6 +96,7 @@ function setAll(checked: boolean): void {
       <MCheckbox
         v-if="props.selectAll && props.max === undefined"
         :label="props.selectAll"
+        :ui="allUi"
         :disabled="!selectable.length"
         :loading="isSpinning(ALL)"
         :aria-disabled="props.loading ? 'true' : undefined"
@@ -103,6 +108,7 @@ function setAll(checked: boolean): void {
       <MCheckbox
         v-for="(option, index) in props.options"
         :key="String(option.value)"
+        :ui="optionUi"
         :value="option.value"
         :label="option.label"
         :sublabel="option.sublabel"

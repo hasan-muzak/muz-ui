@@ -85,6 +85,13 @@ const upload: UploadFunction = async (_file, { onProgress, signal }) => {
       <DocsDemo name="file-upload/Icons" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part, and the components inside under their names: <code>button</code> is the Browse button, <code>fileIcon</code> the icon of a file, <code>progress</code> and <code>circle</code> its progress, <code>retry</code> and <code>removeButton</code> its buttons. <code>MFileIcon</code> has its own: <code>paper</code> and <code>format</code>.
+      </p>
+      <DocsDemo name="file-upload/Styling" />
+    </DocsSection>
+
     <DocsApi component="MFileUpload" />
     <DocsApi component="MFileIcon" />
   </DocsPage>

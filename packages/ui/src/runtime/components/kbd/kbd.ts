@@ -7,11 +7,18 @@ export type KbdSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** Named parts that accept extra classes through the `ui` prop. */
 export interface KbdSlots {
+  /** Around all the keys. `class` goes here too. */
   root?: string
   /** One key. */
   key?: string
+  /** The icon of a key that has one, such as the arrows. */
   icon?: string
+  /** Between two keys, such as `+`. */
   separator?: string
+  /** A symbol that stands for the key, such as ⌘. */
+  text?: string
+  /** The key's name: what is shown when there is no symbol, else only read out. */
+  name?: string
 }
 
 export interface KbdProps {

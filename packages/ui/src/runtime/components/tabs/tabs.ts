@@ -1,6 +1,10 @@
 import type { AccentFamily } from '../../color/roles'
+import type { SpinnerSlots } from '../../internal/spinner'
 import type { Radius } from '../../utils/radius'
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { BadgeSlots } from '../badge/badge'
+import type { RippleSlots } from '../ripple/ripple'
 
 export type TabValue = string | number
 export type TabsVariant = 'primary' | 'secondary' | 'tonal' | 'segmented'
@@ -10,19 +14,26 @@ export type TabsOrientation = 'horizontal' | 'vertical'
 export type TabsMount = 'active' | 'visited' | 'all'
 
 /** Named parts of a tab that accept extra classes through the `ui` prop. */
-export interface TabSlots {
+export type TabSlots = {
+  /** The tab: its button or link. `class` goes here too. */
   tab?: string
   /** The element around the icon, the label and the badge. */
   content?: string
+  /** The element around the icon or the spinner. */
   icon?: string
+  /** The icon itself. */
+  iconSymbol?: string
+  /** What turns in place of the icon while it is `loading`. */
+  spinner?: string
   label?: string
+  /** The element around the badge. Its own parts come under `badge…`, such as `badgeLabel`. */
   badge?: string
   /** What marks the selected tab. */
   indicator?: string
-}
+} & PrefixedSlots<'badge', BadgeSlots> & PrefixedSlots<'spinner', SpinnerSlots> & PrefixedSlots<'ripple', RippleSlots>
 
-/** Named parts that accept extra classes through the `ui` prop. Those of a tab apply to every tab. */
-export interface TabsSlots extends TabSlots {
+/** Named parts that accept extra classes through the `ui` prop. Those of a tab apply to every tab, before its own. */
+export type TabsSlots = {
   root?: string
   /** The bar with the tabs and the actions. */
   header?: string
@@ -32,9 +43,29 @@ export interface TabsSlots extends TabSlots {
   list?: string
   /** The two buttons that scroll. */
   scroll?: string
+  /** The arrows of those buttons. */
+  scrollIcon?: string
+  /** Around the `actions` slot. */
   actions?: string
+  /** Of every tab: its button or link. */
+  tab?: string
+  /** Of every tab: around the icon, the label and the badge. */
+  content?: string
+  /** Of every tab: around the icon or the spinner. */
+  icon?: string
+  /** Of every tab: the icon itself. */
+  iconSymbol?: string
+  /** Of every tab: the spinner while it is `loading`. */
+  spinner?: string
+  /** Of every tab: the label. */
+  label?: string
+  /** Of every tab: around the badge. Its own parts come under `badge…`. */
+  badge?: string
+  /** Of every tab: what marks the selected one. */
+  indicator?: string
+  /** Of every panel. */
   panel?: string
-}
+} & PrefixedSlots<'badge', BadgeSlots> & PrefixedSlots<'spinner', SpinnerSlots> & PrefixedSlots<'ripple', RippleSlots>
 
 export interface TabProps {
   /** Identifies the tab in `v-model`, and connects it to the panel with the same value. Not needed for a link. */

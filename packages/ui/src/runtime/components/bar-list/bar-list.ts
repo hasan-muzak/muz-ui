@@ -1,6 +1,9 @@
 import type { LabelColor } from '../../utils/tone'
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
 import type { MetricFormat } from '../metric/metric'
+import type { RippleSlots } from '../ripple/ripple'
+import type { SkeletonSlots } from '../skeleton/skeleton'
 
 export type BarListSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
@@ -23,8 +26,10 @@ export interface BarListItem {
 }
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface BarListSlots {
+export type BarListSlots = {
   root?: string
+  /** The list item around a row, which lays it out in the columns of the list. */
+  item?: string
   /** A row, which is a button or a link when it can be used. */
   row?: string
   icon?: string
@@ -35,10 +40,17 @@ export interface BarListSlots {
   value?: string
   /** Made-up rows with `emptyText` over them. */
   empty?: string
+  /** A made-up name, bar or value. */
+  ghost?: string
+  /** The box of a made-up name, as high as a line. */
+  ghostLabel?: string
+  /** What holds the text over them, in the middle. */
+  emptyLabel?: string
   /** The text over them. */
   emptyText?: string
+  /** A name or a value while loading. Its parts are `skeleton…` (`skeletonBar`). */
   skeleton?: string
-}
+} & PrefixedSlots<'skeleton', SkeletonSlots> & PrefixedSlots<'rowRipple', RippleSlots>
 
 export interface BarListProps {
   /** The rows, largest first: they are shown in this order. */

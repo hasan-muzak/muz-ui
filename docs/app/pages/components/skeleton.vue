@@ -51,6 +51,13 @@
       </p>
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>root</code>, <code>bar</code> (one line, or the box or circle) and <code>content</code>, what is in the slot.
+      </p>
+      <DocsDemo name="skeleton/Styling" />
+    </DocsSection>
+
     <DocsApi component="MSkeleton" />
   </DocsPage>
 </template>

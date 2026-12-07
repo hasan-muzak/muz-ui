@@ -17,6 +17,7 @@ export const alertNormal = tv({
     description: ['py-0.5', ...RICH_TEXT],
     actions: 'flex flex-wrap items-center gap-2',
     close: 'relative -me-1 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm focus-ring transition-colors motion-150 select-none hover:bg-current/5 active:bg-current/8',
+    closeIcon: 'relative',
   },
   variants: {
     variant: {

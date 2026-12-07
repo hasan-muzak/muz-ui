@@ -1,12 +1,15 @@
 import type { ClassValue } from '../../utils/tv'
-import type { ButtonSize, ButtonVariant } from '../button/button'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { ButtonSize, ButtonSlots, ButtonVariant } from '../button/button'
+import type { TooltipSlots } from '../tooltip/tooltip'
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface CopyButtonSlots {
-  /** Around the button and what a screen reader hears. */
+export type CopyButtonSlots = {
+  /** Around the button and what a screen reader hears. `class` goes here too. */
   root?: string
+  /** The button. Its own parts follow: `buttonIcon`, `buttonLabel`, `buttonRipple`… */
   button?: string
-}
+} & PrefixedSlots<'button', ButtonSlots> & PrefixedSlots<'tooltip', TooltipSlots>
 
 export interface CopyButtonProps {
   /** What it copies, or a function that returns it when pressed. */

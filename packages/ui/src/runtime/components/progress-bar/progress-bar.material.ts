@@ -15,6 +15,10 @@ export const progressBarMaterial = tv({
     rest: 'absolute inset-y-0 start-[calc(100%+min(var(--mz-progress-gap),var(--mz-progress)*100%))] rounded-[inherit] w-full bg-tone/20',
     buffer: 'absolute inset-y-0 start-[calc(var(--mz-progress)*100%+var(--mz-progress-gap,0px))] end-[calc((1-var(--mz-buffer))*100%)] rounded-[inherit] bg-tone/25 transition-[inset-inline-start,inset-inline-end] motion-300 ease-standard',
     stop: 'absolute end-0 top-1/2 aspect-square h-full max-h-1 -translate-y-1/2 rounded-[inherit] bg-tone',
+    /** The long one of the two bars that run while nobody knows how long it takes. */
+    longBar: 'animate-progress-long',
+    /** The short one, after it. */
+    shortBar: 'animate-progress-short motion-reduce:hidden',
   },
   variants: {
     size: {

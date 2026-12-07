@@ -2,12 +2,8 @@ import type { FieldProps, FieldSlots, TextProps } from '../field/field'
 
 export type NumberFieldControls = 'stacked' | 'split' | 'none'
 
-export interface NumberFieldSlots extends FieldSlots {
-  /** The element around the buttons, or around each of them with `split`. */
-  steps?: string
-  /** Both buttons. */
-  step?: string
-}
+/** Named parts of a number field that accept extra classes through the `ui` prop: the field's. */
+export type NumberFieldSlots = FieldSlots
 
 export interface NumberFieldProps extends Omit<FieldProps, 'ui'>, Pick<TextProps, 'placeholder' | 'clearable' | 'clearLabel'> {
   /** The smallest number. Without a negative one, phones show a keyboard without a minus. */

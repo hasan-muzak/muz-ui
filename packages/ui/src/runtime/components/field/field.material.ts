@@ -30,7 +30,10 @@ export const fieldMaterial = tv({
       'invisible block h-2.5 w-auto overflow-hidden p-0 text-(length:--mz-field-small) leading-none font-medium whitespace-nowrap',
       'max-w-[calc((1-var(--mz-rest,0))*100%)] transition-[max-width] motion-150 ease-standard',
     ],
+    // The label's text in the gap of the line, which only makes the gap.
+    notchLabel: 'px-1',
     leading: 'relative flex h-(--mz-field-row) shrink-0 items-center text-on-surface-variant group-data-disabled/field:text-on-surface/38',
+    leadingIcon: '',
     // Prefix, control and suffix.
     content: 'flex min-w-0 grow items-start gap-2',
     prefix: 'relative mt-(--mz-field-top,0px) -me-1.5 shrink-0 text-on-surface-variant opacity-[calc(1-var(--mz-rest,0))] group-has-[[data-mz-input]:focus]/box:transition-opacity group-has-[[data-mz-input]:focus]/box:motion-150 group-has-[[data-mz-input]:focus]/box:delay-[calc(75ms*var(--mz-motion-scale))] group-data-disabled/field:text-on-surface/38',
@@ -47,13 +50,22 @@ export const fieldMaterial = tv({
     tag: 'z-1 h-[calc(var(--mz-field-line)+var(--mz-field-tag)*2)] max-w-full min-w-0 shrink',
     suffix: 'relative mt-(--mz-field-top,0px) -ms-1.5 shrink-0 text-on-surface-variant opacity-[calc(1-var(--mz-rest,0))] group-has-[[data-mz-input]:focus]/box:transition-opacity group-has-[[data-mz-input]:focus]/box:motion-150 group-has-[[data-mz-input]:focus]/box:delay-[calc(75ms*var(--mz-motion-scale))] group-data-disabled/field:text-on-surface/38',
     trailing: 'relative flex h-(--mz-field-row) shrink-0 items-center gap-1.5 text-on-surface-variant group-data-disabled/field:text-on-surface/38',
+    trailingIcon: '',
+    spinner: '',
     button: 'relative -mx-1 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-pill focus-ring select-none [--mz-focus-ring-offset:0px] hover:text-on-surface',
+    // Above the button's ripple.
+    buttonIcon: 'relative',
     // As tall as the box with one line, and at its edge.
     steps: 'relative my-[calc((var(--mz-field-row)-var(--mz-field-h))/2)] flex h-(--mz-field-h) shrink-0 gap-px p-1 text-on-surface-variant [--mz-icon-size:1rem]',
     step: 'relative flex min-h-0 grow cursor-pointer touch-manipulation items-center justify-center overflow-hidden rounded-xs select-none [-webkit-touch-callout:none] hover:bg-row-hover hover:text-on-surface active:bg-row-pressed disabled:pointer-events-none disabled:text-on-surface/38',
+    stepIcon: '',
     support: 'flex items-start gap-3 pt-1 text-sm/5',
     description: ['min-w-0 grow text-on-surface-variant group-data-disabled/field:text-on-surface/38', ...RICH_TEXT, '[&_a]:text-tone'],
     error: 'flex min-w-0 grow animate-fade-in items-start gap-1 text-tone [--mz-icon-size:1rem]',
+    errorIcon: '',
+    errorText: '',
+    // The mark of a required field after a label above or beside it.
+    required: 'text-error',
     counter: 'ms-auto shrink-0 text-on-surface-variant tabular-nums group-data-disabled/field:text-on-surface/38',
   },
   variants: {
@@ -134,9 +146,9 @@ export const fieldMaterial = tv({
       true: { container: '[--mz-field-lead:calc(var(--mz-icon-size)+0.5rem)]' },
     },
     controls: {
-      stacked: { steps: '-me-(--mz-field-x) w-7 flex-col' },
-      split: { steps: 'w-(--mz-field-h) not-last:-ms-(--mz-field-x) last:-me-(--mz-field-x)', input: 'text-center' },
-      none: {},
+      stacked: { steps: '-me-(--mz-field-x) w-7 flex-col', input: 'tabular-nums' },
+      split: { steps: 'w-(--mz-field-h) not-last:-ms-(--mz-field-x) last:-me-(--mz-field-x)', input: 'text-center tabular-nums' },
+      none: { input: 'tabular-nums' },
     },
     kind: {
       button: {

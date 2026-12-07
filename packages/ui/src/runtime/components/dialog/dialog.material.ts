@@ -7,12 +7,14 @@ export const MODAL_PARTS_MATERIAL = {
   // The lines appear while content is scrolled under the header or the actions.
   header: 'flex shrink-0 border-b border-transparent px-6 pt-6 pb-3 transition-colors motion-150 last:pb-6 data-divided:border-outline-variant',
   icon: 'flex shrink-0 text-tone [--mz-icon-size:1.5rem]',
+  iconSymbol: '',
   text: 'min-w-0 wrap-break-word',
   title: 'text-sm/5 font-medium',
   description: ['text-on-surface-variant not-first:mt-3', ...RICH_TEXT],
   body: 'min-h-0 grow overflow-y-auto overscroll-contain px-6 py-1 wrap-break-word first:pt-6 last:pb-6',
   actions: 'mt-auto flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-transparent px-6 pt-5 pb-6 transition-colors motion-150 first:pt-6 data-divided:border-outline-variant',
   close: 'absolute end-4 top-5.5 size-9 inline-flex cursor-pointer items-center justify-center rounded-pill text-on-surface-variant focus-ring select-none [--mz-icon-size:1.25rem]',
+  closeIcon: 'relative',
 }
 
 /**

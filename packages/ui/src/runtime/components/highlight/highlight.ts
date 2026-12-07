@@ -3,6 +3,7 @@ import type { ClassValue } from '../../utils/tv'
 
 /** Named parts that accept extra classes through the `ui` prop. */
 export interface HighlightSlots {
+  /** The whole text. `class` goes here too. */
   root?: string
   /** What was found. */
   mark?: string

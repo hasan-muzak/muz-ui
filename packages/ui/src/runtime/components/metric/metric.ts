@@ -1,8 +1,12 @@
 import type { MetricBetter, MetricChangeMode, MetricFormat } from '../../utils/metric'
 import type { Radius } from '../../utils/radius'
 import type { ClassValue } from '../../utils/tv'
-import type { CardHeadingLevel, CardLookProps } from '../card/card'
-import type { ChartColor, ChartCurve, ChartFill, ChartRow } from '../chart/chart'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { CardHeadingLevel, CardLookProps, CardSlots } from '../card/card'
+import type { ChartColor, ChartCurve, ChartFill, ChartRow, ChartSlots } from '../chart/chart'
+import type { ProgressBarSlots } from '../progress-bar/progress-bar'
+import type { SkeletonSlots } from '../skeleton/skeleton'
+import type { TooltipSlots } from '../tooltip/tooltip'
 
 export type { MetricBetter, MetricChangeMode, MetricFormat }
 export type MetricChart = 'area' | 'line' | 'bar'
@@ -10,28 +14,30 @@ export type MetricChart = 'area' | 'line' | 'bar'
 export type MetricLoader = 'skeleton' | 'progress'
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface MetricSlots {
-  /** The card. */
+export type MetricSlots = {
+  /** The card. Its other parts are here too, as they are in `MCard` (`title`, `info`, `header`), but for `description`. */
   root?: string
-  /** The button with the `info` icon. */
-  info?: string
+  /** Around the numbers, the meter and the description, in the card's padding. */
+  content?: string
   /** The value with its unit, the limit and the change. */
   figure?: string
   value?: string
   unit?: string
   /** `/ 1K` after the value, with `max`. */
   limit?: string
+  /** The change, and its arrow. Its tooltip is `changeTooltip` (`changeTooltipArrow`). */
   change?: string
-  /** The bar below, with `max`. */
+  changeIcon?: string
+  /** The bar below, with `max`, and its skeleton. Its parts are `meter…` (`meterBar`). */
   meter?: string
-  /** Stands in for the value and the change while it is loading. */
+  /** Stands in for the value and the change while it is loading. Its parts are `skeleton…` (`skeletonBar`). */
   skeleton?: string
   description?: string
-  /** What is below the content, from edge to edge. */
+  /** What is below the content, from edge to edge. Its parts are `chart…` (`chartLine`, `chartArea`). */
   chart?: string
   /** `No data` on the chart. */
   empty?: string
-}
+} & Omit<CardSlots, 'root' | 'description'> & PrefixedSlots<'changeTooltip', TooltipSlots> & PrefixedSlots<'meter', ProgressBarSlots> & PrefixedSlots<'skeleton', SkeletonSlots> & PrefixedSlots<'chart', ChartSlots>
 
 export interface MetricProps extends Omit<CardLookProps, 'layout' | 'titleVariant' | 'color'> {
   /** What is counted, such as `Total requests`. Use the `title` slot for markup. */

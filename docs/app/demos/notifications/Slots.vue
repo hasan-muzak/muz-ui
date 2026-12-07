@@ -12,7 +12,7 @@ const shown = computed(() => only.value.length
 </script>
 
 <template>
-  <MNotifications :items="shown" inline :tabs="false" height="26rem" end-text="">
+  <MNotifications :items="shown" inline :tabs="false" :ui="{ root: 'max-h-104' }" end-text="">
     <template #actions>
       <MMenu v-model="only" multiple :items="categories.map(title => ({ title, value: title }))" align="end">
         <template #trigger>

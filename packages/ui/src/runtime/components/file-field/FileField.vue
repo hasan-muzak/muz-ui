@@ -1,5 +1,8 @@
 <script setup lang="ts" generic="T extends UploadItem | UploadItem[] | null">
+import type { ButtonSlots } from '../button/button'
 import type { RejectedFile, UploadItem } from '../file-upload/file-upload'
+import type { ProgressCircleSlots } from '../progress-circle/progress-circle'
+import type { TagSlots } from '../tag/tag'
 import type { FileFieldProps } from './file-field'
 import { computed, mergeProps, useAttrs, useId, useTemplateRef } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
@@ -9,6 +12,7 @@ import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import Field from '../../internal/Field.vue'
 import { useFiles } from '../../internal/useFiles'
 import { formatBytes, splitName } from '../../utils/file'
+import { forwardUi } from '../../utils/ui'
 import MButton from '../button/Button.vue'
 import MIcon from '../icon/Icon.vue'
 import MProgressCircle from '../progress-circle/ProgressCircle.vue'
@@ -97,6 +101,8 @@ const rows = computed(() => files.value.map((item) => {
 }))
 const hasTags = computed(() => !!props.multiple && !!props.tags && rows.value.length > 0)
 const shownTags = computed(() => rows.value.slice(0, props.maxTags ?? Infinity))
+/** Files without a tag of their own. */
+const moreTags = computed(() => rows.value.length - shownTags.value.length)
 const tagSize = computed(() => props.size === 'lg'
   ? 'md'
   : 'sm')
@@ -132,6 +138,19 @@ const error = computed(() => [
 
 const recipe = useThemeRecipe({ material: fileFieldMaterial, normal: fileFieldNormal })
 const ui = computed(() => recipe.value({ dragging: isDragging.value }))
+// The tags', the circle's and the button's parts. Their roots are this one's `tag`, `progress` and `browse`.
+const tagUi = computed(() => ({
+  ...forwardUi<TagSlots>(props.ui, 'tag'),
+  root: undefined,
+}))
+const progressUi = computed(() => ({
+  ...forwardUi<ProgressCircleSlots>(props.ui, 'progress'),
+  root: undefined,
+}))
+const browseUi = computed(() => ({
+  ...forwardUi<ButtonSlots>(props.ui, 'browse'),
+  root: undefined,
+}))
 const settings = computed(() => ({
   ...props,
   ui: {
@@ -209,7 +228,7 @@ defineExpose({
     </template>
     <template v-if="$slots.leading || picture" #leading>
       <slot name="leading">
-        <img :src="picture" alt="" :class="ui.preview()" @error="onBroken(picture!)">
+        <img :src="picture" alt="" :class="ui.preview({ class: props.ui?.preview })" @error="onBroken(picture!)">
       </slot>
     </template>
     <template #default="{ control, inputClass, tagClass, placeholderClass }">
@@ -228,21 +247,22 @@ defineExpose({
           :removable="canChange"
           :remove-label="props.removeLabel"
           :disabled="props.disabled"
-          :class="[tagClass, props.ui?.tag]"
+          :class="tagClass"
+          :ui="tagUi"
           :tabindex="-1"
           @mousedown.prevent
           @remove="remove(row.item)"
         >
-          <span class="flex min-w-0 items-baseline gap-1"><span dir="auto" :class="ui.name()"><span :class="ui.start()">{{ row.start }}</span><span class="shrink-0">{{ row.end }}</span></span><bdi v-if="row.size" :class="ui.tagSize({ class: props.ui?.size })">{{ row.size }}</bdi></span>
+          <span :class="ui.fileText({ class: props.ui?.fileText })"><span dir="auto" :class="ui.name({ class: props.ui?.name })"><span :class="ui.start({ class: props.ui?.start })">{{ row.start }}</span><span :class="ui.end({ class: props.ui?.end })">{{ row.end }}</span></span><bdi v-if="row.size" :class="ui.fileSize({ class: props.ui?.fileSize })">{{ row.size }}</bdi></span>
         </MTag>
-        <MTag v-if="rows.length > shownTags.length" :size="tagSize" :label="`\u200E+${rows.length - shownTags.length}`" :disabled="props.disabled" :class="[tagClass, props.ui?.tag]" />
+        <MTag v-if="moreTags" :size="tagSize" :label="`\u200E+${moreTags}`" :disabled="props.disabled" :class="tagClass" :ui="tagUi" />
       </template>
-      <span v-else aria-hidden="true" :class="[inputClass, ui.text()]">
+      <span v-else aria-hidden="true" :class="[inputClass, ui.text({ class: props.ui?.text })]">
         <template v-if="rows.length === 1">
-          <span dir="auto" :class="ui.name()"><span :class="ui.start()">{{ rows[0]!.start }}</span><span class="shrink-0">{{ rows[0]!.end }}</span></span>
+          <span dir="auto" :class="ui.name({ class: props.ui?.name })"><span :class="ui.start({ class: props.ui?.start })">{{ rows[0]!.start }}</span><span :class="ui.end({ class: props.ui?.end })">{{ rows[0]!.end }}</span></span>
           <bdi v-if="rows[0]!.size" :class="ui.size({ class: props.ui?.size })">{{ rows[0]!.size }}</bdi>
         </template>
-        <span v-else-if="rows.length" dir="auto" class="truncate">{{ names }}</span>
+        <span v-else-if="rows.length" dir="auto" :class="ui.names({ class: props.ui?.names })">{{ names }}</span>
         <span v-else :class="placeholderClass">{{ props.placeholder }}</span>
       </span>
       <input
@@ -257,28 +277,28 @@ defineExpose({
         :readonly="undefined"
         :aria-disabled="props.readonly ? 'true' : undefined"
         :data-empty="files.length ? undefined : ''"
-        class="pointer-events-none sr-only"
+        :class="ui.native({ class: props.ui?.native })"
         @keydown="onKeydown"
         @paste="onPaste"
       >
     </template>
-    <template v-if="isBusy || failed.length || hasClear" #buttons="{ button }">
-      <MProgressCircle v-if="isBusy" :size="16" :value="progress" :color="props.color" :aria-labelledby="`${id}-files`" :class="ui.progress()" />
+    <template v-if="isBusy || failed.length || hasClear" #buttons="{ button, buttonIcon, buttonRipple }">
+      <MProgressCircle v-if="isBusy" :size="16" :value="progress" :color="props.color" :aria-labelledby="`${id}-files`" :class="ui.progress({ class: props.ui?.progress })" :ui="progressUi" />
       <button v-else-if="failed.length && canChange" type="button" :aria-label="props.retryLabel" :title="props.retryLabel" :class="button" @click="failed.forEach(row => isFile(row.item) && retry(row.item))">
-        <MRipple />
-        <MIcon name="refresh" class="relative" />
+        <MRipple :ui="buttonRipple" />
+        <MIcon name="refresh" :class="buttonIcon" />
       </button>
       <!-- Not a stop for Tab: Delete does the same. -->
       <button v-if="hasClear" type="button" tabindex="-1" :aria-label="props.clearLabel" :class="button" @mousedown.prevent @click="clear">
-        <MRipple />
-        <MIcon name="close" class="relative" />
+        <MRipple :ui="buttonRipple" />
+        <MIcon name="close" :class="buttonIcon" />
       </button>
     </template>
     <template v-if="$slots.trailing || props.browseLabel" #trailing>
       <slot name="trailing">
-        <MIcon v-if="props.trailingIcon" :name="props.trailingIcon" />
+        <MIcon v-if="props.trailingIcon" :name="props.trailingIcon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon })" />
         <!-- For the eyes. The input is what the keys and a screen reader get. -->
-        <MButton v-if="props.browseLabel" aria-hidden="true" tabindex="-1" :color="props.color" :disabled="!canChange" class="-me-2 h-[calc(var(--mz-field-row)-0.5rem)]" @mousedown.prevent @click="open">
+        <MButton v-if="props.browseLabel" aria-hidden="true" tabindex="-1" :color="props.color" :disabled="!canChange" :class="ui.browse({ class: props.ui?.browse })" :ui="browseUi" @mousedown.prevent @click="open">
           {{ props.browseLabel }}
         </MButton>
       </slot>

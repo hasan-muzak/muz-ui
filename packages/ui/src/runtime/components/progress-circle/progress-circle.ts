@@ -14,12 +14,18 @@ export const CIRCLE_SIZE: Record<ProgressCircleSize, number> = {
 
 /** Named parts that accept extra classes through the `ui` prop. */
 export interface ProgressCircleSlots {
+  /** Around the circle. `class` goes here too. */
   root?: string
+  /** The drawing of both circles. */
+  svg?: string
+  /** The full circle behind. */
   track?: string
   /** The part that is done. */
   bar?: string
   /** What is in the middle. */
   content?: string
+  /** The hourglass that stands for it while animations are off. */
+  icon?: string
 }
 
 export interface ProgressCircleProps {

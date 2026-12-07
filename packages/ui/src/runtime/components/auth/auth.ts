@@ -1,8 +1,15 @@
 import type { ResolvedScheme } from '../../config'
 import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
-import type { ButtonProps, ButtonVariant } from '../button/button'
-import type { OtpFieldProps } from '../otp-field/otp-field'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { AlertSlots } from '../alert/alert'
+import type { ButtonProps, ButtonSlots, ButtonVariant } from '../button/button'
+import type { ChoiceSlots } from '../choice/choice'
+import type { DividerSlots } from '../divider/divider'
+import type { FieldSlots } from '../field/field'
+import type { FormFieldSlots, FormSlots } from '../form/form'
+import type { OtpFieldProps, OtpFieldSlots } from '../otp-field/otp-field'
+import type { TabsSlots } from '../tabs/tabs'
 import type { TextFieldProps } from '../text-field/text-field'
 import type { AuthLogoArt } from './logos'
 
@@ -180,19 +187,26 @@ export interface AuthMessages {
 }
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface AuthSlots {
+export type AuthSlots = {
   root?: string
   /** The box of the layout inside the root: a grid in `split`. */
   frame?: string
   /** What `visual` is in: a panel beside the form, or the background. */
   visual?: string
+  /** The picture of the visual when the `visual` slot is not used. */
+  art?: string
   /** Text over the visual, from the `aside` slot. */
   aside?: string
   /** The side of the form. */
   pane?: string
   /** The header at the top: brand and actions. `align` does not move it. */
   bar?: string
+  /** The logo and the name of the app, or the `brand` slot. */
   brand?: string
+  /** The picture of `logo`. */
+  brandLogo?: string
+  /** The name of the app beside the logo. */
+  appName?: string
   /** The actions at the end of the header. */
   actions?: string
   /** What holds the form in the middle of the pane. */
@@ -201,16 +215,25 @@ export interface AuthSlots {
   card?: string
   /** Everything of one step, which changes with it. */
   body?: string
+  /** The mark, the title and the description of a step. */
   header?: string
   /** A round mark above the title, as of `check-email`. */
   mark?: string
+  /** The icon in the mark. */
+  markIcon?: string
   title?: string
   description?: string
-  /** Sign in and sign up as tabs. */
+  /** The address in the description of `check-email`. */
+  email?: string
+  /** Sign in and sign up as tabs. Their other parts come under `tabs…`, such as `tabsLabel`. */
   tabs?: string
   /** The buttons of the providers. */
   providers?: string
-  /** The form of a step. */
+  /** One provider's button. Its other parts come under `provider…`, such as `providerLabel`. */
+  provider?: string
+  /** The logo in a provider's button. */
+  logo?: string
+  /** The form of a step. The form's other parts come under `form…`. */
   form?: string
   /** "Remember me" and "Forgot password?". */
   row?: string
@@ -218,11 +241,35 @@ export interface AuthSlots {
   links?: string
   /** One link between steps. */
   link?: string
+  /** "Forgot password?", after `link`. */
+  forgotLink?: string
+  /** "Back to sign in", after `link`. */
+  backLink?: string
+  /** The arrow of "Back to sign in". */
+  backIcon?: string
+  /** The text of the consent checkbox. */
+  consent?: string
   /** The legal text. */
   legal?: string
+  /** A link in the legal text and in the consent. */
+  legalLink?: string
   /** Below everything. */
   footer?: string
+  /** What is announced to screen readers. */
+  live?: string
 }
+& PrefixedSlots<'tabs', TabsSlots>
+& PrefixedSlots<'provider', ButtonSlots>
+& PrefixedSlots<'form', FormSlots>
+& PrefixedSlots<'field', FormFieldSlots>
+& PrefixedSlots<'input', FieldSlots>
+& PrefixedSlots<'code', OtpFieldSlots>
+& PrefixedSlots<'checkbox', ChoiceSlots>
+& PrefixedSlots<'submit', ButtonSlots>
+& PrefixedSlots<'magic', ButtonSlots>
+& PrefixedSlots<'divider', DividerSlots>
+& PrefixedSlots<'notice', AlertSlots>
+& PrefixedSlots<'error', AlertSlots>
 
 export interface AuthProps extends SurfaceProps {
   /** Where to start; `v-model:step` follows it. @default 'sign-in' */

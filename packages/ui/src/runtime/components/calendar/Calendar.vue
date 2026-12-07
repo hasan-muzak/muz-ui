@@ -1,7 +1,8 @@
 <script setup lang="ts" generic="T extends CalendarValue = string | null">
 import type { CalendarDate } from '@internationalized/date'
 import type { DateRange, DateUnit } from '../../utils/date'
-import type { CalendarDay, CalendarFooter, CalendarProps, CalendarShortcut, CalendarValue } from './calendar'
+import type { ButtonSlots } from '../button/button'
+import type { CalendarDay, CalendarFooter, CalendarProps, CalendarShortcut, CalendarValue, PickerFooterSlots } from './calendar'
 import { computed, nextTick, shallowRef, useTemplateRef, watch } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
@@ -10,10 +11,10 @@ import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import PickerFooter from '../../internal/PickerFooter.vue'
 import { useToday } from '../../internal/useToday'
 import { countBetween, countText, firstDayFor, formatDate, formatDay, isBefore, readDate, startOfWeek, weekNumberOf, writeDate } from '../../utils/date'
-import { toLength } from '../../utils/length'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { surfaceClass } from '../../utils/surface'
 import { TONE_CLASS } from '../../utils/tone'
+import { forwardUi } from '../../utils/ui'
 import MButton from '../button/Button.vue'
 import { calendarMaterial } from './calendar.material'
 import { calendarNormal } from './calendar.normal'
@@ -613,6 +614,16 @@ const ui = computed(() => recipe.value({
   disabled: !!props.disabled,
 }))
 const radius = computed(() => props.radius && RADIUS_CLASS[props.radius])
+// The parts of the buttons and the footer inside. The buttons' roots are this one's `shortcut` and `nav`, given as their class.
+const shortcutUi = computed(() => ({
+  ...forwardUi<ButtonSlots>(props.ui, 'shortcut'),
+  root: undefined,
+}))
+const navUi = computed(() => ({
+  ...forwardUi<ButtonSlots>(props.ui, 'nav'),
+  root: undefined,
+}))
+const confirmUi = computed(() => forwardUi<PickerFooterSlots>(props.ui, 'confirm'))
 
 defineExpose({
   /** Moves focus to the date that is chosen, or today. */
@@ -635,7 +646,6 @@ defineExpose({
     ref="root"
     role="group"
     :class="ui.root({ class: [TONE_CLASS[props.color ?? 'primary'], surfaceClass(props), props.ui?.root, props.class] })"
-    :style="{ '--mz-day-font': toLength(props.fontSize) }"
     :data-mz-motion="motionAttr"
     :aria-disabled="props.disabled ? 'true' : undefined"
     @pointerleave="pointed = undefined"
@@ -649,13 +659,14 @@ defineExpose({
         :color="props.color"
         :disabled="props.disabled || props.readonly"
         :class="ui.shortcut({ class: props.ui?.shortcut })"
+        :ui="shortcutUi"
         @click="press(shortcut)"
       >
         {{ shortcut.label }}
       </MButton>
     </div>
 
-    <div :class="ui.main()">
+    <div :class="ui.main({ class: props.ui?.main })">
       <div :class="ui.months({ class: props.ui?.months })">
         <div v-for="(panel, index) in panels" :key="index" :class="ui.month({ class: props.ui?.month })">
           <div :class="ui.header({ class: props.ui?.header })">
@@ -668,14 +679,15 @@ defineExpose({
               :aria-label="props.previousLabel"
               :disabled="!canPage(-1)"
               :class="ui.nav({ class: ['rtl:-scale-x-100', props.ui?.nav] })"
+              :ui="navUi"
               @click="page(-1)"
             />
-            <div :class="ui.titles()" aria-live="polite">
+            <div :class="ui.titles({ class: props.ui?.titles })" aria-live="polite">
               <template v-for="part in titleOf(panel)" :key="part.text">
                 <button v-if="part.opens" type="button" :disabled="props.disabled" :class="ui.title({ class: props.ui?.title })" @click="open(part.opens, panel)">
                   {{ part.text }}
                 </button>
-                <span v-else class="px-1 font-medium">{{ part.text }}</span>
+                <span v-else :class="ui.titleText({ class: props.ui?.titleText })">{{ part.text }}</span>
               </template>
             </div>
             <MButton
@@ -687,12 +699,13 @@ defineExpose({
               :aria-label="props.nextLabel"
               :disabled="!canPage(1)"
               :class="ui.nav({ class: ['rtl:-scale-x-100', index < panels.length - 1 && 'sm:hidden', props.ui?.nav] })"
+              :ui="navUi"
               @click="page(1)"
             />
           </div>
 
-          <div :class="ui.body()">
-            <table :key="panel.rows.flat().find(cell => cell)?.key" role="grid" :aria-label="titleOf(panel).map(part => part.text).join(' ')" :aria-multiselectable="props.selection === 'single' ? undefined : 'true'" :class="ui.grid()">
+          <div :class="ui.body({ class: props.ui?.body })">
+            <table :key="panel.rows.flat().find(cell => cell)?.key" role="grid" :aria-label="titleOf(panel).map(part => part.text).join(' ')" :aria-multiselectable="props.selection === 'single' ? undefined : 'true'" :class="ui.grid({ class: props.ui?.grid })">
               <thead v-if="view === 'day'">
                 <tr>
                   <td v-if="props.weekNumbers" />
@@ -747,6 +760,7 @@ defineExpose({
             :can-apply="footer.changed && !anchor && !props.disabled && !props.readonly"
             :cancel-label="props.cancelLabel"
             :apply-label="props.applyLabel"
+            :ui="confirmUi"
             @apply="footer.apply"
             @cancel="footer.cancel"
           >

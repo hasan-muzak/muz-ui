@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { AppBarSlots } from '../app-bar/app-bar'
+import type { DrawerSlots } from '../drawer/drawer'
 import type { AppLayoutProps } from './app-layout'
 import type { AppLayoutContext } from './context'
 import { createReusableTemplate, useResizeObserver } from '@vueuse/core'
@@ -9,6 +11,7 @@ import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { MUZ_STORAGE } from '../../config'
 import LayoutDrawer from '../../internal/LayoutDrawer.vue'
 import { LAYOUT_BREAKPOINT_REM, LAYOUT_NARROW_ONLY, LAYOUT_WIDE_ONLY } from '../../utils/layout'
+import { forwardUi } from '../../utils/ui'
 import MAppBar from '../app-bar/AppBar.vue'
 import { appLayoutMaterial } from './app-layout.material'
 import { appLayoutNormal } from './app-layout.normal'
@@ -44,6 +47,9 @@ const hasNavigation = !!slots.navigation
 const recipe = useThemeRecipe({ material: appLayoutMaterial, normal: appLayoutNormal })
 const ui = computed(() => recipe.value({ variant: props.variant, breakpoint: props.breakpoint, hasNavigation }))
 const part = (name: keyof NonNullable<AppLayoutProps['ui']>) => props.ui?.[name]
+// The app bar it draws without a `header` slot, and the drawer of the navigation on a narrow screen.
+const appBarUi = computed(() => forwardUi<AppBarSlots>(props.ui, 'appBar'))
+const drawerUi = computed(() => forwardUi<DrawerSlots>(props.ui, 'drawer'))
 
 // ── Folding, kept for the next visit ──────────────────────────────────────────────────────
 
@@ -109,13 +115,13 @@ const [DefineHeader, Header] = createReusableTemplate()
         :class="ui.header({ class: [!$slots.header && LAYOUT_NARROW_ONLY[props.breakpoint], part('header')] })"
       >
         <slot name="header">
-          <MAppBar :title="props.title" />
+          <MAppBar :title="props.title" :ui="appBarUi" />
         </slot>
       </header>
     </DefineHeader>
-    <a :href="`#${mainId}`" :class="ui.skip()">{{ props.skipLabel }}</a>
+    <a :href="`#${mainId}`" :class="ui.skip({ class: part('skip') })">{{ props.skipLabel }}</a>
     <Header v-if="props.headerWidth === 'full'" />
-    <div :class="ui.frame()">
+    <div :class="ui.frame({ class: part('frame') })">
       <div v-if="hasNavigation" data-mz-layout-navigation :class="ui.navigation({ class: [LAYOUT_WIDE_ONLY[props.breakpoint], part('navigation')] })">
         <slot name="navigation" :collapsed="collapsed" />
       </div>
@@ -131,7 +137,7 @@ const [DefineHeader, Header] = createReusableTemplate()
         </footer>
       </div>
     </div>
-    <LayoutDrawer v-if="hasNavigation" v-model:open="drawer" :label="props.navigationLabel" :still="animationDisabled">
+    <LayoutDrawer v-if="hasNavigation" v-model:open="drawer" :label="props.navigationLabel" :still="animationDisabled" :ui="drawerUi">
       <slot name="navigation" :collapsed="false" />
     </LayoutDrawer>
   </div>

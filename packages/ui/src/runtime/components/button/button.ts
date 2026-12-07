@@ -1,16 +1,26 @@
 import type { AccentFamily } from '../../color/roles'
+import type { SpinnerSlots } from '../../internal/spinner'
 import type { Radius } from '../../utils/radius'
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { RippleSlots } from '../ripple/ripple'
 
 export type ButtonVariant = 'filled' | 'tonal' | 'elevated' | 'outlined' | 'text'
 export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** Named parts of the button that accept extra classes through the `ui` prop. */
-export interface ButtonSlots {
+export type ButtonSlots = {
+  /** The button or link. `class` goes here too. */
   root?: string
+  /** The text, around the default slot. */
   label?: string
+  /** Both icons, and the spinner while it is busy. */
   icon?: string
-}
+  /** The icon before the label only, after `icon`. */
+  leadingIcon?: string
+  /** The icon after the label only, after `icon`. */
+  trailingIcon?: string
+} & PrefixedSlots<'ripple', RippleSlots> & PrefixedSlots<'spinner', SpinnerSlots>
 
 export interface ButtonProps {
   /** Emphasis. @default 'filled' */

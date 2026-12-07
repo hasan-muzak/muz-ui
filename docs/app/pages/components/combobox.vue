@@ -41,6 +41,13 @@
       </p>
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> takes the same parts as a select. The tags take theirs under <code>tag</code>, as <code>tagRemove</code> for their buttons.
+      </p>
+      <DocsDemo name="combobox/Styling" />
+    </DocsSection>
+
     <DocsApi component="MCombobox" />
   </DocsPage>
 </template>

@@ -1,7 +1,8 @@
 import type { AccentFamily } from '../../color/roles'
 import type { ClassValue } from '../../utils/tv'
-import type { ButtonSize } from '../button/button'
-import type { ChartFormat, ChartRow, ChartSeries, ChartTooltipItem } from '../chart/chart'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { ButtonSize, ButtonSlots } from '../button/button'
+import type { ChartFormat, ChartLegendSlots, ChartRow, ChartSeries, ChartTooltipItem, ChartTooltipSlots } from '../chart/chart'
 
 /** A `Date`, a timestamp in milliseconds, or text such as `2026-12-05T14:42:00Z`. Text without a zone is what the clocks showed. */
 export type HistogramTime = string | number | Date
@@ -25,30 +26,75 @@ export interface HistogramTooltipScope extends HistogramBar {
   items: ChartTooltipItem[]
 }
 
+/** The parts of the buttons of a histogram, in it and in `MHistogramControls`. */
+export type HistogramControlsSlots = {
+  /** The buttons together. */
+  controls?: string
+  /** The button that follows the present, with `live`. */
+  live?: string
+  /** The dot in it, which pulses while it follows. */
+  pulse?: string
+} & PrefixedSlots<'live', ButtonSlots> & PrefixedSlots<'zoomOut', ButtonSlots> & PrefixedSlots<'zoomIn', ButtonSlots>
+
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface HistogramSlots {
+export type HistogramSlots = {
   root?: string
   /** Above the bars: the legend and the buttons. */
   header?: string
+  /** The buttons, with the `controls` slot. Those of `controls` are `controls…` (`controlsZoomIn`). */
   controls?: string
-  legend?: string
-  legendItem?: string
+  live?: string
+  pulse?: string
+  /** The arrows at the sides, the bars and the times between them. */
   body?: string
-  /** The arrows at the sides. */
+  /** An arrow at a side. Its parts are `pan…` (`panIcon`). */
   pan?: string
+  /** The values at the side, with `yAxis`. */
+  yAxis?: string
+  axisTick?: string
+  /** The bars and the times below them. */
+  main?: string
+  /** Where the bars are. It is the focus ring, and dragging over it chooses a range. */
   plot?: string
-  bar?: string
+  /** A line behind the bars, at a value. */
   grid?: string
+  /** What cuts off the bars that slide past the sides. */
+  clip?: string
+  /** The bars together, which slide. It fades while loading. */
+  track?: string
+  /** A bar: one time. */
+  bar?: string
+  /** A series' part of a bar. */
+  segment?: string
+  /** The line at the bar that is pointed at. */
   cursor?: string
+  /** The made-up bars while loading without values. */
+  ghost?: string
+  /** What shows without values, with `emptyText`. */
+  empty?: string
+  /** The range that is being chosen by dragging. */
+  brush?: string
   /** The band with the times below the bars. */
   strip?: string
-  handle?: string
-  /** The time at a handle. */
-  handleLabel?: string
+  /** What is left out of a range that is being changed, on the band. */
+  rest?: string
+  /** The times on the band together, which slide with the bars. */
+  ticks?: string
+  /** A time on the band: its line, and its text. */
+  tick?: string
+  tickLabel?: string
+  /** What is seen somewhere else, from `viewing`, and the eye on it. */
   marker?: string
+  markerFlag?: string
+  /** A handle at an end of the range, and its line, its knob and its time. */
+  handle?: string
+  handleLine?: string
+  handleKnob?: string
+  handleLabel?: string
+  /** What changes the height, with `resizable`, and its bar. */
   grip?: string
-  tooltip?: string
-}
+  gripBar?: string
+} & ChartLegendSlots & ChartTooltipSlots & PrefixedSlots<'pan', ButtonSlots> & PrefixedSlots<'controls', Omit<HistogramControlsSlots, 'controls'>>
 
 export interface HistogramProps {
   /** Counts with a time, in any steps, or single events. What is in the same bar is added up. Can be missing while it is on its way. */
@@ -152,4 +198,6 @@ export interface HistogramControlsProps {
   disableAnimation?: boolean
   /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */
   class?: ClassValue
+  /** Extra classes per part. */
+  ui?: HistogramControlsSlots
 }

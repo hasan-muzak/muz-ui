@@ -1,10 +1,13 @@
 <script setup lang="ts">
+import type { ButtonSlots } from '../button/button'
+import type { TooltipSlots } from '../tooltip/tooltip'
 import type { CopyButtonProps } from './copy-button'
 import { useClipboard } from '@vueuse/core'
 import { computed, ref, useSlots } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
+import { forwardUi } from '../../utils/ui'
 import MButton from '../button/Button.vue'
 import MTooltip from '../tooltip/Tooltip.vue'
 import { copyButtonMaterial } from './copy-button.material'
@@ -34,6 +37,12 @@ const props = useDefaults(_props, 'MCopyButton')
 const { animationDisabled, motionAttr } = useMotionSetting(props)
 const recipe = useThemeRecipe({ material: copyButtonMaterial, normal: copyButtonNormal })
 const ui = computed(() => recipe.value())
+// The button's root is this one's `button` part, given as its class.
+const buttonUi = computed(() => ({
+  ...forwardUi<ButtonSlots>(props.ui, 'button'),
+  root: undefined,
+}))
+const tooltipUi = computed(() => forwardUi<TooltipSlots>(props.ui, 'tooltip'))
 const slots = useSlots()
 
 // `legacy` copies on a page without HTTPS too, such as an app on a local network.
@@ -62,6 +71,7 @@ const hovered = ref(false)
       :text="name"
       :disabled="!withTooltip || props.disabled"
       :disable-animation="animationDisabled"
+      :ui="tooltipUi"
       @update:open="hovered = $event"
     >
       <MButton
@@ -74,6 +84,7 @@ const hovered = ref(false)
         :data-copied="copied || undefined"
         :disable-animation="animationDisabled"
         :class="ui.button({ class: props.ui?.button })"
+        :ui="buttonUi"
         @click="onClick"
       >
         <template v-if="$slots.default" #default>

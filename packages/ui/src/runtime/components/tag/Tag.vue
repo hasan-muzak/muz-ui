@@ -1,6 +1,10 @@
 <script setup lang="ts">
+import type { RemoveButtonSlots } from '../../internal/remove-button'
+import type { SpinnerSlots } from '../../internal/spinner'
+import type { AvatarSlots } from '../avatar/avatar'
+import type { RippleSlots } from '../ripple/ripple'
 import type { TagProps } from './tag'
-import { computed, useAttrs, useId, useTemplateRef } from 'vue'
+import { computed, inject, useAttrs, useId, useTemplateRef } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
@@ -9,10 +13,12 @@ import Spinner from '../../internal/Spinner.vue'
 import { useRemoval } from '../../internal/useRemoval'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { TONE_CLASS } from '../../utils/tone'
+import { forwardUi, mergeUi } from '../../utils/ui'
 import { partAvatarProps } from '../avatar/avatar'
 import MAvatar from '../avatar/Avatar.vue'
 import MIcon from '../icon/Icon.vue'
 import MRipple from '../ripple/Ripple.vue'
+import { TAG_UI } from './tag'
 import { tagMaterial } from './tag.material'
 import { tagNormal } from './tag.normal'
 
@@ -54,6 +60,20 @@ const ui = computed(() => recipe.value({
   pressable: pressable.value,
   removable: props.removable,
 }))
+// A group's `tag*` parts first, then the tag's own.
+const groupUi = inject(TAG_UI, undefined)
+const parts = computed(() => mergeUi(groupUi?.value, props.ui))
+const rippleUi = computed(() => forwardUi<RippleSlots>(parts.value, 'ripple'))
+const spinnerUi = computed(() => forwardUi<SpinnerSlots>(parts.value, 'spinner'))
+// Their roots are this one's `avatar` and `remove` parts, given as their class.
+const avatarUi = computed(() => ({
+  ...forwardUi<AvatarSlots>(parts.value, 'avatar'),
+  root: undefined,
+}))
+const removeUi = computed(() => ({
+  ...forwardUi<RemoveButtonSlots>(parts.value, 'remove'),
+  root: undefined,
+}))
 
 const root = useTemplateRef<HTMLElement>('root')
 const { onKeydown } = useRemoval(root, {
@@ -70,7 +90,7 @@ const rest = computed(() => {
 <template>
   <span
     ref="root"
-    :class="ui.root({ class: [TONE_CLASS[props.color ?? 'neutral'], props.radius && RADIUS_CLASS[props.radius], props.ui?.root, props.class] })"
+    :class="ui.root({ class: [TONE_CLASS[props.color ?? 'neutral'], props.radius && RADIUS_CLASS[props.radius], parts?.root, props.class] })"
     :style="$attrs.style as string"
     :data-variant="props.variant"
     :data-disabled="props.disabled ? '' : undefined"
@@ -89,24 +109,24 @@ const rest = computed(() => {
       :aria-busy="props.loading && !props.removable ? 'true' : undefined"
       :data-disabled="props.disabled ? '' : undefined"
       :data-mz-action="pressable ? '' : undefined"
-      :class="ui.action({ class: props.ui?.action })"
+      :class="ui.action({ class: parts?.action })"
     >
-      <MRipple v-if="pressable" />
-      <Spinner v-if="props.loading && !props.removable" :still="animationDisabled" :class="ui.icon({ class: props.ui?.icon })" />
+      <MRipple v-if="pressable" :ui="rippleUi" />
+      <Spinner v-if="props.loading && !props.removable" :still="animationDisabled" :class="ui.icon({ class: parts?.icon })" :ui="spinnerUi" />
       <slot v-else name="leading">
-        <MAvatar v-if="props.avatar" v-bind="partAvatarProps(props.avatar, props.label)" :class="ui.avatar({ class: props.ui?.avatar })" />
-        <MIcon v-else-if="props.icon" :name="props.icon" :class="ui.icon({ class: props.ui?.icon })" />
+        <MAvatar v-if="props.avatar" v-bind="partAvatarProps(props.avatar, props.label)" :class="ui.avatar({ class: parts?.avatar })" :ui="avatarUi" />
+        <MIcon v-else-if="props.icon" :name="props.icon" :class="ui.icon({ class: parts?.icon })" />
         <span
           v-else-if="props.dot"
           aria-hidden="true"
-          :class="ui.dot({ class: props.ui?.dot })"
+          :class="ui.dot({ class: parts?.dot })"
           :style="typeof props.dot === 'string' ? { backgroundColor: props.dot } : undefined"
         />
       </slot>
-      <span :id="`${id}-label`" class="contents">
+      <span :id="`${id}-label`" :class="ui.text({ class: parts?.text })">
         <!-- The colon is for screen readers; the line stands for it on the screen. -->
-        <span v-if="props.name" :class="ui.name({ class: props.ui?.name })">{{ props.name }}<span class="sr-only">: </span></span>
-        <span :class="ui.label({ class: props.ui?.label })"><slot>{{ props.label }}</slot></span>
+        <span v-if="props.name" :class="ui.name({ class: parts?.name })">{{ props.name }}<span class="sr-only">: </span></span>
+        <span :class="ui.label({ class: parts?.label })"><slot>{{ props.label }}</slot></span>
       </span>
     </component>
     <RemoveButton
@@ -116,7 +136,8 @@ const rest = computed(() => {
       :disabled="props.disabled"
       :loading="props.loading"
       :still="animationDisabled"
-      :class="ui.remove({ class: props.ui?.remove })"
+      :class="ui.remove({ class: parts?.remove })"
+      :ui="removeUi"
       @remove="emit('remove')"
     />
   </span>

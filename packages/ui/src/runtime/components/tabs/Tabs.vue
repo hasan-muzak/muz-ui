@@ -163,7 +163,7 @@ const split = computed(() => {
               :data-more-end="more.end && !isVertical ? '' : undefined"
             >
               <slot>
-                <MTab v-for="(item, index) in props.items" :key="tabValue(item, index)" v-bind="{ ...item, content: undefined }" :value="tabValue(item, index)">
+                <MTab v-for="(item, index) in props.items" :key="tabValue(item, index)" v-bind="{ ...item, content: undefined }" :value="tabValue(item, index)" :ui="item.ui">
                   <template v-if="$slots.label" #default>
                     <slot name="label" :item="item" :index="index" />
                   </template>
@@ -177,10 +177,10 @@ const split = computed(() => {
           <!-- For a mouse without a second wheel. The keys and a finger scroll by themselves. -->
           <template v-if="!isVertical">
             <button v-if="more.start" type="button" tabindex="-1" aria-hidden="true" :class="ui.scroll({ class: ['start-0', props.ui?.scroll] })" @click="scroll(-1)">
-              <MIcon name="chevron_left" />
+              <MIcon name="chevron_left" :class="ui.scrollIcon({ class: props.ui?.scrollIcon })" />
             </button>
             <button v-if="more.end" type="button" tabindex="-1" aria-hidden="true" :class="ui.scroll({ class: ['end-0', props.ui?.scroll] })" @click="scroll(1)">
-              <MIcon name="chevron_right" />
+              <MIcon name="chevron_right" :class="ui.scrollIcon({ class: props.ui?.scrollIcon })" />
             </button>
           </template>
         </component>

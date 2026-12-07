@@ -15,16 +15,20 @@ export const cardNormal = tv({
     ],
     /** The button or link behind everything. */
     // In forced colours the unused focus ring is not transparent, and would hide the lines of a joined group.
+    /** Inside the box, round as it is, handing its settings down. */
+    wrapper: 'rounded-[inherit]',
     cover: 'absolute inset-0 forced-colors:not-focus-visible:outline-none cursor-pointer rounded-[inherit] focus-ring [--mz-focus-ring-offset:calc(var(--mz-focus-ring-width)*-1)] data-disabled:cursor-default',
     loader: 'absolute inset-x-0 top-0 z-1',
     media: 'relative min-w-0 shrink-0 [&>:is(img,video)]:block [&>:is(img,video)]:w-full [&>:is(img,video)]:object-cover',
     main: 'relative flex min-w-0 grow flex-col rounded-[inherit]',
     header: 'relative flex min-w-0 items-start gap-2 rounded-t-[inherit] px-(--mz-card-pad) pt-(--mz-card-pad) last:pb-(--mz-card-pad)',
     icon: 'relative flex h-[1lh] shrink-0 items-center text-on-surface-variant',
+    iconSymbol: '',
     text: 'relative min-w-0 grow wrap-break-word',
     title: '',
     /** The button with the `info` icon, after the title. */
     info: 'relative ms-1 inline-flex size-4 cursor-help items-center justify-center rounded-pill align-[-0.1875rem] text-on-surface-variant outline-none focus-ring hover:text-on-surface [--mz-icon-size:0.875rem]',
+    infoSymbol: '',
     description: 'text-on-surface-variant',
     // As tall as a line of the title, whatever is in it.
     actions: 'relative my-[calc((1lh-1.75rem)/2)] flex min-h-7 shrink-0 items-center gap-1 [--mz-button-bleed:-0.375rem]',

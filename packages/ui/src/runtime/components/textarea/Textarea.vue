@@ -3,10 +3,13 @@ import type { TextareaProps } from './textarea'
 import { computed, mergeProps, useAttrs, useId } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
+import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import Field from '../../internal/Field.vue'
 import { useTextControl } from '../../internal/useTextControl'
 import MIcon from '../icon/Icon.vue'
 import MRipple from '../ripple/Ripple.vue'
+import { textareaMaterial } from './textarea.material'
+import { textareaNormal } from './textarea.normal'
 
 defineOptions({ inheritAttrs: false })
 
@@ -57,6 +60,12 @@ const counter = computed(() => {
     : `${value.value.length}/${props.maxlength}`
 })
 
+const recipe = useThemeRecipe({ material: textareaMaterial, normal: textareaNormal })
+const ui = computed(() => recipe.value({
+  resize: props.resize,
+  endless: props.resize === 'auto' && !props.maxRows,
+}))
+
 function onClear(): void {
   clear()
   emit('clear')
@@ -90,12 +99,12 @@ defineExpose({
       <slot name="leading" />
     </template>
     <template #default="{ control, inputClass, floating }">
-      <div class="relative grid min-w-0 grow">
+      <div :class="ui.area({ class: props.ui?.area })">
         <!-- The same text in the same cell gives the cell its height. Needs no measuring, also not on the server. -->
         <div
           v-if="props.resize === 'auto'"
           aria-hidden="true"
-          class="invisible col-start-1 row-start-1 mt-(--mz-field-top,0px) max-h-(--mz-max-height,none) min-h-(--mz-min-height) overflow-hidden wrap-break-word whitespace-pre-wrap"
+          :class="ui.mirror({ class: props.ui?.mirror })"
           :style="{ '--mz-min-height': `${props.rows}lh`, '--mz-max-height': props.maxRows && `${props.maxRows}lh` }"
         >
           {{ `${value} ` }}
@@ -106,15 +115,15 @@ defineExpose({
           :rows="props.resize === 'auto' ? 1 : props.rows"
           :placeholder="props.placeholder ?? (floating ? ' ' : undefined)"
           :maxlength="props.maxlength"
-          class="col-start-1 row-start-1" :class="[inputClass, props.resize === 'vertical' ? 'resize-y' : 'resize-none', props.resize === 'auto' && !props.maxRows && 'overflow-hidden']"
+          :class="ui.input({ class: inputClass })"
         />
       </div>
     </template>
-    <template v-if="hasClear" #buttons="{ button }">
+    <template v-if="hasClear" #buttons="{ button, buttonIcon, buttonRipple }">
       <!-- Not a stop for Tab: whoever uses the keys can empty a field with them. -->
       <button type="button" tabindex="-1" :aria-label="props.clearLabel" :class="button" @mousedown.prevent @click="onClear">
-        <MRipple />
-        <MIcon name="close" class="relative" />
+        <MRipple :ui="buttonRipple" />
+        <MIcon name="close" :class="buttonIcon" />
       </button>
     </template>
     <template v-if="$slots.trailing" #trailing>

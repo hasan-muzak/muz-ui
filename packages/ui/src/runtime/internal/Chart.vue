@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ChartSettings, ChartTooltipItem, ChartTooltipScope } from '../components/chart/chart'
+import type { RippleSlots } from '../components/ripple/ripple'
 import type { Scale, Span } from '../utils/chart'
 import { useDevicePixelRatio, useElementSize } from '@vueuse/core'
 import { computed, ref, useAttrs, useId, useTemplateRef } from 'vue'
@@ -9,7 +10,9 @@ import { useMotionSetting } from '../composables/useMotionSetting'
 import { useMuzContext } from '../composables/useMuz'
 import { useThemeRecipe } from '../composables/useThemeRecipe'
 import { alone, chartColor, createScale, drawSeries, ghostLine, layOut, nearest, placeOf, readRows, readSeries, readValue, rowLabels, titleText, valueText } from '../utils/chart'
+import { withParts } from '../utils/chart-parts'
 import { toLength } from '../utils/length'
+import { forwardUi } from '../utils/ui'
 import ChartLegend from './ChartLegend.vue'
 import ChartTooltip from './ChartTooltip.vue'
 import { useChartPointer } from './useChartPointer'
@@ -423,13 +426,16 @@ const legend = computed(() => props.sparkline
 /** The series someone points at in the legend. The others step back. */
 const picked = ref<string>()
 const fade = (key: string): string | false => !!picked.value && picked.value !== key && !hidden.value.includes(picked.value) && 'opacity-20'
-const ui = computed(() => recipe.value({
+const look = computed(() => recipe.value({
   type,
   horizontal: isHorizontal.value,
   labelled: showsYAxis.value && !isHorizontal.value,
   animated: !animationDisabled.value,
   loading: !!props.loading,
 }))
+/** Every part with what `ui` adds to it, also in the legend and the tooltip. */
+const ui = computed(() => withParts(look.value, props.ui))
+/** For a part that is not the slot of its name: the axes swap places when `horizontal`. */
 const part = (name: keyof NonNullable<ChartSettings['ui']>): string | undefined => props.ui?.[name]
 function barEnd(bar: Bar): string | false {
   return bar.isEnd && (isHorizontal.value
@@ -452,7 +458,7 @@ const ghost = ghostLine(id)
 <template>
   <figure
     v-bind="attrs"
-    :class="ui.root({ class: [part('root'), props.class] })"
+    :class="ui.root({ class: props.class })"
     :style="[attrs.style as string, { height }]"
     :aria-busy="props.loading ? 'true' : undefined"
     :data-mz-motion="motionAttr"
@@ -463,32 +469,31 @@ const ghost = ghostLine(id)
       v-model:picked="picked"
       :entries="series.map(entry => ({ ...entry, swatch: swatchOf(entry.key) }))"
       :ui="ui"
+      :ripple="forwardUi<RippleSlots>(props.ui, 'legendRipple')"
       :still="animationDisabled"
-      :item-class="part('legendItem')"
       :total="props.legendTotal ? { name: props.totalLabel ?? 'Total', value: props.legendTotal } : undefined"
-      :class="ui.legend({ class: [legend === 'bottom' ? 'order-last pt-3' : 'pb-3', part('legend')] })"
+      :class="ui.legend({ class: legend === 'bottom' ? 'order-last pt-3' : 'pb-3' })"
     />
 
     <!-- Time goes from left to right in every language. Names of a horizontal chart are where its text begins. -->
-    <div :class="ui.body({ class: part('body') })" :dir="isHorizontal ? undefined : 'ltr'" :style="{ paddingInlineEnd: valueRoom }">
-      <div v-if="!isHorizontal && showsYAxis" aria-hidden="true" :class="ui.yAxis({ class: part('yAxis') })">
+    <div :class="ui.body()" :dir="isHorizontal ? undefined : 'ltr'" :style="{ paddingInlineEnd: valueRoom }">
+      <div v-if="!isHorizontal && showsYAxis" aria-hidden="true" :class="ui.yAxis()">
         <template v-for="(tick, index) in [...scale.ticks].reverse()" :key="tick">
           <span :style="{ flexGrow: tickGaps[index] }" />
-          <span class="flex h-0 items-center justify-end" :class="ui.tick()"><bdi>{{ isEmpty ? '' : tickText(tick) }}</bdi></span>
+          <span :class="ui.tick({ class: 'flex h-0 items-center justify-end' })"><bdi>{{ isEmpty ? '' : tickText(tick) }}</bdi></span>
         </template>
         <span :style="{ flexGrow: tickGaps.at(-1) }" />
-        <span v-for="content in otherTicks" :key="content" class="invisible h-0 overflow-hidden" :class="ui.tick()">{{ content }}</span>
+        <span v-for="content in otherTicks" :key="content" :class="ui.tick({ class: 'invisible h-0 overflow-hidden' })">{{ content }}</span>
       </div>
-      <div v-else-if="isHorizontal && showsXAxis" aria-hidden="true" :class="ui.yAxis({ class: ['min-w-0 text-start', part('xAxis')] })">
-        <span v-for="(_, index) in rows.raw" :key="index" class="flex min-h-0 grow basis-0 items-center">
-          <span class="truncate text-xs/4 text-on-surface">{{ props.xFormat ? props.xFormat(rows.raw[index], 'axis') : title(index) }}</span>
+      <div v-else-if="isHorizontal && showsXAxis" aria-hidden="true" :class="look.yAxis({ class: ['min-w-0 text-start', part('xAxis')] })">
+        <span v-for="(_, index) in rows.raw" :key="index" :class="ui.rowName()">
+          <span :class="ui.rowNameText()">{{ props.xFormat ? props.xFormat(rows.raw[index], 'axis') : title(index) }}</span>
         </span>
       </div>
 
       <div
         ref="plot"
-        class="col-start-2"
-        :class="ui.plot({ class: part('plot') })"
+        :class="ui.plot({ class: 'col-start-2' })"
         :aria-label="props.label ?? series.map(entry => entry.name).join(', ')"
         v-bind="attributes"
         v-on="listeners"
@@ -497,7 +502,7 @@ const ghost = ghostLine(id)
           <div
             v-for="tick in scale.ticks"
             :key="tick"
-            :class="ui.grid({ class: [tick === 0 && 'border-on-surface/15', part('grid')] })"
+            :class="ui.grid({ class: tick === 0 && 'border-on-surface/15' })"
             :style="isHorizontal ? { insetInlineStart: `${scale.at(tick)}%` } : { bottom: `${scale.at(tick)}%` }"
           />
         </template>
@@ -506,7 +511,7 @@ const ghost = ghostLine(id)
           <template v-if="current !== undefined">
             <div
               v-if="cursor === 'band'"
-              :class="ui.cursor({ class: ['rounded-xs bg-on-surface/5 transition-none', part('cursor')] })"
+              :class="ui.cursor({ class: 'rounded-xs bg-on-surface/5 transition-none' })"
               :style="isHorizontal
                 ? { top: `${rows.at[current]! - 50 / rows.at.length}%`, height: `${100 / rows.at.length}%` }
                 : { left: `${rows.at[current]! - 50 / rows.at.length}%`, width: `${100 / rows.at.length}%` }"
@@ -514,7 +519,7 @@ const ghost = ghostLine(id)
             <svg
               v-else-if="cursor === 'line'"
               aria-hidden="true"
-              :class="ui.cursor({ class: ['overflow-visible stroke-on-surface-variant/50', isHorizontal ? 'h-px w-full' : 'h-full w-px', part('cursor')] })"
+              :class="ui.cursor({ class: ['overflow-visible stroke-on-surface-variant/50', isHorizontal ? 'h-px w-full' : 'h-full w-px'] })"
               :style="isHorizontal ? { top: `${rows.at[current]}%` } : { left: `${rows.at[current]}%` }"
             >
               <line :x2="isHorizontal ? '100%' : 0" :y2="isHorizontal ? 0 : '100%'" stroke-width="1" stroke-dasharray="4 4" />
@@ -543,7 +548,7 @@ const ghost = ghostLine(id)
                 <div
                   v-for="bar in column.bars"
                   :key="bar.key"
-                  :class="ui.bar({ class: [isHorizontal ? 'inset-y-0' : 'inset-x-0', barEnd(bar), current !== undefined && current !== row && 'opacity-60', fade(bar.key), part('bar')] })"
+                  :class="ui.bar({ class: [isHorizontal ? 'inset-y-0' : 'inset-x-0', barEnd(bar), current !== undefined && current !== row && 'opacity-60', fade(bar.key)] })"
                   :style="{ ...bar.style, '--mz-series': bar.css }"
                 />
                 <span v-if="fitsValues && column.label" aria-hidden="true" :class="ui.value()" :style="column.label.style"><bdi>{{ column.label.text }}</bdi></span>
@@ -555,8 +560,8 @@ const ghost = ghostLine(id)
             <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" :class="ui.shapes({ class: isCut ? 'overflow-hidden' : 'overflow-visible' })">
               <defs v-if="type === 'area' && fillOf === 'gradient'">
                 <linearGradient v-for="(shape, index) in shapes" :id="`${id}-${index}`" :key="shape.key" x1="0" y1="0" x2="0" y2="1" :style="{ '--mz-series': shape.css }">
-                  <stop offset="0" class="[stop-color:var(--mz-series)] [stop-opacity:0.28]" />
-                  <stop offset="1" class="[stop-color:var(--mz-series)] [stop-opacity:0.02]" />
+                  <stop offset="0" :class="ui.gradientStart()" />
+                  <stop offset="1" :class="ui.gradientEnd()" />
                 </linearGradient>
               </defs>
               <template v-if="type === 'area'">
@@ -564,7 +569,7 @@ const ghost = ghostLine(id)
                   v-for="(shape, index) in shapes"
                   :key="shape.key"
                   :d="shape.area"
-                  :class="ui.area({ class: [fillOf === 'solid' && (isStacked ? 'fill-(--mz-series)/35' : 'fill-(--mz-series)/10'), fade(shape.key), part('area')] })"
+                  :class="ui.area({ class: [fillOf === 'solid' && (isStacked ? 'fill-(--mz-series)/35' : 'fill-(--mz-series)/10'), fade(shape.key)] })"
                   :style="{ '--mz-series': shape.css, 'fill': fillOf === 'gradient' ? `url(#${id}-${index})` : undefined }"
                 />
               </template>
@@ -572,7 +577,7 @@ const ghost = ghostLine(id)
                 v-for="shape in shapes"
                 :key="shape.key"
                 :d="shape.line"
-                :class="ui.line({ class: [fade(shape.key), part('line')] })"
+                :class="ui.line({ class: fade(shape.key) })"
                 :style="{ '--mz-series': shape.css }"
                 :stroke-width="lineOf(shape)"
                 :stroke-dasharray="shape.dashed ? `${lineOf(shape) * 2.5} ${lineOf(shape) * 2.5}` : undefined"
@@ -591,7 +596,7 @@ const ghost = ghostLine(id)
             <span
               v-for="dot in dots"
               :key="dot.key"
-              :class="ui.dot({ class: ['ring-2 ring-surface', fade(dot.key), part('dot')] })"
+              :class="ui.dot({ class: ['ring-2 ring-surface', fade(dot.key)] })"
               :style="{ 'left': `${rows.at[current!]}%`, 'bottom': `${dot.at}%`, 'width': dotSize(dot, 8), 'height': dotSize(dot, 8), '--mz-series': dot.css }"
             />
           </template>
@@ -606,7 +611,7 @@ const ghost = ghostLine(id)
           </div>
         </template>
 
-        <div v-else :class="ui.empty({ class: part('empty') })">
+        <div v-else :class="ui.empty()">
           <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" :class="ui.ghost()">
             <path :d="`${ghost}V100H0Z`" stroke="none" />
             <path :d="ghost" fill="none" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
@@ -617,13 +622,12 @@ const ghost = ghostLine(id)
         </div>
       </div>
 
-      <div v-if="isHorizontal ? showsYAxis : showsXAxis" aria-hidden="true" class="col-start-2" :class="ui.xAxis({ class: part(isHorizontal ? 'yAxis' : 'xAxis') })">
+      <div v-if="isHorizontal ? showsYAxis : showsXAxis" aria-hidden="true" :class="look.xAxis({ class: ['col-start-2', part(isHorizontal ? 'yAxis' : 'xAxis')] })">
         <template v-if="isHorizontal">
           <span
             v-for="tick in isEmpty ? [] : valueLabels"
             :key="tick"
-            class="absolute bottom-0"
-            :class="[ui.tick(), tick === scale.max ? 'end-0' : tick !== scale.min && '-translate-x-1/2 rtl:translate-x-1/2']"
+            :class="ui.tick({ class: ['absolute bottom-0', tick === scale.max ? 'end-0' : tick !== scale.min && '-translate-x-1/2 rtl:translate-x-1/2'] })"
             :style="tick === scale.max ? undefined : { insetInlineStart: `${scale.at(tick)}%` }"
           ><bdi>{{ tickText(tick) }}</bdi></span>
         </template>
@@ -632,8 +636,7 @@ const ghost = ghostLine(id)
             v-for="label in labels"
             :key="label.at"
             dir="auto"
-            class="absolute bottom-0 text-center"
-            :class="[ui.tick(), label.room && 'truncate px-1']"
+            :class="ui.tick({ class: ['absolute bottom-0 text-center', label.room && 'truncate px-1'] })"
             :style="labelPlace(label.at, label.text, label.room)"
           >{{ label.text }}</span>
         </template>
@@ -646,7 +649,6 @@ const ghost = ghostLine(id)
       :y="pointer.y"
       :still="animationDisabled"
       :ui="ui"
-      :look="part('tooltip')"
       :scope="scope"
       :swatch-of="swatchOf"
       :dashed="series.filter(entry => entry.dashed).map(entry => entry.key)"

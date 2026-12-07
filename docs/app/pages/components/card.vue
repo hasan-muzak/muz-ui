@@ -108,6 +108,13 @@
       <DocsDemo name="card/Sizes" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>wrapper</code>, <code>cover</code>, <code>media</code>, <code>main</code>, <code>header</code>, <code>icon</code>, <code>text</code>, <code>title</code>, <code>info</code>, <code>description</code>, <code>actions</code>, <code>arrow</code>, <code>fold</code>, <code>inner</code>, <code>panel</code>, <code>body</code>, <code>footer</code>, the loading line's parts under <code>loader</code> (<code>loaderBar</code>) and the tooltip of <code>info</code> under <code>tooltip</code>. A section has <code>header</code>, <code>text</code>, <code>title</code>, <code>description</code>, <code>actions</code> and <code>body</code>.
+      </p>
+      <DocsDemo name="card/Styling" />
+    </DocsSection>
+
     <DocsApi component="MCard" />
     <DocsApi component="MCardSection" secondary />
     <DocsApi component="MCardGroup" secondary />

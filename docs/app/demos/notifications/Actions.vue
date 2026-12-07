@@ -13,7 +13,7 @@ function act(action: NotificationAction, item: NotificationItem) {
 
 <template>
   <div class="flex w-full flex-col gap-3">
-    <MNotifications v-model:opened="opened" :items="items" inline height="24rem" @action="act" />
+    <MNotifications v-model:opened="opened" :items="items" inline :ui="{ root: 'max-h-96' }" @action="act" />
     <p class="text-sm text-on-surface-variant">
       {{ last ? `Pressed: ${last}` : 'Press a button of the opened notification.' }}
     </p>

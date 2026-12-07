@@ -73,6 +73,13 @@ const entries = makeLogs(200)
       <DocsDemo name="log-viewer/States" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part, from <code>header</code> and <code>entry</code> to the colours of the JSON (<code>jsonKey</code>, <code>jsonString</code>, <code>jsonNumber</code>, <code>jsonLiteral</code>), and the components inside under their names: <code>search</code>, the menus <code>severityMenu</code> and <code>configMenu</code> with their buttons <code>severityButton</code> and <code>configButton</code>, their rows <code>severityItem</code> and <code>configItem</code>, <code>liveButton</code>, <code>nowButton</code>, <code>fullscreenButton</code>, <code>retry</code>, <code>jump</code>, <code>copy</code>, <code>highlight</code>, <code>progress</code>, <code>skeleton</code> and <code>emptyState</code>. Messages are in the monospace font; <code>message: 'font-sans'</code> changes that.
+      </p>
+      <DocsDemo name="log-viewer/Styling" />
+    </DocsSection>
+
     <DocsSection title="Keyboard">
       <p>
         The list is an ARIA feed: one line is a stop of Tab, the arrows, Page Up, Page Down, Home and End go to the others and bring more as they get near an end. Enter and Space expand a line, the arrows to the sides open and close it, and Ctrl+C or Cmd+C copies it when no text is selected. Escape leaves full screen.

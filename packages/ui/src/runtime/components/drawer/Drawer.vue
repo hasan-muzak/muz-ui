@@ -151,7 +151,7 @@ function onPointerDown(event: PointerEvent): void {
           v-if="props.handle ?? (props.dismissible && side === 'bottom')"
           :class="ui.handle({ class: props.ui?.handle })"
         />
-        <div class="relative flex min-h-0 grow flex-col" @pointerdown.capture="onPointerDown">
+        <div :class="ui.content({ class: props.ui?.content })" @pointerdown.capture="onPointerDown">
           <OverlayPanel
             :recipe="ui"
             :ui="props.ui"

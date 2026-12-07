@@ -36,6 +36,13 @@
       <DocsDemo name="description-list/Sizes" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>list</code>, <code>item</code>, <code>label</code>, <code>value</code>, and under their names those of the components inside: <code>copy</code> is the copy button of a value (<code>copyButton</code> the button in it) and <code>skeleton</code> the placeholder while it loads.
+      </p>
+      <DocsDemo name="description-list/Styling" />
+    </DocsSection>
+
     <DocsApi component="MDescriptionList" />
   </DocsPage>
 </template>

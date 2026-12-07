@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { ButtonSlots } from '../button/button'
+import type { SelectSlots } from '../select/select'
 import type { PaginationProps } from './pagination'
 import { computed } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
@@ -6,6 +8,7 @@ import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useMuzContext } from '../../composables/useMuz'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { pageCount, pageItems } from '../../utils/pagination'
+import { forwardUi, mergeUi } from '../../utils/ui'
 import MButton from '../button/Button.vue'
 import MSelect from '../select/Select.vue'
 import { paginationMaterial } from './pagination.material'
@@ -43,6 +46,25 @@ const context = useMuzContext()
 const recipe = useThemeRecipe({ material: paginationMaterial, normal: paginationNormal })
 const ui = computed(() => recipe.value({ size: props.size }))
 const part = (name: keyof NonNullable<PaginationProps['ui']>): string | undefined => props.ui?.[name]
+/*
+ * The parts of the select and the buttons. Their roots are this one's `select`, `page` and `arrow`,
+ * given as their class. The select's own look comes first, so the user's wins a conflict.
+ */
+const selectUi = computed(() => mergeUi<SelectSlots>(
+  { root: 'gap-2', label: 'w-auto whitespace-nowrap', container: 'w-auto min-w-16' },
+  {
+    ...forwardUi<SelectSlots>(props.ui, 'select'),
+    root: undefined,
+  },
+))
+const pageUi = computed(() => ({
+  ...forwardUi<ButtonSlots>(props.ui, 'page'),
+  root: undefined,
+}))
+const arrowUi = computed(() => mergeUi<ButtonSlots>({ icon: 'rtl:-scale-x-100' }, {
+  ...forwardUi<ButtonSlots>(props.ui, 'arrow'),
+  root: undefined,
+}))
 
 const pages = computed(() => pageCount(props.total, pageSize.value))
 const current = computed(() => Math.min(Math.max(1, Math.round(page.value)), pages.value))
@@ -111,25 +133,25 @@ function changeSize(size: unknown): void {
         :options="sizeOptions"
         :disabled="props.disabled"
         :disable-animation="props.disableAnimation"
-        class="w-auto"
-        :ui="{ root: 'gap-2', label: 'w-auto whitespace-nowrap', container: 'w-auto min-w-16' }"
+        :class="ui.select({ class: part('select') })"
+        :ui="selectUi"
         @update:model-value="changeSize"
       />
     </div>
     <!-- Together, so that what wraps goes to the end as one. -->
-    <div class="ms-auto flex min-w-0 flex-wrap items-center justify-end gap-x-[inherit] gap-y-[inherit]">
+    <div :class="ui.end({ class: part('end') })">
       <span v-if="props.info || $slots.info" :class="ui.info({ class: part('info') })" aria-live="polite">
         <slot name="info" v-bind="{ ...range, page: current, pages }">{{ infoText }}</slot>
       </span>
       <ul role="list" :class="ui.list({ class: part('list') })">
-        <li v-if="props.edges">
-          <MButton variant="text" icon="first_page" :size="buttonSize" :radius="props.radius" :aria-label="props.firstLabel" :disabled="props.disabled || current <= 1" :disable-animation="props.disableAnimation" :ui="{ icon: 'rtl:-scale-x-100' }" :class="ui.arrow({ class: part('arrow') })" @click="go(1)" />
+        <li v-if="props.edges" :class="ui.item({ class: part('item') })">
+          <MButton :ui="arrowUi" variant="text" icon="first_page" :size="buttonSize" :radius="props.radius" :aria-label="props.firstLabel" :disabled="props.disabled || current <= 1" :disable-animation="props.disableAnimation" :class="ui.arrow({ class: part('arrow') })" @click="go(1)" />
         </li>
-        <li>
-          <MButton variant="text" icon="chevron_left" :size="buttonSize" :radius="props.radius" :aria-label="props.previousLabel" :disabled="props.disabled || current <= 1" :disable-animation="props.disableAnimation" :ui="{ icon: 'rtl:-scale-x-100' }" :class="ui.arrow({ class: part('arrow') })" @click="go(current - 1)" />
+        <li :class="ui.item({ class: part('item') })">
+          <MButton :ui="arrowUi" variant="text" icon="chevron_left" :size="buttonSize" :radius="props.radius" :aria-label="props.previousLabel" :disabled="props.disabled || current <= 1" :disable-animation="props.disableAnimation" :class="ui.arrow({ class: part('arrow') })" @click="go(current - 1)" />
         </li>
         <template v-if="props.numbers">
-          <li v-for="item in items" :key="item">
+          <li v-for="item in items" :key="item" :class="ui.item({ class: part('item') })">
             <span v-if="typeof item === 'string'" aria-hidden="true" :class="ui.gap({ class: part('gap') })">…</span>
             <MButton
               v-else
@@ -142,17 +164,18 @@ function changeSize(size: unknown): void {
               :disabled="props.disabled"
               :disable-animation="props.disableAnimation"
               :class="ui.page({ current: item === current, class: part('page') })"
+              :ui="pageUi"
               @click="go(item)"
             >
               {{ item }}
             </MButton>
           </li>
         </template>
-        <li>
-          <MButton variant="text" icon="chevron_right" :size="buttonSize" :radius="props.radius" :aria-label="props.nextLabel" :disabled="props.disabled || current >= pages" :disable-animation="props.disableAnimation" :ui="{ icon: 'rtl:-scale-x-100' }" :class="ui.arrow({ class: part('arrow') })" @click="go(current + 1)" />
+        <li :class="ui.item({ class: part('item') })">
+          <MButton :ui="arrowUi" variant="text" icon="chevron_right" :size="buttonSize" :radius="props.radius" :aria-label="props.nextLabel" :disabled="props.disabled || current >= pages" :disable-animation="props.disableAnimation" :class="ui.arrow({ class: part('arrow') })" @click="go(current + 1)" />
         </li>
-        <li v-if="props.edges">
-          <MButton variant="text" icon="last_page" :size="buttonSize" :radius="props.radius" :aria-label="props.lastLabel" :disabled="props.disabled || current >= pages" :disable-animation="props.disableAnimation" :ui="{ icon: 'rtl:-scale-x-100' }" :class="ui.arrow({ class: part('arrow') })" @click="go(pages)" />
+        <li v-if="props.edges" :class="ui.item({ class: part('item') })">
+          <MButton :ui="arrowUi" variant="text" icon="last_page" :size="buttonSize" :radius="props.radius" :aria-label="props.lastLabel" :disabled="props.disabled || current >= pages" :disable-animation="props.disableAnimation" :class="ui.arrow({ class: part('arrow') })" @click="go(pages)" />
         </li>
       </ul>
     </div>

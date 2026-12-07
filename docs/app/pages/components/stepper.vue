@@ -72,6 +72,13 @@
       </p>
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part of every step: <code>indicator</code> with its <code>number</code> or <code>indicatorIcon</code>, <code>label</code>, <code>description</code>, <code>connector</code> and the <code>progress</code> in its line, and the <code>panel</code>.
+      </p>
+      <DocsDemo name="stepper/Styling" />
+    </DocsSection>
+
     <DocsApi component="MStepper" />
   </DocsPage>
 </template>

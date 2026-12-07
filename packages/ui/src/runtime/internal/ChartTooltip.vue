@@ -15,8 +15,6 @@ const props = defineProps<{
   x: number
   y: number
   still: boolean
-  /** Classes of the `ui` prop. */
-  look?: string
   ui: ChartUi
   scope: ChartTooltipScope
   swatchOf: (key: string) => Record<string, string>
@@ -55,7 +53,7 @@ onMounted(() => requestAnimationFrame(() => requestAnimationFrame(() => {
     <div
       ref="box"
       aria-hidden="true"
-      :class="[props.ui.tooltip({ class: ['animate-fade-in', props.look] }), glides && 'transition-transform motion-105 ease-standard-decelerate', !width && 'invisible']"
+      :class="props.ui.tooltip({ class: ['animate-fade-in', glides && 'transition-transform motion-105 ease-standard-decelerate', !width && 'invisible'] })"
       :style="{ transform: `translate(${place.left}px, ${place.top}px)` }"
     >
       <slot>
@@ -70,7 +68,7 @@ onMounted(() => requestAnimationFrame(() => requestAnimationFrame(() => {
           </template>
           <div v-if="props.scope.total" :class="props.ui.tooltipTotal()">
             <span>{{ props.totalLabel ?? 'Total' }}</span>
-            <bdi class="font-medium tabular-nums">{{ props.scope.total }}</bdi>
+            <bdi :class="props.ui.tooltipTotalValue()">{{ props.scope.total }}</bdi>
           </div>
         </div>
       </slot>

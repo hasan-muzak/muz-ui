@@ -42,22 +42,98 @@ export interface ChartReference {
   color?: ChartColor
 }
 
-/** Named parts that accept extra classes through the `ui` prop. */
-export interface ChartSlots {
-  root?: string
+/** The parts of a chart's legend, in every chart that has one. */
+export interface ChartLegendSlots {
+  /** The ripple of a legend entry that turns its series on and off. */
+  legendRipple?: string
+  /** Its spreading wave. */
+  legendRippleWave?: string
+  /** The list of the names of the series. */
   legend?: string
+  /** The sum before the names, from `legendTotal`. */
+  legendTotal?: string
+  /** The list item around a name. It lays out as if it were not there (`contents`). */
+  legendEntry?: string
+  /** A name, which is a button: pressing it hides its series. */
   legendItem?: string
+  /** The mark of a series' colour, in the legend and in the tooltip. */
+  swatch?: string
+  /** The name of a series. */
+  legendName?: string
+  /** A value beside a name, such as `ChartSeries.value` or a slice's. */
+  legendValue?: string
+}
+
+/** The parts of a chart's tooltip. */
+export interface ChartTooltipSlots {
+  /** The box that follows the pointer. */
+  tooltip?: string
+  /** The row it is about, such as the day, at its top. */
+  tooltipTitle?: string
+  /** The names and values together. */
+  tooltipItems?: string
+  tooltipName?: string
+  tooltipValue?: string
+  /** The line with the sum of a stack, below the values. */
+  tooltipTotal?: string
+  /** The sum on that line. */
+  tooltipTotalValue?: string
+  /** The mark of a series' colour, in the legend and in the tooltip. */
+  swatch?: string
+}
+
+/** Named parts of a line, area and bar chart that accept extra classes through the `ui` prop. */
+export interface ChartSlots extends ChartLegendSlots, ChartTooltipSlots {
+  root?: string
+  /** The axes and the plot, in a grid. */
   body?: string
-  xAxis?: string
+  /** The values at its side (the axis below, as `xAxis`, when `horizontal`). */
   yAxis?: string
+  /** A value or a name on an axis. */
+  tick?: string
+  /** The rows below the plot (the names beside it, as `yAxis`, when `horizontal`). */
+  xAxis?: string
+  /** The box of a row's name beside the bars of a `horizontal` chart. */
+  rowName?: string
+  /** Its text. */
+  rowNameText?: string
+  /** Where the marks are drawn. It is the focus ring and fades while loading. */
   plot?: string
+  /** A line behind the marks, at a value. */
   grid?: string
+  /** The line or the band at the row that is pointed at. */
   cursor?: string
-  line?: string
-  area?: string
+  /** The layer with the bars, or the dots. */
+  marks?: string
+  /** Of a bar chart: the place of a row, with its bars. */
+  band?: string
+  /** A series' bars in a row: one, or a stack. */
+  column?: string
   bar?: string
+  /** The value over a bar, with `showValues`. */
+  value?: string
+  /** The drawing with the lines and the areas. */
+  shapes?: string
+  /** Of an area chart: the filled part of a series. */
+  area?: string
+  /** Of an area chart's `gradient` fill: its colour at the line, and at the bottom. */
+  gradientStart?: string
+  gradientEnd?: string
+  line?: string
+  /** A point on a line, with `points`, or at the row that is pointed at. */
   dot?: string
+  /** A line from `references`. */
+  reference?: string
+  referenceLabel?: string
+  /** What shows without values: a made-up line with `emptyText` over it. */
   empty?: string
+  /** The made-up line. */
+  ghost?: string
+  /** The text over it. */
+  emptyLabel?: string
+  /** The mark of a series' colour, in the legend and in the tooltip. */
+  swatch?: string
+  /** The box that follows the pointer. */
   tooltip?: string
 }
 
@@ -172,15 +248,28 @@ export interface BarChartProps extends ChartProps {
 }
 
 /** Named parts of a donut chart that accept extra classes through the `ui` prop. */
-export interface DonutChartSlots {
+export interface DonutChartSlots extends ChartLegendSlots, ChartTooltipSlots {
   root?: string
-  /** The box with the donut. */
+  /** The box with the donut. It is the focus ring and fades while loading. */
   plot?: string
+  /** The drawing, over all of the box. */
+  canvas?: string
+  /** What draws the donut in, as with a pencil, while it appears. */
+  sweep?: string
+  /** A slice, around its path. */
   slice?: string
+  /** The grey ring without values. */
+  emptyShape?: string
+  /** The middle: the whole, or the slice that is pointed at. Without values, `emptyText`. */
   center?: string
-  legend?: string
-  legendItem?: string
-  tooltip?: string
+  centerValue?: string
+  centerLabel?: string
+  /** `emptyText` in the middle. */
+  emptyLabel?: string
+  /** A slice's share beside its name in the legend. */
+  legendShare?: string
+  /** A name of the legend when it is a column beside the donut (`legend: 'end'`), with `legendItem`. */
+  legendRow?: string
 }
 /** What is in the middle of a donut: the whole, or a slice. */
 export interface DonutChartTotal {
@@ -243,7 +332,34 @@ export interface DonutChartProps {
 }
 
 /** Named parts of a radar chart that accept extra classes through the `ui` prop. */
-export type RadarChartSlots = Pick<ChartSlots, 'root' | 'legend' | 'legendItem' | 'xAxis' | 'yAxis' | 'plot' | 'grid' | 'cursor' | 'line' | 'dot' | 'empty' | 'tooltip'>
+export interface RadarChartSlots extends ChartLegendSlots, ChartTooltipSlots {
+  root?: string
+  /** The space the radar is centred in, whose size it takes. */
+  frame?: string
+  /** The box with the radar. It is the focus ring and fades while loading. */
+  plot?: string
+  /** The drawings, over all of the box: the web, and the series. */
+  canvas?: string
+  /** The rings and the spokes of the web. */
+  grid?: string
+  /** The line from the middle to the name that is pointed at. */
+  cursor?: string
+  /** The layer with the series. */
+  marks?: string
+  /** The outline of a series. */
+  line?: string
+  /** A point of a series, with `points`, or at the name that is pointed at. */
+  dot?: string
+  /** What shows without values: a made-up web with `emptyText` over it. */
+  empty?: string
+  /** The made-up web. */
+  ghost?: string
+  emptyLabel?: string
+  /** The values along a spoke. */
+  yAxis?: string
+  /** The names around the web. */
+  xAxis?: string
+}
 
 export interface RadarChartProps extends Pick<ChartProps, 'data' | 'label' | 'format' | 'xFormat' | 'min' | 'max' | 'tooltip' | 'loading' | 'emptyText' | 'disableAnimation' | 'class'> {
   /** Field with the name of a row. Each row is a direction, so there should be three at least. */
@@ -258,8 +374,6 @@ export interface RadarChartProps extends Pick<ChartProps, 'data' | 'label' | 'fo
   grid?: 'polygon' | 'circle' | false
   /** Show the values of the lines. */
   yAxis?: boolean
-  /** Fill what is inside a line. @default true */
-  filled?: boolean
   /** How thick the lines are, in pixels. A series can have its own `width`. @default 2 */
   lineWidth?: number
   /** Show a dot at every value. */
@@ -276,16 +390,27 @@ export interface RadarChartProps extends Pick<ChartProps, 'data' | 'label' | 'fo
 export type ChartSettings = ChartProps & Partial<Omit<LineChartProps, keyof ChartProps | 'cursor'> & Omit<AreaChartProps, keyof LineChartProps> & Omit<BarChartProps, keyof ChartProps>>
 
 /** Named parts of a heatmap that accept extra classes through the `ui` prop. */
-export interface HeatmapChartSlots {
+export interface HeatmapChartSlots extends ChartTooltipSlots {
   root?: string
-  /** The tiles together. */
+  /** The names of the rows, the tiles and the names of the columns, in one grid. */
+  body?: string
+  /** The tiles together. It is the focus ring and fades while loading. */
   plot?: string
   tile?: string
+  /** A name of a column, below. */
   xAxis?: string
+  /** A name of a row, at the side. */
   yAxis?: string
-  legend?: string
+  /** What shows without values, with `emptyText`. */
   empty?: string
-  tooltip?: string
+  emptyLabel?: string
+  /** The scale below the tiles. */
+  legend?: string
+  /** The least and the most, at its ends. */
+  legendLow?: string
+  legendHigh?: string
+  /** A tile of the scale. */
+  legendTile?: string
 }
 
 /** A tile with where it is, as `@select` and the tooltip receive it. */
@@ -361,15 +486,38 @@ export interface HeatmapChartProps {
 }
 
 /** Named parts of a geo chart that accept extra classes through the `ui` prop. */
-export interface GeoChartSlots {
+export interface GeoChartSlots extends ChartTooltipSlots {
   root?: string
-  /** The map, which is the focus ring and fades while loading. */
+  /** The box of the map, which is the focus ring and fades while loading. */
   plot?: string
+  /** The map's drawing. */
+  map?: string
   /** A place: a country, a state. */
   region?: string
-  legend?: string
+  /** The outline of a place that is pointed at or marked. */
+  regionMark?: string
+  /** A ring in the card's colour under that outline, so it is seen on the darkest place too. */
+  regionHalo?: string
+  /** What shows without places or values, with `emptyText`. */
   empty?: string
-  tooltip?: string
+  emptyLabel?: string
+  /** The key below the map. */
+  legend?: string
+  /** The key for places without a value: its colour, with `noDataText` below. */
+  legendMissing?: string
+  missingSwatch?: string
+  /** A smooth key (`legend: 'gradient'`): the ramp, with the least and the most below. */
+  legendScale?: string
+  ramp?: string
+  /** Where the place that is pointed at is on the ramp. */
+  rampMark?: string
+  rampLabels?: string
+  /** A key in steps: their colours, with the values between them below. */
+  legendSteps?: string
+  /** The colour of a step. */
+  legendTile?: string
+  stepLabels?: string
+  stepLabel?: string
 }
 
 /** A place with its value, as `@select` receives it. */

@@ -85,6 +85,13 @@ const data = [
       <DocsDemo name="donut-chart/States" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>plot</code>, <code>canvas</code>, <code>slice</code>, the middle (<code>center</code>, <code>centerValue</code>, <code>centerLabel</code>), the empty state (<code>emptyShape</code>, <code>emptyLabel</code>), the legend (<code>legend</code>, <code>legendItem</code>, <code>swatch</code>, <code>legendName</code>, <code>legendValue</code>) and the tooltip (<code>tooltip</code>, <code>tooltipTitle</code>, <code>tooltipName</code>, <code>tooltipValue</code>, <code>tooltipTotal</code>), and <code>legendShare</code> and <code>legendRow</code> in a legend beside it.
+      </p>
+      <DocsDemo name="donut-chart/Styling" />
+    </DocsSection>
+
     <DocsApi component="MDonutChart" />
   </DocsPage>
 </template>

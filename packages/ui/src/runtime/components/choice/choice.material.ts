@@ -38,6 +38,18 @@ export const choiceMaterial = tv({
     // Both texts share one cell, so the track does not change its width.
     track: 'grid grow items-center text-[length:calc(var(--mz-choice-size)*0.5)] leading-none font-medium whitespace-nowrap *:col-start-1 *:row-start-1 *:transition-opacity *:motion-200',
     trackText: '',
+    // The text of a checked switch, and of an unchecked one.
+    checkedText: 'ps-[0.8em] pe-[2.2em] text-on-tone opacity-(--mz-checked,0) group-data-disabled/choice:text-inherit',
+    uncheckedText: 'ps-[2.2em] pe-[0.8em] text-on-surface opacity-[calc(1-var(--mz-checked,0))] group-data-disabled/choice:text-inherit',
+    // The icons in the thumb, one for each state.
+    checkedIcon: 'col-start-1 row-start-1 opacity-(--mz-checked,0) transition-opacity motion-150',
+    uncheckedIcon: 'col-start-1 row-start-1 opacity-[calc(1-var(--mz-checked,0))] transition-opacity motion-150',
+    // The ripple of a card, all over it.
+    cardRipple: 'pointer-events-none absolute inset-0 rounded-[inherit]',
+    // The strokes of the check mark and of the dash.
+    check: 'opacity-(--mz-checked,0) transition-[stroke-dashoffset,opacity] motion-150 ease-standard [stroke-dasharray:1] [stroke-dashoffset:calc(1-var(--mz-checked,0))]',
+    dash: 'opacity-(--mz-mixed,0) transition-[stroke-dashoffset,opacity] motion-150 ease-standard [stroke-dasharray:1] [stroke-dashoffset:calc(1-var(--mz-mixed,0))]',
+    required: 'text-error',
     icon: 'mt-[calc((1lh-var(--mz-icon-size))/2)] shrink-0 text-on-surface-variant transition-colors motion-150 peer-checked:text-tone peer-disabled:text-inherit',
     text: 'min-w-0 grow wrap-break-word',
     // Links have to be above the input to be clickable.
@@ -47,6 +59,8 @@ export const choiceMaterial = tv({
     badge: 'relative -top-px -my-1 ms-0.5',
     description: ['text-on-surface-variant group-data-disabled/choice:text-inherit', '[&_a]:relative [&_a]:z-2', ...RICH_TEXT],
     error: 'mt-1 flex items-start gap-1 text-sm/5 text-error [--mz-icon-size:1rem]',
+    errorIcon: '',
+    errorText: '',
     actions: 'relative z-2 mt-1.5 flex w-fit flex-wrap items-center gap-x-3 gap-y-1 text-sm/5 font-medium [&_a]:text-tone [&_a]:underline-offset-2 [&_a]:hover:underline',
   },
   variants: {
@@ -212,10 +226,15 @@ export const choiceMaterial = tv({
 export const choiceGroupMaterial = tv({
   slots: {
     root: 'flex min-w-0 flex-col text-start text-on-surface',
+    // The label and description above the choices.
+    header: '',
     label: 'font-medium',
     description: 'text-on-surface-variant',
     items: '',
     error: 'flex items-start gap-1 text-sm/5 text-error [--mz-icon-size:1rem]',
+    errorIcon: '',
+    errorText: '',
+    required: 'text-error',
   },
   variants: {
     layout: {

@@ -1,10 +1,13 @@
 <script setup lang="ts">
+import type { CopyButtonSlots } from '../copy-button/copy-button'
+import type { SkeletonSlots } from '../skeleton/skeleton'
 import type { DescriptionItem, DescriptionListProps } from './description-list'
 import { computed } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { toLength } from '../../utils/length'
+import { forwardUi } from '../../utils/ui'
 import MCopyButton from '../copy-button/CopyButton.vue'
 import MSkeleton from '../skeleton/Skeleton.vue'
 import { descriptionListMaterial } from './description-list.material'
@@ -39,6 +42,15 @@ const ui = computed(() => recipe.value({
   divided: !!props.divided,
 }))
 const part = (name: keyof NonNullable<DescriptionListProps['ui']>) => props.ui?.[name]
+// The parts of the copy buttons and the skeletons. Their roots are this one's `copy` and `skeleton`, given as their class.
+const copyUi = computed(() => ({
+  ...forwardUi<CopyButtonSlots>(props.ui, 'copy'),
+  root: undefined,
+}))
+const skeletonUi = computed(() => ({
+  ...forwardUi<SkeletonSlots>(props.ui, 'skeleton'),
+  root: undefined,
+}))
 
 /** What a `span` takes, from the width at which there are that many columns. */
 const SPAN = {
@@ -78,7 +90,8 @@ const style = computed(() => ({
           <MSkeleton
             v-if="props.loading"
             :disable-animation="animationDisabled"
-            :class="SKELETON_WIDTHS[index % SKELETON_WIDTHS.length]"
+            :class="ui.skeleton({ class: [SKELETON_WIDTHS[index % SKELETON_WIDTHS.length], part('skeleton')] })"
+            :ui="skeletonUi"
           />
           <template v-else-if="$slots[`value-${keyOf(item)}`] || $slots.value">
             <span :class="ui.text({ class: [item.mono && 'font-mono', part('text')] })">
@@ -95,6 +108,7 @@ const style = computed(() => ({
             :label="`${props.copyLabel} ${item.label}`"
             :disable-animation="animationDisabled"
             :class="ui.copy({ class: part('copy') })"
+            :ui="copyUi"
           />
         </dd>
       </div>

@@ -1,7 +1,11 @@
 import type { AccentFamily } from '../../color/roles'
 import type { Radius } from '../../utils/radius'
 import type { ClassValue } from '../../utils/tv'
-import type { ButtonVariant } from '../button/button'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { ButtonSlots, ButtonVariant } from '../button/button'
+import type { FileIconSlots } from '../file-icon/file-icon'
+import type { ProgressBarSlots } from '../progress-bar/progress-bar'
+import type { ProgressCircleSlots } from '../progress-circle/progress-circle'
 
 /** A file that is on the server already. Extra fields, such as an id, stay with it. */
 export interface UploadedFile {
@@ -35,28 +39,67 @@ export interface UploadContext {
 export type UploadFunction = (file: File, context: UploadContext) => Promise<UploadedFile | void>
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface FileUploadSlots {
+export type FileUploadSlots = {
+  /** Around everything. `class` goes here too. */
   root?: string
+  /** The label above the zone. */
   label?: string
+  /** The star of a `required` field. */
+  required?: string
   /** Where files are dropped. */
   zone?: string
+  /** The file input over the zone, invisible. */
+  input?: string
+  /** The icon in the zone. */
   icon?: string
+  /** The title and the hint in the zone. */
+  text?: string
+  /** What to do, in the zone. */
   title?: string
+  /** What may be chosen, in the zone. */
   hint?: string
+  /** The Browse button. It only looks like one: the input is the real one. */
+  button?: string
+  /** Below the zone: the description or the errors. */
   support?: string
+  /** The `description`. */
   description?: string
+  /** An error, with its icon. */
   error?: string
+  /** The list of files. */
   list?: string
   /** One file in the list. */
   file?: string
   /** The small picture of a file. */
   thumb?: string
+  /** The picture of an image in it. */
+  preview?: string
+  /** The name of a file and the line below it. */
+  details?: string
+  /** The name of a file, a link when it has a `url`. */
   name?: string
   /** Size and state of a file. */
   meta?: string
   /** The numbers: the size, and how much has been sent. */
   size?: string
-}
+  /** What is said of a file instead of its size, such as Waiting. */
+  note?: string
+  /** The tick of a file that has been sent. */
+  doneIcon?: string
+  /** The bar of a file being sent, with `progress: 'bar'`. */
+  progress?: string
+  /** At the end of a file: Retry and the remove button. */
+  actions?: string
+  /** Around the remove button and the circle on it. */
+  remove?: string
+  /** The circle of a file being sent, with `progress: 'circle'`. */
+  circle?: string
+} & PrefixedSlots<'button', ButtonSlots>
+& PrefixedSlots<'retry', ButtonSlots>
+& PrefixedSlots<'removeButton', ButtonSlots>
+& PrefixedSlots<'fileIcon', FileIconSlots>
+& PrefixedSlots<'progress', ProgressBarSlots>
+& PrefixedSlots<'circle', ProgressCircleSlots>
 
 /** Which files are possible, and how they are sent. */
 export interface FileOptions {

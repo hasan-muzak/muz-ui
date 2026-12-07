@@ -36,6 +36,13 @@
       <DocsDemo name="filters/Custom" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part, and the components inside under their names: <code>trigger</code>, <code>panel</code> (the popover), <code>reset</code>, <code>footerReset</code> and <code>footerApply</code>; <code>chip</code> and <code>add</code> the tags, <code>tagPopover</code>, <code>tagReset</code> and <code>tagApply</code> what opens from a tag, <code>clear</code> the Clear all button. <code>editor</code> is the field of a filter, under the name of its kind: <code>editorRadio</code>, <code>editorCheckbox</code>, <code>editorSelect</code>, <code>editorSearch</code>, <code>editorDates</code>, <code>editorMin</code>, <code>editorMax</code>, <code>editorSwitch</code>, <code>editorText</code>, and <code>editorRange</code> the two fields of a range.
+      </p>
+      <DocsDemo name="filters/Styling" />
+    </DocsSection>
+
     <DocsApi component="MFilters" />
   </DocsPage>
 </template>

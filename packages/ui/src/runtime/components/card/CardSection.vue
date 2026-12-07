@@ -36,7 +36,7 @@ const defaults: ComponentDefaults = {
 <template>
   <div data-mz-card-section :class="ui.root({ class: [props.ui?.root, props.class] })">
     <div v-if="$slots.title || props.title || $slots.description || props.description || $slots.actions" :class="ui.header({ class: props.ui?.header })">
-      <div :class="ui.text()">
+      <div :class="ui.text({ class: props.ui?.text })">
         <component :is="`h${props.headingLevel}`" v-if="$slots.title || props.title" :class="ui.title({ class: props.ui?.title })">
           <slot name="title">
             {{ props.title }}
@@ -54,7 +54,7 @@ const defaults: ComponentDefaults = {
         </MProvider>
       </div>
     </div>
-    <div v-if="$slots.default" :class="ui.body()">
+    <div v-if="$slots.default" :class="ui.body({ class: props.ui?.body })">
       <slot />
     </div>
   </div>

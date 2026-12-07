@@ -150,6 +150,13 @@
       <DocsDemo name="tabs/Customization" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>tab</code>, <code>icon</code>, <code>iconSymbol</code>, <code>label</code>, <code>badge</code> and <code>indicator</code> are those of every tab, and the badge's own parts come under <code>badge</code>, such as <code>badgeLabel</code>. A tab's own <code>ui</code>, in <code>items</code> or on <code>MTab</code>, comes after and wins a conflict.
+      </p>
+      <DocsDemo name="tabs/Styling" />
+    </DocsSection>
+
     <DocsSection title="Accessibility">
       <p>
         Give the tabs an <code>aria-label</code>. Tab goes to the selected tab and then to its panel. The arrow keys, Home and End move between tabs.

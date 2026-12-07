@@ -1,4 +1,15 @@
 <script setup lang="ts" generic="T extends LogEntry">
+import type { SpinnerSlots } from '../../internal/spinner'
+import type { ButtonSlots } from '../button/button'
+import type { CopyButtonSlots } from '../copy-button/copy-button'
+import type { DividerSlots } from '../divider/divider'
+import type { EmptyStateSlots } from '../empty-state/empty-state'
+import type { FieldSlots } from '../field/field'
+import type { HighlightSlots } from '../highlight/highlight'
+import type { ListGroupSlots, ListItemSlots } from '../list/list'
+import type { MenuSlots } from '../menu/menu'
+import type { ProgressBarSlots } from '../progress-bar/progress-bar'
+import type { SkeletonSlots } from '../skeleton/skeleton'
 import type { LogColumn, LogDetailView, LogEntry, LogKey, LogSeverity, LogViewerProps } from './log-viewer'
 import { useVirtualizer } from '@tanstack/vue-virtual'
 import { useClipboard, useResizeObserver, useScrollLock } from '@vueuse/core'
@@ -11,6 +22,7 @@ import Spinner from '../../internal/Spinner.vue'
 import { toLength } from '../../utils/length'
 import { formatLogTime, jsonParts, LOG_SEVERITIES, logFields, logMillis, logSearch, logSeverity, prettyJson, SEVERITY_LOOK, SEVERITY_NAMES, zoneLabel } from '../../utils/log'
 import { cellValue, rowKeyOf } from '../../utils/table'
+import { forwardUi } from '../../utils/ui'
 import MButton from '../button/Button.vue'
 import { CARD } from '../card/context'
 import MCopyButton from '../copy-button/CopyButton.vue'
@@ -34,7 +46,6 @@ const _props = withDefaults(defineProps<LogViewerProps<T>>(), {
   timeZones: () => ['UTC', 'local'],
   loadDistance: 600,
   expandable: true,
-  mono: true,
   fullscreenButton: true,
   configurable: true,
   jumpButton: true,
@@ -138,10 +149,38 @@ const size = computed(() => props.size ?? card?.size.value ?? 'md')
 const ui = computed(() => recipe.value({
   size: size.value,
   wrap: wrap.value,
-  mono: props.mono,
   fullscreen: fullscreen.value,
 }))
 const part = (name: keyof NonNullable<LogViewerProps['ui']>): string | undefined => props.ui?.[name]
+/** The parts of a component inside, under a prefix; without its root when this one's part of that name is its class. */
+function inner<S extends object>(prefix: string, ownRoot = false): S | undefined {
+  const forwarded = forwardUi<S>(props.ui, prefix)
+  return ownRoot
+    ? { ...forwarded, root: undefined } as S
+    : forwarded
+}
+const searchUi = computed(() => inner<FieldSlots>('search', true))
+const severityMenuUi = computed(() => inner<MenuSlots>('severityMenu'))
+const severityButtonUi = computed(() => inner<ButtonSlots>('severityButton'))
+const severityItemUi = computed(() => inner<ListItemSlots>('severityItem'))
+const liveButtonUi = computed(() => inner<ButtonSlots>('liveButton'))
+const nowButtonUi = computed(() => inner<ButtonSlots>('nowButton'))
+const configMenuUi = computed(() => inner<MenuSlots>('configMenu'))
+const configButtonUi = computed(() => inner<ButtonSlots>('configButton'))
+const configGroupUi = computed(() => inner<ListGroupSlots>('configGroup'))
+const configItemUi = computed(() => inner<ListItemSlots>('configItem'))
+const configDividerUi = computed(() => inner<DividerSlots>('configDivider'))
+const fullscreenButtonUi = computed(() => inner<ButtonSlots>('fullscreenButton'))
+const progressUi = computed(() => inner<ProgressBarSlots>('progress', true))
+const skeletonUi = computed(() => inner<SkeletonSlots>('skeleton', true))
+const emptyStateUi = computed(() => inner<EmptyStateSlots>('emptyState', true))
+const loadSpinnerUi = computed(() => inner<SpinnerSlots>('loadSpinner'))
+const retryUi = computed(() => inner<ButtonSlots>('retry'))
+const highlightUi = computed(() => inner<HighlightSlots>('highlight'))
+const copyUi = computed(() => inner<CopyButtonSlots>('copy'))
+const jumpUi = computed(() => inner<ButtonSlots>('jump', true))
+/** More than one zone to choose from. */
+const manyZones = computed(() => props.timeZones.length > 1)
 
 const mounted = ref(false)
 
@@ -296,9 +335,15 @@ function detailOf(entry: T): unknown {
 const copyText = (entry: T): string => prettyJson(detailOf(entry))
 /** Values in the colours of the JSON view, so the two read alike. */
 const FIELD_TONE = computed(() => ({
-  string: ui.value.jsonString(),
-  number: ui.value.jsonNumber(),
-  literal: ui.value.jsonLiteral(),
+  string: ui.value.jsonString({
+    class: part('jsonString'),
+  }),
+  number: ui.value.jsonNumber({
+    class: part('jsonNumber'),
+  }),
+  literal: ui.value.jsonLiteral({
+    class: part('jsonLiteral'),
+  }),
   empty: 'text-on-surface-variant',
 }))
 
@@ -767,7 +812,7 @@ defineExpose({
     @keydown="onRootKeydown"
   >
     <div v-if="hasHeader" :class="ui.header({ class: part('header') })">
-      <div :class="ui.heading()">
+      <div :class="ui.heading({ class: part('heading') })">
         <slot name="title">
           <span v-if="props.title" :class="ui.title({ class: part('title') })">{{ props.title }}</span>
         </slot>
@@ -785,11 +830,12 @@ defineExpose({
         :aria-label="props.searchPlaceholder"
         :disable-animation="props.disableAnimation"
         :class="ui.search({ class: part('search') })"
+        :ui="searchUi"
       />
       <div :class="ui.actions({ class: part('actions') })">
-        <MMenu v-if="props.severityFilter" v-model="minSeverity" align="end" :disable-animation="props.disableAnimation">
+        <MMenu v-if="props.severityFilter" v-model="minSeverity" align="end" :disable-animation="props.disableAnimation" :ui="severityMenuUi">
           <template #trigger>
-            <MButton variant="text" size="xs" :icon="minSeverity === 'default' ? 'filter_list' : SEVERITY_LOOK[minSeverity].icon" trailing-icon="arrow_drop_down" :disable-animation="props.disableAnimation">
+            <MButton variant="text" size="xs" :icon="minSeverity === 'default' ? 'filter_list' : SEVERITY_LOOK[minSeverity].icon" trailing-icon="arrow_drop_down" :disable-animation="props.disableAnimation" :ui="severityButtonUi">
               {{ severityButton }}
             </MButton>
           </template>
@@ -798,6 +844,7 @@ defineExpose({
             :key="item.severity"
             :value="item.severity"
             :title="item.title"
+            :ui="severityItemUi"
           >
             <template #leading>
               <MIcon :name="item.icon" :fill="item.fill" :class="item.tone" />
@@ -811,28 +858,29 @@ defineExpose({
           :icon="live ? 'pause' : 'play_arrow'"
           :aria-pressed="live"
           :disable-animation="props.disableAnimation"
+          :ui="liveButtonUi"
           @click="toggleLive"
         >
           {{ props.liveLabel }}
         </MButton>
-        <MButton v-if="props.jumpButton" variant="text" size="xs" icon="vertical_align_bottom" :disabled="!rows.length" :disable-animation="props.disableAnimation" @click="jumpToNow">
+        <MButton v-if="props.jumpButton" variant="text" size="xs" icon="vertical_align_bottom" :disabled="!rows.length" :disable-animation="props.disableAnimation" :ui="nowButtonUi" @click="jumpToNow">
           {{ props.jumpLabel }}
         </MButton>
         <slot name="actions" />
-        <MMenu v-if="props.configurable" align="end" :close-on-select="false" :disable-animation="props.disableAnimation">
+        <MMenu v-if="props.configurable" align="end" :close-on-select="false" :disable-animation="props.disableAnimation" :ui="configMenuUi">
           <template #trigger>
-            <MButton variant="text" size="xs" icon="tune" :disable-animation="props.disableAnimation">
+            <MButton variant="text" size="xs" icon="tune" :disable-animation="props.disableAnimation" :ui="configButtonUi">
               {{ props.configureLabel }}
             </MButton>
           </template>
-          <MListGroup v-model="shownColumns" multiple :label="props.columnsLabel">
-            <MListItem v-for="choice in columnChoices" :key="choice.key" :value="choice.key" :title="choice.title" :disabled="choice.disabled" />
+          <MListGroup v-model="shownColumns" multiple :label="props.columnsLabel" :ui="configGroupUi">
+            <MListItem v-for="choice in columnChoices" :key="choice.key" :value="choice.key" :title="choice.title" :disabled="choice.disabled" :ui="configItemUi" />
           </MListGroup>
-          <MListGroup v-if="props.timeZones.length > 1" v-model="timeZone" :label="props.timeZoneLabel">
-            <MListItem v-for="name in props.timeZones" :key="name" :value="name" :title="zoneName(name)" />
+          <MListGroup v-if="manyZones" v-model="timeZone" :label="props.timeZoneLabel" :ui="configGroupUi">
+            <MListItem v-for="name in props.timeZones" :key="name" :value="name" :title="zoneName(name)" :ui="configItemUi" />
           </MListGroup>
-          <MDivider />
-          <MListItem v-model="wrap" :title="props.wrapLabel" />
+          <MDivider :ui="configDividerUi" />
+          <MListItem v-model="wrap" :title="props.wrapLabel" :ui="configItemUi" />
         </MMenu>
         <MButton
           v-if="props.fullscreenButton"
@@ -844,6 +892,7 @@ defineExpose({
           :title="fullscreen ? props.exitFullscreenLabel : props.fullscreenLabel"
           :aria-pressed="fullscreen"
           :disable-animation="props.disableAnimation"
+          :ui="fullscreenButtonUi"
           @click="fullscreen = !fullscreen"
         />
       </div>
@@ -852,27 +901,28 @@ defineExpose({
     <div v-if="rows.length || isSkeleton" aria-hidden="true" :class="ui.columns({ class: part('columns') })" :style="gridStyle">
       <span v-if="props.expandable" />
       <span v-if="isShown('severity')" />
-      <span v-if="isShown('time')" :class="ui.column()">{{ props.timeLabel }} ({{ zoneText }})</span>
-      <span v-for="column in extraColumns" :key="column.key" :class="ui.column({ class: column.align === 'end' && 'text-end' })">{{ column.label ?? column.key }}</span>
-      <span :class="ui.column()">{{ props.summaryLabel }}</span>
+      <span v-if="isShown('time')" :class="ui.column({ class: part('column') })">{{ props.timeLabel }} ({{ zoneText }})</span>
+      <span v-for="column in extraColumns" :key="column.key" :class="ui.column({ class: [column.align === 'end' && 'text-end', part('column')] })">{{ column.label ?? column.key }}</span>
+      <span :class="ui.column({ class: part('column') })">{{ props.summaryLabel }}</span>
     </div>
 
-    <div :class="ui.body()">
+    <div :class="ui.body({ class: part('body') })">
       <MProgressBar
         v-if="props.loading && rows.length"
         size="xs"
         radius="none"
         :disable-animation="props.disableAnimation"
         :class="ui.progress({ class: part('progress') })"
+        :ui="progressUi"
       />
 
       <div v-if="isSkeleton" :class="ui.scroller({ class: part('scroller') })" aria-busy="true" :aria-label="props.label ?? props.title">
         <div v-for="line in 8" :key="line" :class="ui.entry({ class: part('entry') })" :style="gridStyle">
           <span v-if="props.expandable" :class="ui.cell({ class: part('cell') })" />
-          <span v-if="isShown('severity')" :class="ui.cell({ class: part('cell') })"><MSkeleton :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: 'w-full' })" /></span>
-          <span v-if="isShown('time')" :class="ui.cell({ class: part('cell') })"><MSkeleton :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: 'w-4/5' })" /></span>
-          <span v-for="column in extraColumns" :key="column.key" :class="ui.cell({ class: part('cell') })"><MSkeleton :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: 'w-3/5' })" /></span>
-          <span :class="ui.cell({ class: part('cell') })"><MSkeleton :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: SKELETON_WIDTHS[line % SKELETON_WIDTHS.length] })" /></span>
+          <span v-if="isShown('severity')" :class="ui.cell({ class: part('cell') })"><MSkeleton :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: ['w-full', part('skeleton')] })" :ui="skeletonUi" /></span>
+          <span v-if="isShown('time')" :class="ui.cell({ class: part('cell') })"><MSkeleton :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: ['w-4/5', part('skeleton')] })" :ui="skeletonUi" /></span>
+          <span v-for="column in extraColumns" :key="column.key" :class="ui.cell({ class: part('cell') })"><MSkeleton :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: ['w-3/5', part('skeleton')] })" :ui="skeletonUi" /></span>
+          <span :class="ui.cell({ class: part('cell') })"><MSkeleton :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: [SKELETON_WIDTHS[line % SKELETON_WIDTHS.length], part('skeleton')] })" :ui="skeletonUi" /></span>
         </div>
       </div>
 
@@ -885,7 +935,8 @@ defineExpose({
             :title="props.error || props.emptyText"
             :description="props.error ? undefined : props.emptyDescription"
             :disable-animation="animationDisabled"
-            class="p-0"
+            :class="ui.emptyState({ class: part('emptyState') })"
+            :ui="emptyStateUi"
           >
             <template v-if="$slots['empty-actions']" #actions>
               <slot name="empty-actions" />
@@ -906,14 +957,14 @@ defineExpose({
         <div>
           <div ref="startEdge" :class="ui.edge({ class: part('edge') })">
             <template v-if="failed.older">
-              <MIcon name="error" class="text-error" />
+              <MIcon name="error" :class="ui.edgeIcon({ class: part('edgeIcon') })" />
               <span>{{ props.loadErrorText }}</span>
-              <MButton variant="text" size="xs" :disable-animation="props.disableAnimation" @click="retry('older')">
+              <MButton variant="text" size="xs" :disable-animation="props.disableAnimation" :ui="retryUi" @click="retry('older')">
                 {{ props.retryLabel }}
               </MButton>
             </template>
             <template v-else-if="props.hasOlder">
-              <Spinner :still="animationDisabled" />
+              <Spinner :still="animationDisabled" :ui="loadSpinnerUi" />
               <span>{{ props.loadingOlderText }}</span>
             </template>
             <slot v-else name="start">
@@ -921,7 +972,7 @@ defineExpose({
             </slot>
           </div>
 
-          <div :class="ui.list()" :style="{ height: listHeight }">
+          <div :class="ui.list({ class: part('list') })" :style="{ height: listHeight }">
             <article
               v-for="item in view"
               :key="item.row.key"
@@ -939,7 +990,7 @@ defineExpose({
               @focus="focusKey = item.row.key"
             >
               <span v-if="props.expandable" :class="ui.cell({ class: part('cell') })">
-                <span class="flex h-[1lh] items-center">
+                <span :class="ui.chevronBox({ class: part('chevronBox') })">
                   <button
                     type="button"
                     tabindex="-1"
@@ -960,7 +1011,7 @@ defineExpose({
                 </span>
               </span>
               <span v-if="isShown('time')" :class="ui.cell({ class: [ui.time(), part('cell'), part('time')] })">
-                <time :datetime="Number.isFinite(item.row.time) ? new Date(item.row.time).toISOString() : undefined"><span :class="ui.date()">{{ timeParts(item.row.time)[0] }}</span>{{ timeParts(item.row.time)[1] }}</time>
+                <time :datetime="Number.isFinite(item.row.time) ? new Date(item.row.time).toISOString() : undefined"><span :class="ui.date({ class: part('date') })">{{ timeParts(item.row.time)[0] }}</span>{{ timeParts(item.row.time)[1] }}</time>
               </span>
               <span
                 v-for="column in extraColumns"
@@ -973,7 +1024,7 @@ defineExpose({
                 <span v-if="item.row.entry.source && isShown('source')" :class="ui.source({ class: part('source') })">{{ item.row.entry.source }}</span>
                 <span :class="ui.message({ class: part('message') })">
                   <slot name="message" :entry="item.row.entry" :query="query">
-                    <MHighlight v-if="query" :text="String(item.row.entry.message ?? '')" :query="query" />
+                    <MHighlight v-if="query" :text="String(item.row.entry.message ?? '')" :query="query" :ui="highlightUi" />
                     <template v-else>{{ item.row.entry.message }}</template>
                   </slot>
                 </span>
@@ -983,11 +1034,8 @@ defineExpose({
                 data-mz-detail
                 :class="ui.detail({ class: part('detail') })"
               >
-                <div
-                  class="grid transition-[grid-template-rows,visibility] motion-200 ease-standard"
-                  :class="expandedSet.has(item.row.key) ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'"
-                >
-                  <div class="min-h-0 overflow-hidden">
+                <div :class="ui.detailFrame({ class: [expandedSet.has(item.row.key) ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]', part('detailFrame')] })">
+                  <div :class="ui.detailInner({ class: part('detailInner') })">
                     <div :class="ui.detailBar({ class: part('detailBar') })">
                       <template v-if="!$slots.detail">
                         <button
@@ -1001,9 +1049,10 @@ defineExpose({
                           {{ option === 'fields' ? props.fieldsLabel : props.jsonLabel }}
                         </button>
                       </template>
-                      <span class="ms-auto flex items-center gap-1">
+                      <span :class="ui.detailActions({ class: part('detailActions') })">
                         <slot name="entry-actions" :entry="item.row.entry" />
                         <MCopyButton
+                          :ui="copyUi"
                           :value="() => copyText(item.row.entry)"
                           :label="props.copyLabel"
                           :copied-label="props.copiedLabel"
@@ -1023,10 +1072,10 @@ defineExpose({
                           </dd>
                         </div>
                       </dl>
-                      <p v-else-if="detailView === 'fields'" :class="ui.fieldKey({ class: 'py-1' })">
+                      <p v-else-if="detailView === 'fields'" :class="ui.fieldKey({ class: ['py-1', part('noFields')] })">
                         {{ props.noFieldsText }}
                       </p>
-                      <pre v-else :class="ui.json({ class: part('json') })"><template v-for="(token, index) in jsonParts(detailOf(item.row.entry))" :key="index"><span v-if="token.kind === 'key'" :class="ui.jsonKey()">{{ token.text }}</span><span v-else-if="token.kind === 'string'" :class="ui.jsonString()">{{ token.text }}</span><span v-else-if="token.kind === 'number'" :class="ui.jsonNumber()">{{ token.text }}</span><span v-else-if="token.kind === 'literal'" :class="ui.jsonLiteral()">{{ token.text }}</span><template v-else>{{ token.text }}</template></template></pre>
+                      <pre v-else :class="ui.json({ class: part('json') })"><template v-for="(token, index) in jsonParts(detailOf(item.row.entry))" :key="index"><span v-if="token.kind === 'key'" :class="ui.jsonKey({ class: part('jsonKey') })">{{ token.text }}</span><span v-else-if="token.kind === 'string'" :class="ui.jsonString({ class: part('jsonString') })">{{ token.text }}</span><span v-else-if="token.kind === 'number'" :class="ui.jsonNumber({ class: part('jsonNumber') })">{{ token.text }}</span><span v-else-if="token.kind === 'literal'" :class="ui.jsonLiteral({ class: part('jsonLiteral') })">{{ token.text }}</span><template v-else>{{ token.text }}</template></template></pre>
                     </slot>
                   </div>
                 </div>
@@ -1036,18 +1085,18 @@ defineExpose({
 
           <div v-if="failed.newer || props.hasNewer || live" :class="ui.edge({ class: part('edge') })">
             <template v-if="failed.newer">
-              <MIcon name="error" class="text-error" />
+              <MIcon name="error" :class="ui.edgeIcon({ class: part('edgeIcon') })" />
               <span>{{ props.loadErrorText }}</span>
-              <MButton variant="text" size="xs" :disable-animation="props.disableAnimation" @click="retry('newer')">
+              <MButton variant="text" size="xs" :disable-animation="props.disableAnimation" :ui="retryUi" @click="retry('newer')">
                 {{ props.retryLabel }}
               </MButton>
             </template>
             <template v-else-if="props.hasNewer">
-              <Spinner :still="animationDisabled" />
+              <Spinner :still="animationDisabled" :ui="loadSpinnerUi" />
               <span>{{ props.loadingNewerText }}</span>
             </template>
             <template v-else>
-              <span class="size-1.5 rounded-full bg-success" :class="!animationDisabled && 'animate-pulse'" />
+              <span :class="ui.liveDot({ class: [!animationDisabled && 'animate-pulse', part('liveDot')] })" />
               <span>{{ props.liveText }}</span>
             </template>
           </div>
@@ -1060,6 +1109,7 @@ defineExpose({
         icon="arrow_downward"
         :disable-animation="props.disableAnimation"
         :class="ui.jump({ class: [!animationDisabled && 'animate-pop-in', part('jump')] })"
+        :ui="jumpUi"
         @click="jumpToNow"
       >
         {{ jumpText }}

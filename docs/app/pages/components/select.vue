@@ -57,6 +57,13 @@
       <DocsDemo name="select/Filters" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches the field's parts, the panel's (<code>menu</code>, <code>list</code>, <code>group</code>, <code>divider</code>, <code>empty</code>) and each row's, as <code>option</code>, <code>optionTitle</code>, <code>optionCheck</code> and <code>box</code>. The tags take their parts under <code>tag</code> (<code>tagLabel</code>), the picture of the selected option under <code>avatar</code> and those in the rows under <code>optionAvatar</code>.
+      </p>
+      <DocsDemo name="select/Styling" />
+    </DocsSection>
+
     <DocsSection title="Customisation">
       <p>
         The panel is as wide as the field, and wider when a short list needs it. Set another width with <code>:ui="{ menu: 'w-80' }"</code>.

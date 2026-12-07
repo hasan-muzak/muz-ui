@@ -91,7 +91,7 @@ provide(ACCORDION_CONTEXT, {
     @update:model-value="model = $event as T"
   >
     <!-- The provider renders an element, which has to hand the corners on. -->
-    <MProvider local class="rounded-[inherit]" :disable-animation="props.disableAnimation">
+    <MProvider local :class="ui.items({ class: props.ui?.items })" :disable-animation="props.disableAnimation">
       <slot>
         <MAccordionItem
           v-for="(item, index) in props.items"
@@ -102,6 +102,7 @@ provide(ACCORDION_CONTEXT, {
           :icon="item.icon"
           :content="item.content"
           :disabled="item.disabled"
+          :ui="item.ui"
         >
           <template v-if="$slots.title" #title="{ open }">
             <slot name="title" :item="item" :index="index" :open="open" />

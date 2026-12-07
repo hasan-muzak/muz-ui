@@ -16,6 +16,8 @@ export const descriptionListMaterial = tv({
     empty: 'text-on-surface-variant/70',
     // As tall as the line, so it does not make the row taller.
     copy: '-my-1 -me-1.5',
+    // The bar of a value while `loading`; its width comes from the row.
+    skeleton: '',
   },
   variants: {
     orientation: {

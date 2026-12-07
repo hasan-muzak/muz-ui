@@ -1,5 +1,8 @@
 import type { LabelColor } from '../../utils/tone'
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { ProgressBarSlots } from '../progress-bar/progress-bar'
+import type { SkeletonSlots } from '../skeleton/skeleton'
 
 /** A group that started together, such as everyone who installed in one week. */
 export interface CohortRow {
@@ -54,27 +57,48 @@ export interface CohortCell {
 }
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface CohortTableSlots {
+export type CohortTableSlots = {
+  /** Around the table and the legend. `class` goes here too. */
   root?: string
+  /** Around what scrolls and the loading bar on it. */
+  frame?: string
   /** What scrolls. */
   scroller?: string
+  /** The `<table>`. */
   table?: string
+  /** A column of a period, which lights up with the hovered cell. */
+  col?: string
+  /** The rows of headers, which stay at the top. */
+  head?: string
+  /** A header: of the names, the sizes and the periods. */
   th?: string
   /** The name of a cohort. */
   label?: string
   /** The size of a cohort. */
   size?: string
+  /** The shadow at the end of the columns that stay at the start, while something is below them. */
+  edge?: string
   /** A value. */
   cell?: string
   /** The row with the means. */
+  summaryRow?: string
+  /** A mean in that row. */
   summary?: string
+  /** From low to high, above the table. */
   legend?: string
+  /** The colours of the scale in it. */
+  legendBar?: string
+  /** The bar at the top while `loading` with rows. */
+  progress?: string
   /** Over the made-up tiles without rows. */
   empty?: string
   /** The text there. */
   emptyText?: string
+  /** A made-up tile without rows. */
+  ghost?: string
+  /** A bar while `loading` without rows. */
   skeleton?: string
-}
+} & PrefixedSlots<'progress', ProgressBarSlots> & PrefixedSlots<'skeleton', SkeletonSlots>
 
 export interface CohortTableProps {
   /** The cohorts, the oldest first as a rule, so the young ones make a triangle at the end. */

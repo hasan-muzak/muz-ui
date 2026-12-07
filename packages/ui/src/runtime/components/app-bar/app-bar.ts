@@ -1,13 +1,17 @@
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { ButtonSlots } from '../button/button'
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface AppBarSlots {
+export type AppBarSlots = {
   root?: string
   /** The button that opens the navigation on a narrow layout. */
   menu?: string
+  /** Around the title, or the default slot. */
   title?: string
+  /** Around the `actions` slot. */
   actions?: string
-}
+} & PrefixedSlots<'menu', ButtonSlots>
 
 export interface AppBarProps {
   /** What the page is. Replaced by the default slot, such as for a breadcrumb. */

@@ -1,4 +1,6 @@
 <script setup lang="ts" generic="T extends StepValue">
+import type { SpinnerSlots } from '../../internal/spinner'
+import type { RippleSlots } from '../ripple/ripple'
 import type { StepData, StepPanelScope, StepperProps, StepState, StepValue } from './stepper'
 import { computed, nextTick, ref, shallowRef, useId, useSlots, useTemplateRef, watch } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
@@ -7,6 +9,7 @@ import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import Spinner from '../../internal/Spinner.vue'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { TONE_CLASS } from '../../utils/tone'
+import { forwardUi } from '../../utils/ui'
 import MIcon from '../icon/Icon.vue'
 import MProvider from '../provider/Provider.vue'
 import MRipple from '../ripple/Ripple.vue'
@@ -39,6 +42,8 @@ defineSlots<{
 const model = defineModel<T>()
 
 const props = useDefaults(_props, 'MStepper')
+const rippleUi = computed(() => forwardUi<RippleSlots>(props.ui, 'ripple'))
+const spinnerUi = computed(() => forwardUi<SpinnerSlots>(props.ui, 'spinner'))
 const slots = useSlots()
 const id = useId()
 const { animationDisabled, motionAttr } = useMotionSetting(props)
@@ -194,7 +199,7 @@ function scope(item: { step: StepData, index: number, isLast: boolean }): StepPa
     :data-mz-motion="motionAttr"
   >
     <MProvider local :disable-animation="props.disableAnimation">
-      <div :class="isVertical && !isFolding && hasPanels ? 'grid gap-6 @lg:grid-cols-[minmax(10rem,1fr)_minmax(0,3fr)]' : 'contents'">
+      <div :class="ui.layout({ class: [isVertical && !isFolding && hasPanels ? 'grid gap-6 @lg:grid-cols-[minmax(10rem,1fr)_minmax(0,3fr)]' : 'contents', props.ui?.layout] })">
         <ol role="list" :class="ui.list({ class: props.ui?.list })">
           <li v-for="item in items" :key="item.key" :class="item.ui.item({ class: [item.tone, props.ui?.item] })" :data-state="item.state">
             <component
@@ -207,14 +212,14 @@ function scope(item: { step: StepData, index: number, isLast: boolean }): StepPa
               :class="item.ui.step({ class: [props.variant === 'tonal' && props.radius && RADIUS_CLASS[props.radius], props.ui?.step] })"
               @click="item.isPressable && onPress(item)"
             >
-              <MRipple v-if="item.isPressable && !item.isDisabled && !item.isCurrent" />
+              <MRipple v-if="item.isPressable && !item.isDisabled && !item.isCurrent" :ui="rippleUi" />
               <span :class="item.ui.indicator({ class: [props.variant !== 'tonal' && props.radius && RADIUS_CLASS[props.radius], props.ui?.indicator] })">
                 <slot name="indicator" :step="item.step" :index="item.index" :state="item.state">
-                  <Spinner v-if="item.step.loading" :still="animationDisabled" />
-                  <MIcon v-else-if="item.state === 'error'" name="priority_high" />
-                  <MIcon v-else-if="item.state === 'complete'" name="check" />
-                  <MIcon v-else-if="item.step.icon" :name="item.step.icon" />
-                  <span v-else aria-hidden="true" :class="item.ui.number()">{{ item.index + 1 }}</span>
+                  <Spinner v-if="item.step.loading" :still="animationDisabled" :ui="spinnerUi" />
+                  <MIcon v-else-if="item.state === 'error'" name="priority_high" :class="item.ui.indicatorIcon({ class: props.ui?.indicatorIcon })" />
+                  <MIcon v-else-if="item.state === 'complete'" name="check" :class="item.ui.indicatorIcon({ class: props.ui?.indicatorIcon })" />
+                  <MIcon v-else-if="item.step.icon" :name="item.step.icon" :class="item.ui.indicatorIcon({ class: props.ui?.indicatorIcon })" />
+                  <span v-else aria-hidden="true" :class="item.ui.number({ class: props.ui?.number })">{{ item.index + 1 }}</span>
                 </slot>
               </span>
               <span :class="item.ui.text({ class: props.ui?.text })">
@@ -224,24 +229,23 @@ function scope(item: { step: StepData, index: number, isLast: boolean }): StepPa
               </span>
               <!-- It points to the panel beside it. -->
               <span v-if="item.isCurrent && isVertical && !isFolding" aria-hidden="true" :class="item.ui.connector({ class: props.ui?.connector })">
-                <MIcon name="chevron_right" />
+                <MIcon name="chevron_right" :class="item.ui.connectorIcon({ class: props.ui?.connectorIcon })" />
               </span>
             </component>
 
             <span v-if="!item.isLast && props.variant === 'line'" aria-hidden="true" :class="item.ui.connector({ class: props.ui?.connector })">
-              <span :class="item.ui.progress()" />
+              <span :class="item.ui.progress({ class: props.ui?.progress })" />
             </span>
             <span v-else-if="!item.isLast && props.variant === 'arrow' && !isVertical" aria-hidden="true" :class="item.ui.connector({ class: props.ui?.connector })">
-              <MIcon name="chevron_right" />
+              <MIcon name="chevron_right" :class="item.ui.connectorIcon({ class: props.ui?.connectorIcon })" />
             </span>
 
             <div
               v-if="isFolding && hasPanels"
-              class="grid transition-[grid-template-rows,visibility] motion-200 ease-standard"
-              :class="item.isOpen ? 'grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'"
+              :class="item.ui.collapse({ class: [item.isOpen ? 'grid-rows-[1fr]' : 'invisible grid-rows-[0fr]', props.ui?.collapse] })"
               :inert="!item.isOpen"
             >
-              <div class="min-h-0 min-w-0 overflow-clip [overflow-clip-margin:0.25rem]">
+              <div :class="item.ui.clip({ class: props.ui?.clip })">
                 <div
                   v-if="isMounted(item)"
                   :id="`${id}-panel-${item.index}`"
@@ -260,7 +264,7 @@ function scope(item: { step: StepData, index: number, isLast: boolean }): StepPa
           </li>
         </ol>
 
-        <div v-if="!isFolding && hasPanels" class="min-w-0">
+        <div v-if="!isFolding && hasPanels" :class="ui.panels({ class: props.ui?.panels })">
           <template v-for="item in items" :key="item.key">
             <div
               v-if="isMounted(item)"

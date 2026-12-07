@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { FieldProps } from '../components/field/field'
+import type { RippleSlots } from '../components/ripple/ripple'
 import type { ComponentDefaults } from '../config'
+import type { SpinnerSlots } from './spinner'
 import { computed, useTemplateRef } from 'vue'
 import { fieldMaterial } from '../components/field/field.material'
 import { fieldNormal } from '../components/field/field.normal'
@@ -10,6 +12,7 @@ import { useMuzContext } from '../composables/useMuz'
 import { useThemeRecipe } from '../composables/useThemeRecipe'
 import { RADIUS_CLASS, RADIUS_TOP_CLASS } from '../utils/radius'
 import { TONE_CLASS } from '../utils/tone'
+import { forwardUi } from '../utils/ui'
 import Spinner from './Spinner.vue'
 
 /**
@@ -56,11 +59,11 @@ const slots = defineSlots<{
   prefix?: () => unknown
   suffix?: () => unknown
   /** The component's own buttons. */
-  buttons?: (props: { button: string }) => unknown
-  trailing?: (props: { button: string }) => unknown
+  buttons?: (props: { button: string, buttonIcon: string, buttonRipple: RippleSlots | undefined }) => unknown
+  trailing?: (props: { button: string, buttonIcon: string, buttonRipple: RippleSlots | undefined }) => unknown
   /** At the edges of the box. */
-  start?: (props: { steps: string, step: string }) => unknown
-  end?: (props: { steps: string, step: string }) => unknown
+  start?: (props: { steps: string, step: string, stepIcon: string }) => unknown
+  end?: (props: { steps: string, step: string, stepIcon: string }) => unknown
   description?: () => unknown
 }>()
 
@@ -77,6 +80,13 @@ const isInvalid = computed(() => !!settings.invalid || !!error)
 const hasDescription = computed(() => !error && !!(slots.description || settings.description))
 
 const recipe = useThemeRecipe({ material: fieldMaterial, normal: fieldNormal })
+/** The spinner's parts; its root is this one's `spinner`, given as its class. */
+const spinnerUi = computed(() => ({
+  ...forwardUi<SpinnerSlots>(settings.ui, 'spinner'),
+  root: undefined,
+}))
+/** The ripples of the buttons that the field's users put in `buttons` and `trailing`. */
+const buttonRipple = computed(() => forwardUi<RippleSlots>(settings.ui, 'buttonRipple'))
 const ui = computed(() => recipe.value({
   variant: variant.value,
   surface: !!settings.surface,
@@ -92,10 +102,10 @@ const ui = computed(() => recipe.value({
   pill: settings.radius === 'full',
 }))
 const stepClasses = computed(() => {
-  const own = settings.ui as { steps?: string, step?: string } | undefined
   return {
-    steps: ui.value.steps({ class: own?.steps }),
-    step: ui.value.step({ class: own?.step }),
+    steps: ui.value.steps({ class: settings.ui?.steps }),
+    step: ui.value.step({ class: settings.ui?.step }),
+    stepIcon: ui.value.stepIcon({ class: settings.ui?.stepIcon }),
   }
 })
 const radius = computed(() => {
@@ -159,15 +169,15 @@ function onMousedown(event: MouseEvent): void {
     :data-mz-motion="motionAttr"
   >
     <label v-if="hasLabel && !isFloating" :for="id" :class="ui.label({ class: settings.ui?.label })" @click="onLabelClick">
-      <slot name="label">{{ settings.label }}</slot><span v-if="settings.required" aria-hidden="true" class="text-error"> *</span>
+      <slot name="label">{{ settings.label }}</slot><span v-if="settings.required" aria-hidden="true" :class="ui.required({ class: settings.ui?.required })"> *</span>
     </label>
 
-    <div :class="ui.main()">
+    <div :class="ui.main({ class: settings.ui?.main })">
       <div ref="box" :class="ui.container({ class: [radius, settings.ui?.container] })" @mousedown="onMousedown" @click="emit('open', $event)">
         <!-- A legend makes a gap in the line around a fieldset, on any background. -->
         <component :is="hasNotch ? 'fieldset' : 'div'" aria-hidden="true" :class="ui.outline({ class: settings.ui?.outline })">
-          <legend v-if="hasNotch" :class="ui.notch()">
-            <span class="px-1"><slot name="label">{{ settings.label }}</slot>{{ settings.required ? ' *' : '' }}</span>
+          <legend v-if="hasNotch" :class="ui.notch({ class: settings.ui?.notch })">
+            <span :class="ui.notchLabel({ class: settings.ui?.notchLabel })"><slot name="label">{{ settings.label }}</slot>{{ settings.required ? ' *' : '' }}</span>
           </legend>
         </component>
 
@@ -176,31 +186,31 @@ function onMousedown(event: MouseEvent): void {
           <MProvider v-if="$slots.leading" local :defaults="nested">
             <slot name="leading" />
           </MProvider>
-          <MIcon v-else :name="settings.icon as string" />
+          <MIcon v-else :name="settings.icon as string" :class="ui.leadingIcon({ class: settings.ui?.leadingIcon })" />
         </div>
-        <div :class="ui.content()">
+        <div :class="ui.content({ class: settings.ui?.content })">
           <span v-if="$slots.prefix || prefix" :class="ui.prefix({ class: settings.ui?.prefix })"><bdi><slot name="prefix">{{ prefix }}</slot></bdi></span>
-          <slot :control="control" :input-class="ui.input({ class: settings.ui?.input })" :floating="isFloating" :tag-class="ui.tag()" :placeholder-class="ui.placeholder()" />
+          <slot :control="control" :input-class="ui.input({ class: settings.ui?.input })" :floating="isFloating" :tag-class="ui.tag({ class: settings.ui?.tag })" :placeholder-class="ui.placeholder({ class: settings.ui?.placeholder })" />
           <span v-if="$slots.suffix || suffix" :class="ui.suffix({ class: settings.ui?.suffix })"><bdi><slot name="suffix">{{ suffix }}</slot></bdi></span>
           <label v-if="isFloating" :for="id" :class="ui.label({ class: settings.ui?.label })">
             <slot name="label">{{ settings.label }}</slot><span v-if="settings.required" aria-hidden="true"> *</span>
           </label>
         </div>
         <div v-if="$slots.buttons || $slots.trailing || settings.loading || settings.trailingIcon" :class="ui.trailing({ class: settings.ui?.trailing })">
-          <slot name="buttons" :button="ui.button()" />
-          <Spinner v-if="settings.loading" :still="still" />
+          <slot name="buttons" :button="ui.button({ class: settings.ui?.button })" :button-icon="ui.buttonIcon({ class: settings.ui?.buttonIcon })" :button-ripple="buttonRipple" />
+          <Spinner v-if="settings.loading" :still="still" :class="ui.spinner({ class: settings.ui?.spinner })" :ui="spinnerUi" />
           <MProvider v-if="$slots.trailing" local :defaults="nested">
-            <slot name="trailing" :button="ui.button()" />
+            <slot name="trailing" :button="ui.button({ class: settings.ui?.button })" :button-icon="ui.buttonIcon({ class: settings.ui?.buttonIcon })" :button-ripple="buttonRipple" />
           </MProvider>
-          <MIcon v-else-if="settings.trailingIcon" :name="settings.trailingIcon" />
+          <MIcon v-else-if="settings.trailingIcon" :name="settings.trailingIcon" :class="ui.trailingIcon({ class: settings.ui?.trailingIcon })" />
         </div>
         <slot name="end" v-bind="stepClasses" />
       </div>
 
       <div v-if="error || hasDescription || counter" :class="ui.support({ class: settings.ui?.support })">
         <div v-if="error" :id="`${id}-error`" :class="ui.error({ class: settings.ui?.error })">
-          <MIcon name="error" />
-          <span>{{ error }}</span>
+          <MIcon name="error" :class="ui.errorIcon({ class: settings.ui?.errorIcon })" />
+          <span :class="ui.errorText({ class: settings.ui?.errorText })">{{ error }}</span>
         </div>
         <div v-else-if="hasDescription" :id="`${id}-description`" :class="ui.description({ class: settings.ui?.description })">
           <slot name="description">

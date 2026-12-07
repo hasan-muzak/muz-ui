@@ -5,6 +5,7 @@ import { computed, onScopeDispose, ref, useTemplateRef } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useMuzContext } from '../../composables/useMuz'
+import { tv } from '../../utils/tv'
 
 /**
  * State layer for an interactive control. Place it as a direct child of a
@@ -24,11 +25,21 @@ const look = computed(() => animationDisabled.value
   ? 'still'
   : mode.value)
 
-const LOOK_CLASS: Record<string, string> = {
-  still: 'before:opacity-0 host-hover:before:opacity-hover host-active:before:opacity-pressed',
-  wave: 'before:opacity-0 before:transition-opacity before:motion-75 before:ease-linear host-hover:before:opacity-hover',
-  sweep: 'before:origin-left before:scale-x-0 before:opacity-hover before:transition-transform before:motion-300 before:ease-emphasized rtl:before:origin-right host-hover:before:scale-x-100 host-focus-visible:before:scale-x-100 host-active:before:opacity-pressed',
-}
+/** The same in both themes: a state layer is Material's, and Normal draws it the same way. */
+const recipe = tv({
+  slots: {
+    root: 'pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] before:absolute before:inset-0 before:bg-current forced-colors:hidden',
+    wave: 'absolute top-0 left-0 rounded-full bg-[radial-gradient(closest-side,currentColor_max(calc(100%-70px),65%),transparent_100%)] opacity-0 transition-opacity motion-375 ease-linear data-pressed:opacity-pressed data-pressed:motion-105',
+  },
+  variants: {
+    look: {
+      still: { root: 'before:opacity-0 host-hover:before:opacity-hover host-active:before:opacity-pressed' },
+      wave: { root: 'before:opacity-0 before:transition-opacity before:motion-75 before:ease-linear host-hover:before:opacity-hover' },
+      sweep: { root: 'before:origin-left before:scale-x-0 before:opacity-hover before:transition-transform before:motion-300 before:ease-emphasized rtl:before:origin-right host-hover:before:scale-x-100 host-focus-visible:before:scale-x-100 host-active:before:opacity-pressed' },
+    },
+  },
+})
+const ui = computed(() => recipe({ look: look.value as 'still' | 'wave' | 'sweep' }))
 
 const parent = useParentElement()
 /** The parent, or the input it belongs to when that covers more than the parent. */
@@ -190,14 +201,13 @@ onScopeDispose(() => {
     aria-hidden="true"
     :data-mz-ripple="mode"
     :data-mz-motion="motionAttr"
-    class="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] before:absolute before:inset-0 before:bg-current forced-colors:hidden"
-    :class="LOOK_CLASS[look]"
+    :class="ui.root({ class: [props.ui?.root, props.class] })"
   >
     <span
       v-if="look === 'wave'"
       ref="wave"
       :data-pressed="pressed ? '' : undefined"
-      class="absolute top-0 left-0 rounded-full bg-[radial-gradient(closest-side,currentColor_max(calc(100%-70px),65%),transparent_100%)] opacity-0 transition-opacity motion-375 ease-linear data-pressed:opacity-pressed data-pressed:motion-105"
+      :class="ui.wave({ class: props.ui?.wave })"
     />
   </span>
 </template>

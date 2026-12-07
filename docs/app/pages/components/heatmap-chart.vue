@@ -64,6 +64,13 @@ const data = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].flatMap((day, d) => [9, 12, 15,
       <DocsDemo name="heatmap-chart/States" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>body</code>, <code>plot</code>, <code>tile</code>, the names (<code>yAxis</code>, <code>xAxis</code>), the empty state (<code>empty</code>, <code>emptyLabel</code>), the scale (<code>legend</code>, <code>legendLow</code>, <code>legendHigh</code>, <code>legendTile</code>) and the tooltip (<code>tooltip</code>, <code>tooltipTitle</code>, <code>tooltipValue</code>…).
+      </p>
+      <DocsDemo name="heatmap-chart/Styling" />
+    </DocsSection>
+
     <DocsApi component="MHeatmapChart" />
   </DocsPage>
 </template>

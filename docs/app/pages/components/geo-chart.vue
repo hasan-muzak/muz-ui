@@ -65,6 +65,13 @@ const setup = `import { world } from '@muz/ui/geo'`
       <DocsDemo name="geo-chart/States" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>plot</code>, <code>map</code>, <code>region</code>, <code>regionMark</code>, <code>regionHalo</code>, the empty state, the key (<code>legend</code>, <code>legendMissing</code>, <code>missingSwatch</code>, <code>legendScale</code>, <code>ramp</code>, <code>rampMark</code>, <code>rampLabels</code>, <code>legendSteps</code>, <code>legendTile</code>, <code>stepLabels</code>, <code>stepLabel</code>) and the tooltip.
+      </p>
+      <DocsDemo name="geo-chart/Styling" />
+    </DocsSection>
+
     <DocsApi component="MGeoChart" />
   </DocsPage>
 </template>

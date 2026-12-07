@@ -2,6 +2,10 @@ import type { Radius } from '../../utils/radius'
 import type { SurfaceProps } from '../../utils/surface'
 import type { LabelColor } from '../../utils/tone'
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { ProgressBarSlots } from '../progress-bar/progress-bar'
+import type { RippleSlots } from '../ripple/ripple'
+import type { TooltipSlots } from '../tooltip/tooltip'
 
 export type CardVariant = 'outlined' | 'elevated' | 'filled' | 'tonal'
 export type CardLayout = 'plain' | 'layered' | 'outside'
@@ -15,29 +19,51 @@ export type Breakpoint = 'base' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'
 export type CardGroupColumns = Partial<Record<Breakpoint, number>>
 
 /** Named parts of a card that accept extra classes through the `ui` prop. */
-export interface CardSlots {
+export type CardSlots = {
   root?: string
+  /** Inside the box, round as it is, handing its settings down. */
+  wrapper?: string
+  /** What makes all of it a button or a link, and the header the button of `collapsible`. */
+  cover?: string
+  /** The line that moves while `loading`. Its parts are `loader…` (`loaderBar`). */
+  loader?: string
   media?: string
+  /** Everything but the media at a side: the header and what is below it. */
+  main?: string
   header?: string
   icon?: string
+  /** The glyph inside `icon`, when it comes from the `icon` prop. */
+  iconSymbol?: string
+  /** The title and the description. */
+  text?: string
   title?: string
-  /** The button with the `info` icon. */
+  /** The button with the `info` icon. Its tooltip is `tooltip` (`tooltipArrow`). */
   info?: string
+  /** The glyph inside the `info` button. */
+  infoSymbol?: string
   description?: string
   actions?: string
+  /** The arrow of `collapsible`. */
+  arrow?: string
+  /** What `collapsible` opens and closes, and the box inside it. */
+  fold?: string
+  inner?: string
   /** Around the content. With `layered` and `outside` this is the box. */
   panel?: string
   body?: string
   footer?: string
-}
+} & PrefixedSlots<'loader', ProgressBarSlots> & PrefixedSlots<'tooltip', TooltipSlots> & PrefixedSlots<'coverRipple', RippleSlots>
 
 /** Named parts of a section that accept extra classes through the `ui` prop. */
 export interface CardSectionSlots {
   root?: string
   header?: string
   title?: string
+  /** The title and the description. */
+  text?: string
   description?: string
   actions?: string
+  body?: string
 }
 
 /** Settings a group hands to its cards. */

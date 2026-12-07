@@ -3,6 +3,8 @@ import type { DateRange, DateUnit } from '../../utils/date'
 import type { Radius } from '../../utils/radius'
 import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { ButtonSlots } from '../button/button'
 
 /** A date, some, or a first and last one. */
 export type CalendarValue = string | string[] | DateRange | null
@@ -43,24 +45,55 @@ export interface CalendarFooter<T = CalendarValue> {
 }
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface CalendarSlots {
+export type CalendarSlots = {
+  /** Around the shortcuts, the months and the footer. `class` goes here too. */
   root?: string
+  /** The column of `shortcuts` beside the months. */
   shortcuts?: string
+  /** A shortcut button. */
   shortcut?: string
+  /** The months and the footer. */
+  main?: string
+  /** The months beside each other. */
   months?: string
+  /** One month: its header and its days. */
   month?: string
+  /** Above the days: the buttons and the title. */
   header?: string
+  /** The month and the year together. */
+  titles?: string
   /** Month and year, which open the lists of them. */
   title?: string
+  /** A part of the title that opens nothing. */
+  titleText?: string
   /** Buttons for the month before and after. */
   nav?: string
+  /** Around the grid of the days, months or years. */
+  body?: string
+  /** The table of days, months or years. */
+  grid?: string
+  /** The name of a day above its column. */
   weekday?: string
+  /** The number of a week before its row. */
   weekNumber?: string
   /** Around a day. It has the line of a range. */
   cell?: string
+  /** The button of a day, month or year. */
   day?: string
+  /** Below the months: the summary and the buttons. */
   footer?: string
-}
+} & PrefixedSlots<'shortcut', ButtonSlots>
+& PrefixedSlots<'nav', ButtonSlots>
+& PrefixedSlots<'confirm', PickerFooterSlots>
+
+/** The parts of the row below a calendar or clock: what is chosen, and Cancel and Apply. */
+export type PickerFooterSlots = {
+  /** The line: the summary and the buttons. */
+  root?: string
+  /** What is chosen, in words. */
+  summary?: string
+} & PrefixedSlots<'cancel', ButtonSlots>
+& PrefixedSlots<'apply', ButtonSlots>
 
 /** What a calendar and the fields with one have in common. */
 export interface CalendarOptions {
@@ -115,8 +148,6 @@ export interface CalendarProps extends CalendarOptions, SurfaceProps {
   color?: AccentFamily
   /** Day cells are 24px (`xs`), 28px, 34px, 40px or 48px (`xl`) square. @default 'md' */
   size?: CalendarSize
-  /** Text of the days, months and years: a number (`14` is `0.875rem`) or any CSS length. `size` decides when not set. */
-  fontSize?: number | string
   /** It looks the same and nothing can be chosen. */
   readonly?: boolean
   disabled?: boolean

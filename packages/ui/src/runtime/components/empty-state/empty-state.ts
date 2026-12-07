@@ -1,6 +1,7 @@
 import type { LabelColor } from '../../utils/tone'
 import type { ClassValue } from '../../utils/tv'
-import type { AvatarContentProps } from '../avatar/avatar'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { AvatarContentProps, AvatarSlots } from '../avatar/avatar'
 
 export type EmptyStateSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 /** What is in the middle of the picture. */
@@ -11,34 +12,56 @@ export type EmptyStateVariant = 'plain' | 'outlined' | 'dashed'
 export type EmptyStateOrbitItem = string | AvatarContentProps
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface EmptyStateSlots {
+export type EmptyStateSlots = {
+  /** Around the picture, the text and the actions. `class` goes here too. */
   root?: string
   /** The picture: rings, what is around them and the scene. */
   art?: string
+  /** The rings behind the picture. */
   rings?: string
+  /** One of them. */
   ring?: string
   /** A wave that goes out from the middle while `loading`. */
   wave?: string
   /** Where one of the things of `orbit` is. */
   satellite?: string
+  /** A person of `orbit`: the avatar. */
+  person?: string
   /** The box around an icon of `orbit`. */
   mark?: string
   /** The middle of the picture. */
   scene?: string
   /** The box of the `icon` scene. */
   tile?: string
+  /** The rows of the `list` scene together. */
+  rows?: string
   /** A row of the `list` scene. */
   row?: string
+  /** The round mark at the start of a row. */
+  rowDot?: string
+  /** The two lines of a row together. */
+  rowLines?: string
+  /** One line of a row. */
+  rowLine?: string
+  /** The card of the `chart` scene. */
+  chart?: string
+  /** The line at the top of the chart, in place of its title. */
+  chartTitle?: string
+  /** The bars of the chart together. */
+  chartBars?: string
   /** A bar of the `chart` scene. */
   bar?: string
   /** The title and the description. */
   text?: string
+  /** The heading. */
   title?: string
+  /** The text below it. */
   description?: string
+  /** The buttons below the text. */
   actions?: string
   /** What is in the default slot, below the actions. */
   footer?: string
-}
+} & PrefixedSlots<'person', AvatarSlots>
 
 export interface EmptyStateProps {
   /** What is not there, or what is going on: "No invoices yet", "No files found". */

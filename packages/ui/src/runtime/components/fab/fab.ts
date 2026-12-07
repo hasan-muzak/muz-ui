@@ -1,7 +1,10 @@
 import type { AccentFamily } from '../../color/roles'
+import type { SpinnerSlots } from '../../internal/spinner'
 import type { Radius } from '../../utils/radius'
 import type { Elevation } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { RippleSlots } from '../ripple/ripple'
 
 export type FabVariant = 'tonal' | 'filled' | 'surface'
 export type FabSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
@@ -10,12 +13,18 @@ export type FabScroll = 'fold' | 'hide'
 export type FabPosition = 'bottom-end' | 'bottom-start' | 'bottom' | 'top-end' | 'top-start' | 'top'
 
 /** Named parts of the FAB that accept extra classes through the `ui` prop. */
-export interface FabSlots {
+export type FabSlots = {
+  /** The button or link. `class` goes here too. */
   root?: string
+  /** The icon, and the spinner while it is busy. */
   icon?: string
   /** What holds the label and folds it away. */
   label?: string
-}
+  /** Inside the label: clips the text while it folds. */
+  labelClip?: string
+  /** The text itself. */
+  labelText?: string
+} & PrefixedSlots<'ripple', RippleSlots> & PrefixedSlots<'spinner', SpinnerSlots>
 
 export interface FabProps {
   /** Material Symbols icon name. A FAB without a label needs an `aria-label`. */
@@ -101,15 +110,22 @@ export interface FabMenuItem {
 export type FabMenuCloseReason = 'select' | 'escape' | 'outside' | 'trigger'
 
 /** Named parts of the FAB menu that accept extra classes through the `ui` prop. */
-export interface FabMenuSlots {
-  /** What holds the actions. */
+export type FabMenuSlots = {
+  /** What holds the actions. `class` goes here too. */
   list?: string
+  /** One action. */
   item?: string
   itemIcon?: string
   itemLabel?: string
-  /** The FAB that opens it. */
+  /** The FAB that opens it. Its own parts follow: `triggerLabel`, `triggerRipple`… */
   trigger?: string
-}
+  /** The two icons of the FAB, one over the other. */
+  icons?: string
+  /** The FAB's icon while it is closed. */
+  openIcon?: string
+  /** The FAB's icon while it is open. */
+  closeIcon?: string
+} & PrefixedSlots<'trigger', FabSlots> & PrefixedSlots<'itemRipple', RippleSlots>
 
 export interface FabMenuProps {
   /** The actions, up to six by Material's guidance. */

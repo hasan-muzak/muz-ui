@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { RippleSlots } from '../ripple/ripple'
+import type { SkeletonSlots } from '../skeleton/skeleton'
 import type { BarListItem, BarListProps } from './bar-list'
 import { computed, getCurrentInstance, inject } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
@@ -6,8 +8,10 @@ import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useMuzContext } from '../../composables/useMuz'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { useLinkResolver } from '../../internal/useLink'
+import { withParts } from '../../utils/chart-parts'
 import { metricText } from '../../utils/metric'
 import { TONE_CLASS } from '../../utils/tone'
+import { forwardUi } from '../../utils/ui'
 import { CARD } from '../card/context'
 import MIcon from '../icon/Icon.vue'
 import MRipple from '../ripple/Ripple.vue'
@@ -42,8 +46,13 @@ const { motionAttr } = useMotionSetting(props)
 const { locale } = useMuzContext()
 const card = inject(CARD, undefined)
 const recipe = useThemeRecipe({ material: barListMaterial, normal: barListNormal })
-const ui = computed(() => recipe.value({ size: props.size ?? card?.size.value ?? 'md' }))
-const part = (name: keyof NonNullable<BarListProps['ui']>): string | undefined => props.ui?.[name]
+/** Every part with what `ui` adds to it. */
+const ui = computed(() => withParts(recipe.value({ size: props.size ?? card?.size.value ?? 'md' }), props.ui))
+/** The skeletons while loading, whose own part is `skeleton`. */
+const skeletonUi = computed(() => ({
+  ...forwardUi<SkeletonSlots>(props.ui, 'skeleton'),
+  root: undefined,
+}))
 
 const instance = getCurrentInstance()
 const linkTo = useLinkResolver()
@@ -101,46 +110,48 @@ function point(key: string | number | null): void {
   if (isPointing.value)
     active.value = key
 }
+/** The ripple of a row that can be pressed. */
+const rowRippleUi = computed(() => forwardUi<RippleSlots>(props.ui, 'rowRipple'))
 </script>
 
 <template>
   <ul
     role="list"
-    :class="ui.root({ class: [part('root'), props.class] })"
+    :class="ui.root({ class: props.class })"
     :aria-busy="props.loading ? 'true' : undefined"
     :data-mz-motion="motionAttr"
   >
     <template v-if="isSkeleton">
-      <li v-for="line in props.placeholderRows" :key="line" :class="ui.row({ class: part('row') })">
-        <MSkeleton :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: [SKELETON_WIDTHS[(line - 1) % SKELETON_WIDTHS.length], part('skeleton')] })" />
-        <span :class="ui.track({ class: part('track') })" />
-        <MSkeleton :disable-animation="props.disableAnimation" :class="ui.skeleton({ class: ['w-6 justify-self-end', part('skeleton')] })" />
+      <li v-for="line in props.placeholderRows" :key="line" :class="ui.row()">
+        <MSkeleton :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="ui.skeleton({ class: SKELETON_WIDTHS[(line - 1) % SKELETON_WIDTHS.length] })" />
+        <span :class="ui.track()" />
+        <MSkeleton :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="ui.skeleton({ class: 'w-6 justify-self-end' })" />
       </li>
     </template>
-    <li v-else-if="!rows.length" :class="ui.empty({ class: part('empty') })">
-      <div v-for="line in props.placeholderRows" :key="line" aria-hidden="true" :class="ui.row({ class: part('row') })">
+    <li v-else-if="!rows.length" :class="ui.empty()">
+      <div v-for="line in props.placeholderRows" :key="line" aria-hidden="true" :class="ui.row()">
         <!-- A line of text high, as a real row. -->
-        <span class="flex h-[1lh] items-center">
+        <span :class="ui.ghostLabel()">
           <span :class="ui.ghost({ class: SKELETON_WIDTHS[(line - 1) % SKELETON_WIDTHS.length] })" />
         </span>
-        <span :class="ui.track({ class: part('track') })">
+        <span :class="ui.track()">
           <span :class="ui.ghost({ class: ['h-full', GHOST_SHARES[(line - 1) % GHOST_SHARES.length]] })" />
         </span>
         <span :class="ui.ghost({ class: 'w-6 justify-self-end' })" />
       </div>
       <div :class="ui.emptyLabel()">
-        <span :class="ui.emptyText({ class: part('emptyText') })">
+        <span :class="ui.emptyText()">
           <slot name="empty">
             {{ props.emptyText }}
           </slot>
         </span>
       </div>
     </li>
-    <li v-for="row in rows" v-else :key="row.key" class="col-span-full grid grid-cols-subgrid">
+    <li v-for="row in rows" v-else :key="row.key" :class="ui.item()">
       <component
         :is="row.is"
         v-bind="row.attrs"
-        :class="ui.row({ class: part('row') })"
+        :class="ui.row()"
         :data-pressable="row.pressable ? '' : undefined"
         :data-active="active !== null && active === row.key ? '' : undefined"
         @click="row.is === 'div' ? undefined : onClick($event, row.item)"
@@ -149,15 +160,15 @@ function point(key: string | number | null): void {
         @focus="point(row.key)"
         @blur="point(null)"
       >
-        <MRipple v-if="row.pressable" :disable-animation="props.disableAnimation" />
-        <span :class="ui.label({ class: part('label') })">
-          <MIcon v-if="row.item.icon" :name="row.item.icon" :class="ui.icon({ class: part('icon') })" />
+        <MRipple v-if="row.pressable" :disable-animation="props.disableAnimation" :ui="rowRippleUi" />
+        <span :class="ui.label()">
+          <MIcon v-if="row.item.icon" :name="row.item.icon" :class="ui.icon()" />
           <slot name="label" :item="row.item" :index="row.index">{{ row.item.label }}</slot>
         </span>
-        <span aria-hidden="true" :class="ui.track({ class: part('track') })">
-          <span :class="ui.bar({ class: [TONE_CLASS[row.item.color ?? props.color], part('bar')] })" :style="{ width: `${row.share * 100}%` }" />
+        <span aria-hidden="true" :class="ui.track()">
+          <span :class="ui.bar({ class: [TONE_CLASS[row.item.color ?? props.color]] })" :style="{ width: `${row.share * 100}%` }" />
         </span>
-        <bdi :class="ui.value({ class: part('value') })">
+        <bdi :class="ui.value()">
           <slot name="value" :item="row.item" :index="row.index" :text="row.text">{{ row.text }}</slot>
         </bdi>
       </component>

@@ -5,5 +5,5 @@ const items = notes()
 </script>
 
 <template>
-  <MNotifications :items="items" inline height="28rem" />
+  <MNotifications :items="items" inline :ui="{ root: 'max-h-112' }" />
 </template>

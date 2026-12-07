@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import type { BadgeSlots } from '../components/badge/badge'
 import type { ChoiceProps, ChoiceValue } from '../components/choice/choice'
+import type { RippleSlots } from '../components/ripple/ripple'
 import type { SwitchTrack } from '../components/switch/switch'
 import type { ComponentDefaults } from '../config'
+import type { SpinnerSlots } from './spinner'
 import type { ChoiceState } from './useChoice'
 import { computed, useAttrs, useId } from 'vue'
 import MBadge from '../components/badge/Badge.vue'
@@ -14,6 +17,7 @@ import { useThemeRecipe } from '../composables/useThemeRecipe'
 import { RADIUS_CLASS } from '../utils/radius'
 import { surfaceClass } from '../utils/surface'
 import { TONE_CLASS } from '../utils/tone'
+import { forwardUi } from '../utils/ui'
 import Spinner from './Spinner.vue'
 
 /**
@@ -81,6 +85,16 @@ const inputAttrs = computed(() => ({
 }))
 
 const recipe = useThemeRecipe({ material: choiceMaterial, normal: choiceNormal })
+// The badge's parts. Its root is this one's `badge`.
+const badgeUi = computed(() => ({
+  ...forwardUi<BadgeSlots>(settings.ui, 'badge'),
+  root: undefined,
+}))
+/** The ripple's and spinner's parts. Where `ripple` or `spinner` is already the class of one, not again as its root. */
+const rippleUi = computed(() => forwardUi<RippleSlots>(settings.ui, 'ripple'))
+const rippleInnerUi = computed(() => ({ ...rippleUi.value, root: undefined }))
+const spinnerUi = computed(() => forwardUi<SpinnerSlots>(settings.ui, 'spinner'))
+const spinnerInnerUi = computed(() => ({ ...spinnerUi.value, root: undefined }))
 const ui = computed(() => recipe.value({
   type,
   track: thumb?.track,
@@ -147,31 +161,31 @@ const nested = computed<ComponentDefaults>(() => ({
       @click="state.onClick"
       @keydown="state.onKeydown"
     >
-    <span v-if="isCard" data-mz-control class="pointer-events-none absolute inset-0 rounded-[inherit]"><MRipple /></span>
+    <span v-if="isCard" data-mz-control :class="ui.cardRipple({ class: settings.ui?.cardRipple })"><MRipple :ui="rippleUi" /></span>
 
     <span aria-hidden="true" data-mz-control :class="ui.control({ class: [!isCard && type !== 'radio' && radius, settings.ui?.control] })">
       <template v-if="type === 'switch'">
-        <span v-if="thumb?.track !== 'thin' && (thumb?.checkedText || thumb?.uncheckedText)" :class="ui.track()">
-          <span :class="ui.trackText({ class: ['ps-[0.8em] pe-[2.2em] text-on-tone opacity-(--mz-checked,0) group-data-disabled/choice:text-inherit', settings.ui?.trackText] })">{{ thumb.checkedText }}</span>
-          <span :class="ui.trackText({ class: ['ps-[2.2em] pe-[0.8em] text-on-surface opacity-[calc(1-var(--mz-checked,0))] group-data-disabled/choice:text-inherit', settings.ui?.trackText] })">{{ thumb.uncheckedText }}</span>
+        <span v-if="thumb?.track !== 'thin' && (thumb?.checkedText || thumb?.uncheckedText)" :class="ui.track({ class: settings.ui?.track })">
+          <span :class="[ui.trackText({ class: settings.ui?.trackText }), ui.checkedText({ class: settings.ui?.checkedText })]">{{ thumb.checkedText }}</span>
+          <span :class="[ui.trackText({ class: settings.ui?.trackText }), ui.uncheckedText({ class: settings.ui?.uncheckedText })]">{{ thumb.uncheckedText }}</span>
         </span>
-        <span :class="ui.rail()">
-          <span :class="ui.socket()">
+        <span :class="ui.rail({ class: settings.ui?.rail })">
+          <span :class="ui.socket({ class: settings.ui?.socket })">
             <!-- Not on an inset track, which it would cover by half. -->
-            <MRipple v-if="thumb?.track === 'thin' && !isCard" :class="ui.ripple()" />
+            <MRipple v-if="thumb?.track === 'thin' && !isCard" :class="ui.ripple({ class: settings.ui?.ripple })" :ui="rippleInnerUi" />
             <span :class="ui.thumb({ class: settings.ui?.thumb })">
-              <Spinner v-if="state.loading.value" :still="still" />
+              <Spinner v-if="state.loading.value" :still="still" :ui="spinnerUi" />
               <slot v-else name="thumb">
-                <MIcon v-if="thumb?.checkedIcon" :name="thumb.checkedIcon" class="col-start-1 row-start-1 opacity-(--mz-checked,0) transition-opacity motion-150" />
-                <MIcon v-if="thumb?.uncheckedIcon" :name="thumb.uncheckedIcon" class="col-start-1 row-start-1 opacity-[calc(1-var(--mz-checked,0))] transition-opacity motion-150" />
+                <MIcon v-if="thumb?.checkedIcon" :name="thumb.checkedIcon" :class="ui.checkedIcon({ class: settings.ui?.checkedIcon })" />
+                <MIcon v-if="thumb?.uncheckedIcon" :name="thumb.uncheckedIcon" :class="ui.uncheckedIcon({ class: settings.ui?.uncheckedIcon })" />
               </slot>
             </span>
           </span>
         </span>
       </template>
-      <MRipple v-else-if="!isCard" :class="ui.ripple()" />
-      <span v-if="state.loading.value && type !== 'switch'" :class="ui.spinner()">
-        <Spinner track :still="still" />
+      <MRipple v-else-if="!isCard" :class="ui.ripple({ class: settings.ui?.ripple })" :ui="rippleInnerUi" />
+      <span v-if="state.loading.value && type !== 'switch'" :class="ui.spinner({ class: settings.ui?.spinner })">
+        <Spinner track :still="still" :ui="spinnerInnerUi" />
       </span>
       <svg v-if="type !== 'switch'" viewBox="0 0 18 18" fill="none" :class="ui.mark({ class: settings.ui?.mark })">
         <template v-if="type === 'checkbox'">
@@ -180,14 +194,14 @@ const nested = computed<ComponentDefaults>(() => ({
             pathLength="1"
             stroke="currentColor"
             stroke-width="2"
-            class="opacity-(--mz-checked,0) transition-[stroke-dashoffset,opacity] motion-150 ease-standard [stroke-dasharray:1] [stroke-dashoffset:calc(1-var(--mz-checked,0))]"
+            :class="ui.check({ class: settings.ui?.check })"
           />
           <path
             d="M4.5 9h9"
             pathLength="1"
             stroke="currentColor"
             stroke-width="2"
-            class="opacity-(--mz-mixed,0) transition-[stroke-dashoffset,opacity] motion-150 ease-standard [stroke-dasharray:1] [stroke-dashoffset:calc(1-var(--mz-mixed,0))]"
+            :class="ui.dash({ class: settings.ui?.dash })"
           />
         </template>
         <circle v-else cx="9" cy="9" r="4.5" fill="currentColor" />
@@ -199,7 +213,7 @@ const nested = computed<ComponentDefaults>(() => ({
     <div v-if="hasText" :class="ui.text({ class: settings.ui?.text })">
       <label v-if="hasLabel" :for="id" :class="ui.label({ class: settings.ui?.label })">
         <slot>{{ settings.label }}</slot>
-        <span v-if="settings.required" aria-hidden="true" class="text-error"> *</span>
+        <span v-if="settings.required" aria-hidden="true" :class="ui.required({ class: settings.ui?.required })"> *</span>
         <!-- Spaces, or the name is read as one word. -->
         {{ ' ' }}
         <span v-if="$slots.sublabel || settings.sublabel" :class="ui.sublabel({ class: settings.ui?.sublabel })">
@@ -209,7 +223,7 @@ const nested = computed<ComponentDefaults>(() => ({
         <MProvider v-if="$slots.badge" as="span" local :defaults="nested">
           <slot name="badge" />
         </MProvider>
-        <MBadge v-else-if="settings.badge" :size="badgeSize" :color="settings.color" :class="ui.badge({ class: settings.ui?.badge })">{{ settings.badge }}</MBadge>
+        <MBadge v-else-if="settings.badge" :size="badgeSize" :color="settings.color" :class="ui.badge({ class: settings.ui?.badge })" :ui="badgeUi">{{ settings.badge }}</MBadge>
       </label>
       <div v-if="hasDescription" :id="`${id}-description`" :class="ui.description({ class: settings.ui?.description })">
         <slot name="description">
@@ -217,8 +231,8 @@ const nested = computed<ComponentDefaults>(() => ({
         </slot>
       </div>
       <div v-if="settings.error" :id="`${id}-error`" :class="ui.error({ class: settings.ui?.error })">
-        <MIcon name="error" />
-        <span>{{ settings.error }}</span>
+        <MIcon name="error" :class="ui.errorIcon({ class: settings.ui?.errorIcon })" />
+        <span :class="ui.errorText({ class: settings.ui?.errorText })">{{ settings.error }}</span>
       </div>
       <div v-if="$slots.actions" :class="ui.actions({ class: settings.ui?.actions })">
         <MProvider local :defaults="nested">

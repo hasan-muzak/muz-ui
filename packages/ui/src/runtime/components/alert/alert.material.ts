@@ -21,6 +21,7 @@ export const alertMaterial = tv({
     description: ['py-0.5', ...RICH_TEXT],
     actions: 'flex flex-wrap items-center gap-2',
     close: 'relative -me-1 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-pill focus-ring select-none',
+    closeIcon: 'relative',
   },
   variants: {
     variant: {

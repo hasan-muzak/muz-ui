@@ -54,6 +54,13 @@
       <DocsDemo name="otp-field/Sizes" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>cells</code>, <code>group</code>, <code>cell</code>, <code>caret</code>, <code>separator</code>, <code>placeholder</code> and the message below.
+      </p>
+      <DocsDemo name="otp-field/Styling" />
+    </DocsSection>
+
     <DocsSection title="Keyboard">
       <ul>
         <li>Arrow keys, Home and End choose a box. What is typed replaces the character in it.</li>

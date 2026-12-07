@@ -3,5 +3,5 @@ import { groups } from './commands'
 </script>
 
 <template>
-  <MCommandCenter :groups="groups" inline height="22rem" />
+  <MCommandCenter :groups="groups" inline :ui="{ results: 'max-h-88' }" />
 </template>

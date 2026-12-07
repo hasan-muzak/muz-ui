@@ -28,6 +28,13 @@
       <DocsDemo name="time-field/Limits" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> takes the same parts as a date field. The clock takes its parts under <code>clock</code>, as <code>clockOption</code>.
+      </p>
+      <DocsDemo name="time-field/Styling" />
+    </DocsSection>
+
     <DocsSection title="Keyboard">
       <ul>
         <li>Digits fill in a part and go on to the next one. A separator goes on as well, so <code>9:30</code> is enough.</li>

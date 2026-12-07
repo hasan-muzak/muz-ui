@@ -21,6 +21,13 @@
       <DocsDemo name="copy-button/Field" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>root</code> and <code>button</code>, the button's own parts under its name (<code>buttonIcon</code>, <code>buttonLabel</code>, <code>buttonRipple</code>), and the tooltip's (<code>tooltip</code>, <code>tooltipArrow</code>).
+      </p>
+      <DocsDemo name="copy-button/Styling" />
+    </DocsSection>
+
     <DocsApi component="MCopyButton" />
   </DocsPage>
 </template>

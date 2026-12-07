@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import type { ComponentDefaults, TokenOverrides } from '../../config'
+import type { SpinnerSlots } from '../../internal/spinner'
+import type { ButtonSlots } from '../button/button'
+import type { RippleSlots } from '../ripple/ripple'
 import type { SnackbarAction, SnackbarProps } from './snackbar'
 import { computed } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
@@ -9,6 +12,7 @@ import Spinner from '../../internal/Spinner.vue'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { surfaceClass } from '../../utils/surface'
 import { TONE_CLASS } from '../../utils/tone'
+import { forwardUi } from '../../utils/ui'
 import { ALERT_ICONS } from '../alert/alert'
 import MButton from '../button/Button.vue'
 import MIcon from '../icon/Icon.vue'
@@ -45,6 +49,9 @@ const props = useDefaults(_props, 'MSnackbar')
 const { animationDisabled, motionAttr } = useMotionSetting(props)
 
 const recipe = useThemeRecipe({ material: snackbarMaterial, normal: snackbarNormal })
+const actionUi = computed(() => forwardUi<ButtonSlots>(props.ui, 'action'))
+const spinnerUi = computed(() => forwardUi<SpinnerSlots>(props.ui, 'spinner'))
+const closeRippleUi = computed(() => forwardUi<RippleSlots>(props.ui, 'closeRipple'))
 const ui = computed(() => recipe.value({
   variant: props.variant,
   size: props.size,
@@ -114,9 +121,9 @@ function press(action: SnackbarAction, event: MouseEvent): void {
   >
     <MProvider local :defaults="defaults" :tokens="tokens" :disable-animation="props.disableAnimation">
       <div v-if="$slots.icon || props.loading || iconName" :class="ui.icon({ class: props.ui?.icon })">
-        <Spinner v-if="props.loading" :still="animationDisabled" />
+        <Spinner v-if="props.loading" :still="animationDisabled" :ui="spinnerUi" />
         <slot v-else name="icon">
-          <MIcon :name="iconName!" />
+          <MIcon :name="iconName!" :class="ui.iconSymbol({ class: props.ui?.iconSymbol })" />
         </slot>
       </div>
 
@@ -133,7 +140,7 @@ function press(action: SnackbarAction, event: MouseEvent): void {
         </div>
         <div v-if="$slots.actions || actions.length" :class="ui.actions({ class: props.ui?.actions })">
           <slot name="actions">
-            <MButton v-for="{ label, onClick, ...button } in actions" :key="label" v-bind="button" @click="press({ label, onClick }, $event)">
+            <MButton v-for="{ label, onClick, ...button } in actions" :key="label" v-bind="button" :ui="actionUi" @click="press({ label, onClick }, $event)">
               {{ label }}
             </MButton>
           </slot>
@@ -141,8 +148,8 @@ function press(action: SnackbarAction, event: MouseEvent): void {
       </div>
 
       <button v-if="props.closable" type="button" :aria-label="props.closeLabel" :class="ui.close({ class: props.ui?.close })" @click="emit('close', 'dismiss')">
-        <MRipple />
-        <MIcon name="close" class="relative" />
+        <MRipple :ui="closeRippleUi" />
+        <MIcon name="close" :class="ui.closeIcon({ class: props.ui?.closeIcon })" />
       </button>
     </MProvider>
   </div>

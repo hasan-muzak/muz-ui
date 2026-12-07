@@ -1,10 +1,13 @@
 <script setup lang="ts">
+import type { MenuSlots } from '../menu/menu'
+import type { RippleSlots } from '../ripple/ripple'
 import type { BreadcrumbItem, BreadcrumbProps } from './breadcrumb'
 import { computed } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { useLinkResolver } from '../../internal/useLink'
+import { forwardUi } from '../../utils/ui'
 import MIcon from '../icon/Icon.vue'
 import MMenu from '../menu/Menu.vue'
 import MRipple from '../ripple/Ripple.vue'
@@ -30,6 +33,9 @@ const props = useDefaults(_props, 'MBreadcrumb')
 const { motionAttr } = useMotionSetting(props)
 const recipe = useThemeRecipe({ material: breadcrumbMaterial, normal: breadcrumbNormal })
 const ui = computed(() => recipe.value({ size: props.size }))
+/** The menu of the pages that are left out. */
+const menuUi = computed(() => forwardUi<MenuSlots>(props.ui, 'menu'))
+const moreRippleUi = computed(() => forwardUi<RippleSlots>(props.ui, 'moreRipple'))
 
 const linkTo = useLinkResolver()
 
@@ -71,15 +77,15 @@ function linkOf(item: BreadcrumbItem, current: boolean): { is: string | object, 
       <li v-for="(entry, position) in entries" :key="'hidden' in entry ? 'more' : entry.index" :class="ui.item({ class: props.ui?.item })">
         <span v-if="position" aria-hidden="true" :class="ui.separator({ class: props.ui?.separator })">
           <slot name="separator">
-            <MIcon v-if="props.separator === 'arrow'" name="chevron_right" />
+            <MIcon v-if="props.separator === 'arrow'" name="chevron_right" :class="ui.separatorIcon({ class: props.ui?.separatorIcon })" />
             <template v-else>{{ props.separator === 'dot' ? '·' : '/' }}</template>
           </slot>
         </span>
-        <MMenu v-if="'hidden' in entry" :items="entry.hidden.map(item => ({ title: item.label, icon: item.icon, to: item.to, href: item.href }))">
+        <MMenu v-if="'hidden' in entry" :ui="menuUi" :items="entry.hidden.map(item => ({ title: item.label, icon: item.icon, to: item.to, href: item.href }))">
           <template #trigger>
             <button type="button" :aria-label="props.moreLabel" :class="ui.more({ class: props.ui?.more })">
-              <MRipple />
-              <MIcon name="more_horiz" />
+              <MRipple :ui="moreRippleUi" />
+              <MIcon name="more_horiz" :class="ui.moreIcon({ class: props.ui?.moreIcon })" />
             </button>
           </template>
         </MMenu>

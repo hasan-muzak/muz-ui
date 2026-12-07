@@ -2,6 +2,8 @@ import type { AccentFamily } from '../../color/roles'
 import type { Radius } from '../../utils/radius'
 import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { RippleSlots } from '../ripple/ripple'
 
 export type AlertVariant = 'tonal' | 'filled' | 'outlined' | 'elevated' | 'text'
 export type AlertSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
@@ -9,17 +11,27 @@ export type AlertLayout = 'stacked' | 'inline'
 export type AlertLive = 'assertive' | 'polite' | 'off'
 
 /** Named parts of the alert that accept extra classes through the `ui` prop. */
-export interface AlertSlots {
+export type AlertSlots = {
   root?: string
+  /** Inside the root: what grows and shrinks when it opens and closes. */
   inner?: string
+  /** The element around the status icon. */
   icon?: string
+  /** Around the text and the actions. */
   body?: string
+  /** Around the title and the description. */
   content?: string
   title?: string
   description?: string
+  /** Buttons from the `actions` slot. */
   actions?: string
+  /** The close button. */
   close?: string
+  /** The icon of the close button. */
+  closeIcon?: string
 }
+/** The press feedback of the close button: `closeRipple`, `closeRippleWave`. */
+& PrefixedSlots<'closeRipple', RippleSlots>
 
 export interface AlertProps extends SurfaceProps {
   /** Emphasis. `tonal` for most messages, `filled` for the ones that must be seen. @default 'tonal' */

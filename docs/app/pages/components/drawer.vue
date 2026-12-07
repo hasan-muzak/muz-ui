@@ -99,6 +99,13 @@
       <DocsDemo name="drawer/Animation" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>overlay</code>, <code>root</code>, the <code>handle</code> to drag it by, <code>content</code>, <code>header</code>, <code>title</code>, <code>description</code>, <code>body</code>, <code>actions</code>, <code>close</code> and its <code>closeIcon</code>.
+      </p>
+      <DocsDemo name="drawer/Styling" />
+    </DocsSection>
+
     <DocsSection title="Customisation">
       <p>
         <code>class</code> and other attributes go to the panel. <code>ui</code> reaches the other parts.

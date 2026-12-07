@@ -7,12 +7,14 @@ export const histogramMaterial = tv({
     header: 'flex min-h-7 items-center justify-between gap-2 pb-2',
     controls: 'flex shrink-0 items-center',
     live: 'me-1',
-    liveDot: 'size-2 shrink-0 rounded-full bg-current',
+    pulse: 'size-2 shrink-0 rounded-full bg-current',
     // Time goes from left to right in every language. Dragging across it must not
     // select the times on the axis and the handles.
     body: 'flex min-w-0 items-start gap-1 select-none',
     pan: 'shrink-0',
     yAxis: 'relative shrink-0 text-end text-[0.6875rem]/4 whitespace-nowrap text-on-surface-variant tabular-nums',
+    /** A value at the side. */
+    axisTick: 'absolute end-1 translate-y-1/2',
     main: 'relative min-w-0 grow',
     plot: 'relative cursor-crosshair touch-pan-y rounded-xs focus-ring [--mz-focus-ring-offset:2px]',
     grid: 'pointer-events-none absolute inset-x-0 border-t border-on-surface/5 forced-colors:border-[GrayText]',
@@ -25,6 +27,8 @@ export const histogramMaterial = tv({
     strip: 'relative h-6 border-t-2 border-tone bg-tone/10',
     // Left out of a range that is being changed.
     rest: 'absolute -top-0.5 bottom-0 border-t-2 border-outline-variant bg-surface-container-high forced-colors:border-[GrayText]',
+    /** The times below the bars together, which slide with them. */
+    ticks: 'absolute inset-0',
     tick: 'absolute top-0 before:absolute before:top-0 before:left-0 before:h-1 before:border-s before:border-on-surface-variant/60',
     tickLabel: 'absolute top-1.5 -translate-x-1/2 text-[0.6875rem]/4 whitespace-nowrap text-on-surface-variant tabular-nums transition-opacity motion-150',
     handle: 'group absolute top-0 bottom-0 z-1 w-4 -translate-x-1/2 cursor-ew-resize touch-none outline-none',

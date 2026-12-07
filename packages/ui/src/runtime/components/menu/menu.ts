@@ -22,9 +22,11 @@ export type MenuCloseEvent = OverlayCloseEvent<MenuCloseReason>
 export type MenuSlots = {
   /** The panel, and that of every submenu. */
   root?: string
+  /** Above the rows, from the `header` slot. */
   header?: string
   /** The part that scrolls. */
   viewport?: string
+  /** Below the rows, from the `footer` slot. */
   footer?: string
 }
 /** Every row in it: `item`, `itemTitle`, `itemIcon`… */

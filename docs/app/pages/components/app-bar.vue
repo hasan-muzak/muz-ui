@@ -18,6 +18,13 @@
       <DocsDemo name="app-bar/Slots" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>title</code>, <code>actions</code>, and the menu button that opens a layout's drawer as <code>menu</code>. Its own parts come under the same name: <code>menuIcon</code> is its icon.
+      </p>
+      <DocsDemo name="app-bar/Styling" />
+    </DocsSection>
+
     <DocsApi component="MAppBar" />
   </DocsPage>
 </template>

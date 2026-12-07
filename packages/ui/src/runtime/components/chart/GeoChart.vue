@@ -9,6 +9,7 @@ import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import ChartTooltip from '../../internal/ChartTooltip.vue'
 import { useChartPointer } from '../../internal/useChartPointer'
 import { chartColor } from '../../utils/chart'
+import { withParts } from '../../utils/chart-parts'
 import { geoAreas, geoKeyOf, geoScale, geoShapes, readFeature } from '../../utils/geo'
 import { toLength } from '../../utils/length'
 import { TONE_CLASS } from '../../utils/tone'
@@ -46,7 +47,10 @@ const props = useDefaults(_props, 'MGeoChart')
 const { locale } = useMuzContext()
 const { animationDisabled, motionAttr } = useMotionSetting(props)
 const recipe = useThemeRecipe({ material: chartMaterial, normal: chartNormal })
-const ui = computed(() => recipe.value({ type: 'geo', loading: !!props.loading }))
+const look = computed(() => recipe.value({ type: 'geo', loading: !!props.loading }))
+/** Every part with what `ui` adds to it, also in the tooltip. */
+const ui = computed(() => withParts(look.value, props.ui))
+/** For a part that is not the slot of its name: the map is `geoPlot`, the legend `geoLegend`, its steps `tile`. */
 const part = (name: keyof NonNullable<GeoChartProps['ui']>): string | undefined => props.ui?.[name]
 const plot = useTemplateRef<HTMLElement>('plot')
 const svg = useTemplateRef<SVGSVGElement>('svg')
@@ -242,13 +246,13 @@ const svgStyle = computed(() => props.height === undefined
 
 <template>
   <figure
-    :class="ui.root({ class: [TONE_CLASS[props.color], '[--mz-heat-bg:var(--mz-card-bg,var(--mz-color-surface))] [--mz-heat-base:color-mix(in_oklab,var(--mz-color-on-surface)_7%,var(--mz-heat-bg))]', part('root'), props.class] })"
+    :class="ui.root({ class: [TONE_CLASS[props.color], '[--mz-heat-bg:var(--mz-card-bg,var(--mz-color-surface))] [--mz-heat-base:color-mix(in_oklab,var(--mz-color-on-surface)_7%,var(--mz-heat-bg))]', props.class] })"
     :aria-busy="props.loading ? 'true' : undefined"
     :data-mz-motion="motionAttr"
   >
     <div
       ref="plot"
-      :class="ui.plot({ class: ['grid place-items-center', part('plot')] })"
+      :class="ui.plot({ class: 'grid place-items-center' })"
       :aria-label="props.label"
       v-bind="attributes"
       v-on="listeners"
@@ -257,10 +261,10 @@ const svgStyle = computed(() => props.height === undefined
         ref="svg"
         aria-hidden="true"
         :viewBox="map.viewBox"
-        :class="ui.geoPlot({ class: props.height !== undefined && 'w-auto' })"
+        :class="ui.geoPlot({ class: [props.height !== undefined && 'w-auto', part('map')] })"
         :style="svgStyle"
       >
-        <path v-for="(shape, at) in loose" :key="`loose-${at}`" :d="shape.d" :class="ui.region({ class: part('region') })" />
+        <path v-for="(shape, at) in loose" :key="`loose-${at}`" :d="shape.d" :class="ui.region()" />
         <path
           v-for="(area, at) in areas"
           :key="area.id"
@@ -268,7 +272,7 @@ const svgStyle = computed(() => props.height === undefined
           :data-index="at"
           :data-heat="heats[at] === undefined ? undefined : ''"
           :style="heats[at] === undefined ? undefined : { '--mz-heat': heats[at] }"
-          :class="ui.region({ class: [!animationDisabled && 'transition-[fill] motion-300', part('region')] })"
+          :class="ui.region({ class: !animationDisabled && 'transition-[fill] motion-300' })"
         />
         <template v-for="area in marked" :key="`marked-${area.id}`">
           <path :d="area.d" :class="ui.regionHalo({ class: '[stroke-width:5px]' })" />
@@ -280,7 +284,7 @@ const svgStyle = computed(() => props.height === undefined
         </template>
       </svg>
 
-      <div v-if="(isEmpty || !areas.length) && !props.loading" :class="ui.empty({ class: part('empty') })">
+      <div v-if="(isEmpty || !areas.length) && !props.loading" :class="ui.empty()">
         <slot name="empty">
           <span :class="ui.emptyLabel()">{{ props.emptyText }}</span>
         </slot>
@@ -289,34 +293,34 @@ const svgStyle = computed(() => props.height === undefined
 
     <div v-if="props.legend && !isEmpty" aria-hidden="true" :class="ui.geoLegend({ class: part('legend') })">
       <!-- Each key is a row of colour with its values below, as an axis: a step is between the two numbers under its ends. -->
-      <span v-if="hasMissing" class="grid justify-items-start gap-1">
-        <span class="h-2.5 w-6 rounded-[2px] bg-on-surface/6 forced-color-adjust-none shape-sharp:rounded-none" />
+      <span v-if="hasMissing" :class="ui.legendMissing()">
+        <span :class="ui.missingSwatch()" />
         <span>{{ props.noDataText }}</span>
       </span>
-      <span v-if="legendKind === 'gradient'" class="grid gap-1" dir="ltr">
+      <span v-if="legendKind === 'gradient'" :class="ui.legendScale()" dir="ltr">
         <span :class="ui.ramp()" :style="rampStyle">
           <span v-if="activeHeat !== undefined" :class="ui.rampMark()" :style="{ left: `${activeHeat * 100}%` }" />
         </span>
-        <span class="flex justify-between gap-2">
+        <span :class="ui.rampLabels()">
           <span>{{ writeShort(scale.low) }}</span>
           <span>{{ writeShort(scale.high) }}</span>
         </span>
       </span>
       <!-- Every value is centred under its edge, the ends too, which the space around makes room for. -->
-      <span v-else class="grid gap-x-0.5 gap-y-1 px-3" :style="{ gridTemplateColumns: `repeat(${legendSteps.length}, 2.5rem)` }" dir="ltr">
+      <span v-else :class="ui.legendSteps()" :style="{ gridTemplateColumns: `repeat(${legendSteps.length}, 2.5rem)` }" dir="ltr">
         <span
           v-for="(step, at) in legendSteps"
           :key="at"
-          :class="ui.tile({ class: 'h-2.5 rounded-[2px] shape-sharp:rounded-none' })"
+          :class="look.tile({ class: ['h-2.5 rounded-[2px] shape-sharp:rounded-none', part('legendTile')] })"
           :style="{ '--mz-heat': step.heat }"
           data-heat
           :data-active="activeStep === at ? '' : undefined"
         />
-        <span class="relative col-span-full h-4">
+        <span :class="ui.stepLabels()">
           <span
             v-for="(value, at) in legendTicks"
             :key="at"
-            class="absolute top-0 -translate-x-1/2 whitespace-nowrap"
+            :class="ui.stepLabel()"
             :style="{ left: `${at / (legendTicks.length - 1) * 100}%` }"
           >{{ writeShort(value) }}</span>
         </span>
@@ -329,7 +333,6 @@ const svgStyle = computed(() => props.height === undefined
       :y="pointer.y"
       :still="animationDisabled"
       :ui="ui"
-      :look="part('tooltip')"
       :scope="scope"
       :swatch-of="swatchOf"
     >

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { RippleSlots } from '../ripple/ripple'
 import type { ChartTooltipScope, DonutChartProps, DonutChartSelection, DonutChartTotal } from './chart'
 import { useTransition } from '@vueuse/core'
 import { computed, ref, useId, useTemplateRef } from 'vue'
@@ -9,9 +10,11 @@ import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import ChartLegend from '../../internal/ChartLegend.vue'
 import ChartTooltip from '../../internal/ChartTooltip.vue'
 import { useChartPointer } from '../../internal/useChartPointer'
+import { withParts } from '../../utils/chart-parts'
 import { plainSpaces } from '../../utils/date'
 import { DONUT_RADIUS, drawSlices, readSlices, visibleShares } from '../../utils/donut'
 import { toLength } from '../../utils/length'
+import { forwardUi } from '../../utils/ui'
 import { chartMaterial } from './chart.material'
 import { chartNormal } from './chart.normal'
 
@@ -55,7 +58,8 @@ const id = useId()
 const { locale, shape } = useMuzContext()
 const { animationDisabled, motionAttr } = useMotionSetting(props)
 const recipe = useThemeRecipe({ material: chartMaterial, normal: chartNormal })
-const ui = computed(() => recipe.value({ type: 'donut', loading: !!props.loading, animated: !animationDisabled.value }))
+/** Every part with what `ui` adds to it, also in the legend and the tooltip. */
+const ui = computed(() => withParts(recipe.value({ type: 'donut', loading: !!props.loading, animated: !animationDisabled.value }), props.ui))
 
 /* ── Data ── */
 
@@ -268,6 +272,7 @@ const middleFont = computed(() => {
   const hole = DONUT_RADIUS * 2 * (1 - props.thickness / 100)
   return `clamp(0.75rem, ${Math.min(13, hole * 0.82 / (Math.max(3, middle.value.text.length) * 0.58)).toFixed(2)}cqi, 2.25rem)`
 })
+/** Its plot is the `round` part of the recipe. */
 const part = (name: keyof NonNullable<DonutChartProps['ui']>): string | undefined => props.ui?.[name]
 const ghost = computed(() => drawSlices([1], {
   thickness: props.thickness,
@@ -283,7 +288,6 @@ const ghost = computed(() => drawSlices([1], {
       'items-center justify-center',
       legend === 'end' ? 'flex-row flex-wrap gap-x-8 gap-y-4' : 'gap-4',
       !legend && 'w-fit max-w-full',
-      part('root'),
       props.class,
     ] })"
     :aria-busy="props.loading ? 'true' : undefined"
@@ -297,7 +301,7 @@ const ghost = computed(() => drawSlices([1], {
       v-bind="attributes"
       v-on="listeners"
     >
-      <svg aria-hidden="true" :viewBox="`0 0 100 ${boxHeight}`" class="absolute inset-0 size-full overflow-visible">
+      <svg aria-hidden="true" :viewBox="`0 0 100 ${boxHeight}`" :class="ui.canvas()">
         <!-- It is drawn like with a pencil, from the top. -->
         <mask v-if="!animationDisabled" :id="`${id}-mask`" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120">
           <circle
@@ -309,13 +313,13 @@ const ghost = computed(() => drawSlices([1], {
             stroke-width="60"
             pathLength="100"
             stroke-dasharray="100 100"
-            class="animate-chart-sweep"
+            :class="ui.sweep()"
             :transform="`rotate(${props.half ? 180 : -90} 50 50)`"
           />
         </mask>
-        <path v-if="isEmpty" :d="ghost" transform="translate(50 50)" class="fill-on-surface/5" />
+        <path v-if="isEmpty" :d="ghost" transform="translate(50 50)" :class="ui.emptyShape()" />
         <g v-else :mask="animationDisabled ? undefined : `url(#${id}-mask)`">
-          <g v-for="(slice, at) in slices" :key="slice.key" :class="ui.slice({ class: [loud === slice.key && 'scale-[1.03]', loud !== undefined && loud !== slice.key && 'opacity-40', part('slice')] })" :style="{ '--mz-series': slice.css }">
+          <g v-for="(slice, at) in slices" :key="slice.key" :class="ui.slice({ class: [loud === slice.key && 'scale-[1.03]', loud !== undefined && loud !== slice.key && 'opacity-40'] })" :style="{ '--mz-series': slice.css }">
             <path v-if="drawn[at]!.d" :d="drawn[at]!.d" transform="translate(50 50)" />
           </g>
         </g>
@@ -323,13 +327,13 @@ const ghost = computed(() => drawSlices([1], {
 
       <div v-if="isEmpty" :class="ui.center({ class: ['inset-y-0 content-center', props.half && 'content-end'] })">
         <slot v-if="!props.loading" name="empty">
-          <span class="hidden @min-[6rem]:inline" :class="ui.emptyLabel()">{{ props.emptyText }}</span>
+          <span :class="ui.emptyLabel({ class: 'hidden @min-[6rem]:inline' })">{{ props.emptyText }}</span>
         </slot>
       </div>
       <div
         v-else-if="hasMiddle"
         aria-hidden="true"
-        :class="ui.center({ class: ['hidden @min-[6rem]:grid', props.half ? 'bottom-0' : 'inset-y-0 content-center', part('center')] })"
+        :class="ui.center({ class: ['hidden @min-[6rem]:grid', props.half ? 'bottom-0' : 'inset-y-0 content-center'] })"
         :style="{ paddingInline: `${50 - DONUT_RADIUS * (1 - props.thickness / 100) * 0.86}%` }"
       >
         <slot name="center" v-bind="middle">
@@ -345,13 +349,12 @@ const ghost = computed(() => drawSlices([1], {
       v-model:picked="picked"
       :entries="entries"
       :ui="ui"
+      :ripple="forwardUi<RippleSlots>(props.ui, 'legendRipple')"
       :rows="legend === 'end'"
       :still="animationDisabled"
-      :item-class="part('legendItem')"
       :class="ui.legend({ class: [
         legend === 'end' ? 'min-w-0 max-w-72 grow basis-40 flex-col flex-nowrap px-1.5' : 'justify-center',
         legend === 'top' && 'order-first',
-        part('legend'),
       ] })"
     />
 
@@ -361,7 +364,6 @@ const ghost = computed(() => drawSlices([1], {
       :y="pointer.y"
       :still="animationDisabled"
       :ui="ui"
-      :look="part('tooltip')"
       :scope="scope"
       :swatch-of="swatchOf"
       :share="writeShare"

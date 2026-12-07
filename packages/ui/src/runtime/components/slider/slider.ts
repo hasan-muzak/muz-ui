@@ -17,23 +17,36 @@ export interface SliderMark {
 
 /** Named parts that accept extra classes through the `ui` prop. */
 export interface SliderSlots {
+  /** All of it: header, line and the row below. */
   root?: string
   /** The row with the label and the value. */
   header?: string
   label?: string
   value?: string
+  /** The icons and the line between them. */
+  row?: string
+  /** The icon of `icon` or `trailingIcon`. */
+  icon?: string
   /** What can be pressed. */
   control?: string
+  /** The line with its pieces and marks. */
+  rail?: string
   /** A piece of the line. The part that is filled has `data-filled`. */
   track?: string
   thumb?: string
+  /** The native range input in a thumb, which nobody sees. */
+  input?: string
   /** The value above a thumb. */
   bubble?: string
   mark?: string
   markLabel?: string
+  /** The row below the line. */
   support?: string
   description?: string
+  /** The message of `error`, with its icon. */
   error?: string
+  errorIcon?: string
+  errorText?: string
 }
 
 export interface SliderProps {

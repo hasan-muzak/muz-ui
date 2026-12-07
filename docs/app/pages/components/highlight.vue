@@ -21,6 +21,13 @@
       <DocsDemo name="highlight/Colors" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches both parts: <code>root</code> is the whole text, <code>mark</code> what was found.
+      </p>
+      <DocsDemo name="highlight/Styling" />
+    </DocsSection>
+
     <DocsApi component="MHighlight" />
   </DocsPage>
 </template>

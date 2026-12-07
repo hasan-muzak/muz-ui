@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import type { FunctionalComponent, VNodeChild } from 'vue'
-import type { CalendarDay, CalendarOptions } from '../components/calendar/calendar'
+import type { ButtonSlots } from '../components/button/button'
+import type { CalendarDay, CalendarOptions, CalendarSlots, PickerFooterSlots } from '../components/calendar/calendar'
+import type { ClockSlots } from '../components/clock/clock'
 import type { DateFooter, DateInputProps, DateMessages, DateTimeOptions, RangeInputProps } from '../components/date-field/date-field'
+import type { PopoverSlots } from '../components/popover/popover'
 import type { DateRange } from '../utils/date'
 import type { DateInput } from './useDateInput'
 import { getLocalTimeZone } from '@internationalized/date'
@@ -20,6 +23,7 @@ import { useThemeRecipe } from '../composables/useThemeRecipe'
 import { addToDate, countBetween, countText, durationText, formatDate, formatTime, isBefore, todayDate } from '../utils/date'
 import { createDateFormat, dateOf, isDayMissing, showSection, timeOf, toMoment, toWall, valuesOf, zoneName } from '../utils/date-format'
 import { unitName } from '../utils/time'
+import { forwardUi, mergeUi } from '../utils/ui'
 import Field from './Field.vue'
 import { onFormReset } from './formReset'
 import PickerFooter from './PickerFooter.vue'
@@ -594,6 +598,24 @@ const ui = computed(() => recipe.value({
   columns: !isDial.value,
   beside: hasDate,
 }))
+// The parts of the panel, the calendar, the clocks, the buttons of the ends and the footer. Their roots are this one's.
+const panelUi = computed(() => ({
+  ...mergeUi<PopoverSlots>({ body: 'p-0' }, forwardUi<PopoverSlots>(settings.ui, 'panel')),
+  root: undefined,
+}))
+const calendarUi = computed(() => ({
+  ...forwardUi<CalendarSlots>(settings.ui, 'calendar'),
+  root: undefined,
+}))
+const clockUi = computed(() => ({
+  ...forwardUi<ClockSlots>(settings.ui, 'clock'),
+  root: undefined,
+}))
+const endUi = computed(() => ({
+  ...forwardUi<ButtonSlots>(settings.ui, 'end'),
+  root: undefined,
+}))
+const confirmUi = computed(() => forwardUi<PickerFooterSlots>(settings.ui, 'confirm'))
 interface Box {
   ends: number[]
   id: string
@@ -718,7 +740,7 @@ defineExpose({
 </script>
 
 <template>
-  <component :is="groups.length > 1 ? 'div' : Single" :class="groups.length > 1 ? ui.split({ class: settings.class }) : undefined">
+  <component :is="groups.length > 1 ? 'div' : Single" :class="groups.length > 1 ? ui.split({ class: [settings.ui?.split, settings.class] }) : undefined">
     <Field
       v-for="group in groups"
       :id="group.id"
@@ -742,7 +764,7 @@ defineExpose({
       </template>
       <template #default="{ control, inputClass }">
         <template v-for="index in group.ends" :key="index">
-          <span v-if="index !== group.ends[0]" aria-hidden="true" :class="ui.dash()">–</span>
+          <span v-if="index !== group.ends[0]" aria-hidden="true" :class="ui.dash({ class: settings.ui?.dash })">–</span>
           <input
             v-bind="mergeProps({ autocomplete: 'off', autocorrect: 'off', spellcheck: 'false' }, rest, ends[index]!.bind, control, server(index))"
             :id="index === group.ends[0] ? group.id : `${group.id}-end`"
@@ -764,16 +786,16 @@ defineExpose({
           >
         </template>
       </template>
-      <template v-if="hasClear && group === groups.at(-1)" #buttons="{ button }">
+      <template v-if="hasClear && group === groups.at(-1)" #buttons="{ button, buttonIcon, buttonRipple }">
         <!-- Not a stop for Tab: whoever uses the keys can empty it with them. -->
         <button type="button" tabindex="-1" :aria-label="settings.clearLabel" :class="button" @mousedown.prevent @click="clearAll">
-          <MRipple />
-          <MIcon name="close" class="relative" />
+          <MRipple :ui="buttonRipple" />
+          <MIcon name="close" :class="buttonIcon" />
         </button>
       </template>
-      <template v-if="$slots.trailing || settings.picker !== false" #trailing="{ button }">
+      <template v-if="$slots.trailing || settings.picker !== false" #trailing="{ button, buttonIcon, buttonRipple }">
         <slot name="trailing">
-          <MIcon v-if="settings.trailingIcon" :name="settings.trailingIcon" />
+          <MIcon v-if="settings.trailingIcon" :name="settings.trailingIcon" :class="ui.trailingIcon({ class: settings.ui?.trailingIcon })" />
         </slot>
         <button
           v-if="settings.picker !== false"
@@ -785,8 +807,8 @@ defineExpose({
           :class="button"
           @click="onButton($event, group.ends)"
         >
-          <MRipple v-if="canChange" />
-          <MIcon :name="hasDate ? 'calendar_month' : 'schedule'" class="relative" />
+          <MRipple v-if="canChange" :ui="buttonRipple" />
+          <MIcon :name="hasDate ? 'calendar_month' : 'schedule'" :class="buttonIcon" />
         </button>
       </template>
       <template v-if="$slots.description" #description>
@@ -808,14 +830,14 @@ defineExpose({
     :arrow="false"
     :aria-label="settings.pickerLabel"
     :disable-animation="settings.disableAnimation"
-    :class="ui.popover({ class: settings.ui?.panel })"
-    :ui="{ body: 'p-0' }"
+    :class="ui.panel({ class: settings.ui?.panel })"
+    :ui="panelUi"
     @open-auto-focus="onOpenFocus"
     @pointer-down-outside="onOutside"
     @focus-outside="onOutside"
     @closed="onClosed"
   >
-    <div :class="ui.parts()">
+    <div :class="ui.parts({ class: settings.ui?.parts })">
       <MCalendar
         v-if="hasDate"
         v-bind="calendarProps"
@@ -831,6 +853,7 @@ defineExpose({
         :summary="false"
         :bordered="false"
         :class="settings.ui?.calendar"
+        :ui="calendarUi"
         @update:model-value="onCalendar($event as string | string[] | null)"
         @select="onCalendarSelect"
       >
@@ -838,8 +861,8 @@ defineExpose({
           <slot name="day" v-bind="scope" />
         </template>
       </MCalendar>
-      <div v-if="hasTime" :class="ui.times()">
-        <div v-if="range && isDial" role="group" :class="ui.ends()">
+      <div v-if="hasTime" :class="ui.times({ class: settings.ui?.times })">
+        <div v-if="range && isDial" role="group" :class="ui.ends({ class: settings.ui?.ends })">
           <MButton
             v-for="index in [0, 1]"
             :key="index"
@@ -847,17 +870,18 @@ defineExpose({
             :variant="side === index ? 'tonal' : 'text'"
             :color="settings.color"
             :aria-pressed="side === index"
-            :class="ui.end()"
+            :class="ui.end({ class: settings.ui?.end })"
+            :ui="endUi"
             @click="side = index"
           >
             {{ index ? settings.endLabel : settings.startLabel }}
           </MButton>
         </div>
-        <div :class="ui.clocks()">
-          <div v-for="index in clockEnds" :key="index" :class="ui.time()">
-            <div v-if="clockEnds.length > 1" :id="`${id}-clock-${index}`" :class="ui.heading()">
-              <span class="truncate">{{ index ? settings.endLabel : settings.startLabel }}</span>
-              <span v-if="index && isOvernight" :class="ui.nextDay()">+1</span>
+        <div :class="ui.clocks({ class: settings.ui?.clocks })">
+          <div v-for="index in clockEnds" :key="index" :class="ui.time({ class: settings.ui?.time })">
+            <div v-if="clockEnds.length > 1" :id="`${id}-clock-${index}`" :class="ui.heading({ class: settings.ui?.heading })">
+              <span :class="ui.headingText({ class: settings.ui?.headingText })">{{ index ? settings.endLabel : settings.startLabel }}</span>
+              <span v-if="index && isOvernight" :class="ui.nextDay({ class: settings.ui?.nextDay })">+1</span>
             </div>
             <MClock
               ref="clocks"
@@ -873,6 +897,7 @@ defineExpose({
               :size="settings.size"
               :bordered="false"
               :class="ui.clock({ class: settings.ui?.clock })"
+              :ui="clockUi"
               @update:model-value="onClock(index, $event)"
             />
           </div>
@@ -887,6 +912,7 @@ defineExpose({
           :can-apply="footer.changed"
           :cancel-label="settings.cancelLabel"
           :apply-label="settings.applyLabel"
+          :ui="confirmUi"
           @apply="footer.apply"
           @cancel="footer.cancel"
         >

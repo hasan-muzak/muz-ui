@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { SpinnerSlots } from '../../internal/spinner'
 import type { Masker } from '../../utils/mask'
 import type { OtpFieldProps } from './otp-field'
 import { useEventListener } from '@vueuse/core'
@@ -11,6 +12,7 @@ import { useTextControl } from '../../internal/useTextControl'
 import { toLatinDigits } from '../../utils/number'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { TONE_CLASS } from '../../utils/tone'
+import { forwardUi } from '../../utils/ui'
 import MIcon from '../icon/Icon.vue'
 import { otpFieldMaterial } from './otp-field.material'
 import { otpFieldNormal } from './otp-field.normal'
@@ -41,6 +43,11 @@ defineSlots<{
 const model = defineModel<string | null>()
 
 const props = useDefaults(_props, 'MOtpField')
+/** The spinner's parts; its root is this one's `spinner`, given as its class. */
+const spinnerUi = computed(() => ({
+  ...forwardUi<SpinnerSlots>(props.ui, 'spinner'),
+  root: undefined,
+}))
 const attrs = useAttrs()
 const generatedId = useId()
 const id = computed(() => (attrs.id as string | undefined) ?? generatedId)
@@ -308,14 +315,14 @@ defineExpose({
     :data-mz-motion="motionAttr"
   >
     <label v-if="$slots.label || props.label" :for="id" :class="ui.label({ class: props.ui?.label })">
-      <slot name="label">{{ props.label }}</slot><span v-if="props.required" aria-hidden="true" class="text-error"> *</span>
+      <slot name="label">{{ props.label }}</slot><span v-if="props.required" aria-hidden="true" :class="ui.required({ class: props.ui?.required })"> *</span>
     </label>
 
-    <div class="flex max-w-full items-center">
+    <div :class="ui.row({ class: props.ui?.row })">
       <div ref="cells" :class="ui.cells({ class: props.ui?.cells })">
         <template v-for="(group, index) in groups" :key="index">
           <span v-if="index" aria-hidden="true" :class="ui.separator({ class: props.ui?.separator })"><slot name="separator" :index="index - 1" /></span>
-          <div aria-hidden="true" :class="ui.group()">
+          <div aria-hidden="true" :class="ui.group({ class: props.ui?.group })">
             <div
               v-for="cell in group"
               :key="cell.at"
@@ -327,20 +334,20 @@ defineExpose({
               <template v-if="cell.char">
                 {{ cell.char }}
               </template>
-              <span v-else-if="cell.hasCaret" :class="ui.caret()" />
-              <span v-else-if="props.placeholder" :class="ui.placeholder()">{{ props.placeholder }}</span>
+              <span v-else-if="cell.hasCaret" :class="ui.caret({ class: props.ui?.caret })" />
+              <span v-else-if="props.placeholder" :class="ui.placeholder({ class: props.ui?.placeholder })">{{ props.placeholder }}</span>
             </div>
           </div>
         </template>
-        <input ref="input" v-bind="mergeProps({ ...attrs, style: undefined }, handlers, native)" :class="ui.input()">
+        <input ref="input" v-bind="mergeProps({ ...attrs, style: undefined }, handlers, native)" :class="ui.input({ class: props.ui?.input })">
       </div>
-      <span v-if="props.loading" :class="ui.busy()"><Spinner :still="animationDisabled" /></span>
+      <span v-if="props.loading" :class="ui.busy({ class: props.ui?.busy })"><Spinner :still="animationDisabled" :class="ui.spinner({ class: props.ui?.spinner })" :ui="spinnerUi" /></span>
     </div>
 
     <div :id="`${id}-support`" :class="ui.support({ class: props.ui?.support })">
       <div v-if="message" :class="ui.error({ class: props.ui?.error })">
-        <MIcon name="error" />
-        <span>{{ message }}</span>
+        <MIcon name="error" :class="ui.errorIcon({ class: props.ui?.errorIcon })" />
+        <span :class="ui.errorText({ class: props.ui?.errorText })">{{ message }}</span>
       </div>
       <div v-else-if="$slots.description || props.description" :class="ui.description({ class: props.ui?.description })">
         <slot name="description">

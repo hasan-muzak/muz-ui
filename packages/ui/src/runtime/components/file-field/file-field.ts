@@ -1,13 +1,47 @@
+import type { PrefixedSlots } from '../../utils/ui'
+import type { ButtonSlots } from '../button/button'
 import type { FieldProps, FieldSlots } from '../field/field'
 import type { FileOptions } from '../file-upload/file-upload'
+import type { ProgressCircleSlots } from '../progress-circle/progress-circle'
+import type { TagSlots } from '../tag/tag'
 
-/** Named parts that accept extra classes through the `ui` prop. */
-export interface FileFieldSlots extends FieldSlots {
-  /** One file, when they are tags. */
-  tag?: string
+/** Named parts that accept extra classes through the `ui` prop: the field's, its own, and those of the tags, the progress and the browse button under their names. */
+export type FileFieldSlots = FieldSlots & {
+  /** The native control for the form and the browser's checks, which nobody sees. */
+  native?: string
+  /** The box, which shows where files can be dropped. */
+  container?: string
+  /** Its line, dashed while files are over it. */
+  outline?: string
+  /** The picture of an image, in place of the icon. */
+  preview?: string
+  /** The name and size of one file, as text. */
+  text?: string
+  /** A name, whose end stays when it is cut. */
+  name?: string
+  /** The start of a name, which is cut. */
+  start?: string
+  /** The end of a name, with its extension. */
+  end?: string
+  /** The names of more than one file, as text. */
+  names?: string
   /** Size beside a name. */
   size?: string
-}
+  /** One file, when they are tags. */
+  tag?: string
+  /** A tag's name and size together. */
+  fileText?: string
+  /** Size in a tag. */
+  fileSize?: string
+  /** The circle while files are sent. */
+  progress?: string
+  /** The icon of `trailingIcon`. */
+  trailingIcon?: string
+  /** The button of `browseLabel`. */
+  browse?: string
+} & PrefixedSlots<'tag', TagSlots>
+& PrefixedSlots<'progress', ProgressCircleSlots>
+& PrefixedSlots<'browse', ButtonSlots>
 
 export interface FileFieldProps extends Omit<FieldProps, 'ui' | 'icon'>, FileOptions {
   /** Material Symbols icon before the text. A picture takes its place. `false` for none. @default 'attach_file' */

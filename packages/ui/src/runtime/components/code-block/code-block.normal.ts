@@ -14,5 +14,7 @@ export const codeBlockNormal = tv({
     filename: 'font-mono text-sm text-on-surface-variant',
     body,
     copy: 'absolute top-1.5 right-1.5 opacity-0 transition-opacity motion-150 group-focus-within/code:opacity-100 group-hover/code:opacity-100 pointer-coarse:opacity-100',
+    /** The button inside the copy button, on the code. */
+    button: 'bg-surface-container-highest text-on-surface',
   },
 })

@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import type { VNodeChild } from 'vue'
+import type { AvatarSlots } from '../components/avatar/avatar'
+import type { HighlightSlots } from '../components/highlight/highlight'
+import type { RippleSlots } from '../components/ripple/ripple'
 import type { SelectOption } from '../components/select/select'
 import type { Picker, PickerRow, PickerSettings } from './usePicker'
 import { useVirtualizer } from '@tanstack/vue-virtual'
@@ -16,6 +19,7 @@ import { selectNormal } from '../components/select/select.normal'
 import { useMuzContext } from '../composables/useMuz'
 import { useThemeRecipe } from '../composables/useThemeRecipe'
 import { TONE_CLASS } from '../utils/tone'
+import { forwardUi } from '../utils/ui'
 import { labelOf } from './usePicker'
 
 /** The options in the panel. Only those that can be seen are in the page when there are many. Not exported. */
@@ -58,6 +62,16 @@ const ui = computed(() => list.value({
   size: rowSize.value,
 }))
 const parts = computed(() => select.value({ size: rowSize.value }))
+// The pictures' and the marks' parts. The pictures' root is the row's `avatar`, given as their class.
+const optionRippleUi = computed(() => forwardUi<RippleSlots>(settings.ui, 'optionRipple'))
+const avatarUi = computed(() => ({
+  ...forwardUi<AvatarSlots>(settings.ui, 'optionAvatar'),
+  root: undefined,
+}))
+const highlightUi = computed(() => ({
+  ...forwardUi<HighlightSlots>(settings.ui, 'highlight'),
+  root: undefined,
+}))
 const { rows, activeIndex, activeBy, chosen, allState, found } = picker
 
 const viewport = useTemplateRef<HTMLElement>('viewport')
@@ -188,11 +202,11 @@ function checkIcon(row: PickerRow): string {
       :aria-multiselectable="settings.multiple ? 'true' : undefined"
       :aria-busy="settings.loading ? 'true' : undefined"
       :style="shown.style"
-      class="shrink-0"
+      :class="parts.listbox({ class: settings.ui?.listbox })"
     >
       <template v-for="{ row, index } in shown.rows" :key="row.key">
-        <div v-if="row.type === 'divider'" :ref="measure" role="presentation" :data-index="index" class="flow-root">
-          <div :class="parts.divider()" />
+        <div v-if="row.type === 'divider'" :ref="measure" role="presentation" :data-index="index" :class="parts.dividerRow({ class: settings.ui?.dividerRow })">
+          <div :class="parts.divider({ class: settings.ui?.divider })" />
         </div>
         <div v-else-if="row.type === 'group'" :id="`${id}-${row.key}`" :ref="measure" role="presentation" :data-index="index" :class="parts.group({ class: settings.ui?.group })">
           {{ row.label }}
@@ -204,7 +218,7 @@ function checkIcon(row: PickerRow): string {
           :data-index="index"
           :data-active="!settings.multiple && isSelected(row) ? '' : undefined"
           :data-disabled="row.type === 'option' && row.disabled ? '' : undefined"
-          :class="ui.row({ class: [TONE_CLASS[(row.type === 'option' && row.option.color) || settings.color || 'primary'], parts.row(), settings.ui?.option] })"
+          :class="ui.row({ class: [TONE_CLASS[(row.type === 'option' && row.option.color) || settings.color || 'primary'], parts.option(), settings.ui?.option] })"
         >
           <div
             :id="`${id}-${index}`"
@@ -216,31 +230,31 @@ function checkIcon(row: PickerRow): string {
             :aria-describedby="row.type === 'option' && row.group && !isVirtual ? `${id}-${row.group}` : undefined"
             :data-highlighted="activeIndex === index ? '' : undefined"
             :data-disabled="row.type === 'option' && row.disabled ? '' : undefined"
-            :class="ui.action()"
+            :class="ui.action({ class: settings.ui?.optionAction })"
             @pointermove="onPointermove($event, index)"
             @click="picker.choose(row)"
           >
-            <MRipple v-if="!(row.type === 'option' && row.disabled)" :disable-animation="still" />
-            <span v-if="row.type === 'add'" :class="ui.leading()">
-              <MIcon name="add" :class="ui.icon()" />
+            <MRipple v-if="!(row.type === 'option' && row.disabled)" :disable-animation="still" :ui="optionRippleUi" />
+            <span v-if="row.type === 'add'" :class="ui.leading({ class: settings.ui?.optionLeading })">
+              <MIcon name="add" :class="ui.icon({ class: settings.ui?.optionIcon })" />
             </span>
-            <span v-else-if="settings.multiple" :class="ui.leading()">
-              <MIcon :name="checkIcon(row)" :fill="checkIcon(row) !== 'check_box_outline_blank'" :class="parts.box({ checked: checkIcon(row) !== 'check_box_outline_blank' })" />
+            <span v-else-if="settings.multiple" :class="ui.leading({ class: settings.ui?.optionLeading })">
+              <MIcon :name="checkIcon(row)" :fill="checkIcon(row) !== 'check_box_outline_blank'" :class="parts.box({ checked: checkIcon(row) !== 'check_box_outline_blank', class: settings.ui?.box })" />
             </span>
-            <span v-if="row.type === 'option' && (row.option.avatar || row.option.icon)" :class="ui.leading()">
-              <MAvatar v-if="row.option.avatar" v-bind="partAvatarProps(row.option.avatar, row.label)" :class="ui.avatar()" />
-              <MIcon v-else :name="row.option.icon!" :class="ui.icon()" />
+            <span v-if="row.type === 'option' && (row.option.avatar || row.option.icon)" :class="ui.leading({ class: settings.ui?.optionLeading })">
+              <MAvatar v-if="row.option.avatar" v-bind="partAvatarProps(row.option.avatar, row.label)" :class="ui.avatar({ class: settings.ui?.optionAvatar })" :ui="avatarUi" />
+              <MIcon v-else :name="row.option.icon!" :class="ui.icon({ class: settings.ui?.optionIcon })" />
             </span>
             <slot v-if="row.type === 'option'" name="option" :option="row.option" :selected="isSelected(row)" :active="activeIndex === index" :search="search">
-              <span :class="ui.text()">
-                <span :class="ui.title()"><MHighlight v-if="searchable" :text="labelOf(row.option)" :query="search" /><template v-else>{{ row.label }}</template></span>
-                <span v-if="row.option.description" :class="ui.description()"><MHighlight v-if="searchable" :text="row.option.description" :query="search" /><template v-else>{{ row.option.description }}</template></span>
+              <span :class="ui.text({ class: settings.ui?.optionText })">
+                <span :class="ui.title({ class: settings.ui?.optionTitle })"><MHighlight v-if="searchable" :text="labelOf(row.option)" :query="search" :class="settings.ui?.highlight" :ui="highlightUi" /><template v-else>{{ row.label }}</template></span>
+                <span v-if="row.option.description" :class="ui.description({ class: settings.ui?.optionDescription })"><MHighlight v-if="searchable" :text="row.option.description" :query="search" :class="settings.ui?.highlight" :ui="highlightUi" /><template v-else>{{ row.option.description }}</template></span>
               </span>
-              <span v-if="row.option.trailing !== undefined" :class="ui.trailing()">{{ row.option.trailing }}</span>
+              <span v-if="row.option.trailing !== undefined" :class="ui.trailing({ class: settings.ui?.optionTrailing })">{{ row.option.trailing }}</span>
             </slot>
-            <span v-else :class="ui.text()"><span :class="ui.title()">{{ row.label }}</span></span>
-            <span v-if="!settings.multiple" :class="ui.check()">
-              <MIcon v-if="isSelected(row)" name="check" />
+            <span v-else :class="ui.text({ class: settings.ui?.optionText })"><span :class="ui.title({ class: settings.ui?.optionTitle })">{{ row.label }}</span></span>
+            <span v-if="!settings.multiple" :class="ui.check({ class: settings.ui?.optionCheck })">
+              <MIcon v-if="isSelected(row)" name="check" :class="settings.ui?.optionCheckIcon" />
             </span>
           </div>
         </div>

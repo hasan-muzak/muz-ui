@@ -1,9 +1,11 @@
 import type { AccentFamily } from '../../color/roles'
+import type { SpinnerSlots } from '../../internal/spinner'
 import type { Radius } from '../../utils/radius'
 import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
 import type { PrefixedSlots } from '../../utils/ui'
 import type { AvatarData, AvatarSlots } from '../avatar/avatar'
+import type { RippleSlots } from '../ripple/ripple'
 
 export type ListValue = string | number | boolean
 export type ListSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
@@ -60,6 +62,12 @@ export type ListItemSlots = {
 }
 /** The avatar of the row: `avatar` is its root, `avatarBox` its shape, `avatarInitials` the letters. */
 & PrefixedSlots<'avatar', AvatarSlots>
+/** The press feedback of the row: `ripple`, `rippleWave`. */
+& PrefixedSlots<'ripple', RippleSlots>
+/** The press feedback of the button that opens its items: `toggleRipple`, `toggleRippleWave`. */
+& PrefixedSlots<'toggleRipple', RippleSlots>
+/** The spinner of a `loading` row, in `leading`: `spinner`, `spinnerTrack`, `spinnerArc`. */
+& PrefixedSlots<'spinner', SpinnerSlots>
 
 /** Settings a list or menu hands to every row in it. */
 export interface ListLookProps {

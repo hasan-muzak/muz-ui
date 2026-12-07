@@ -1,39 +1,114 @@
 import type { AccentFamily } from '../../color/roles'
 import type { LabelColor } from '../../utils/tone'
 import type { ClassValue } from '../../utils/tv'
-import type { AvatarData } from '../avatar/avatar'
-import type { ButtonVariant } from '../button/button'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { AvatarData, AvatarSlots } from '../avatar/avatar'
+import type { BadgeSlots } from '../badge/badge'
+import type { ButtonSlots, ButtonVariant } from '../button/button'
+import type { PopoverSlots } from '../popover/popover'
+import type { ProgressBarSlots } from '../progress-bar/progress-bar'
+import type { SkeletonSlots } from '../skeleton/skeleton'
+import type { TabSlots, TabsSlots } from '../tabs/tabs'
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface NotificationsSlots {
-  /** The box: in the popover, or on the page with `inline`. */
+export type NotificationsSlots = {
+  /** The box: in the popover, or on the page with `inline`. Its width and height are set here. */
   root?: string
-  /** The bell that opens it. */
+  /** Around the bell and its badge. */
   trigger?: string
+  /** The number of unread ones beside the bell. */
+  triggerBadge?: string
   header?: string
+  /** The button back to the list, in an opened one. */
+  back?: string
   title?: string
   /** Buttons at the end of the header. */
   actions?: string
+  /** The tabs, All and Unread. */
   tabs?: string
+  /** The row of the tabs. */
+  tabsList?: string
+  /** Where the tabs keep the button that marks all as read. */
+  tabsActions?: string
+  /** The line that runs while more are loading. */
+  progress?: string
   /** What scrolls: the notifications, or one of them. */
   body?: string
+  /** The list of notifications. */
+  list?: string
   /** One notification in the list. */
   item?: string
-  /** Its icon or picture. */
+  /** Its icon in a circle. */
   leading?: string
+  /** The icon itself, in `leading`. */
+  leadingSymbol?: string
+  /** Its picture, instead of the icon. */
+  avatar?: string
+  /** Its text: meta, title and description. */
+  text?: string
+  /** Category and time, above the title. */
   meta?: string
+  category?: string
+  time?: string
   itemTitle?: string
   description?: string
   /** The mark of one that is not read. */
   dot?: string
   footer?: string
   empty?: string
+  /** The icon above the message when there is nothing. */
+  emptySymbol?: string
+  /** One row of the placeholder while it loads. */
+  skeleton?: string
+  /** The circle of a placeholder row. */
+  skeletonAvatar?: string
+  /** The lines of a placeholder row, together. */
+  skeletonLines?: string
+  /** Its first, short line. */
+  skeletonMeta?: string
+  /** Its second line. */
+  skeletonTitle?: string
+  /** Its last, full line. */
+  skeletonText?: string
   /** One notification, opened. */
   detail?: string
+  /** Its picture and time, at the top. */
+  detailHead?: string
   detailTitle?: string
   detailBody?: string
   detailActions?: string
+  /** The popover around the box, when it is not `inline`. */
+  popover?: string
+  /** The popover's body, around the box. */
+  popoverBody?: string
+  /** Every tab. Its other parts go under `tab` too: `tabLabel`, `tabBadge`… */
+  tab?: string
 }
+/** The bell: `bell`, `bellIcon`… */
+& PrefixedSlots<'bell', ButtonSlots>
+/** The parts of the badge beside the bell: `triggerBadgeLabel`… */
+& PrefixedSlots<'triggerBadge', BadgeSlots>
+/** The parts of the button back: `backIcon`… */
+& PrefixedSlots<'back', ButtonSlots>
+/** The buttons that mark all as read: `markAll`, `markAllLabel`… */
+& PrefixedSlots<'markAll', ButtonSlots>
+/** The parts of the tabs: `tabsIndicator`, `tabsHeader`… */
+& PrefixedSlots<'tabs', TabsSlots>
+/** Each tab: `tab`, `tabLabel`, `tabBadge`… */
+& PrefixedSlots<'tab', TabSlots>
+/** The parts of the placeholder shapes while loading: `skeletonTitleBar`… */
+& PrefixedSlots<'skeletonAvatar', SkeletonSlots>
+& PrefixedSlots<'skeletonMeta', SkeletonSlots>
+& PrefixedSlots<'skeletonTitle', SkeletonSlots>
+& PrefixedSlots<'skeletonText', SkeletonSlots>
+/** The parts of the loading line: `progressBar`, `progressTrack`… */
+& PrefixedSlots<'progress', ProgressBarSlots>
+/** The parts of a picture: `avatarImage`, `avatarInitials`… */
+& PrefixedSlots<'avatar', AvatarSlots>
+/** The buttons of an opened one: `detailAction`, `detailActionLabel`… */
+& PrefixedSlots<'detailAction', ButtonSlots>
+/** The parts of the popover: `popoverInner`, `popoverArrow`… */
+& PrefixedSlots<'popover', PopoverSlots>
 
 /** A button of a notification, shown when it is opened. */
 export interface NotificationAction {
@@ -83,10 +158,6 @@ export interface NotificationsProps {
   tabs?: boolean
   /** A notification opens in the box, with a button back. Without it only `@select` is sent. @default true */
   detail?: boolean
-  /** Of the box: a number or any CSS length. @default '26rem' */
-  width?: number | string
-  /** Most the box is tall: a number or any CSS length. @default '34rem' */
-  height?: number | string
   /** Accent family of what is not read, and of the circles without a `color`. @default 'primary' */
   color?: AccentFamily
   /** New ones are on their way. What is there stays. */

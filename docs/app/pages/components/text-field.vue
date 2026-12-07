@@ -211,6 +211,13 @@
       <DocsDemo name="text-field/Animation" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: the field's parts, such as <code>container</code>, <code>label</code>, <code>leadingIcon</code>, <code>input</code> and <code>buttonIcon</code>. <code>buttonIcon</code> is the icon of each button in it, such as the one that clears.
+      </p>
+      <DocsDemo name="text-field/Styling" />
+    </DocsSection>
+
     <DocsSection title="Customisation">
       <p>
         <code>class</code> and <code>style</code> go to the root, other attributes and listeners to the native input. <code>ui</code> reaches the other parts.

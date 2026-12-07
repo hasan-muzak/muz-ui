@@ -28,6 +28,13 @@
       <DocsDemo name="code-block/Languages" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>header</code>, <code>filename</code>, <code>body</code>, <code>copy</code>, and the copy button's own parts under <code>copy</code> (<code>copyButton</code>, <code>copyTooltip</code>, <code>copyButtonIcon</code>).
+      </p>
+      <DocsDemo name="code-block/Styling" />
+    </DocsSection>
+
     <DocsApi component="MCodeBlock" />
   </DocsPage>
 </template>

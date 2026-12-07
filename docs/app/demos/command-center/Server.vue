@@ -33,7 +33,7 @@ watch(search, (text) => {
     ignore-filter
     :loading="loading"
     inline
-    height="18rem"
+    :ui="{ results: 'max-h-72' }"
     placeholder="Search orders by number, such as 41"
     empty-text="Type a number to search orders"
   />

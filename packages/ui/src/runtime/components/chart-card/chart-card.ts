@@ -1,20 +1,19 @@
 import type { ClassValue } from '../../utils/tv'
-import type { CardHeadingLevel, CardLookProps } from '../card/card'
-import type { AreaChartProps, BarChartProps, ChartCursor, ChartCurve, ChartLegend } from '../chart/chart'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { CardHeadingLevel, CardLookProps, CardSlots } from '../card/card'
+import type { AreaChartProps, BarChartProps, ChartCursor, ChartCurve, ChartLegend, ChartSlots } from '../chart/chart'
 
 export type ChartCardChart = 'line' | 'area' | 'bar'
 /** What the legend shows beside each name, from the values that are in `data`. */
 export type ChartCardSummary = 'sum' | 'average' | 'min' | 'max' | 'last'
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface ChartCardSlots {
-  /** The card. */
+export type ChartCardSlots = {
+  /** The card. Its other parts are here too, as they are in `MCard` (`title`, `info`, `header`). */
   root?: string
-  /** The button with the `info` icon. */
-  info?: string
-  /** The chart, with its legend and axes. */
+  /** The chart, with its legend and axes. Its parts are `chart…` (`chartLine`, `chartLegendItem`, `chartTooltip`). */
   chart?: string
-}
+} & Omit<CardSlots, 'root'> & PrefixedSlots<'chart', ChartSlots>
 
 export interface ChartCardProps extends
   Omit<CardLookProps, 'titleVariant' | 'color'>,

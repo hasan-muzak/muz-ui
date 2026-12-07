@@ -58,16 +58,16 @@ const bar = computed(() => ui.value.bar({ class: props.ui?.bar }))
     >
       <template v-if="!isUnknown">
         <div v-if="props.buffer !== undefined" :class="ui.buffer({ class: props.ui?.buffer })" :style="{ '--mz-buffer': toFraction(props.buffer) }" />
-        <div :class="ui.mover()">
+        <div :class="ui.mover({ class: props.ui?.mover })">
           <div :class="bar" />
-          <div :class="ui.rest()" />
+          <div :class="ui.rest({ class: props.ui?.rest })" />
         </div>
-        <div v-if="fraction! < 1" :class="ui.stop()" />
+        <div v-if="fraction! < 1" :class="ui.stop({ class: props.ui?.stop })" />
       </template>
       <div v-else-if="animationDisabled" :class="bar" />
       <template v-else>
-        <div class="animate-progress-long" :class="[bar]" />
-        <div class="animate-progress-short motion-reduce:hidden" :class="[bar]" />
+        <div :class="ui.bar({ class: [ui.longBar(), props.ui?.bar, props.ui?.longBar] })" />
+        <div :class="ui.bar({ class: [ui.shortBar(), props.ui?.bar, props.ui?.shortBar] })" />
       </template>
     </div>
   </div>

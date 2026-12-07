@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import type { ChoiceOption, ChoiceValue } from '../choice/choice'
+import type { ChoiceOption, ChoiceSlots, ChoiceValue } from '../choice/choice'
 import type { RadioGroupProps } from './radio'
 import { computed, useTemplateRef } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import ChoiceGroup from '../../internal/ChoiceGroup.vue'
 import { lookDefaults, RADIO_GROUP, useChoiceGroup } from '../../internal/useChoiceGroup'
+import { forwardUi } from '../../utils/ui'
 import MRadio from './Radio.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -36,6 +37,8 @@ defineSlots<{
 const model = defineModel<ChoiceValue | undefined>({ default: undefined })
 
 const props = useDefaults(_props, 'MRadioGroup')
+// The parts of each choice made from `options`.
+const optionUi = computed(() => forwardUi<ChoiceSlots>(props.ui, 'option'))
 const { motionAttr } = useMotionSetting(props)
 const defaults = computed(() => lookDefaults('MRadio', props))
 const root = useTemplateRef<InstanceType<typeof ChoiceGroup>>('root')
@@ -73,6 +76,7 @@ useChoiceGroup<ChoiceValue | undefined>({
       <MRadio
         v-for="(option, index) in props.options"
         :key="String(option.value)"
+        :ui="optionUi"
         :value="option.value"
         :label="option.label"
         :sublabel="option.sublabel"

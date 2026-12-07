@@ -6,15 +6,28 @@ export type ProgressBarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** Named parts that accept extra classes through the `ui` prop. */
 export interface ProgressBarSlots {
+  /** Around the header and the track. `class` goes here too. */
   root?: string
   /** The row with the label and the value. */
   header?: string
   label?: string
   value?: string
+  /** The line the bar moves along. */
   track?: string
-  /** The part that is done. */
+  /** The part that is done, and both bars while nobody knows how long it takes. */
   bar?: string
+  /** What is loaded ahead of the bar. */
   buffer?: string
+  /** Moves the bar and the rest at once. */
+  mover?: string
+  /** The part still to do, after a gap. */
+  rest?: string
+  /** The dot at the end of the track. */
+  stop?: string
+  /** The long one of the two bars while nobody knows how long it takes, after `bar`. */
+  longBar?: string
+  /** The short one, after `bar`. */
+  shortBar?: string
 }
 
 export interface ProgressBarProps {

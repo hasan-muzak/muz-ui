@@ -32,7 +32,7 @@
 
     <DocsSection title="Sizes">
       <p>
-        <code>size</code> is the title's: 12px (<code>xs</code>), 14px, 16px, 20px or 24px (<code>xl</code>). <code>level</code> makes it another heading, for a section of a page. <code>divided</code> draws a line below it.
+        <code>size</code> is the title's: 12px (<code>xs</code>), 14px, 16px, 20px or 24px (<code>xl</code>). <code>level</code> makes it another heading, for a section of a page. A line below it is <code>ui.root</code>: <code>border-b border-outline-variant pb-4</code>.
       </p>
       <DocsDemo name="page-header/Sizes" />
     </DocsSection>
@@ -42,6 +42,13 @@
         <code>leading</code> replaces the back button and the icon, such as with an avatar. <code>title</code> and <code>description</code> take markup.
       </p>
       <DocsDemo name="page-header/Slots" />
+    </DocsSection>
+
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part, also those of the breadcrumb and the back button under their names: <code>breadcrumbLink</code> are the links of the breadcrumb, <code>backIcon</code> the arrow of the button. A line below the header is <code>root: 'border-b border-outline-variant pb-4'</code>.
+      </p>
+      <DocsDemo name="page-header/Styling" />
     </DocsSection>
 
     <DocsApi component="MPageHeader" />

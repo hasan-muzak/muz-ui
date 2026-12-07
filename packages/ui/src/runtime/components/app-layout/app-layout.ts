@@ -1,24 +1,35 @@
 import type { LayoutBreakpoint } from '../../utils/layout'
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { AppBarSlots } from '../app-bar/app-bar'
+import type { DrawerSlots } from '../drawer/drawer'
 
 export type AppLayoutVariant = 'bordered' | 'inset' | 'plain'
 export type AppLayoutHeaderWidth = 'content' | 'full'
 export type { LayoutBreakpoint }
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface AppLayoutSlots {
+export type AppLayoutSlots = {
   root?: string
+  /** The link to the content for the keyboard, seen only when it has focus. */
+  skip?: string
+  /** The navigation and the column beside it. */
+  frame?: string
   /** Where the navigation is on a wide screen. */
   navigation?: string
   /** The header, the content and the footer beside the navigation. */
   column?: string
   /** The header and the content: a pane of its own with `inset`. */
   pane?: string
+  /** Around the `header` slot, or the app bar it has without one. */
   header?: string
   /** What scrolls. */
   main?: string
+  /** Around the `footer` slot. */
   footer?: string
 }
+& PrefixedSlots<'appBar', AppBarSlots>
+& PrefixedSlots<'drawer', DrawerSlots>
 
 export interface AppLayoutProps {
   /**

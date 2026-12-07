@@ -1,4 +1,8 @@
 <script setup lang="ts" generic="T extends UploadItem | UploadItem[] | null">
+import type { ButtonSlots } from '../button/button'
+import type { FileIconSlots } from '../file-icon/file-icon'
+import type { ProgressBarSlots } from '../progress-bar/progress-bar'
+import type { ProgressCircleSlots } from '../progress-circle/progress-circle'
 import type { FileUploadProps, RejectedFile, UploadItem, UploadStatus } from './file-upload'
 import { computed, mergeProps, nextTick, useAttrs, useId, useTemplateRef } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
@@ -9,6 +13,7 @@ import { useFiles } from '../../internal/useFiles'
 import { formatBytes } from '../../utils/file'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { TONE_CLASS } from '../../utils/tone'
+import { forwardUi } from '../../utils/ui'
 import MButton from '../button/Button.vue'
 import MFileIcon from '../file-icon/FileIcon.vue'
 import MIcon from '../icon/Icon.vue'
@@ -79,6 +84,22 @@ const ui = computed(() => recipe.value({
   readonly: !!props.readonly,
   disabled: !!props.disabled,
 }))
+// The parts of the components inside. Where this one's part of the same name is their class, their root is that part.
+const buttonUi = computed(() => ({
+  ...forwardUi<ButtonSlots>(props.ui, 'button'),
+  root: undefined,
+}))
+const progressUi = computed(() => ({
+  ...forwardUi<ProgressBarSlots>(props.ui, 'progress'),
+  root: undefined,
+}))
+const circleUi = computed(() => ({
+  ...forwardUi<ProgressCircleSlots>(props.ui, 'circle'),
+  root: undefined,
+}))
+const fileIconUi = computed(() => forwardUi<FileIconSlots>(props.ui, 'fileIcon'))
+const retryUi = computed(() => forwardUi<ButtonSlots>(props.ui, 'retry'))
+const removeButtonUi = computed(() => forwardUi<ButtonSlots>(props.ui, 'removeButton'))
 
 const input = useTemplateRef<HTMLInputElement>('input')
 const zone = useTemplateRef<HTMLElement>('zone')
@@ -161,7 +182,7 @@ defineExpose({
   >
     <MProvider local :disable-animation="props.disableAnimation">
       <label v-if="$slots.label || props.label" :id="`${id}-label`" :for="id" :class="ui.label({ class: props.ui?.label })">
-        <slot name="label">{{ props.label }}</slot><span v-if="props.required" aria-hidden="true" class="text-error"> *</span>
+        <slot name="label">{{ props.label }}</slot><span v-if="props.required" aria-hidden="true" :class="ui.required({ class: props.ui?.required })"> *</span>
       </label>
 
       <div
@@ -186,7 +207,7 @@ defineExpose({
           :aria-labelledby="attrs['aria-label'] ? undefined : `${$slots.label || props.label ? `${id}-label ` : ''}${id}-browse`"
           :aria-describedby="[attrs['aria-describedby'], props.hint && !$slots.default && `${id}-hint`, `${id}-support`].filter(Boolean).join(' ')"
           :aria-invalid="isInvalid ? 'true' : undefined"
-          :class="ui.input()"
+          :class="ui.input({ class: props.ui?.input })"
         >
         <template v-if="$slots.default">
           <span :id="`${id}-browse`" class="sr-only">{{ props.browseLabel }}</span>
@@ -194,7 +215,7 @@ defineExpose({
         </template>
         <template v-else>
           <MIcon v-if="props.icon && props.variant !== 'button'" :name="props.icon" :class="ui.icon({ class: props.ui?.icon })" />
-          <span v-if="props.variant !== 'button'" aria-hidden="true" :class="ui.text({ class: !props.hint && 'pointer-coarse:hidden' })">
+          <span v-if="props.variant !== 'button'" aria-hidden="true" :class="ui.text({ class: [!props.hint && 'pointer-coarse:hidden', props.ui?.text] })">
             <span :class="ui.title({ class: props.ui?.title })">{{ props.title ?? (props.multiple ? 'Drop files here' : 'Drop a file here') }}</span>
             <span v-if="props.hint" :id="`${id}-hint`" :class="ui.hint({ class: props.ui?.hint })">{{ props.hint }}</span>
           </span>
@@ -208,7 +229,8 @@ defineExpose({
             :size="BROWSE_SIZE[props.size ?? 'md']"
             :icon="props.variant === 'button' && props.icon ? props.icon : undefined"
             :disabled="props.disabled"
-            :class="ui.button()"
+            :class="ui.button({ class: props.ui?.button })"
+            :ui="buttonUi"
           >
             {{ props.browseLabel }}
           </MButton>
@@ -241,10 +263,10 @@ defineExpose({
             :retry="() => retry(row.item as File)"
           >
             <span :class="ui.thumb({ class: props.ui?.thumb })">
-              <img v-if="row.preview" :src="row.preview" alt="" class="size-full object-cover" @error="onBroken(row.preview)">
-              <MFileIcon v-else :name="row.item.name" :size="props.size" />
+              <img v-if="row.preview" :src="row.preview" alt="" :class="ui.preview({ class: props.ui?.preview })" @error="onBroken(row.preview)">
+              <MFileIcon v-else :name="row.item.name" :size="props.size" :ui="fileIconUi" />
             </span>
-            <div class="min-w-0 grow">
+            <div :class="ui.details({ class: props.ui?.details })">
               <component
                 :is="row.url ? 'a' : 'div'"
                 :id="`${id}-${row.key}`"
@@ -258,31 +280,32 @@ defineExpose({
                 <MIcon name="error" />{{ row.error }}
               </div>
               <div v-else-if="row.size || row.note || row.status === 'uploading'" :class="ui.meta({ class: props.ui?.meta })">
-                <MIcon v-if="row.status === 'done'" name="check_circle" class="text-success" /><bdi v-if="row.size" :class="ui.size({ class: props.ui?.size })">{{ row.size }}</bdi>
+                <MIcon v-if="row.status === 'done'" name="check_circle" :class="ui.doneIcon({ class: props.ui?.doneIcon })" /><bdi v-if="row.size" :class="ui.size({ class: props.ui?.size })">{{ row.size }}</bdi>
                 <template v-if="row.note">
                   <span v-if="row.size" aria-hidden="true">·</span>
-                  <bdi :class="row.status === 'waiting' ? 'truncate' : ui.size({ class: props.ui?.size })">{{ row.note }}</bdi>
+                  <bdi :class="row.status === 'waiting' ? ui.note({ class: props.ui?.note }) : ui.size({ class: props.ui?.size })">{{ row.note }}</bdi>
                 </template>
                 <template v-if="row.status === 'uploading' && props.progress === 'bar'">
-                  <MProgressBar :value="row.progress === undefined ? undefined : row.progress * 100" :color="props.color" :aria-labelledby="`${id}-${row.key}`" :class="ui.progress()" />
+                  <MProgressBar :value="row.progress === undefined ? undefined : row.progress * 100" :color="props.color" :aria-labelledby="`${id}-${row.key}`" :class="ui.progress({ class: props.ui?.progress })" :ui="progressUi" />
                   <bdi v-if="row.percent" aria-hidden="true" :class="ui.size({ class: ['min-w-[4ch] text-end', props.ui?.size] })">{{ row.percent }}</bdi>
                 </template>
               </div>
             </div>
-            <div v-if="canChange" :class="ui.actions()">
-              <MButton v-if="row.status === 'error'" size="xs" variant="text" :aria-describedby="`${id}-${row.key}`" @click="retry(row.item as File)">
+            <div v-if="canChange" :class="ui.actions({ class: props.ui?.actions })">
+              <MButton v-if="row.status === 'error'" size="xs" variant="text" :aria-describedby="`${id}-${row.key}`" :ui="retryUi" @click="retry(row.item as File)">
                 {{ props.retryLabel }}
               </MButton>
-              <span :class="ui.remove()">
+              <span :class="ui.remove({ class: props.ui?.remove })">
                 <MProgressCircle
                   v-if="props.progress === 'circle' && (row.status === 'uploading' || row.status === 'waiting')"
                   :size="28"
                   :value="row.status === 'waiting' ? 0 : row.progress === undefined ? undefined : row.progress * 100"
                   :color="props.color"
                   :aria-labelledby="`${id}-${row.key}`"
-                  :class="ui.circle()"
+                  :class="ui.circle({ class: props.ui?.circle })"
+                  :ui="circleUi"
                 />
-                <MButton data-mz-remove size="xs" variant="text" color="secondary" icon="close" :aria-label="`${props.removeLabel} ${row.item.name}`" @click="remove(row.item)" />
+                <MButton data-mz-remove size="xs" variant="text" color="secondary" icon="close" :aria-label="`${props.removeLabel} ${row.item.name}`" :ui="removeButtonUi" @click="remove(row.item)" />
               </span>
             </div>
           </slot>

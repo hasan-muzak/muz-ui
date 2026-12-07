@@ -85,6 +85,13 @@ const series = [
       <DocsDemo name="histogram/States" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: the bars (<code>plot</code>, <code>track</code>, <code>bar</code>, <code>segment</code>, <code>grid</code>, <code>cursor</code>), the band with the times (<code>strip</code>, <code>ticks</code>, <code>tick</code>, <code>tickLabel</code>), the handles (<code>handle</code>, <code>handleLine</code>, <code>handleKnob</code>, <code>handleLabel</code>), <code>marker</code>, <code>grip</code>, the legend and the tooltip as a chart has them, the dot of <code>live</code> (<code>pulse</code>), the arrows' parts under <code>pan</code> (<code>panIcon</code>) and the buttons of <code>controls</code> under it (<code>controlsZoomIn</code>, <code>controlsPulse</code>).
+      </p>
+      <DocsDemo name="histogram/Styling" />
+    </DocsSection>
+
     <DocsApi component="MHistogram" />
     <DocsApi component="MHistogramControls" secondary />
   </DocsPage>

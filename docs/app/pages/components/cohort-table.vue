@@ -60,6 +60,13 @@ const rows = cohorts(8)
       <DocsDemo name="cohort-table/States" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part, such as <code>th</code>, <code>label</code>, <code>cell</code> and <code>legend</code>, and those of the components inside under their names: <code>progress</code> is the bar while it loads (<code>progressBar</code>, <code>progressTrack</code>) and <code>skeleton</code> the placeholders of the first load.
+      </p>
+      <DocsDemo name="cohort-table/Styling" />
+    </DocsSection>
+
     <DocsApi component="MCohortTable" />
   </DocsPage>
 </template>

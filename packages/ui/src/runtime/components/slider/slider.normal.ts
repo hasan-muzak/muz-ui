@@ -34,6 +34,8 @@ export const sliderNormal = tv({
     support: 'pt-1 empty:hidden',
     description: ['text-on-surface-variant group-data-disabled/field:text-on-surface/38', ...RICH_TEXT, '[&_a]:text-tone'],
     error: 'flex min-w-0 animate-fade-in items-start gap-1 text-error [--mz-icon-size:1rem]',
+    errorIcon: '',
+    errorText: '',
   },
   variants: {
     variant: {
@@ -49,6 +51,10 @@ export const sliderNormal = tv({
         track: 'rounded-xs data-first:rounded-s-[calc(var(--mz-track)/2.5)] data-last:rounded-e-[calc(var(--mz-track)/2.5)] shape-sharp:rounded-none!',
         thumb: 'rounded-pill bg-tone before:hidden group-data-disabled/field:bg-on-surface/38',
       },
+    },
+    /** Some marks have a name. */
+    marked: {
+      true: {},
     },
     orientation: {
       horizontal: {
@@ -153,6 +159,17 @@ export const sliderNormal = tv({
       variant: 'bar',
       orientation: 'vertical',
       class: { thumb: 'data-dragging:scale-y-50', track: 'data-first:rounded-xs data-first:rounded-b-[calc(var(--mz-track)/2.5)] data-last:rounded-xs data-last:rounded-t-[calc(var(--mz-track)/2.5)]' },
+    },
+    // Room for the names of the marks, below or beside the line.
+    {
+      marked: true,
+      orientation: 'horizontal',
+      class: { control: 'mb-5' },
+    },
+    {
+      marked: true,
+      orientation: 'vertical',
+      class: { control: 'me-12' },
     },
   ],
   defaultVariants: {

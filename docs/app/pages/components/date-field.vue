@@ -71,6 +71,13 @@
       <DocsDemo name="date-field/Sizes" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches the field's parts and the panel's: <code>panel</code>, <code>parts</code> and <code>footer</code>. The parts inside take theirs under a name: the popover under <code>panel</code>, the calendar under <code>calendar</code> (<code>calendarDay</code>), the clocks under <code>clock</code> and the footer's buttons under <code>confirm</code> (<code>confirmApply</code>).
+      </p>
+      <DocsDemo name="date-field/Styling" />
+    </DocsSection>
+
     <DocsSection title="Keyboard">
       <ul>
         <li>Digits fill in a part and go on to the next one. A separator goes on as well, so <code>1/5/26</code> is enough.</li>

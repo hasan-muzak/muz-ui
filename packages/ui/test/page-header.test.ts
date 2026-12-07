@@ -48,7 +48,11 @@ describe('mPageHeader', () => {
 
   it('puts meta beside the title, actions at the end and the rest below', () => {
     const wrapper = mount(MPageHeader, {
-      props: { title: 'Acme', icon: 'domain', divided: true },
+      props: {
+        title: 'Acme',
+        icon: 'domain',
+        ui: { root: 'border-b border-outline-variant pb-4' },
+      },
       slots: {
         meta: () => h('span', { class: 'meta' }, 'Active'),
         actions: () => h(MButton, null, () => 'Edit'),

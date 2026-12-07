@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
 import { h } from 'vue'
-import { MList, MListItem, MSidebar } from '../src/runtime'
+import { MButton, MList, MListItem, MSidebar, MSwitch, MTextField } from '../src/runtime'
 import { withMuz } from './overlay-utils'
 
 afterEach(() => {
@@ -116,5 +116,62 @@ describe('ui reaches the parts of the components inside', () => {
     const label = wrapper.findAll('span').find(node => node.text() === 'Analyze')!
     expect(label.classes()).toContain('text-2xl')
     expect(label.classes().filter(cls => /^text-(?:xs|sm|base|\[)/.test(cls))).toEqual([])
+  })
+  it('the spinner and ripple inside reach their own parts', () => {
+    const list = mount(MList, {
+      props: {
+        ui: { itemSpinnerArc: 'z-arc', itemRippleWave: 'z-wave' },
+      } as any,
+      // A row that is loading takes no press, so the ripple is on the other one.
+      slots: {
+        default: () => [
+          h(MListItem, { title: 'A', loading: true }),
+          h(MListItem, {
+            title: 'B',
+            onClick: () => {},
+          }),
+        ],
+      },
+      ...withMuz(),
+    })
+    expect(all(list.element, 'z-arc')).toHaveLength(1)
+    expect(all(list.element, 'z-arc')[0]!.tagName).toBe('circle')
+    expect(all(list.element, 'z-wave')).toHaveLength(1)
+
+    const button = mount(MButton, {
+      props: {
+        ui: { rippleWave: 'z-wave' },
+      } as any,
+      slots: {
+        default: () => 'Go',
+      },
+      ...withMuz(),
+    })
+    expect(all(button.element, 'z-wave')).toHaveLength(1)
+
+    // On a switch the spinner sits in the thumb; `spinner` reaches it, `spinnerArc` its arc.
+    const toggle = mount(MSwitch, {
+      props: {
+        label: 'S',
+        loading: true,
+        ui: { spinner: 'z-spinner', spinnerArc: 'z-arc' },
+      } as any,
+      ...withMuz(),
+    })
+    expect(all(toggle.element, 'z-spinner')).toHaveLength(1)
+    expect(all(toggle.element, 'z-spinner')[0]!.contains(all(toggle.element, 'z-arc')[0]!)).toBe(true)
+
+    // The field's own buttons: their ripple under buttonRipple.
+    const field = mount(MTextField, {
+      props: {
+        label: 'F',
+        modelValue: 'x',
+        clearable: true,
+        ui: { buttonRipple: 'z-ripple', buttonRippleWave: 'z-wave' },
+      } as any,
+      ...withMuz(),
+    })
+    expect(all(field.element, 'z-ripple')).toHaveLength(1)
+    expect(all(field.element, 'z-ripple')[0]!.contains(all(field.element, 'z-wave')[0]!)).toBe(true)
   })
 })

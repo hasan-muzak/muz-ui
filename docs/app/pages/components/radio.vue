@@ -88,6 +88,13 @@
       <DocsDemo name="radio/Animation" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part of a radio button. A group passes parts to every option under <code>option</code>, as <code>optionLabel</code> or <code>optionControl</code>.
+      </p>
+      <DocsDemo name="radio/Styling" />
+    </DocsSection>
+
     <DocsSection title="Customisation">
       <p>
         <code>class</code> goes to the root, other attributes and listeners to the native input. <code>ui</code> reaches the other parts.

@@ -93,6 +93,13 @@
       <DocsDemo name="number-field/Radius" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches the field's parts, and the buttons: <code>steps</code> around them, <code>step</code> for each and <code>stepIcon</code> for their icons.
+      </p>
+      <DocsDemo name="number-field/Styling" />
+    </DocsSection>
+
     <DocsSection title="Customisation">
       <p>
         <code>class</code> and <code>style</code> go to the root, other attributes and listeners to the native input.

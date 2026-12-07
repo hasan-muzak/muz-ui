@@ -1,6 +1,9 @@
 import type { AccentFamily } from '../../color/roles'
+import type { SpinnerSlots } from '../../internal/spinner'
 import type { Radius } from '../../utils/radius'
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { RippleSlots } from '../ripple/ripple'
 
 export type StepValue = string | number
 export type StepState = 'complete' | 'active' | 'upcoming' | 'error'
@@ -10,8 +13,11 @@ export type StepperOrientation = 'horizontal' | 'vertical'
 export type StepperMount = 'active' | 'visited' | 'all'
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface StepperSlots {
+export type StepperSlots = {
   root?: string
+  /** The list and the panels beside it when they are side by side; otherwise only a box. */
+  layout?: string
+  /** The list of the steps. */
   list?: string
   /** A step with the line to the next one. */
   item?: string
@@ -19,13 +25,33 @@ export interface StepperSlots {
   step?: string
   /** The circle with the number. */
   indicator?: string
+  /** The icon in the circle: a check, an error, or the step's own. */
+  indicatorIcon?: string
+  /** The number in the circle. */
+  number?: string
+  /** The label and the description. */
   text?: string
   label?: string
   description?: string
   /** The line or arrow to the next step. */
   connector?: string
+  /** The arrow of the `arrow` variant, and of the current step when they are folded. */
+  connectorIcon?: string
+  /** The part of a line that is done. */
+  progress?: string
+  /** What opens under a step when the panels are folded into the list. */
+  collapse?: string
+  /** Inside that: it cuts off the panel while it opens. */
+  clip?: string
+  /** The panels beside or below the list. */
+  panels?: string
+  /** The panel of a step. */
   panel?: string
 }
+/** The press feedback of a step that can be chosen: `ripple`, `rippleWave`. */
+& PrefixedSlots<'ripple', RippleSlots>
+/** The spinner of a `loading` step: `spinner`, `spinnerTrack`, `spinnerArc`. */
+& PrefixedSlots<'spinner', SpinnerSlots>
 
 /** One step. Extra fields are passed on to the slots. */
 export interface StepData {

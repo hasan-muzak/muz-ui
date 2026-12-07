@@ -1,8 +1,10 @@
+import type { SpinnerSlots } from '../../internal/spinner'
 import type { Radius } from '../../utils/radius'
 import type { SurfaceProps } from '../../utils/surface'
 import type { LabelColor } from '../../utils/tone'
 import type { ClassValue } from '../../utils/tv'
-import type { AvatarData } from '../avatar/avatar'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { AvatarData, AvatarSlots } from '../avatar/avatar'
 
 export type TimelineVariant = 'plain' | 'card'
 export type TimelineDotVariant = 'tonal' | 'filled' | 'outlined'
@@ -14,24 +16,54 @@ export type TimelineAlign = 'start' | 'center'
 export type TimelineTimePlacement = 'end' | 'top' | 'bottom' | 'opposite'
 
 /** Named parts of a timeline that accept extra classes through the `ui` prop. */
-export interface TimelineSlots {
+export type TimelineSlots = {
   root?: string
+  /** The list of the events. */
   list?: string
-}
+} & PrefixedSlots<'item', TimelineItemSlots>
 
 /** Named parts of an event that accept extra classes through the `ui` prop. */
-export interface TimelineItemSlots {
+export type TimelineItemSlots = {
+  /** The event. `class` goes here too. */
   root?: string
-  /** The circle. */
-  dot?: string
+  /** The circle and the lines on either side of it. */
+  rail?: string
+  /** The space for the line that comes from the event before. */
+  before?: string
+  /** That line. */
+  beforeLine?: string
+  /** The space for the line to the next one. */
+  after?: string
   /** The line to the next one. */
   line?: string
+  /** The circle. */
+  dot?: string
+  /** What turns in the circle while it is `loading`. */
+  spinner?: string
+  /** The picture in place of the circle. Its own parts come under `avatar…`. */
+  avatar?: string
+  /** The icon in the circle. */
+  icon?: string
+  /** The dot in the middle of the circle, when nothing else is in it. */
+  core?: string
+  /** The other side of the line, where the time is with `opposite`. */
+  opposite?: string
+  /** The side of the content. */
+  body?: string
   /** Title, description and whatever else is in it. The box of a `card`. */
   content?: string
+  /** The title and the time beside it. */
+  head?: string
   title?: string
   description?: string
   time?: string
-}
+  /** Around the time when it is `top` or `bottom`. */
+  timeRow?: string
+  /** Around the default slot. */
+  extra?: string
+} & PrefixedSlots<'avatar', AvatarSlots>
+/** The spinner's own parts: `spinnerTrack`, `spinnerArc`. */
+& PrefixedSlots<'spinner', SpinnerSlots>
 
 /** Settings a timeline hands to everything in it. */
 export interface TimelineLookProps extends SurfaceProps {

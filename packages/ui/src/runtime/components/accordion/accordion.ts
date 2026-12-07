@@ -3,31 +3,78 @@ import type { AccentFamily } from '../../color/roles'
 import type { Radius } from '../../utils/radius'
 import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { RippleSlots } from '../ripple/ripple'
 import type { accordionMaterial } from './accordion.material'
 
 export type AccordionVariant = 'outlined' | 'tonal' | 'elevated' | 'text'
 export type AccordionSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type AccordionHeadingLevel = 2 | 3 | 4 | 5 | 6
 
-/** Named parts that accept extra classes through the `ui` prop. */
-export interface AccordionItemSlots {
+/** Named parts of an item that accept extra classes through the `ui` prop. */
+export type AccordionItemSlots = {
+  /** The item: its header and its panel. `class` goes here too. */
   item?: string
+  /** Inside the item, around the header and the panel. */
+  inner?: string
+  /** The heading around the trigger and the actions. */
   header?: string
+  /** The button that opens and closes it. */
   trigger?: string
+  /** The element around the leading icon. */
   icon?: string
+  /** Around the title and the description. */
   text?: string
   title?: string
   description?: string
+  /** What the `trailing` slot puts at the end of the trigger. */
   trailing?: string
+  /** The element around the arrow. */
   indicator?: string
+  /** Buttons beside the trigger, from the `actions` slot. */
   actions?: string
+  /** The panel that opens. */
   content?: string
+  /** Inside the panel, around the content. */
   body?: string
 }
+/** The press feedback of the header: `ripple`, `rippleWave`. */
+& PrefixedSlots<'ripple', RippleSlots>
 
-export interface AccordionSlots extends AccordionItemSlots {
+/** Named parts of an accordion. The parts of its items reach every item, before the item's own `ui`. */
+export type AccordionSlots = {
   root?: string
+  /** Inside the root, around the items. */
+  items?: string
+  /** Of every item: the item, its header and its panel. */
+  item?: string
+  /** Of every item: around its header and its panel. */
+  inner?: string
+  /** Of every item: the heading around the trigger and the actions. */
+  header?: string
+  /** Of every item: the button that opens and closes it. */
+  trigger?: string
+  /** Of every item: the element around the leading icon. */
+  icon?: string
+  /** Of every item: around the title and the description. */
+  text?: string
+  /** Of every item: the title. */
+  title?: string
+  /** Of every item: the description. */
+  description?: string
+  /** Of every item: the `trailing` slot. */
+  trailing?: string
+  /** Of every item: the element around the arrow. */
+  indicator?: string
+  /** Of every item: the `actions` slot. */
+  actions?: string
+  /** Of every item: the panel. */
+  content?: string
+  /** Of every item: inside the panel. */
+  body?: string
 }
+/** The press feedback of the header: `ripple`, `rippleWave`. */
+& PrefixedSlots<'ripple', RippleSlots>
 
 /** One entry of the `items` prop. Extra fields are passed on to the slots. */
 export interface AccordionItemData {
@@ -39,6 +86,8 @@ export interface AccordionItemData {
   /** Text of the panel. Use the `content` slot for markup. */
   content?: string
   disabled?: boolean
+  /** Extra classes for this item's parts, after the accordion's. */
+  ui?: AccordionItemSlots
   [key: string]: unknown
 }
 

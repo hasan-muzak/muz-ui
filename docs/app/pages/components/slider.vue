@@ -92,6 +92,13 @@
       </p>
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        <code>ui</code> reaches every part: <code>header</code>, <code>value</code>, <code>rail</code>, <code>track</code>, <code>thumb</code>, <code>bubble</code>, <code>mark</code>, <code>markLabel</code>, <code>icon</code> and the message below.
+      </p>
+      <DocsDemo name="slider/Styling" />
+    </DocsSection>
+
     <DocsSection title="Keyboard">
       <ul>
         <li>Arrow keys move it by a step, with Shift or as Page Up and Page Down by a tenth of the line.</li>

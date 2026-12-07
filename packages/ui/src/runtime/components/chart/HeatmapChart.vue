@@ -8,6 +8,7 @@ import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import ChartTooltip from '../../internal/ChartTooltip.vue'
 import { useChartPointer } from '../../internal/useChartPointer'
 import { chartColor } from '../../utils/chart'
+import { withParts } from '../../utils/chart-parts'
 import { heatmapGrid, heatmapScale } from '../../utils/heatmap'
 import { toLength } from '../../utils/length'
 import { TONE_CLASS } from '../../utils/tone'
@@ -43,7 +44,10 @@ const props = useDefaults(_props, 'MHeatmapChart')
 const { locale } = useMuzContext()
 const { animationDisabled, motionAttr } = useMotionSetting(props)
 const recipe = useThemeRecipe({ material: chartMaterial, normal: chartNormal })
-const ui = computed(() => recipe.value({ type: 'heatmap', loading: !!props.loading }))
+const look = computed(() => recipe.value({ type: 'heatmap', loading: !!props.loading }))
+/** Every part with what `ui` adds to it, also in the tooltip. */
+const ui = computed(() => withParts(look.value, props.ui))
+/** For a part that is not the slot of its name: the body is `heatBody`, the axes `heatTick`, the legend `heatLegend`. */
 const part = (name: keyof NonNullable<HeatmapChartProps['ui']>): string | undefined => props.ui?.[name]
 const plot = useTemplateRef<HTMLElement>('plot')
 
@@ -235,12 +239,12 @@ const plotPlace = computed(() => ({
 
 <template>
   <figure
-    :class="ui.root({ class: [TONE_CLASS[props.color], '[--mz-heat-bg:var(--mz-card-bg,var(--mz-color-background))]', props.cellHeight === undefined && 'w-fit max-w-full', part('root'), props.class] })"
+    :class="ui.root({ class: [TONE_CLASS[props.color], '[--mz-heat-bg:var(--mz-card-bg,var(--mz-color-background))]', props.cellHeight === undefined && 'w-fit max-w-full', props.class] })"
     :aria-busy="props.loading ? 'true' : undefined"
     :data-mz-motion="motionAttr"
   >
     <!-- Time goes from left to right in every language, and hours and days are what a heatmap has most. -->
-    <div :class="ui.heatBody()" :style="layout" dir="ltr">
+    <div :class="ui.heatBody({ class: part('body') })" :style="layout" dir="ltr">
       <template v-if="props.yAxis && !isEmpty">
         <span
           v-for="(_, row) in grid.rows"
@@ -255,7 +259,7 @@ const plotPlace = computed(() => ({
 
       <div
         ref="plot"
-        :class="ui.heatPlot({ class: [ui.plot(), part('plot')] })"
+        :class="ui.heatPlot({ class: [look.plot(), part('plot')] })"
         :style="plotPlace"
         :aria-label="props.label"
         v-bind="attributes"
@@ -269,7 +273,6 @@ const plotPlace = computed(() => ({
             props.cellHeight === undefined && 'aspect-square',
             tile.below && TONE_CLASS[props.colorBelow],
             !animationDisabled && 'transition-[background-color] motion-300',
-            part('tile'),
           ] })"
           :style="tile.heat === undefined ? undefined : { '--mz-heat': tile.heat }"
           :data-heat="tile.heat === undefined ? undefined : ''"
@@ -290,7 +293,7 @@ const plotPlace = computed(() => ({
         >{{ column % every(grid.columns.length) === 0 ? xText(column) : '' }}</span>
       </template>
 
-      <div v-if="isEmpty && !props.loading" :class="ui.empty({ class: part('empty') })" :style="plotPlace">
+      <div v-if="isEmpty && !props.loading" :class="ui.empty()" :style="plotPlace">
         <slot name="empty">
           <span :class="ui.emptyLabel()">{{ props.emptyText }}</span>
         </slot>
@@ -298,15 +301,15 @@ const plotPlace = computed(() => ({
     </div>
 
     <div v-if="props.legend && !isEmpty" aria-hidden="true" :class="ui.heatLegend({ class: part('legend') })">
-      <span class="me-1">{{ writeShort(low) }}</span>
+      <span :class="ui.legendLow()">{{ writeShort(low) }}</span>
       <span
         v-for="(tile, index) in legendTiles"
         :key="index"
-        :class="ui.tile({ class: ['size-2.5 rounded-[2px] shape-sharp:rounded-none', tile.below && TONE_CLASS[props.colorBelow]] })"
+        :class="look.tile({ class: ['size-2.5 rounded-[2px] shape-sharp:rounded-none', tile.below && TONE_CLASS[props.colorBelow], part('legendTile')] })"
         :style="{ '--mz-heat': tile.heat }"
         data-heat
       />
-      <span class="ms-1">{{ writeShort(high) }}</span>
+      <span :class="ui.legendHigh()">{{ writeShort(high) }}</span>
     </div>
 
     <ChartTooltip
@@ -315,7 +318,6 @@ const plotPlace = computed(() => ({
       :y="pointer.y"
       :still="animationDisabled"
       :ui="ui"
-      :look="part('tooltip')"
       :scope="scope"
       :swatch-of="swatchOf"
     >

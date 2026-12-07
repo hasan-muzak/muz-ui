@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import type { CssVars } from '../../utils/tokens'
-import type { TimelineItemData, TimelineProps } from './timeline'
+import type { TimelineItemData, TimelineItemSlots, TimelineProps } from './timeline'
 import { computed, provide } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { toLength } from '../../utils/length'
+import { forwardUi } from '../../utils/ui'
 import MProvider from '../provider/Provider.vue'
 import { TIMELINE } from './context'
 import { timelineMaterial } from './timeline.material'
@@ -70,6 +71,7 @@ provide(TIMELINE, {
     size: props.size,
     extend: props.extend,
   })),
+  ui: computed(() => forwardUi<TimelineItemSlots>(props.ui, 'item')),
 })
 
 const style = computed(() => {
@@ -97,7 +99,7 @@ const given = computed(() => (['dot', 'title', 'time'] as const).filter(name => 
       <!-- `role`: Safari drops that of a list without bullets. -->
       <ol role="list" :class="ui.list({ class: props.ui?.list })">
         <slot>
-          <MTimelineItem v-for="(item, index) in props.items" :key="index" v-bind="item">
+          <MTimelineItem v-for="(item, index) in props.items" :key="index" v-bind="item" :ui="item.ui">
             <template v-for="name in given" :key="name" #[name]>
               <slot :name="name" :item="item" :index="index" />
             </template>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { BreadcrumbSlots } from '../breadcrumb/breadcrumb'
+import type { ButtonSlots } from '../button/button'
 import type { PageHeaderProps } from './page-header'
 import { computed } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
@@ -6,6 +8,7 @@ import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useThemeRecipe } from '../../composables/useThemeRecipe'
 import { useLink } from '../../internal/useLink'
 import { TONE_CLASS } from '../../utils/tone'
+import { forwardUi } from '../../utils/ui'
 import MBreadcrumb from '../breadcrumb/Breadcrumb.vue'
 import MButton from '../button/Button.vue'
 import MIcon from '../icon/Icon.vue'
@@ -39,7 +42,7 @@ const slots = defineSlots<{
 const props = useDefaults(_props, 'MPageHeader')
 const { animationDisabled, motionAttr } = useMotionSetting(props)
 const recipe = useThemeRecipe({ material: pageHeaderMaterial, normal: pageHeaderNormal })
-const ui = computed(() => recipe.value({ size: props.size, divided: !!props.divided }))
+const ui = computed(() => recipe.value({ size: props.size }))
 const part = (name: keyof NonNullable<PageHeaderProps['ui']>) => props.ui?.[name]
 
 /** A route through the router, or an address without one. */
@@ -57,6 +60,16 @@ const CONTROL_SIZE = {
   xl: 'lg',
 } as const
 const controlSize = computed(() => CONTROL_SIZE[props.size])
+// The parts of the breadcrumb and the back button. Their roots: the breadcrumb's is drawn inside this one's
+// `breadcrumb` box, so `breadcrumb` stays the box; the button's is this one's `back`.
+const breadcrumbUi = computed(() => ({
+  ...forwardUi<BreadcrumbSlots>(props.ui, 'breadcrumb'),
+  root: undefined,
+}))
+const backUi = computed(() => ({
+  ...forwardUi<ButtonSlots>(props.ui, 'back'),
+  root: undefined,
+}))
 </script>
 
 <template>
@@ -66,7 +79,7 @@ const controlSize = computed(() => CONTROL_SIZE[props.size])
   >
     <div v-if="$slots.breadcrumb || props.breadcrumb?.length" :class="ui.breadcrumb({ class: part('breadcrumb') })">
       <slot name="breadcrumb">
-        <MBreadcrumb :items="props.breadcrumb" :size="controlSize" :disable-animation="animationDisabled" />
+        <MBreadcrumb :items="props.breadcrumb" :size="controlSize" :disable-animation="animationDisabled" :ui="breadcrumbUi" />
       </slot>
     </div>
     <div :class="ui.main({ class: part('main') })">
@@ -82,9 +95,10 @@ const controlSize = computed(() => CONTROL_SIZE[props.size])
             :aria-label="props.backLabel"
             :disable-animation="animationDisabled"
             :class="ui.back({ class: part('back') })"
+            :ui="backUi"
           />
           <span v-if="props.icon" :class="ui.icon({ class: part('icon') })" aria-hidden="true">
-            <MIcon :name="props.icon" />
+            <MIcon :name="props.icon" :class="ui.iconSymbol({ class: part('iconSymbol') })" />
           </span>
         </slot>
         <div :class="ui.text({ class: part('text') })">

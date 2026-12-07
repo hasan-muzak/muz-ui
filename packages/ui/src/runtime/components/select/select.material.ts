@@ -3,16 +3,25 @@ import { tv } from '../../utils/tv'
 /** Material 3 menu below a field. The panel and the rows are those of a menu; here is what a menu does not have. */
 export const selectMaterial = tv({
   slots: {
+    // The native control for the form and the browser's checks, which nobody sees.
+    native: 'pointer-events-none sr-only bottom-0',
     menu: 'w-(--reka-popper-anchor-width) max-w-(--reka-popper-available-width) min-w-0',
     // Its own limit. The room for the panel is measured later, and until then it would be as tall as all its rows.
     // And the browser must not scroll along when the space above the rows in the page changes.
     list: 'max-h-80 [overflow-anchor:none]',
+    // The rows, together, inside what scrolls.
+    listbox: 'shrink-0',
     group: 'truncate text-muted not-first:pt-2',
+    // Around a divider, so its margins stay inside the row that is measured.
+    dividerRow: 'flow-root',
     divider: 'my-1 border-t border-outline-variant',
     empty: 'px-3 py-4 text-center text-on-surface-variant',
     // In forced colours what is selected looks like what is highlighted.
-    row: 'forced-colors:has-[>[data-highlighted]]:outline-2 forced-colors:has-[>[data-highlighted]]:-outline-offset-4 forced-colors:has-[>[data-highlighted]]:outline-[HighlightText]',
+    option: 'forced-colors:has-[>[data-highlighted]]:outline-2 forced-colors:has-[>[data-highlighted]]:-outline-offset-4 forced-colors:has-[>[data-highlighted]]:outline-[HighlightText]',
     box: 'text-on-surface-variant forced-colors:text-inherit',
+    // The picture of the selected option, before it.
+    avatar: '-me-0.5 [--mz-avatar:calc(var(--mz-field-line)+2px)]',
+    trailingIcon: '',
     arrow: 'shrink-0 transition-[rotate] motion-200 ease-standard',
   },
   variants: {

@@ -1,4 +1,16 @@
+import type { SpinnerSlots } from '../../internal/spinner'
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { ButtonSlots } from '../button/button'
+import type { CopyButtonSlots } from '../copy-button/copy-button'
+import type { DividerSlots } from '../divider/divider'
+import type { EmptyStateSlots } from '../empty-state/empty-state'
+import type { FieldSlots } from '../field/field'
+import type { HighlightSlots } from '../highlight/highlight'
+import type { ListGroupSlots, ListItemSlots } from '../list/list'
+import type { MenuSlots } from '../menu/menu'
+import type { ProgressBarSlots } from '../progress-bar/progress-bar'
+import type { SkeletonSlots } from '../skeleton/skeleton'
 
 /** Levels of Cloud Logging, from the least to the most severe. Others (`warn`, `fatal`, `trace`) are read as these. */
 /** How an expanded entry is shown: its fields one by one, or all of it as JSON. */
@@ -50,58 +62,124 @@ export interface LogColumn<T extends LogEntry = LogEntry> {
 }
 
 /** Named parts that accept extra classes through the `ui` prop. */
-export interface LogViewerSlots {
+export type LogViewerSlots = {
+  /** Around everything. `class` goes here too. */
   root?: string
   /** The bar at the top: title, search and buttons. */
   header?: string
+  /** The title and the count. */
+  heading?: string
+  /** The `title`. */
   title?: string
   /** How many entries, beside the title. */
   count?: string
   /** The buttons at the end of the header. */
   actions?: string
+  /** The search field. */
   search?: string
   /** The line with the names of the columns. */
   columns?: string
+  /** A name in it. */
+  column?: string
+  /** Below the header: the entries, the bar while loading and the jump button. */
+  body?: string
   /** What scrolls. */
   scroller?: string
+  /** Holds the entries, as high as all of them. */
+  list?: string
   /** One entry, with its expanded part. */
   entry?: string
   /** The line of an entry. */
   row?: string
   /** A cell of the line. */
   cell?: string
+  /** Holds the expand button on the first line of an entry. */
+  chevronBox?: string
   /** The button that expands an entry. */
   chevron?: string
+  /** The icon of the severity. */
   severity?: string
+  /** The cell with the time. */
   time?: string
+  /** The date in a time, before the hour. */
+  date?: string
   /** The cell with the source and the message. */
   summary?: string
   /** The chip with the source. */
   source?: string
+  /** The text of an entry. */
   message?: string
   /** Below an expanded entry. */
   detail?: string
+  /** What opens and closes. */
+  detailFrame?: string
+  /** Clips what is inside while it opens. */
+  detailInner?: string
   /** The buttons above it: Fields, JSON and Copy. */
   detailBar?: string
   /** Fields and JSON. */
   detailTab?: string
+  /** At the end of the bar: `entry-actions` and Copy. */
+  detailActions?: string
   /** The list of fields in it. */
   fields?: string
+  /** A field: its name and its value. */
   field?: string
+  /** The name of a field. */
   fieldKey?: string
+  /** The value of a field. */
   fieldValue?: string
+  /** What shows when an entry has no fields. */
+  noFields?: string
   /** The pretty-printed entry in it. */
   json?: string
+  /** The colours of JSON, also of the values of fields. */
+  jsonKey?: string
+  /** Strings, in the JSON and among the fields. */
+  jsonString?: string
+  /** Numbers, in the JSON and among the fields. */
+  jsonNumber?: string
+  /** `true`, `false` and `null`, in the JSON and among the fields. */
+  jsonLiteral?: string
   /** The lines above the first and below the last entry: loading, the end, an error. */
   edge?: string
+  /** The icon of a failed load in it. */
+  edgeIcon?: string
+  /** The dot beside Live. */
+  liveDot?: string
   /** The button to the newest entries that shows while new ones arrive out of view. */
   jump?: string
   /** The bar at the bottom. */
   footer?: string
   /** The bar at the top while it is loading. */
   progress?: string
+  /** The placeholders while the first entries load. */
+  skeleton?: string
+  /** Around the empty state, or the `empty` slot. */
   empty?: string
-}
+  /** The empty state in it. */
+  emptyState?: string
+} & PrefixedSlots<'search', FieldSlots>
+& PrefixedSlots<'severityMenu', MenuSlots>
+& PrefixedSlots<'severityButton', ButtonSlots>
+& PrefixedSlots<'severityItem', ListItemSlots>
+& PrefixedSlots<'liveButton', ButtonSlots>
+& PrefixedSlots<'nowButton', ButtonSlots>
+& PrefixedSlots<'configMenu', MenuSlots>
+& PrefixedSlots<'configButton', ButtonSlots>
+& PrefixedSlots<'configGroup', ListGroupSlots>
+& PrefixedSlots<'configItem', ListItemSlots>
+& PrefixedSlots<'configDivider', DividerSlots>
+& PrefixedSlots<'fullscreenButton', ButtonSlots>
+& PrefixedSlots<'progress', ProgressBarSlots>
+& PrefixedSlots<'skeleton', SkeletonSlots>
+& PrefixedSlots<'emptyState', EmptyStateSlots>
+& PrefixedSlots<'retry', ButtonSlots>
+& PrefixedSlots<'highlight', HighlightSlots>
+& PrefixedSlots<'copy', CopyButtonSlots>
+& PrefixedSlots<'jump', ButtonSlots>
+/** The spinner while older or newer lines load: `loadSpinner`, `loadSpinnerTrack`, `loadSpinnerArc`. */
+& PrefixedSlots<'loadSpinner', SpinnerSlots>
 
 export interface LogViewerProps<T extends LogEntry = LogEntry> {
   /** The entries, the oldest first. With `server` only those that are loaded. */
@@ -167,8 +245,6 @@ export interface LogViewerProps<T extends LogEntry = LogEntry> {
   expandable?: boolean
   /** Long messages wrap in place of being cut. A choice in Configure. Use `v-model:wrap`. @default false */
   wrap?: boolean
-  /** Messages in the monospace font, as timestamps always are. @default true */
-  mono?: boolean
   /** Fills the window. Use `v-model:fullscreen`; Escape leaves it. @default false */
   fullscreen?: boolean
   /** A button in the header for `fullscreen`. @default true */

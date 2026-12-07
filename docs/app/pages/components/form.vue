@@ -50,6 +50,13 @@
       <DocsDemo name="form/Layout" />
     </DocsSection>
 
+    <DocsSection title="Styling">
+      <p>
+        A form and a form field each have a <code>root</code>. The controls inside take their own <code>ui</code>.
+      </p>
+      <DocsDemo name="form/Styling" />
+    </DocsSection>
+
     <DocsApi component="MForm" />
     <DocsApi component="MFormField" />
   </DocsPage>

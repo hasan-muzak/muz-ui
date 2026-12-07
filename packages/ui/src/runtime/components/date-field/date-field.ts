@@ -1,7 +1,10 @@
 import type { DateRange } from '../../utils/date'
-import type { CalendarOptions } from '../calendar/calendar'
-import type { ClockOptions, ClockVariant } from '../clock/clock'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { ButtonSlots } from '../button/button'
+import type { CalendarOptions, CalendarSlots, PickerFooterSlots } from '../calendar/calendar'
+import type { ClockOptions, ClockSlots, ClockVariant } from '../clock/clock'
 import type { FieldProps, FieldSlots } from '../field/field'
+import type { PopoverSlots } from '../popover/popover'
 
 /** Why a date or time is not right. `{date}` and `{count}` are replaced. */
 export interface DateMessages {
@@ -39,14 +42,48 @@ export interface DateFooter<T = string | DateRange | null> {
   clear: () => void
 }
 
-/** Named parts that accept extra classes through the `ui` prop. */
-export interface DateFieldSlots extends FieldSlots {
+/**
+ * Named parts that accept extra classes through the `ui` prop: the field's, its own, and those
+ * of the panel, the calendar, the clocks, the buttons of the ends and the footer under their names.
+ */
+export type DateFieldSlots = FieldSlots & {
+  /** The two fields of a `split` range, beside each other. */
+  split?: string
+  /** Each native input. Its numbers keep their order in every direction of writing. */
+  input?: string
+  /** The `–` between the ends of a range in one field. */
+  dash?: string
+  /** The icon of `trailingIcon`. */
+  trailingIcon?: string
   /** The panel with the calendar and the clock. */
   panel?: string
+  /** The calendar and the clocks in it, beside or below each other. */
+  parts?: string
+  /** The clocks, with the buttons of the ends above them. */
+  times?: string
+  /** The buttons that say which end a dial is about. */
+  ends?: string
+  /** One of those buttons. */
+  end?: string
+  /** The clocks beside each other. */
+  clocks?: string
+  /** One clock with its name. */
+  time?: string
+  /** The name above a clock. */
+  heading?: string
+  /** Its text. */
+  headingText?: string
+  /** The `+1` of an end on the next day. */
+  nextDay?: string
   calendar?: string
   clock?: string
+  /** Below them: what is chosen, and the buttons. */
   footer?: string
-}
+} & PrefixedSlots<'panel', PopoverSlots>
+& PrefixedSlots<'calendar', CalendarSlots>
+& PrefixedSlots<'clock', ClockSlots>
+& PrefixedSlots<'end', ButtonSlots>
+& PrefixedSlots<'confirm', PickerFooterSlots>
 
 /** What all fields with a date or time have. */
 export interface DateInputProps extends Omit<FieldProps, 'ui'> {

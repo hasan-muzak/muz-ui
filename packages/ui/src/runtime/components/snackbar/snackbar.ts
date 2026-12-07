@@ -1,8 +1,11 @@
 import type { AccentFamily } from '../../color/roles'
+import type { SpinnerSlots } from '../../internal/spinner'
 import type { Radius } from '../../utils/radius'
 import type { SurfaceProps } from '../../utils/surface'
 import type { ClassValue } from '../../utils/tv'
-import type { ButtonProps } from '../button/button'
+import type { PrefixedSlots } from '../../utils/ui'
+import type { ButtonProps, ButtonSlots } from '../button/button'
+import type { RippleSlots } from '../ripple/ripple'
 import type { SnackbarQueue } from './queue'
 
 export type SnackbarVariant = 'inverse' | 'elevated' | 'tonal' | 'filled'
@@ -12,17 +15,32 @@ export type SnackbarPosition = 'bottom' | 'bottom-start' | 'bottom-end' | 'top' 
 export type SnackbarCloseReason = 'timeout' | 'dismiss' | 'action' | 'close'
 
 /** Named parts of the snackbar that accept extra classes through the `ui` prop. */
-export interface SnackbarSlots {
+export type SnackbarSlots = {
+  /** The snackbar itself: its box, colour and corners. */
   root?: string
+  /** The box around the icon, or the spinner while `loading`. */
   icon?: string
+  /** The icon itself, in `icon`. */
+  iconSymbol?: string
   /** The element around the text and the actions. */
   body?: string
+  /** Title and description together. */
   content?: string
   title?: string
   description?: string
+  /** The row of buttons. */
   actions?: string
+  /** The close button at the end. */
   close?: string
+  /** The icon of the close button. */
+  closeIcon?: string
 }
+/** Its buttons from `actions`: `action`, `actionLabel`, `actionIcon`… */
+& PrefixedSlots<'action', ButtonSlots>
+/** The spinner while `loading`: `spinner`, `spinnerArc`, `spinnerTrack`. */
+& PrefixedSlots<'spinner', SpinnerSlots>
+/** The press feedback of the close button: `closeRipple`, `closeRippleWave`. */
+& PrefixedSlots<'closeRipple', RippleSlots>
 
 /** A button. Takes the props of `MButton` too. */
 export interface SnackbarAction extends Omit<ButtonProps, 'class' | 'ui'> {
@@ -63,11 +81,18 @@ export interface SnackbarProps extends SurfaceProps {
 }
 
 /** Named parts of the host that accept extra classes through the `ui` prop. */
-export interface SnackbarHostSlots {
+export type SnackbarHostSlots = {
+  /** The column or row of snackbars at the edge of the screen. */
   root?: string
+  /** Around everything, so screen readers hear it in a modal dialog too. It does not draw a box. */
+  live?: string
   /** The element around one snackbar. Its width is set here. */
   item?: string
+  /** Inside the item: what moves while it is swiped away, and its focus ring. */
+  swipe?: string
 }
+/** Every snackbar it shows: `snackbar`, `snackbarTitle`, `snackbarAction`… */
+& PrefixedSlots<'snackbar', SnackbarSlots>
 
 export interface SnackbarHostProps {
   /** Edge of the screen, or corner. On a phone, snackbars are as wide as the screen. @default 'bottom' */

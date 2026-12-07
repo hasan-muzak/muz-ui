@@ -14,62 +14,7 @@ const COMPONENTS = join(__dirname, '../src/runtime/components')
  * Components not yet brought to the rule. Remove a name once it passes; the test then checks it.
  * Its own entry is checked too, so a name that passes and stays here fails the test.
  */
-const TODO = new Set<string>([
-  'accordion',
-  'alert',
-  'app-bar',
-  'app-layout',
-  'auth',
-  'bar-list',
-  'breadcrumb',
-  'button',
-  'calendar',
-  'card',
-  'chart',
-  'chart-card',
-  'chip',
-  'choice',
-  'clock',
-  'code-block',
-  'cohort-table',
-  'command-center',
-  'copy-button',
-  'date-field',
-  'description-list',
-  'dialog',
-  'divider',
-  'drawer',
-  'empty-state',
-  'fab',
-  'field',
-  'file-field',
-  'file-icon',
-  'file-upload',
-  'filters',
-  'form',
-  'highlight',
-  'histogram',
-  'kbd',
-  'log-viewer',
-  'metric',
-  'notifications',
-  'otp-field',
-  'page-header',
-  'pagination',
-  'popover',
-  'progress-bar',
-  'progress-circle',
-  'select',
-  'skeleton',
-  'slider',
-  'snackbar',
-  'stepper',
-  'table',
-  'tabs',
-  'tag',
-  'timeline',
-  'tooltip',
-])
+const TODO = new Set<string>([])
 
 /**
  * Recipes whose slots belong to more than one type, or to a type of another name. Each slot
@@ -135,10 +80,14 @@ function recipesOf(source: string): Map<string, string[]> {
   return out
 }
 
+/** `UI_PARTS_ONLY=table,tabs` checks these even while they are on the to-do list. */
+for (const dir of process.env.UI_PARTS_ONLY?.split(',') ?? [])
+  TODO.delete(dir.trim())
+
 const dirs = readdirSync(COMPONENTS).filter(dir => readdirSync(join(COMPONENTS, dir)).some(file => file.endsWith('.material.ts')))
 
 describe('ui reaches every part', () => {
-  it('lists only components that exist in its to-do list', () => {
+  it.skipIf(!!process.env.UI_PARTS_ONLY)('lists only components that exist in its to-do list', () => {
     expect([...TODO].filter(dir => !dirs.includes(dir))).toEqual([])
   })
 
@@ -164,7 +113,7 @@ describe('ui reaches every part', () => {
 
   /**
    * Components with nothing to pass on: they draw nothing of their own, or their only part is
-   * the root, which the parent's part reaches as their `class` (`MIcon`, `MRipple`).
+   * the root, which the parent's part reaches as their `class` (`MIcon`).
    */
   const NO_PARTS = new Set([
     'MProvider',
@@ -172,7 +121,6 @@ describe('ui reaches every part', () => {
     'Portal',
     'MTabPanel',
     'MIcon',
-    'MRipple',
   ])
 
   function vueFiles(dir: string): Array<{ file: string, source: string }> {
@@ -190,6 +138,26 @@ describe('ui reaches every part', () => {
       : source.slice(start)
   }
 
+  /** The components inside: the public ones and the internal ones with parts of their own. */
+  const INNER = /<(M[A-Z]\w*|Account|Spinner|RemoveButton|PickerFooter)\b((?:"[^"]*"|'[^']*'|[^>"'])*)>/g
+  function withoutUi(file: string, source: string): string[] {
+    const found: string[] = []
+    // Attributes are read whole, so `=>` or `>` inside one does not end the tag.
+    for (const match of templateOf(source).matchAll(INNER)) {
+      if (!NO_PARTS.has(match[1]!) && !/(?:^|\s):ui="/.test(match[2]!))
+        found.push(`${file}: <${match[1]}>`)
+    }
+    return found
+  }
+
+  it.skipIf(!!process.env.UI_PARTS_ONLY)('internal: every component in a template gets its ui', () => {
+    const internal = join(COMPONENTS, '../internal')
+    const found = readdirSync(internal)
+      .filter(file => file.endsWith('.vue'))
+      .flatMap(file => withoutUi(file, readFileSync(join(internal, file), 'utf8')))
+    expect(found).toEqual([])
+  })
+
   for (const dir of dirs) {
     it.skipIf(TODO.has(dir))(`${dir}: no class in a template that ui cannot reach`, () => {
       const found: string[] = []
@@ -203,14 +171,53 @@ describe('ui reaches every part', () => {
     })
 
     it.skipIf(TODO.has(dir))(`${dir}: every component in its template gets its ui`, () => {
-      const found: string[] = []
-      for (const { file, source } of vueFiles(dir)) {
-        for (const match of templateOf(source).matchAll(/<(M[A-Z]\w*|Account)\b([^>]*?)\/?>/g)) {
-          if (!NO_PARTS.has(match[1]!) && !/(?:^|\s):ui="/.test(match[2]!))
-            found.push(`${file}: <${match[1]}>`)
-        }
-      }
-      expect(found).toEqual([])
+      expect(vueFiles(dir).flatMap(({ file, source }) => withoutUi(file, source))).toEqual([])
     })
   }
+})
+
+/**
+ * A key that starts with a prefix and a capital letter is sent to that child as well, so an own
+ * part may not look like one. Listed here: keys that are the child's part on purpose, put on it
+ * through the parent's recipe.
+ */
+const FORWARDED_ON_PURPOSE = new Set([
+  'CommandCenterSlots.dialogHeader',
+  'CommandCenterSlots.dialogBody',
+  'NotificationsSlots.tabsList',
+  'NotificationsSlots.tabsActions',
+  'NotificationsSlots.popoverBody',
+])
+
+describe('ui keys of a component do not reach a child by mistake', () => {
+  const files = [
+    ...readdirSync(COMPONENTS).flatMap(dir => readdirSync(join(COMPONENTS, dir)).map(file => join(COMPONENTS, dir, file))),
+    ...readdirSync(join(COMPONENTS, '../internal')).map(file => join(COMPONENTS, '../internal', file)),
+  ].filter(file => file.endsWith('.ts') && !/\.(?:material|normal)\.ts$/.test(file))
+
+  it('no own key starts with one of its prefixes and a capital letter', () => {
+    const found: string[] = []
+    for (const file of files) {
+      const source = readFileSync(file, 'utf8')
+      for (const match of source.matchAll(/export (?:type|interface) (\w+Slots)\b([\s\S]*?)(?:\n\n|\nexport )/g)) {
+        const [, name, body] = match
+        const prefixes = [
+          ...body!.matchAll(/PrefixedSlots<'(\w+)'/g),
+        ].map(m => m[1]!)
+        const own = [
+          ...body!.matchAll(/^ {2}(\w+)\?:/gm),
+        ].map(m => m[1]!)
+        for (const prefix of prefixes) {
+          for (const key of [
+            ...own,
+            ...prefixes,
+          ]) {
+            if (key !== prefix && key.startsWith(prefix) && /[A-Z]/.test(key[prefix.length] ?? '') && !FORWARDED_ON_PURPOSE.has(`${name}.${key}`))
+              found.push(`${name}.${key} → ${prefix}`)
+          }
+        }
+      }
+    }
+    expect(found).toEqual([])
+  })
 })

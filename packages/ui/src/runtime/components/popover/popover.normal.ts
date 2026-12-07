@@ -12,6 +12,7 @@ export const popoverNormal = tv({
     // The lines appear while content is scrolled under the header or the actions.
     header: 'flex shrink-0 items-start gap-2.5 border-b border-transparent px-4 pt-3 pb-1 transition-colors motion-150 last:pb-3 data-divided:border-outline-variant',
     icon: 'flex shrink-0 text-tone [--mz-icon-size:1.25rem]',
+    iconSymbol: '',
     text: 'min-w-0 wrap-break-word',
     title: 'font-semibold',
     description: ['text-on-surface-variant not-first:mt-1', ...RICH_TEXT],
@@ -19,6 +20,7 @@ export const popoverNormal = tv({
     body: 'min-h-0 grow overflow-y-auto overscroll-contain rounded-[inherit] px-4 py-3 wrap-break-word',
     actions: 'mt-auto flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-transparent px-3 pt-1 pb-3 transition-colors motion-150 data-divided:border-outline-variant',
     close: 'absolute end-2 top-2 size-7 inline-flex cursor-pointer items-center justify-center rounded-sm text-on-surface-variant focus-ring select-none [--mz-icon-size:1.125rem]',
+    closeIcon: 'relative',
     arrow: 'overflow-visible fill-surface stroke-outline-variant',
   },
   variants: {
