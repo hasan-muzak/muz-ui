@@ -1,7 +1,7 @@
 {
   "name": "@badelellc/ui",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Vue 3 and Nuxt 4 UI framework: Material and Normal themes, light and dark, Tailwind CSS v4, VueUse, Reka UI, Material Symbols.",
   "license": "MIT",
   "homepage": "https://github.com/hasan-muzak/muz-ui#readme",

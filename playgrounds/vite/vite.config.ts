@@ -21,19 +21,19 @@ export default defineConfig({
     // Point at the library source so edits hot-reload. A real app needs none of this.
     alias: [
       {
-        find: /^@muz\/ui\/material$/,
+        find: /^@badelellc\/ui\/material$/,
         replacement: ui('css/material.css'),
       },
       {
-        find: /^@muz\/ui\/normal$/,
+        find: /^@badelellc\/ui\/normal$/,
         replacement: ui('css/normal.css'),
       },
       {
-        find: /^@muz\/ui\/css\/(.*)$/,
+        find: /^@badelellc\/ui\/css\/(.*)$/,
         replacement: ui('css/$1'),
       },
       {
-        find: /^@muz\/ui$/,
+        find: /^@badelellc\/ui$/,
         replacement: ui('index.ts'),
       },
     ],

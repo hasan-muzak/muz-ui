@@ -20,28 +20,9 @@ No global pnpm? Use `npx pnpm@12.26.0 <command>`.
 
 ## Use in an app
 
-```ts
-// nuxt.config.ts
-export default defineNuxtConfig({
-  modules: ['@badelellc/ui/nuxt'],
-  css: ['~/assets/css/main.css'],
-  muz: { theme: 'material', color: '#0b57d0' },
-})
+```sh
+pnpm add @badelellc/ui tailwindcss
 ```
 
-```css
-/* app/assets/css/main.css */
-@import "tailwindcss";
-@import "@badelellc/ui";
-@import "@badelellc/ui/material";
-```
-
-```vue
-<template>
-  <MButton icon="add" variant="tonal">
-    Create
-  </MButton>
-</template>
-```
-
-Plain Vite + Vue setup is in [project.md §6](./project.md#6-usage).
+Setup for Nuxt and for Vite, every option, theming, styling with `ui`, forms and
+snackbars: see the **[package README](./packages/ui/README.md)**.
