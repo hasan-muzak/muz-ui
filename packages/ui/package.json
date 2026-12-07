@@ -1,10 +1,27 @@
 {
   "name": "@muz/ui",
   "type": "module",
-  "version": "0.0.0",
-  "private": true,
-  "description": "Personal Vue 3 / Nuxt 4 UI framework: Material and Normal themes, Tailwind CSS v4, VueUse, Material Symbols.",
-  "license": "UNLICENSED",
+  "version": "0.1.0",
+  "description": "Vue 3 and Nuxt 4 UI framework: Material and Normal themes, light and dark, Tailwind CSS v4, VueUse, Reka UI, Material Symbols.",
+  "license": "MIT",
+  "homepage": "https://github.com/hasan-muzak/muz-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hasan-muzak/muz-ui.git",
+    "directory": "packages/ui"
+  },
+  "bugs": "https://github.com/hasan-muzak/muz-ui/issues",
+  "keywords": [
+    "vue",
+    "nuxt",
+    "nuxt-module",
+    "ui",
+    "components",
+    "material-design",
+    "material-3",
+    "tailwindcss",
+    "design-system"
+  ],
   "sideEffects": [
     "*.css"
   ],
@@ -103,5 +120,11 @@
     "vitest": "catalog:",
     "vue": "catalog:",
     "vue-tsc": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }
