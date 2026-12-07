@@ -36,7 +36,8 @@ export const cardNormal = tv({
     fold: 'flex min-w-0 grow flex-col',
     inner: 'flex min-w-0 grow flex-col',
     panel: 'relative flex min-w-0 grow flex-col',
-    body: 'min-w-0 grow p-(--mz-card-pad) wrap-break-word [--mz-card-first-line:0px] has-[>[data-mz-card-section]]:p-0',
+    // A part marked `data-mz-fill` (an empty chart) takes the height the card has left.
+    body: 'min-w-0 grow p-(--mz-card-pad) wrap-break-word [--mz-card-first-line:0px] has-[>[data-mz-card-section]]:p-0 has-[>[data-mz-fill]]:flex has-[>[data-mz-fill]]:flex-col',
     footer: 'flex min-w-0 flex-wrap items-center gap-2 px-(--mz-card-pad) pb-(--mz-card-pad) first:pt-(--mz-card-gap)',
   },
   variants: {

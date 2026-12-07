@@ -23,6 +23,7 @@ const _props = withDefaults(defineProps<BarListProps>(), {
   color: 'primary',
   placeholderRows: 3,
   emptyText: 'No data',
+  emptyIcon: 'bar_chart',
   disableAnimation: undefined,
 })
 const emit = defineEmits<{
@@ -91,13 +92,6 @@ const SKELETON_WIDTHS = [
   'w-[60%]',
   'w-[40%]',
 ]
-/** Of the made-up bars: falling, as a real list does. */
-const GHOST_SHARES = [
-  'w-[80%]',
-  'w-[45%]',
-  'w-[25%]',
-  'w-[12%]',
-]
 const isSkeleton = computed(() => props.loading && !rows.value.length)
 
 function onClick(event: MouseEvent, item: BarListItem): void {
@@ -119,27 +113,27 @@ const rowRippleUi = computed(() => forwardUi<RippleSlots>(props.ui, 'rowRipple')
     role="list"
     :class="ui.root({ class: props.class })"
     :aria-busy="props.loading ? 'true' : undefined"
+    :data-mz-fill="!isSkeleton && !rows.length ? '' : undefined"
     :data-mz-motion="motionAttr"
   >
     <template v-if="isSkeleton">
       <li v-for="line in props.placeholderRows" :key="line" :class="ui.row()">
-        <MSkeleton :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="ui.skeleton({ class: SKELETON_WIDTHS[(line - 1) % SKELETON_WIDTHS.length] })" />
-        <span :class="ui.track()" />
-        <MSkeleton :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="ui.skeleton({ class: 'w-6 justify-self-end' })" />
+        <MSkeleton shape="box" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="ui.skeleton({ class: SKELETON_WIDTHS[(line - 1) % SKELETON_WIDTHS.length] })" />
+        <MSkeleton shape="box" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="ui.skeleton({ class: 'h-1.5 w-full my-[calc((1lh-0.375rem)/2)]' })" />
+        <MSkeleton shape="box" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="ui.skeleton({ class: 'w-8 justify-self-end' })" />
       </li>
     </template>
     <li v-else-if="!rows.length" :class="ui.empty()">
+      <!-- Rows as high as real ones, so the list keeps its height. -->
       <div v-for="line in props.placeholderRows" :key="line" aria-hidden="true" :class="ui.row()">
-        <!-- A line of text high, as a real row. -->
         <span :class="ui.ghostLabel()">
-          <span :class="ui.ghost({ class: SKELETON_WIDTHS[(line - 1) % SKELETON_WIDTHS.length] })" />
+          <span :class="ui.ghost()" />
         </span>
-        <span :class="ui.track()">
-          <span :class="ui.ghost({ class: ['h-full', GHOST_SHARES[(line - 1) % GHOST_SHARES.length]] })" />
-        </span>
-        <span :class="ui.ghost({ class: 'w-6 justify-self-end' })" />
       </div>
       <div :class="ui.emptyLabel()">
+        <span v-if="props.emptyIcon" aria-hidden="true" :class="ui.emptyIcon()">
+          <MIcon :name="props.emptyIcon" />
+        </span>
         <span :class="ui.emptyText()">
           <slot name="empty">
             {{ props.emptyText }}

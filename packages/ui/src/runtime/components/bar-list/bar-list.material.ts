@@ -7,7 +7,8 @@ import { tv } from '../../utils/tv'
 export const barListMaterial = tv({
   slots: {
     // The bars are a column of their own, so they begin and end in one line.
-    root: 'm-0 grid list-none grid-cols-[minmax(0,1fr)_minmax(2.5rem,36%)_auto] items-center gap-x-3 p-0 text-on-surface',
+    // Empty, it fills the rest of its card and its note is in the middle of it.
+    root: 'm-0 grid list-none grid-cols-[minmax(0,1fr)_minmax(2.5rem,36%)_auto] items-center gap-x-3 p-0 text-on-surface data-mz-fill:grow',
     /** The list item around a row, which lays it out in the columns of the list. */
     item: 'col-span-full grid grid-cols-subgrid',
     row: [
@@ -19,15 +20,16 @@ export const barListMaterial = tv({
     track: 'h-1.5 overflow-hidden rounded-pill bg-surface-container-highest',
     bar: 'block h-full rounded-pill bg-tone transition-[width] motion-300 ease-standard',
     value: 'text-end font-medium tabular-nums',
-    // Made-up rows keep the height of a list with three, and the text is over them, as a chart without values does.
+    // Without rows: empty rows keep the height of the list, and a note stands in the middle of them.
     empty: 'relative col-span-full grid grid-cols-subgrid',
-    ghost: 'block h-1.5 rounded-pill bg-on-surface/6',
-    /** The box of a made-up name, as high as a line. */
-    ghostLabel: 'flex h-[1lh] items-center',
-    // A soft clearing in the made-up rows, so the text reads without a box around it.
-    emptyLabel: 'absolute inset-0 grid place-items-center bg-[radial-gradient(closest-side,var(--mz-card-bg,var(--mz-color-background))_55%,transparent)]',
-    emptyText: 'px-4 text-center text-sm/5 font-medium text-on-surface-variant',
-    skeleton: 'h-[1lh] py-[0.3em]',
+    ghost: 'invisible block',
+    /** The box of an empty row, as high as a line. */
+    ghostLabel: 'flex h-[1lh]',
+    emptyLabel: 'absolute inset-0 flex flex-col items-center justify-center gap-2 px-4 text-center',
+    emptyIcon: 'grid size-8 shrink-0 place-items-center rounded-full bg-surface-container-high text-on-surface-variant [--mz-icon-size:1.125rem]',
+    emptyText: 'text-on-surface-variant',
+    // As thick as the track, and centred on a line of text, so it sits where the row will.
+    skeleton: 'h-2 rounded-pill my-[calc((1lh-0.5rem)/2)]',
   },
   variants: {
     size: {

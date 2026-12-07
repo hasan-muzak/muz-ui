@@ -56,8 +56,16 @@ describe('mBarList', () => {
     expect(loading.findAll('li')).toHaveLength(4)
     expect(loading.attributes('aria-busy')).toBe('true')
     const empty = create({ items: null, emptyText: 'Nothing', placeholderRows: 2 })
-    expect(empty.text()).toBe('Nothing')
-    expect(empty.findAll('[aria-hidden=true]')).toHaveLength(2)
+    // Two empty rows keep the height; the icon above the text is decoration.
+    expect(empty.findAll('li > [aria-hidden=true]')).toHaveLength(2)
+    expect(empty.text()).toContain('Nothing')
+    const plain = create({
+      items: null,
+      emptyText: 'Nothing',
+      emptyIcon: false,
+      placeholderRows: 2,
+    })
+    expect(plain.text()).toBe('Nothing')
   })
   it('takes the size of its card', () => {
     const wrapper = mount(MCard, {

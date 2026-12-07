@@ -38,15 +38,17 @@ export type BarListSlots = {
   track?: string
   bar?: string
   value?: string
-  /** Made-up rows with `emptyText` over them. */
+  /** Without rows: empty rows as high as `placeholderRows`, with the note in the middle. */
   empty?: string
-  /** A made-up name, bar or value. */
+  /** An empty row. */
   ghost?: string
-  /** The box of a made-up name, as high as a line. */
+  /** The box of an empty row, as high as a line. */
   ghostLabel?: string
-  /** What holds the text over them, in the middle. */
+  /** What holds the icon and the text, in the middle. */
   emptyLabel?: string
-  /** The text over them. */
+  /** The icon above the text. */
+  emptyIcon?: string
+  /** The text in the middle of them. */
   emptyText?: string
   /** A name or a value while loading. Its parts are `skeleton…` (`skeletonBar`). */
   skeleton?: string
@@ -69,6 +71,8 @@ export interface BarListProps {
   placeholderRows?: number
   /** Shown without rows. @default 'No data' */
   emptyText?: string
+  /** Material Symbols icon above `emptyText`; `false` for none. @default 'bar_chart' */
+  emptyIcon?: string | false
   /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
   disableAnimation?: boolean
   /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */

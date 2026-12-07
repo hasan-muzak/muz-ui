@@ -40,14 +40,14 @@ const items = [
 
     <DocsSection title="Loading and empty">
       <p>
-        While <code>loading</code> without rows, skeletons stand in for them. Rows that are there stay. Without rows, made-up ones are behind <code>emptyText</code>, as a chart without values draws a made-up line. Both are <code>placeholderRows</code> high, so the card is as tall as those beside it.
+        While <code>loading</code> without rows, skeletons stand in for them, as thick as the bars and on the line of the text. Rows that are there stay. Without rows, <code>emptyIcon</code> and <code>emptyText</code> stand in the middle. Both are <code>placeholderRows</code> high, so the card is as tall as those beside it; in a taller card the empty list fills it and stays in the middle.
       </p>
       <DocsDemo name="bar-list/States" />
     </DocsSection>
 
     <DocsSection title="Styling">
       <p>
-        <code>ui</code> reaches every part: <code>item</code>, <code>row</code>, <code>icon</code>, <code>label</code>, <code>track</code>, <code>bar</code>, <code>value</code>, the empty state (<code>empty</code>, <code>ghost</code>, <code>ghostLabel</code>, <code>emptyLabel</code>, <code>emptyText</code>), and while loading <code>skeleton</code> with the skeleton's own parts under it (<code>skeletonBar</code>).
+        <code>ui</code> reaches every part: <code>item</code>, <code>row</code>, <code>icon</code>, <code>label</code>, <code>track</code>, <code>bar</code>, <code>value</code>, the empty state (<code>empty</code>, <code>ghost</code>, <code>ghostLabel</code>, <code>emptyLabel</code>, <code>emptyIcon</code>, <code>emptyText</code>), and while loading <code>skeleton</code> with the skeleton's own parts under it (<code>skeletonBar</code>).
       </p>
       <DocsDemo name="bar-list/Styling" />
     </DocsSection>
