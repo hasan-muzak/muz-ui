@@ -215,6 +215,18 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'stacked_bar_chart',
       },
       {
+        title: 'Scatter chart',
+        to: '/components/scatter-chart',
+        description: 'Points by two values, and a third as their size: how two measures relate.',
+        icon: 'scatter_plot',
+      },
+      {
+        title: 'Funnel chart',
+        to: '/components/funnel-chart',
+        description: 'How many are left at each step, and how many drop out between them.',
+        icon: 'filter_list',
+      },
+      {
         title: 'Chart card',
         to: '/components/chart-card',
         description: 'The large chart of a dashboard, on a card with its totals.',
@@ -345,6 +357,24 @@ export const PAGE_GROUPS: NavGroup[] = [
         to: '/components/status-dot',
         description: 'A coloured dot for a state, such as online or down, that can pulse.',
         icon: 'radio_button_checked',
+      },
+      {
+        title: 'Tree',
+        to: '/components/tree',
+        description: 'A hierarchy to open, select and check, loaded as it opens.',
+        icon: 'account_tree',
+      },
+      {
+        title: 'Sortable list',
+        to: '/components/sortable-list',
+        description: 'A list to put in order, by dragging or with the keyboard.',
+        icon: 'drag_indicator',
+      },
+      {
+        title: 'Kanban',
+        to: '/components/kanban',
+        description: 'Columns of cards that move between them as their state changes.',
+        icon: 'view_kanban',
       },
       {
         title: 'Filters',

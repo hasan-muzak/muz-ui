@@ -16,7 +16,6 @@ const data = [
     x="skill"
     :series="[{ key: 'now', name: 'This month' }]"
     :max="100"
-    filled
     :ui="{
       grid: 'stroke-primary/20',
       xAxis: 'font-medium text-on-surface',

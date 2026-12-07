@@ -2072,6 +2072,115 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 Parts for `ui`: `root`, `markerTrack`, `marker`, `markerIcon`, `bar`, `part`, `rest`, `ticks`, `tick`, `legend`, `legendItem`, `swatch`, `legendName`, `legendValue`, `legendShare`, `tip`, `tipSwatch`, `tipLabel`, `tipValue`, `tipShare`, `emptyText`, `skeleton`, `skeletonContent`, `skeletonBar`, `tooltip`, `tooltipArrow`, `markerTooltip`, `markerTooltipArrow`.
 
+### Scatter chart
+
+Points by two values, and a third as their size: how two measures relate.
+
+#### MScatterChart
+
+```ts
+import { MScatterChart } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/scatter-chart/ScatterChart.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `data` (required) | `ChartRow[] \| null` |  | A row for each point. Can be missing while they are on their way. |
+| `x` (required) | `string` |  | Field with the value along the bottom. |
+| `y` (required) | `string` |  | Field with the value up the side. |
+| `size` | `string` |  | Field with a third value, which makes the points bubbles: their area grows with it. |
+| `name` | `string` |  | Field with the name of a point, at the top of its tooltip. |
+| `groupBy` | `string` |  | Field whose value puts a point in a series, each with its colour and an entry in the legend. |
+| `series` | `(string \| ChartSeries)[]` |  | Names and colours of the series, by their value of `groupBy`, in the order of the legend. Others follow. |
+| `label` | `string` |  | Name for screen readers, such as `Latency and errors by service`. |
+| `xLabel` | `string` |  | What `x` is, under its axis and in the tooltip. The field's name in the tooltip when not set. |
+| `yLabel` | `string` |  | What `y` is, above its axis and in the tooltip. The field's name in the tooltip when not set. |
+| `sizeLabel` | `string` |  | What `size` is, in the tooltip. The field's name when not set. |
+| `height` | `string \| number` | `280` | Of all of it, with the axes and the legend: a number or any CSS length, also `100%`. |
+| `format` | `ChartFormat` |  | How `y` is written: options for `Intl.NumberFormat`, or a function. Large numbers are short on the axis: `12.5K`. |
+| `xFormat` | `ChartFormat` |  | How `x` is written, as `format`. |
+| `sizeFormat` | `ChartFormat` |  | How `size` is written, as `format`. |
+| `min` | `number \| 'auto'` | `'auto'` | Where `y` begins. `auto` is close to the least value. |
+| `max` | `number \| 'auto'` |  | Where `y` ends. A bit above the most when not set. |
+| `xMin` | `number \| 'auto'` | `'auto'` | Where `x` begins. `auto` is close to the least value. |
+| `xMax` | `number \| 'auto'` |  | Where `x` ends. A bit past the most when not set. |
+| `ticks` | `number` | `4` | About how many lines there are for `y`. |
+| `xTicks` | `number` | `5` | About how many lines there are for `x`. |
+| `xAxis` | `boolean` | `true` | Show the values of `x`. |
+| `yAxis` | `boolean` | `true` | Show the values of `y`. |
+| `grid` | `boolean` | `true` | Show the lines behind. |
+| `legend` | `ChartLegend` | `shown for more than one series` | Names of the series. Pressing one hides it. |
+| `tooltip` | `boolean` | `true` | Show the values of the point that is pointed at. |
+| `cursor` | `boolean` | `true` | Lines through the point that is pointed at, to both axes. |
+| `references` | `ScatterChartReference[]` |  | Lines at a value of `x` or `y`. |
+| `minRadius` | `number` | `4` | Radius of the least bubble, and of every point without `size`, in pixels. |
+| `maxRadius` | `number` | `24` | Radius of the largest bubble, in pixels. |
+| `loading` | `boolean` |  | New values are on their way. What is there stays. |
+| `emptyText` | `string` | `'No data'` | Shown without points. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`). Inherits from the provider. |
+| `ui` | `ScatterChartSlots` |  | Extra classes per part. |
+| `active` | `number \| null` | `null` | The point that is pointed at: its place among the shown points, from the least `x`. |
+| `hidden` | `string[]` | `[]` | Keys of the series that are hidden in the legend. Works without `v-model` too. |
+
+| Slot | Description |
+|---|---|
+| `tooltip` | Replaces what is in the tooltip. Receives `index`, `row`, `title` and `items` (`x`, `y` and `size`). |
+| `empty` | Replaces `emptyText`. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `select` | `[point: ScatterChartPoint]` |  |
+| `update:active` | `[value: number \| null]` |  |
+| `update:hidden` | `[value: string[]]` |  |
+
+Parts for `ui`: `root`, `body`, `yAxis`, `xAxis`, `tick`, `axisTitle`, `plot`, `grid`, `cursor`, `marks`, `point`, `reference`, `referenceLabel`, `empty`, `emptyLabel`, `legendRipple`, `legendRippleWave`, `legend`, `legendTotal`, `legendEntry`, `legendItem`, `swatch`, `legendName`, `legendValue`, `tooltip`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`.
+
+### Funnel chart
+
+How many are left at each step, and how many drop out between them: visit, sign up, pay.
+
+#### MFunnelChart
+
+```ts
+import { MFunnelChart } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/funnel-chart/FunnelChart.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `steps` | `FunnelChartStep[] \| null` |  | The steps, in their order. Can be missing while they are on their way. |
+| `label` | `string` |  | Name for screen readers, such as `Signups this week`. |
+| `orientation` | `'vertical' \| 'horizontal'` | `'horizontal'` | Steps side by side as columns, or below each other as narrowing bars. |
+| `labels` | `false \| FunnelChartLabel[]` | `['value', 'share', 'drop']` | What a step says, in this order, or `false` for its name only. |
+| `format` | `ChartFormat` |  | How values are written: options for `Intl.NumberFormat`, or a function. The tooltip asks for `'tooltip'`, the steps for `'axis'`. |
+| `color` | `ChartColor` | `1` | Of every bar, unless a step has its own. A colour of the theme, `1` to `8` for the charts' own, or any CSS colour. |
+| `height` | `string \| number` | `192` | Of the bars of `horizontal` steps: a number or any CSS length. |
+| `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'xs'` | Corners of the bars, from the theme's shape scale. Always square in `sharp` mode. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Text and space. Takes the card's when it is in one. |
+| `tooltip` | `boolean` | `true` | Show a tooltip at the step that is pointed at. |
+| `conversionLabel` | `string` | `'From previous'` | The tooltip's line with the share of the step before. |
+| `loading` | `boolean` |  | Steps are on their way. Without steps there are skeletons. |
+| `placeholderSteps` | `number` | `4` | Steps that stand in while it loads, and behind `emptyText` without any. |
+| `emptyText` | `string` | `'No data'` | Shown without steps, or when the first is nothing. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `FunnelChartSlots` |  | Extra classes per part. |
+| `active` | `string \| number \| null` | `null` | The key of the step that is pointed at. The others step back. |
+
+| Slot | Description |
+|---|---|
+| `label` | Replaces the name of a step. |
+| `tooltip` | Replaces what is in the tooltip. Receives `index`, `row` (the step), `title`, `items` and `total` (the share of the step before). |
+| `empty` | Replaces `emptyText`. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `select` | `[selection: FunnelChartSelection]` |  |
+| `update:active` | `[value: string \| number \| null]` |  |
+
+Parts for `ui`: `root`, `plot`, `step`, `label`, `figures`, `value`, `share`, `conversion`, `track`, `dropped`, `bar`, `ghost`, `ghostBar`, `empty`, `emptyLabel`, `emptyText`, `skeleton`, `tooltip`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`, `swatch`, `skeletonContent`, `skeletonBar`.
+
 ### Chart card
 
 The large chart of a dashboard: a card with what it shows, the totals in its legend and room for what to group by.
@@ -3162,6 +3271,140 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `default` | Replaces `label`, for markup. |
 
 Parts for `ui`: `root`, `indicator`, `dot`, `pulse`, `label`.
+
+### Tree
+
+A hierarchy to open, select and check, loaded as it opens.
+
+#### MTree
+
+```ts
+import { MTree } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/tree/Tree.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `TreeItem[]` |  | The items at the top. |
+| `selection` | `'multiple' \| 'none' \| 'single'` | `'none'` | How rows are selected; `v-model` is one value or a list. |
+| `checkable` | `boolean` |  | Every row has a checkbox, and `v-model:checked` the values of the checked ones. |
+| `propagate` | `boolean` | `true` | Checking an item checks the items in it, and an item is checked when all of its own are. |
+| `load` | `((item: TreeItem) => Promise<TreeItem[]>)` |  | Brings the children of an item with `hasChildren`, the first time it opens. A rejected promise shows `errorText` with a button to try again. |
+| `guides` | `boolean` |  | A line down the rows under every open item. |
+| `filter` | `string` |  | Shows only the items whose label has these words, and those around them, with what was found marked. Opens the items around them. |
+| `virtual` | `boolean` |  | Renders only the rows in view, for thousands of them. The tree then needs a height, through `class`. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 24px, `sm` 28px, `md` 44px, `lg` 44px, `xl` 56px rows, as in a list. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family of selected rows and checkboxes. |
+| `disabled` | `boolean` |  |  |
+| `emptyText` | `string` | `'Nothing found'` | Without items, or when `filter` finds nothing. |
+| `errorText` | `string` | `'Could not load'` | What an item says when its children could not be loaded. |
+| `retryLabel` | `string` | `'Retry'` | The label of the button that loads them again. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `TreeSlots` |  | Extra classes per part. An item's own `ui` is added to that of its row. |
+| `modelValue` | `TreeValue \| TreeValue[]` |  | The value of the selected row, or a list of them with `selection="multiple"`. |
+| `expanded` | `TreeValue[]` | `[]` | The values of the open items. Works without `v-model` too. |
+| `checked` | `TreeValue[]` | `[]` | The values of the checked items, with `checkable`. Works without `v-model` too. |
+
+| Slot | Description |
+|---|---|
+| `item` | Replaces what is after the arrow and the checkbox: the icon, the label, the badge and `trailing`. |
+| `label` | Replaces the label. |
+| `trailing` | Text or a mark at the end of a row. It is part of the row, so nothing clickable. |
+| `actions` | Buttons at the end of a row, shown while it is pointed at or has focus. Their keys and clicks stay theirs. |
+| `empty` | Replaces `emptyText`. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `update:modelValue` | `[value: TreeValue \| TreeValue[] \| undefined]` |  |
+| `update:expanded` | `[value: TreeValue[]]` |  |
+| `update:checked` | `[value: TreeValue[]]` |  |
+
+Parts for `ui`: `root`, `tree`, `row`, `guide`, `toggle`, `toggleIcon`, `checkbox`, `icon`, `label`, `badge`, `trailing`, `actions`, `error`, `errorIcon`, `errorText`, `retry`, `empty`, `checkboxText`, `checkboxError`, `checkboxRipple`, `checkboxRippleWave`, `checkboxDescription`, `checkboxIcon`, `checkboxSpinner`, `checkboxTrack`, `checkboxSpinnerTrack`, `checkboxSpinnerArc`, `checkboxLabel`, `checkboxActions`, `checkboxBadge`, `checkboxBadgeIcon`, `checkboxBadgeLabel`, `checkboxBadgeDot`, `checkboxInput`, `checkboxRequired`, `checkboxErrorIcon`, `checkboxErrorText`, `checkboxCardRipple`, `checkboxControl`, `checkboxMark`, `checkboxCheck`, `checkboxDash`, `checkboxRail`, `checkboxSocket`, `checkboxThumb`, `checkboxCheckedIcon`, `checkboxUncheckedIcon`, `checkboxTrackText`, `checkboxCheckedText`, `checkboxUncheckedText`, `checkboxSublabel`, `retryRipple`, `retryRippleWave`, `retryIcon`, `retrySpinner`, `retrySpinnerTrack`, `retrySpinnerArc`, `retryLabel`, `retryLeadingIcon`, `retryTrailingIcon`, `spinner`, `spinnerTrack`, `spinnerArc`, `ripple`, `rippleWave`, `highlight`, `highlightMark`.
+
+### Sortable list
+
+A list to put in order, by dragging its rows or with the keyboard.
+
+#### MSortableList
+
+```ts
+import { MSortableList } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/sortable-list/SortableList.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `itemKey` | `string` |  | The field that tells rows apart. Without it `id`, then `key`, then the item itself. |
+| `itemLabel` | `string` |  | The field read out for a row while it moves. Without it `label`, `title`, `name`, then the key. |
+| `handle` | `boolean` |  | Drag by a handle at the start of each row, not by the whole row. Then a row can hold buttons and links that work as usual, and touch scrolls the page. |
+| `handleIcon` | `string` | `'drag_indicator'` | Material Symbols name of the handle. |
+| `handleLabel` | `string` | `'Move'` | Name of the handle, before the row's own: "Move Write tests". |
+| `group` | `string` |  | Lists with the same group trade rows. |
+| `name` | `string` |  | Tells the lists of a group apart in `move`. |
+| `label` | `string` |  | Its name, read out when a row moves into it from another list of the group. |
+| `disabled` | `boolean` |  | No row can move. A row of its own can not move when it has `disabled: true`. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Row height and text, as list rows have them. |
+| `messages` | `Partial<SortMessages>` |  | What is read out while a row moves. |
+| `instructions` | `string` | `'Press Space to pick it up, the arrow keys to move it, Space to drop it and Escape to cancel.'` | How to move a row with the keyboard, read when a row has focus. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `SortableListSlots` |  | Extra classes per part. A row's item can have its own `ui` too, with the parts of a row. |
+| `modelValue` | `T[]` | `[]` | The rows, in their order. |
+
+| Slot | Description |
+|---|---|
+| `item` | The content of each row. Without it, the row's label. |
+| `default` | The same as `#item`, for `<MSortableList v-slot="{ item }">`. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `move` | `[move: SortableListMove<T>]` |  |
+| `update:modelValue` | `[value: T[]]` |  |
+
+Parts for `ui`: `root`, `items`, `item`, `handle`, `handleIcon`, `content`, `indicator`, `moving`, `overlay`.
+
+### Kanban
+
+Columns of cards that move between them as their state changes.
+
+#### MKanban
+
+```ts
+import { MKanban } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/kanban/Kanban.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `cardKey` | `string` |  | The field that tells cards apart. Without it `id`, then `key`, then the card itself. |
+| `cardLabel` | `string` |  | The field read out for a card while it moves. Without it `title`, `label`, `name`, then the key. |
+| `cardClickable` | `boolean` |  | A card can be pressed: a click or Enter sends `cardClick`. Space still picks it up. |
+| `disabled` | `boolean` |  | No card can move. A card of its own can not move when it has `disabled: true`. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Card padding and text, and the width of the columns. |
+| `label` | `string` |  | Name of the board, for screen readers. |
+| `emptyText` | `string` | `'No cards'` | The text of a column without cards. |
+| `messages` | `Partial<SortMessages>` |  | What is read out while a card moves. |
+| `instructions` | `string` | `'Press Space to pick it up, the arrow keys to move it, Space to drop it and Escape to cancel.'` | How to move a card with the keyboard, read when a card has focus. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `KanbanSlots` |  | Extra classes per part. A column and a card can have their own `ui` too. |
+| `modelValue` | `KanbanColumn<C>[]` | `[]` | The columns, each with its cards in their order. |
+
+| Slot | Description |
+|---|---|
+| `card` | The content of each card. Without it: title, description, tags and avatar. |
+| `column-header` | Replaces the swatch, title and count at the top of a column. |
+| `column-footer` | Under a column's cards, such as a button that adds one. |
+| `empty` | In a column without cards. Replaces `emptyText`. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `move` | `[move: KanbanMove<C>]` |  |
+| `cardClick` | `[card: C, column: KanbanColumn<C>]` |  |
+| `update:modelValue` | `[value: KanbanColumn<C>[]]` |  |
+
+Parts for `ui`: `root`, `column`, `header`, `swatch`, `title`, `count`, `cards`, `card`, `cardTitle`, `cardDescription`, `cardFooter`, `cardTags`, `indicator`, `empty`, `footer`, `moving`, `overlay`, `tagText`, `tagRipple`, `tag`, `tagRippleWave`, `tagIcon`, `tagSpinner`, `tagSpinnerTrack`, `tagSpinnerArc`, `tagLabel`, `tagDot`, `tagName`, `tagAvatar`, `tagRemove`, `tagAvatarRipple`, `tagAvatarRippleWave`, `tagAvatarIcon`, `tagAvatarBadge`, `tagAvatarBox`, `tagAvatarImage`, `tagAvatarInitials`, `tagAvatarSecondInitial`, `tagRemoveRipple`, `tagRemoveRippleWave`, `tagRemoveIcon`, `tagRemoveSpinner`, `tagRemoveSpinnerTrack`, `tagRemoveSpinnerArc`, `tagAction`, `avatarRipple`, `avatar`, `avatarRippleWave`, `avatarIcon`, `avatarBadge`, `avatarBox`, `avatarImage`, `avatarInitials`, `avatarSecondInitial`.
 
 ### Filters
 

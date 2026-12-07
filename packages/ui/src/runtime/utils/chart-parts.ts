@@ -34,6 +34,10 @@ export const CHART_PARTS = {
   dot: 'pointer-events-none absolute -translate-x-1/2 translate-y-1/2 rounded-full bg-(--mz-series) forced-color-adjust-none',
   band: 'absolute flex items-stretch justify-center',
   column: 'relative min-w-0 grow basis-0',
+  /** A point of a scatter chart, or a bubble: see-through, so the ones below show. */
+  point: 'pointer-events-none absolute -translate-x-1/2 translate-y-1/2 rounded-full border border-(--mz-series) bg-(--mz-series)/45 forced-color-adjust-none [print-color-adjust:exact] transition-[left,bottom,width,height,opacity] motion-300 ease-standard',
+  /** What an axis of a scatter chart measures. */
+  axisTitle: 'truncate text-[0.6875rem]/4 font-medium text-on-surface-variant',
   bar: 'absolute bg-(--mz-series) forced-color-adjust-none transition-[inset,width,height,opacity] motion-300 ease-standard [print-color-adjust:exact]',
   value: 'absolute text-[0.6875rem]/4 whitespace-nowrap text-on-surface-variant tabular-nums',
   reference: 'pointer-events-none absolute border-(--mz-series) border-dashed',

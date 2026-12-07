@@ -34,9 +34,11 @@ import type { FileIconProps } from './components/file-icon/file-icon'
 import type { FileUploadProps } from './components/file-upload/file-upload'
 import type { FiltersProps } from './components/filters/filters'
 import type { FormFieldProps, FormProps } from './components/form/form'
+import type { FunnelChartProps } from './components/funnel-chart/funnel-chart'
 import type { HighlightProps } from './components/highlight/highlight'
 import type { HistogramControlsProps, HistogramProps } from './components/histogram/histogram'
 import type { IconProps } from './components/icon/icon'
+import type { KanbanProps } from './components/kanban/kanban'
 import type { KbdProps } from './components/kbd/kbd'
 import type { ListGroupProps, ListItemProps, ListProps } from './components/list/list'
 import type { LogViewerProps } from './components/log-viewer/log-viewer'
@@ -53,6 +55,7 @@ import type { ProgressBarProps } from './components/progress-bar/progress-bar'
 import type { ProgressCircleProps } from './components/progress-circle/progress-circle'
 import type { RadioGroupProps, RadioProps } from './components/radio/radio'
 import type { RippleProps } from './components/ripple/ripple'
+import type { ScatterChartProps } from './components/scatter-chart/scatter-chart'
 import type { SegmentedButtonProps } from './components/segmented-button/segmented-button'
 import type { AutocompleteProps, ComboboxProps, SelectProps } from './components/select/select'
 import type { SidebarProps } from './components/sidebar/sidebar'
@@ -60,6 +63,7 @@ import type { SkeletonProps } from './components/skeleton/skeleton'
 import type { SliderProps } from './components/slider/slider'
 import type { SnackbarQueue } from './components/snackbar/queue'
 import type { SnackbarHostProps, SnackbarProps } from './components/snackbar/snackbar'
+import type { SortableListProps } from './components/sortable-list/sortable-list'
 import type { StatusDotProps } from './components/status-dot/status-dot'
 import type { StatusTrackerProps } from './components/status-tracker/status-tracker'
 import type { StepperProps } from './components/stepper/stepper'
@@ -72,6 +76,7 @@ import type { TextareaProps } from './components/textarea/textarea'
 import type { TimeFieldProps, TimeRangeFieldProps } from './components/time-field/time-field'
 import type { TimelineItemProps, TimelineProps } from './components/timeline/timeline'
 import type { TooltipProps } from './components/tooltip/tooltip'
+import type { TreeProps } from './components/tree/tree'
 
 /** The visual language. Each theme supplies tokens and one recipe per component. */
 export type ThemeName = 'material' | 'normal'
@@ -173,6 +178,11 @@ export interface ComponentDefaults {
   MPagination?: Partial<PaginationProps>
   MPopover?: Partial<PopoverProps>
   MProgressBar?: Partial<ProgressBarProps>
+  MScatterChart?: Partial<ScatterChartProps>
+  MFunnelChart?: Partial<FunnelChartProps>
+  MSortableList?: Partial<SortableListProps>
+  MKanban?: Partial<KanbanProps>
+  MTree?: Partial<TreeProps>
   MSegmentedButton?: Partial<SegmentedButtonProps>
   MStatusTracker?: Partial<StatusTrackerProps>
   MStatusDot?: Partial<StatusDotProps>

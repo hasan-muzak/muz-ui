@@ -50,6 +50,8 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 - [Bar chart](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/bar-chart.vue): Amounts beside each other, or on top of each other. `MBarChart`
 - [Bar list](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/bar-list.vue): How many of each, with a bar for its share: the top statistics of a dashboard. `MBarList`
 - [Category bar](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/category-bar.vue): One bar in the parts of a whole: a quota, a budget, a disk by kind of file, a score in its bands. `MCategoryBar`
+- [Scatter chart](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/scatter-chart.vue): Points by two values, and a third as their size: how two measures relate. `MScatterChart`
+- [Funnel chart](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/funnel-chart.vue): How many are left at each step, and how many drop out between them: visit, sign up, pay. `MFunnelChart`
 - [Chart card](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/chart-card.vue): The large chart of a dashboard: a card with what it shows, the totals in its legend and room for what to group by. `MChartCard`
 - [Cohort table](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/cohort-table.vue): How groups that started together go on: retention, revenue and more by period. `MCohortTable`
 - [Donut chart](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/donut-chart.vue): Parts of a whole, and how large each is. `MDonutChart`
@@ -76,6 +78,9 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 - [Description list](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/description-list.vue): Labels and their values, on the page of one thing. `MDescriptionList`
 - [Status tracker](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/status-tracker.vue): A row of small bars, one per day or check: the history of a status. `MStatusTracker`
 - [Status dot](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/status-dot.vue): A small dot in the colour of a state, with or without its name. `MStatusDot`
+- [Tree](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/tree.vue): A hierarchy to open, select and check, loaded as it opens. `MTree`
+- [Sortable list](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/sortable-list.vue): A list to put in order, by dragging its rows or with the keyboard. `MSortableList`
+- [Kanban](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/kanban.vue): Columns of cards that move between them as their state changes. `MKanban`
 - [Filters](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/filters.vue): Narrow a list down: a panel of every filter, and a tag for each one that is set. `MFilters`
 - [Code block](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/code-block.vue): Syntax-highlighted code whose colours follow the theme and colour scheme. `MCodeBlock`
 - [Highlight](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/highlight.vue): Marks what someone searched for in a text. `MHighlight`

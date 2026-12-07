@@ -85,6 +85,8 @@ for (const dir of process.env.UI_PARTS_ONLY?.split(',') ?? [])
   TODO.delete(dir.trim())
 
 const dirs = readdirSync(COMPONENTS).filter(dir => readdirSync(join(COMPONENTS, dir)).some(file => file.endsWith('.material.ts')))
+/** Every component folder, also one that draws with another's recipe (the scatter chart uses the chart's). The provider draws a `contents` box, nothing to style. */
+const vueDirs = readdirSync(COMPONENTS).filter(dir => dir !== 'provider' && readdirSync(join(COMPONENTS, dir)).some(file => file.endsWith('.vue')))
 
 describe('ui reaches every part', () => {
   it.skipIf(!!process.env.UI_PARTS_ONLY)('lists only components that exist in its to-do list', () => {
@@ -158,7 +160,7 @@ describe('ui reaches every part', () => {
     expect(found).toEqual([])
   })
 
-  for (const dir of dirs) {
+  for (const dir of vueDirs) {
     it.skipIf(TODO.has(dir))(`${dir}: no class in a template that ui cannot reach`, () => {
       const found: string[] = []
       for (const { file, source } of vueFiles(dir)) {

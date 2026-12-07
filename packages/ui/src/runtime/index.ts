@@ -130,6 +130,8 @@ export { default as MFilters } from './components/filters/Filters.vue'
 export type { FormFieldProps, FormFieldRules, FormFieldSlots, FormFieldValidation, FormProps, FormSlots, FormValidation } from './components/form/form'
 export { default as MForm } from './components/form/Form.vue'
 export { default as MFormField } from './components/form/FormField.vue'
+export type { FunnelChartLabel, FunnelChartOrientation, FunnelChartProps, FunnelChartSelection, FunnelChartSize, FunnelChartSlots, FunnelChartStep, FunnelChartStepSlots } from './components/funnel-chart/funnel-chart'
+export { default as MFunnelChart } from './components/funnel-chart/FunnelChart.vue'
 export type { HighlightProps, HighlightSlots } from './components/highlight/highlight'
 export { default as MHighlight } from './components/highlight/Highlight.vue'
 export type { HistogramApi, HistogramBar, HistogramControlsProps, HistogramProps, HistogramRange, HistogramSeries, HistogramSlots, HistogramTime, HistogramTooltipScope } from './components/histogram/histogram'
@@ -138,6 +140,8 @@ export { default as MHistogram } from './components/histogram/Histogram.vue'
 export { default as MHistogramControls } from './components/histogram/HistogramControls.vue'
 export type { IconProps, IconSlots } from './components/icon/icon'
 export { default as MIcon } from './components/icon/Icon.vue'
+export type { KanbanCard, KanbanCardSlotProps, KanbanCardSlots, KanbanColumn, KanbanColumnSlots, KanbanMessages, KanbanMove, KanbanPlace, KanbanProps, KanbanSize, KanbanSlots, KanbanTag } from './components/kanban/kanban'
+export { default as MKanban } from './components/kanban/Kanban.vue'
 export type { KbdProps, KbdSize, KbdSlots, KbdVariant } from './components/kbd/kbd'
 export { default as MKbd } from './components/kbd/Kbd.vue'
 export type {
@@ -200,6 +204,8 @@ export { default as MRadioGroup } from './components/radio/RadioGroup.vue'
 export type { RippleProps } from './components/ripple/ripple'
 export type { RippleSlots } from './components/ripple/ripple'
 export { default as MRipple } from './components/ripple/Ripple.vue'
+export type { ScatterChartPoint, ScatterChartProps, ScatterChartReference, ScatterChartSlots } from './components/scatter-chart/scatter-chart'
+export { default as MScatterChart } from './components/scatter-chart/ScatterChart.vue'
 export type { SegmentedButtonOption, SegmentedButtonProps, SegmentedButtonSegmentSlots, SegmentedButtonSize, SegmentedButtonSlots, SegmentedButtonVariant } from './components/segmented-button/segmented-button'
 export { default as MSegmentedButton } from './components/segmented-button/SegmentedButton.vue'
 export type { AutocompleteProps, ComboboxProps, SelectDivider, SelectEntry, SelectGroup, SelectOption, SelectProps, SelectSlots, SelectValue } from './components/select/select'
@@ -226,6 +232,8 @@ export type {
 } from './components/snackbar/snackbar'
 export { default as MSnackbar } from './components/snackbar/Snackbar.vue'
 export { default as MSnackbarHost } from './components/snackbar/SnackbarHost.vue'
+export type { SortableListItemSlotProps, SortableListItemSlots, SortableListMessages, SortableListMove, SortableListProps, SortableListSize, SortableListSlots } from './components/sortable-list/sortable-list'
+export { default as MSortableList } from './components/sortable-list/SortableList.vue'
 export type { StatusDotProps, StatusDotSize, StatusDotSlots, StatusName } from './components/status-dot/status-dot'
 export { STATUS_COLOR, STATUS_TEXT } from './components/status-dot/status-dot'
 export { default as MStatusDot } from './components/status-dot/StatusDot.vue'
@@ -235,7 +243,9 @@ export type { StepData, StepPanelScope, StepperMount, StepperOrientation, Steppe
 export { default as MStepper } from './components/stepper/Stepper.vue'
 export type { SwitchProps, SwitchTrack } from './components/switch/switch'
 export { default as MSwitch } from './components/switch/Switch.vue'
+
 export type { TableAlign, TableColumn, TableFixed, TableKey, TableProps, TableRow, TableSelectable, TableSize, TableSlots, TableSort, TableStack } from './components/table/table'
+
 export { default as MTable } from './components/table/Table.vue'
 export { default as MTab } from './components/tabs/Tab.vue'
 export { default as MTabPanel } from './components/tabs/TabPanel.vue'
@@ -256,11 +266,10 @@ export type {
 export { default as MTabs } from './components/tabs/Tabs.vue'
 export type { TagData, TagGroupProps, TagGroupSlots, TagLookProps, TagProps, TagSize, TagSlots, TagVariant } from './components/tag/tag'
 export { default as MTag } from './components/tag/Tag.vue'
-
 export { default as MTagGroup } from './components/tag/TagGroup.vue'
-
 export type { TextFieldProps, TextFieldType } from './components/text-field/text-field'
 export { default as MTextField } from './components/text-field/TextField.vue'
+
 export type { TextareaProps, TextareaResize } from './components/textarea/textarea'
 export type { TextareaSlots } from './components/textarea/textarea'
 export { default as MTextarea } from './components/textarea/Textarea.vue'
@@ -269,7 +278,6 @@ export { default as MTimeField } from './components/time-field/TimeField.vue'
 export { default as MTimeRangeField } from './components/time-field/TimeRangeField.vue'
 export type { TimelineAlign, TimelineDotVariant, TimelineItemData, TimelineItemProps, TimelineItemSlots, TimelineLine, TimelineLookProps, TimelineOrientation, TimelineProps, TimelineSide, TimelineSize, TimelineSlots, TimelineTimePlacement, TimelineVariant } from './components/timeline/timeline'
 export { default as MTimeline } from './components/timeline/Timeline.vue'
-
 export { default as MTimelineItem } from './components/timeline/TimelineItem.vue'
 export type {
   TooltipAlign,
@@ -279,6 +287,8 @@ export type {
   TooltipVariant,
 } from './components/tooltip/tooltip'
 export { default as MTooltip } from './components/tooltip/Tooltip.vue'
+export type { TreeItem, TreeItemSlots, TreeProps, TreeSelection, TreeSize, TreeSlots, TreeValue } from './components/tree/tree'
+export { default as MTree } from './components/tree/Tree.vue'
 // Composables
 export { useColorScheme, useDefaults, useMotionSetting, useMuzConfig, useMuzContext, useSnackbar, useThemeRecipe } from './composables'
 // Configuration
@@ -298,6 +308,11 @@ export type {
   TokenOverrides,
 } from './config'
 export type { RemoveButtonSlots } from './internal/remove-button'
+
+/** Identity helper for a shared config file used by both the app and the build. */
+export function defineMuzConfig<T extends import('./config').MuzConfig>(config: T): T {
+  return config
+}
 export type { SpinnerSlots } from './internal/spinner'
 export { createMuz, localStorageAdapter } from './plugin'
 export type { Muz, MuzPluginOptions } from './plugin'
@@ -308,11 +323,6 @@ export { appliedFilters, filtersFromQuery, filtersToQuery, isFilterActive } from
 export type { FilterQuery } from './utils/filters'
 export type { GeoArea, GeoColorScale, GeoFeature, GeoFeatureCollection, GeoFeatureField, GeoGeometry, GeoKey, GeoProjectionLike, GeoProjectionName, GeoScale, GeoScaleOptions, GeoShape, GeoShapes } from './utils/geo'
 export { geoAreas, geoScale, geoShapes } from './utils/geo'
-
-/** Identity helper for a shared config file used by both the app and the build. */
-export function defineMuzConfig<T extends import('./config').MuzConfig>(config: T): T {
-  return config
-}
 export type { HeatmapCell, HeatmapGrid, HeatmapKey, HeatmapScaleOptions } from './utils/heatmap'
 export { heatmapGrid, heatmapScale } from './utils/heatmap'
 export { histogramInterval } from './utils/histogram'
