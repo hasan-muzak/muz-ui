@@ -43,8 +43,8 @@ export const cohortTableNormal = tv({
     legendBar: 'h-1.5 w-20 rounded-pill bg-linear-to-r from-[color-mix(in_oklab,var(--mz-tone)_8%,var(--mz-cohort-bg))] to-tone rtl:bg-linear-to-l',
     // Made-up tiles keep the height and the triangle, with the text over them, as a chart without values does.
     ghost: 'bg-on-surface/5',
-    empty: 'pointer-events-none absolute inset-0 z-3 grid place-items-center',
-    emptyText: 'rounded-pill border border-outline-variant bg-(--mz-cohort-bg) px-2.5 py-1 text-sm/5 text-on-surface-variant',
+    empty: 'pointer-events-none absolute inset-0 z-3 grid place-items-center bg-[radial-gradient(closest-side,var(--mz-cohort-bg)_55%,transparent)]',
+    emptyText: 'px-4 text-center text-sm/5 font-medium text-on-surface-variant',
     skeleton: 'h-[1lh] w-full',
   },
   variants: {

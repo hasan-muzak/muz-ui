@@ -24,8 +24,9 @@ export const barListNormal = tv({
     ghost: 'block h-1.5 rounded-pill bg-on-surface/6',
     /** The box of a made-up name, as high as a line. */
     ghostLabel: 'flex h-[1lh] items-center',
-    emptyLabel: 'absolute inset-0 grid place-items-center',
-    emptyText: 'rounded-pill border border-outline-variant bg-(--mz-card-bg,var(--mz-color-background)) px-2.5 py-1 text-sm/5 text-on-surface-variant',
+    // A soft clearing in the made-up rows, so the text reads without a box around it.
+    emptyLabel: 'absolute inset-0 grid place-items-center bg-[radial-gradient(closest-side,var(--mz-card-bg,var(--mz-color-background))_55%,transparent)]',
+    emptyText: 'px-4 text-center text-sm/5 font-medium text-on-surface-variant',
     skeleton: 'h-[1lh] py-[0.3em]',
   },
   variants: {

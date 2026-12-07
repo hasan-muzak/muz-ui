@@ -27,8 +27,9 @@ export const funnelChartNormal = tv({
     ghost: 'relative grid min-w-0',
     ghostBar: 'absolute rounded-(--mz-bar-radius) bg-on-surface/6 shape-sharp:rounded-none',
     empty: 'relative',
-    emptyLabel: 'absolute inset-0 grid place-items-center',
-    emptyText: 'rounded-pill border border-outline-variant bg-(--mz-card-bg,var(--mz-color-background)) px-2.5 py-1 text-xs/4 text-on-surface-variant',
+    // A soft clearing in the made-up rows, so the text reads without a box around it.
+    emptyLabel: 'absolute inset-0 grid place-items-center bg-[radial-gradient(closest-side,var(--mz-card-bg,var(--mz-color-background))_55%,transparent)]',
+    emptyText: 'px-4 text-center text-xs/4 font-medium text-on-surface-variant',
     skeleton: 'h-[1lh] py-[0.3em]',
   },
   variants: {
