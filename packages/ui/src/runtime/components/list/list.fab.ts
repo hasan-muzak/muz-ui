@@ -27,7 +27,8 @@ export const listFab = tv({
         row: 'has-[>[data-mz-action]:hover]:bg-on-surface/15 has-[>[data-mz-action]:focus-visible]:bg-on-surface/15 has-[>[data-mz-action]:active]:bg-on-surface/10 current:has-[>[data-mz-action]:hover]:bg-on-surface/15',
       },
       menu: {
-        row: 'has-[>[data-highlighted]]:bg-on-surface/15 has-[>[data-state=open]]:bg-on-surface/15',
+        // fabkit marks the chosen option with its check only, so a fill always means the pointer or the keys.
+        row: 'has-[>[data-highlighted]]:bg-on-surface/15 has-[>[data-state=open]]:bg-on-surface/15 current:not-has-[>[data-highlighted]]:bg-transparent',
       },
     },
     variant: {
@@ -63,7 +64,8 @@ export const listFab = tv({
     {
       kind: 'menu',
       variant: 'inset',
-      class: { row: 'rounded-sm' },
+      // fabkit List--rounded: selection-radius-child-xl, 8px.
+      class: { row: 'rounded-md' },
     },
   ],
 })
