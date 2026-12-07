@@ -10,9 +10,11 @@ export const sankeyChartMaterial = tv({
     root: 'relative flex w-full min-w-0 flex-col text-start text-on-surface',
     plot: 'relative min-h-0 grow rounded-xs outline-none focus-ring [--mz-focus-ring-offset:4px]',
     svg: 'absolute inset-0 size-full overflow-visible',
+    // Opaque, mixed with the background, so bands that cross lie over each other instead of muddying, with a hairline between.
     link: [
-      'fill-(--mz-series) opacity-35 forced-color-adjust-none [print-color-adjust:exact] forced-colors:fill-[GrayText]',
-      'transition-[opacity,d] motion-300 ease-standard data-lit:opacity-60 data-dim:opacity-10',
+      '[--mz-link:38%] fill-[color-mix(in_oklab,var(--mz-series)_var(--mz-link),var(--mz-card-bg,var(--mz-color-background)))] stroke-(--mz-card-bg,var(--mz-color-background)) [stroke-width:1] [vector-effect:non-scaling-stroke]',
+      'forced-color-adjust-none [print-color-adjust:exact] forced-colors:fill-[GrayText]',
+      'transition-[--mz-link,d] motion-300 ease-standard data-lit:[--mz-link:70%] data-dim:[--mz-link:12%]',
     ],
     node: [
       'fill-(--mz-series) forced-color-adjust-none [print-color-adjust:exact] forced-colors:fill-[CanvasText]',
@@ -41,7 +43,7 @@ export const sankeyChartMaterial = tv({
     linkColor: {
       source: {},
       target: {},
-      neutral: { link: 'fill-on-surface opacity-12 data-lit:opacity-25 data-dim:opacity-5' },
+      neutral: { link: 'fill-[color-mix(in_oklab,var(--mz-color-on-surface)_var(--mz-link),var(--mz-card-bg,var(--mz-color-background)))] [--mz-link:14%] data-lit:[--mz-link:30%] data-dim:[--mz-link:6%]' },
     },
   },
   defaultVariants: {
