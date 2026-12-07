@@ -9,7 +9,7 @@ import { isFocusReturning } from '../../internal/focusReturn'
 import Portal from '../../internal/Portal.vue'
 import { RADIUS_CLASS } from '../../utils/radius'
 import { arrowClass, surfaceClass } from '../../utils/surface'
-import { isBrowsingTooltips, trackTooltip } from './recent'
+import { cutLeavingTooltips, isBrowsingTooltips, leaveTooltip, trackTooltip } from './recent'
 import { tooltipMaterial } from './tooltip.material'
 import { tooltipNormal } from './tooltip.normal'
 
@@ -48,17 +48,37 @@ const ui = computed(() => recipe.value({
 /** In the page: open, or still fading out. A closed tooltip leaves nothing in `<body>`. */
 const present = ref(open.value)
 const track = trackTooltip()
+/** Stops waiting for this tooltip to fade out. */
+let stopLeaving: (() => void) | undefined
 watch(open, (isOpen) => {
-  if (isOpen)
+  stopLeaving?.()
+  stopLeaving = undefined
+  if (isOpen) {
+    cutLeavingTooltips()
     present.value = true
+  }
+  else if (present.value) {
+    stopLeaving = leaveTooltip(() => {
+      present.value = false
+    })
+  }
   track(isOpen)
 })
-onBeforeUnmount(() => track(false))
+onBeforeUnmount(() => {
+  stopLeaving?.()
+  track(false)
+})
 
 function onOpenChange(isOpen: boolean): void {
   // A closing dialog puts focus back on its button. The tooltip would open, and take the next Escape.
   if (!isOpen || !isFocusReturning())
     open.value = isOpen
+}
+
+function onAfterLeave(): void {
+  present.value = open.value
+  stopLeaving?.()
+  stopLeaving = undefined
 }
 
 function onEnter(): void {
@@ -93,7 +113,7 @@ function onEnter(): void {
             props.class,
           ] })"
           :data-variant="props.variant"
-          @after-leave="present = open"
+          @after-leave="onAfterLeave"
         >
           <slot name="content">
             {{ props.text }}

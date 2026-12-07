@@ -20,6 +20,13 @@ export const segmentedButtonNormal = tv({
     label: 'relative truncate',
   },
   variants: {
+    variant: {
+      outlined: {},
+      tonal: {
+        root: 'gap-1 bg-tone-container p-1',
+        segment: 'rounded-[inherit] text-on-tone-container hover:text-on-tone-container data-selected:bg-tone data-selected:text-on-tone data-selected:shadow-none',
+      },
+    },
     size: {
       xs: { root: 'h-7 text-xs [--mz-icon-size:0.875rem]', segment: 'gap-1 px-2' },
       sm: { root: 'h-9 text-sm [--mz-icon-size:1rem]', segment: 'gap-1.5 px-2.5' },
@@ -32,6 +39,7 @@ export const segmentedButtonNormal = tv({
     },
   },
   defaultVariants: {
+    variant: 'outlined',
     size: 'md',
   },
 })

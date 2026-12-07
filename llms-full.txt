@@ -232,6 +232,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `options` | `SegmentedButtonOption[]` |  | The segments, two to five. |
 | `multiple` | `boolean` |  | Any number can be selected, and `v-model` is a list. Otherwise one, or none. |
 | `required` | `boolean` |  | One has to be selected. The last selection can then not be taken back by pressing it again. |
+| `variant` | `'outlined' \| 'tonal'` | `'outlined'` | How it looks: an outlined container, or a tinted track with the selected segment filled. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'secondary'` | Accent family of a selected segment. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. |
 | `checkedIcon` | `string \| false` | `'check'` | The mark of a selected segment, or `false` for none. It takes the place of the segment's icon. |

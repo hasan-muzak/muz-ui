@@ -33,7 +33,7 @@ const model = defineModel<Model>({ default: undefined })
 const props = useDefaults(_props, 'MSegmentedButton')
 const { motionAttr } = useMotionSetting(props)
 const recipe = useThemeRecipe({ material: segmentedButtonMaterial, normal: segmentedButtonNormal })
-const ui = computed(() => recipe.value({ size: props.size, block: props.block }))
+const ui = computed(() => recipe.value({ variant: props.variant, size: props.size, block: props.block }))
 
 const selected = computed<ChoiceValue[]>(() => Array.isArray(model.value)
   ? model.value

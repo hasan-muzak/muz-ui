@@ -21,6 +21,13 @@
       <DocsDemo name="segmented-button/Basic" />
     </DocsSection>
 
+    <DocsSection title="Tonal">
+      <p>
+        <code>variant="tonal"</code> puts the segments on a tinted track, without lines between them, and fills the selected one with the colour. With <code>radius="full"</code> the track and the segments are fully round.
+      </p>
+      <DocsDemo name="segmented-button/Tonal" />
+    </DocsSection>
+
     <DocsSection title="Several">
       <p>
         With <code>multiple</code>, <code>v-model</code> is a list, and each segment turns on and off by itself. <code>required</code> keeps the last one.

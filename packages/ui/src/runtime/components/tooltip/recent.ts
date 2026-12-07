@@ -26,3 +26,23 @@ export function trackTooltip(): (isOpen: boolean) => void {
 export function isBrowsingTooltips(): boolean {
   return shown > 0 || performance.now() - lastHidden < SKIP_DELAY
 }
+
+/** Tooltips still fading out, each with a way to be gone at once. */
+const leaving = new Set<() => void>()
+
+/**
+ * A tooltip that is fading out: when another opens before it is gone, it goes at once, so
+ * moving quickly over a row of them shows one bubble, not a trail. Returns the way to stop
+ * waiting, for when it is gone by itself or opens again.
+ */
+export function leaveTooltip(cut: () => void): () => void {
+  leaving.add(cut)
+  return () => leaving.delete(cut)
+}
+
+/** One tooltip opens: the ones still fading out go at once. */
+export function cutLeavingTooltips(): void {
+  for (const cut of leaving)
+    cut()
+  leaving.clear()
+}

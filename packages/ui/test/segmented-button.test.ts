@@ -230,3 +230,20 @@ describe('mSegmentedButton', () => {
     root.remove()
   })
 })
+
+describe('mSegmentedButton tonal', () => {
+  it('drops the lines and fills the selected segment, in both themes', () => {
+    for (const theme of ['material', 'normal'] as const) {
+      const { wrapper } = control({ variant: 'tonal' }, 'day', { theme })
+      const root = wrapper.find('[role=radiogroup]')
+      expect(root.classes()).toContain('bg-tone-container')
+      expect(root.classes()).not.toContain('border')
+      const a = wrapper.find('[aria-checked=true]')
+      const b = wrapper.find('[aria-checked=false]')
+      expect(a.classes()).toContain('data-selected:bg-tone')
+      expect(a.classes()).not.toContain('data-selected:bg-tone-container')
+      expect(b.classes()).not.toContain('border-s')
+      wrapper.unmount()
+    }
+  })
+})

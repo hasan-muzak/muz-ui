@@ -1,5 +1,5 @@
 import { enableAutoUnmount, mount } from '@vue/test-utils'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { createSSRApp, h, reactive } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { createMuz, MButton, MDialog, MDrawer, MProvider, MTooltip } from '../src/runtime'
@@ -66,6 +66,33 @@ describe('mTooltip', () => {
     await enter('B')
     await settle()
     expect(open).toEqual(['A', 'B'])
+  })
+
+  it('a tooltip still fading out goes at once when another opens', async () => {
+    // jsdom runs no animations; this makes the closing one wait for its animation to end.
+    const real = window.getComputedStyle
+    const spy = vi.spyOn(window, 'getComputedStyle').mockImplementation((el, pseudo) => {
+      const style = real(el, pseudo)
+      return new Proxy(style, {
+        get: (target, key) => key === 'animationName'
+          ? 'fade'
+          : Reflect.get(target, key),
+      })
+    })
+    onTestFinished(() => spy.mockRestore())
+    const one = await tooltip({ text: 'One', disableAnimation: false })
+    const two = await tooltip({ text: 'Two', disableAnimation: false }, {
+      default: () => h(MButton, null, () => 'Other'),
+    })
+    await one.setProps({ open: true } as any)
+    await vi.waitFor(() => expect(document.body.textContent).toContain('One'))
+    await one.setProps({ open: false } as any)
+    await settle()
+    expect(document.body.textContent).toContain('One')
+    await two.setProps({ open: true } as any)
+    await vi.waitFor(() => expect(document.body.textContent).toContain('Two'))
+    await settle()
+    expect(document.body.textContent).not.toContain('One')
   })
 
   it('closes on Escape before the dialog it is in', async () => {

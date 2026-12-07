@@ -5,6 +5,9 @@ import type { PrefixedSlots } from '../../utils/ui'
 import type { ChoiceValue } from '../choice/choice'
 import type { RippleSlots } from '../ripple/ripple'
 
+/** `outlined`: one outlined container, segments split by the line. `tonal`: a tinted track without lines, the selected segment filled. */
+export type SegmentedButtonVariant = 'outlined' | 'tonal'
+
 export type SegmentedButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** Named parts that accept extra classes through the `ui` prop. */
@@ -45,6 +48,8 @@ export interface SegmentedButtonProps {
   multiple?: boolean
   /** One has to be selected. The last selection can then not be taken back by pressing it again. */
   required?: boolean
+  /** How it looks: an outlined container, or a tinted track with the selected segment filled. @default 'outlined' */
+  variant?: SegmentedButtonVariant
   /** Accent family of a selected segment. @default 'secondary' */
   color?: AccentFamily
   /** `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. @default 'md' */
