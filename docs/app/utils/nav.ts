@@ -29,6 +29,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'filter_alt',
       },
       {
+        title: 'Segmented button',
+        to: '/components/segmented-button',
+        description: 'Two to five options side by side, one or more of them chosen.',
+        icon: 'view_week',
+      },
+      {
         title: 'Copy button',
         to: '/components/copy-button',
         description: 'Copies a value, and says so.',
@@ -203,6 +209,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'format_list_numbered',
       },
       {
+        title: 'Category bar',
+        to: '/components/category-bar',
+        description: 'One bar split into the parts of a whole, such as a quota or a budget.',
+        icon: 'stacked_bar_chart',
+      },
+      {
         title: 'Chart card',
         to: '/components/chart-card',
         description: 'The large chart of a dashboard, on a card with its totals.',
@@ -321,6 +333,18 @@ export const PAGE_GROUPS: NavGroup[] = [
         to: '/components/description-list',
         description: 'Labels and their values, on the page of one thing.',
         icon: 'list_alt',
+      },
+      {
+        title: 'Status tracker',
+        to: '/components/status-tracker',
+        description: 'A row of small bars, one per day or check: the history of a status.',
+        icon: 'monitor_heart',
+      },
+      {
+        title: 'Status dot',
+        to: '/components/status-dot',
+        description: 'A coloured dot for a state, such as online or down, that can pulse.',
+        icon: 'radio_button_checked',
       },
       {
         title: 'Filters',

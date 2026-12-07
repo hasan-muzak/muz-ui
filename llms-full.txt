@@ -215,6 +215,44 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 Parts for `ui`: `root`, `header`, `label`, `required`, `description`, `items`, `error`, `errorIcon`, `errorText`, `optionText`, `optionError`, `optionRipple`, `option`, `optionRippleWave`, `optionDescription`, `optionIcon`, `optionSpinner`, `optionTrack`, `optionSpinnerTrack`, `optionSpinnerArc`, `optionLabel`, `optionActions`, `optionBadge`, `optionBadgeIcon`, `optionBadgeLabel`, `optionBadgeDot`, `optionInput`, `optionRequired`, `optionErrorIcon`, `optionErrorText`, `optionCardRipple`, `optionControl`, `optionMark`, `optionCheck`, `optionDash`, `optionRail`, `optionSocket`, `optionThumb`, `optionCheckedIcon`, `optionUncheckedIcon`, `optionTrackText`, `optionCheckedText`, `optionUncheckedText`, `optionSublabel`, `chipRipple`, `chip`, `chipRippleWave`, `chipIcon`, `chipSpinner`, `chipSpinnerTrack`, `chipSpinnerArc`, `chipLabel`, `chipTrailingIcon`, `chipInput`, `chipLeading`, `chipCheck`, `chipAvatar`, `chipRemove`, `chipAvatarRipple`, `chipAvatarRippleWave`, `chipAvatarIcon`, `chipAvatarBadge`, `chipAvatarBox`, `chipAvatarImage`, `chipAvatarInitials`, `chipAvatarSecondInitial`, `chipRemoveRipple`, `chipRemoveRippleWave`, `chipRemoveIcon`, `chipRemoveSpinner`, `chipRemoveSpinnerTrack`, `chipRemoveSpinnerArc`, `chipAction`, `chipIconBox`.
 
+### Segmented button
+
+Two to five options side by side in one control: pick one, or several.
+
+#### MSegmentedButton
+
+```ts
+import { MSegmentedButton } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/segmented-button/SegmentedButton.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `options` | `SegmentedButtonOption[]` |  | The segments, two to five. |
+| `multiple` | `boolean` |  | Any number can be selected, and `v-model` is a list. Otherwise one, or none. |
+| `required` | `boolean` |  | One has to be selected. The last selection can then not be taken back by pressing it again. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'secondary'` | Accent family of a selected segment. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 28px, `sm` 36px, `md` 42px, `lg` 48px, `xl` 56px tall, as buttons are. |
+| `checkedIcon` | `string \| false` | `'check'` | The mark of a selected segment, or `false` for none. It takes the place of the segment's icon. |
+| `disabled` | `boolean` |  |  |
+| `block` | `boolean` |  | Stretch to the container's width, with segments of equal width. |
+| `name` | `string` |  | Name in a submitted form. |
+| `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `SegmentedButtonSlots` |  | Extra classes per part. |
+| `modelValue` | `Model` |  | The `value` of the selected segment. With `multiple`, a list of them. |
+
+| Slot | Description |
+|---|---|
+| `optionLabel` | Replaces the text of each segment. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `update:modelValue` | `[value: Model]` |  |
+
+Parts for `ui`: `root`, `segment`, `check`, `icon`, `label`, `ripple`, `rippleWave`.
+
 ### Copy button
 
 Copies a value, and says so.
@@ -1991,6 +2029,48 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 Parts for `ui`: `root`, `item`, `row`, `icon`, `label`, `track`, `bar`, `value`, `empty`, `ghost`, `ghostLabel`, `emptyLabel`, `emptyText`, `skeleton`, `skeletonContent`, `skeletonBar`, `rowRipple`, `rowRippleWave`.
 
+### Category bar
+
+One bar in the parts of a whole: a quota, a budget, a disk by kind of file, a score in its bands.
+
+#### MCategoryBar
+
+```ts
+import { MCategoryBar } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/category-bar/CategoryBar.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `CategoryBarItem[] \| null` |  | The parts of the whole, in the order they are drawn. |
+| `max` | `number` | `the sum of the values` | The whole. When it is more than the parts the rest of the bar is empty, such as the free space of a disk. Never less than their sum. |
+| `restLabel` | `string` |  | With `max`: the name of the rest, which makes it a part with a tooltip and an entry in the legend, such as `Free`. |
+| `marker` | `CategoryBarMarker` |  | A pointer above the bar at a value, with a tooltip. |
+| `legend` | `boolean` |  | The names below the bar. |
+| `legendValue` | `'none' \| 'value' \| 'share' \| 'both'` | `'share'` | What the legend says after a name. |
+| `ticks` | `boolean \| number[]` |  | Values below the bar: `true` at the start, at the end of every part and at the end; or at the values given. |
+| `format` | `ChartFormat` |  | How values are written: options for `Intl.NumberFormat`, or a function. Ticks ask with `'axis'`, the tooltip and the legend with `'tooltip'`. |
+| `label` | `string` |  | Read by screen readers as the name of the bar, such as `Storage`. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Height of the bar and size of the text. Takes the card's when it is in one. |
+| `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'full'` | Corners of the ends of the bar. |
+| `loading` | `boolean` |  | Values are on their way. Without values a skeleton stands in for the bar. |
+| `emptyText` | `string` | `'No data'` | Below the empty bar without values. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `CategoryBarSlots` |  | Extra classes per part. |
+| `active` | `string \| number \| null` | `null` | The key of the part that is pointed at, in the bar or in the legend. The others step back. |
+
+| Slot | Description |
+|---|---|
+| `tooltip` | Replaces what the tooltip of a part says. Receives the `item` (none for the rest), and its `text` and `share` written out. |
+| `empty` | Replaces `emptyText`. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `update:active` | `[value: string \| number \| null]` |  |
+
+Parts for `ui`: `root`, `markerTrack`, `marker`, `markerIcon`, `bar`, `part`, `rest`, `ticks`, `tick`, `legend`, `legendItem`, `swatch`, `legendName`, `legendValue`, `legendShare`, `tip`, `tipSwatch`, `tipLabel`, `tipValue`, `tipShare`, `emptyText`, `skeleton`, `skeletonContent`, `skeletonBar`, `tooltip`, `tooltipArrow`, `markerTooltip`, `markerTooltipArrow`.
+
 ### Chart card
 
 The large chart of a dashboard: a card with what it shows, the totals in its legend and room for what to group by.
@@ -2036,6 +2116,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `format` | `ChartFormat` |  | How values are written: options for `Intl.NumberFormat`, or a function. Large numbers are short on the axis: `12.5K`. |
 | `min` | `number \| 'auto'` | `0` | Where the values begin. `auto` is close to the smallest one. |
 | `tooltip` | `boolean` | `true` | Show the values while pointing at the chart. |
+| `ticks` | `number` | `4` | About how many lines there are for the values. |
 | `lineWidth` | `number` | `2` | How thick the lines are, in pixels. A series can have its own `width`. |
 | `points` | `boolean` |  | Show a dot at every value. |
 | `connect` | `boolean` |  | Draw the line on where a value is missing. |
@@ -2045,7 +2126,6 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `xType` | `'number' \| 'time' \| 'category'` |  | What `x` is. Found out when not set: text such as `2026-12-05` and `Date`s are times. Use `time` for timestamps. |
 | `xFormat` | `((value: any, place: 'tooltip' \| 'axis') => string)` |  | How `x` is written, in place of what fits the language and the time between the rows. |
 | `timeZone` | `string` | `'UTC'` | Time zone for `Date`s and text with a zone. Not the visitor's, which the server does not know. |
-| `ticks` | `number` | `4` | About how many lines there are for the values. |
 | `xAxis` | `boolean` | `true` | Show the axis with the rows. |
 | `yAxis` | `boolean` | `true` | Show the axis with the values. |
 | `references` | `ChartReference[]` |  | Lines at a value or a row. |
@@ -2070,7 +2150,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `update:active` | `[value: number \| null]` |  |
 | `update:hidden` | `[value: string[]]` |  |
 
-Parts for `ui`: `root`, `chart`, `text`, `info`, `title`, `description`, `icon`, `actions`, `inner`, `header`, `iconSymbol`, `body`, `panel`, `main`, `cover`, `arrow`, `footer`, `loader`, `tooltip`, `coverRipple`, `loaderValue`, `loaderTrack`, `loaderLabel`, `loaderHeader`, `loaderBar`, `loaderBuffer`, `loaderMover`, `loaderRest`, `loaderStop`, `loaderLongBar`, `loaderShortBar`, `tooltipArrow`, `coverRippleWave`, `wrapper`, `media`, `infoSymbol`, `fold`, `chartValue`, `chartBody`, `chartDot`, `chartBar`, `chartGrid`, `chartTooltip`, `chartCursor`, `chartXAxis`, `chartYAxis`, `chartLegend`, `chartLegendTotal`, `chartLine`, `chartBand`, `chartLegendValue`, `chartTick`, `chartRowName`, `chartRowNameText`, `chartPlot`, `chartMarks`, `chartColumn`, `chartShapes`, `chartArea`, `chartGradientStart`, `chartGradientEnd`, `chartReference`, `chartReferenceLabel`, `chartEmpty`, `chartGhost`, `chartEmptyLabel`, `chartSwatch`, `chartLegendRipple`, `chartLegendRippleWave`, `chartLegendEntry`, `chartLegendItem`, `chartLegendName`, `chartTooltipTitle`, `chartTooltipItems`, `chartTooltipName`, `chartTooltipValue`, `chartTooltipTotal`, `chartTooltipTotalValue`.
+Parts for `ui`: `root`, `chart`, `text`, `info`, `title`, `description`, `icon`, `actions`, `inner`, `header`, `iconSymbol`, `body`, `panel`, `main`, `cover`, `arrow`, `footer`, `loader`, `tooltip`, `coverRipple`, `loaderValue`, `loaderTrack`, `loaderLabel`, `loaderHeader`, `loaderBar`, `loaderBuffer`, `loaderMover`, `loaderRest`, `loaderStop`, `loaderLongBar`, `loaderShortBar`, `tooltipArrow`, `coverRippleWave`, `wrapper`, `media`, `infoSymbol`, `fold`, `chartValue`, `chartBody`, `chartDot`, `chartBar`, `chartGrid`, `chartTooltip`, `chartLegend`, `chartLegendValue`, `chartCursor`, `chartXAxis`, `chartYAxis`, `chartLegendTotal`, `chartLine`, `chartBand`, `chartTick`, `chartRowName`, `chartRowNameText`, `chartPlot`, `chartMarks`, `chartColumn`, `chartShapes`, `chartArea`, `chartGradientStart`, `chartGradientEnd`, `chartReference`, `chartReferenceLabel`, `chartEmpty`, `chartGhost`, `chartEmptyLabel`, `chartSwatch`, `chartLegendRipple`, `chartLegendRippleWave`, `chartLegendEntry`, `chartLegendItem`, `chartLegendName`, `chartTooltipTitle`, `chartTooltipItems`, `chartTooltipName`, `chartTooltipValue`, `chartTooltipTotal`, `chartTooltipTotalValue`.
 
 ### Cohort table
 
@@ -2500,7 +2580,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `default` | Below the value and the description. |
 | `chart` | Replaces the chart, from edge to edge at the bottom. |
 
-Parts for `ui`: `root`, `content`, `figure`, `value`, `unit`, `limit`, `change`, `changeIcon`, `meter`, `skeleton`, `description`, `chart`, `empty`, `text`, `info`, `title`, `icon`, `actions`, `inner`, `header`, `iconSymbol`, `body`, `panel`, `main`, `cover`, `arrow`, `footer`, `loader`, `tooltip`, `coverRipple`, `loaderValue`, `loaderTrack`, `loaderLabel`, `loaderHeader`, `loaderBar`, `loaderBuffer`, `loaderMover`, `loaderRest`, `loaderStop`, `loaderLongBar`, `loaderShortBar`, `tooltipArrow`, `coverRippleWave`, `wrapper`, `media`, `infoSymbol`, `fold`, `changeTooltip`, `changeTooltipArrow`, `meterValue`, `meterTrack`, `meterLabel`, `meterHeader`, `meterBar`, `meterBuffer`, `meterMover`, `meterRest`, `meterStop`, `meterLongBar`, `meterShortBar`, `skeletonContent`, `skeletonBar`, `chartValue`, `chartBody`, `chartDot`, `chartBar`, `chartGrid`, `chartTooltip`, `chartCursor`, `chartXAxis`, `chartYAxis`, `chartLegend`, `chartLegendTotal`, `chartLine`, `chartBand`, `chartLegendValue`, `chartTick`, `chartRowName`, `chartRowNameText`, `chartPlot`, `chartMarks`, `chartColumn`, `chartShapes`, `chartArea`, `chartGradientStart`, `chartGradientEnd`, `chartReference`, `chartReferenceLabel`, `chartEmpty`, `chartGhost`, `chartEmptyLabel`, `chartSwatch`, `chartLegendRipple`, `chartLegendRippleWave`, `chartLegendEntry`, `chartLegendItem`, `chartLegendName`, `chartTooltipTitle`, `chartTooltipItems`, `chartTooltipName`, `chartTooltipValue`, `chartTooltipTotal`, `chartTooltipTotalValue`.
+Parts for `ui`: `root`, `content`, `figure`, `value`, `unit`, `limit`, `change`, `changeIcon`, `meter`, `skeleton`, `description`, `chart`, `empty`, `text`, `info`, `title`, `icon`, `actions`, `inner`, `header`, `iconSymbol`, `body`, `panel`, `main`, `cover`, `arrow`, `footer`, `loader`, `tooltip`, `coverRipple`, `loaderValue`, `loaderTrack`, `loaderLabel`, `loaderHeader`, `loaderBar`, `loaderBuffer`, `loaderMover`, `loaderRest`, `loaderStop`, `loaderLongBar`, `loaderShortBar`, `tooltipArrow`, `coverRippleWave`, `wrapper`, `media`, `infoSymbol`, `fold`, `changeTooltip`, `changeTooltipArrow`, `meterValue`, `meterTrack`, `meterLabel`, `meterHeader`, `meterBar`, `meterBuffer`, `meterMover`, `meterRest`, `meterStop`, `meterLongBar`, `meterShortBar`, `skeletonContent`, `skeletonBar`, `chartValue`, `chartBody`, `chartDot`, `chartBar`, `chartGrid`, `chartTooltip`, `chartLegend`, `chartLegendValue`, `chartCursor`, `chartXAxis`, `chartYAxis`, `chartLegendTotal`, `chartLine`, `chartBand`, `chartTick`, `chartRowName`, `chartRowNameText`, `chartPlot`, `chartMarks`, `chartColumn`, `chartShapes`, `chartArea`, `chartGradientStart`, `chartGradientEnd`, `chartReference`, `chartReferenceLabel`, `chartEmpty`, `chartGhost`, `chartEmptyLabel`, `chartSwatch`, `chartLegendRipple`, `chartLegendRippleWave`, `chartLegendEntry`, `chartLegendItem`, `chartLegendName`, `chartTooltipTitle`, `chartTooltipItems`, `chartTooltipName`, `chartTooltipValue`, `chartTooltipTotal`, `chartTooltipTotalValue`.
 
 ### Radar chart
 
@@ -3015,6 +3095,72 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `value` | Replaces every value that has no slot of its own. |
 
 Parts for `ui`: `root`, `list`, `item`, `label`, `value`, `text`, `empty`, `copy`, `skeleton`, `copyButtonRipple`, `copyButtonRippleWave`, `copyButton`, `copyButtonIcon`, `copyTooltip`, `copyTooltipArrow`, `copyButtonSpinner`, `copyButtonSpinnerTrack`, `copyButtonSpinnerArc`, `copyButtonLabel`, `copyButtonLeadingIcon`, `copyButtonTrailingIcon`, `skeletonContent`, `skeletonBar`.
+
+### Status tracker
+
+A row of small bars, one per day or check: the history of a status.
+
+#### MStatusTracker
+
+```ts
+import { MStatusTracker } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/status-tracker/StatusTracker.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `StatusTrackerItem[] \| null` |  | The bars, oldest first. Each fills an equal share of the width. |
+| `title` | `string` |  | Text above the bars, at the start. Use the `title` slot for markup. Also names the bars for screen readers. |
+| `summary` | `string` |  | Text above the bars, at the end, such as `99.98% uptime`. Use the `summary` slot for markup. |
+| `start` | `string` |  | Caption under the first bar, such as `90 days ago`. Use the `start` slot for markup. |
+| `end` | `string` |  | Caption under the last bar, such as `Today`. Use the `end` slot for markup. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Height of the bars and size of the text: `xs` 16px, `sm` 24px, `md` 32px, `lg` 40px, `xl` 48px tall. |
+| `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corners of the bars, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode. |
+| `loading` | `boolean` |  | Bars are on their way. Without bars there are skeletons. |
+| `placeholderBars` | `number` | `30` | Bars that stand in while it loads, and behind `emptyText` without any. |
+| `emptyText` | `string` | `'No data'` | Shown without bars. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `StatusTrackerSlots` |  | Extra classes per part. |
+
+| Slot | Description |
+|---|---|
+| `title` | Replaces `title`. |
+| `summary` | Replaces `summary`. |
+| `start` | Replaces `start`. |
+| `end` | Replaces `end`. |
+| `tooltip` | Replaces what a bar's tooltip says under its date: a status dot with the label. |
+| `empty` | Replaces `emptyText`. |
+
+Parts for `ui`: `root`, `header`, `title`, `summary`, `bars`, `bar`, `detailDate`, `footer`, `start`, `end`, `empty`, `ghost`, `emptyText`, `skeleton`, `skeletonContent`, `skeletonBar`, `tooltip`, `tooltipArrow`, `dotIndicator`, `dot`, `dotLabel`, `dotDot`, `dotPulse`.
+
+### Status dot
+
+A small dot in the colour of a state, with or without its name.
+
+#### MStatusDot
+
+```ts
+import { MStatusDot } from '@muz/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/status-dot/StatusDot.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `status` | `'down' \| 'operational' \| 'degraded' \| 'maintenance' \| 'unknown'` | `'operational'` | The state, which sets the colour and the text screen readers hear. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` |  | Any accent family in place of the status's colour. |
+| `label` | `string` |  | Text beside the dot. Use the default slot for markup. Without either, screen readers hear the status's name. |
+| `pulse` | `boolean` |  | A ring spreads from the dot, again and again, for something live. Not shown with animations off or reduced motion. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 6px, `sm` 8px, `md` 10px, `lg` 12px, `xl` 14px dot. The label is 12px at `xs`, 16px at `xl`, 14px between. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component. Inherits from the provider. |
+| `ui` | `StatusDotSlots` |  | Extra classes per part. |
+
+| Slot | Description |
+|---|---|
+| `default` | Replaces `label`, for markup. |
+
+Parts for `ui`: `root`, `indicator`, `dot`, `pulse`, `label`.
 
 ### Filters
 

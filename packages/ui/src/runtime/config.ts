@@ -12,6 +12,7 @@ import type { BreadcrumbProps } from './components/breadcrumb/breadcrumb'
 import type { ButtonProps } from './components/button/button'
 import type { CalendarProps } from './components/calendar/calendar'
 import type { CardGroupProps, CardProps, CardSectionProps } from './components/card/card'
+import type { CategoryBarProps } from './components/category-bar/category-bar'
 import type { ChartCardProps } from './components/chart-card/chart-card'
 import type { AreaChartProps, BarChartProps, DonutChartProps, GeoChartProps, HeatmapChartProps, LineChartProps, RadarChartProps } from './components/chart/chart'
 import type { CheckboxGroupProps, CheckboxProps } from './components/checkbox/checkbox'
@@ -52,12 +53,15 @@ import type { ProgressBarProps } from './components/progress-bar/progress-bar'
 import type { ProgressCircleProps } from './components/progress-circle/progress-circle'
 import type { RadioGroupProps, RadioProps } from './components/radio/radio'
 import type { RippleProps } from './components/ripple/ripple'
+import type { SegmentedButtonProps } from './components/segmented-button/segmented-button'
 import type { AutocompleteProps, ComboboxProps, SelectProps } from './components/select/select'
 import type { SidebarProps } from './components/sidebar/sidebar'
 import type { SkeletonProps } from './components/skeleton/skeleton'
 import type { SliderProps } from './components/slider/slider'
 import type { SnackbarQueue } from './components/snackbar/queue'
 import type { SnackbarHostProps, SnackbarProps } from './components/snackbar/snackbar'
+import type { StatusDotProps } from './components/status-dot/status-dot'
+import type { StatusTrackerProps } from './components/status-tracker/status-tracker'
 import type { StepperProps } from './components/stepper/stepper'
 import type { SwitchProps } from './components/switch/switch'
 import type { TableProps } from './components/table/table'
@@ -169,6 +173,10 @@ export interface ComponentDefaults {
   MPagination?: Partial<PaginationProps>
   MPopover?: Partial<PopoverProps>
   MProgressBar?: Partial<ProgressBarProps>
+  MSegmentedButton?: Partial<SegmentedButtonProps>
+  MStatusTracker?: Partial<StatusTrackerProps>
+  MStatusDot?: Partial<StatusDotProps>
+  MCategoryBar?: Partial<CategoryBarProps>
   MProgressCircle?: Partial<ProgressCircleProps>
   MRadarChart?: Partial<RadarChartProps>
   MRadio?: Partial<RadioProps>

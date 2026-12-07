@@ -46,6 +46,8 @@ export type { Breakpoint, CardGroupColumns, CardGroupProps, CardHeadingLevel, Ca
 export { default as MCard } from './components/card/Card.vue'
 export { default as MCardGroup } from './components/card/CardGroup.vue'
 export { default as MCardSection } from './components/card/CardSection.vue'
+export type { CategoryBarItem, CategoryBarItemSlots, CategoryBarLegendValue, CategoryBarMarker, CategoryBarProps, CategoryBarSize, CategoryBarSlots } from './components/category-bar/category-bar'
+export { default as MCategoryBar } from './components/category-bar/CategoryBar.vue'
 export type { ChartCardChart, ChartCardProps, ChartCardSlots, ChartCardSummary } from './components/chart-card/chart-card'
 export { default as MChartCard } from './components/chart-card/ChartCard.vue'
 export { default as MAreaChart } from './components/chart/AreaChart.vue'
@@ -198,6 +200,8 @@ export { default as MRadioGroup } from './components/radio/RadioGroup.vue'
 export type { RippleProps } from './components/ripple/ripple'
 export type { RippleSlots } from './components/ripple/ripple'
 export { default as MRipple } from './components/ripple/Ripple.vue'
+export type { SegmentedButtonOption, SegmentedButtonProps, SegmentedButtonSegmentSlots, SegmentedButtonSize, SegmentedButtonSlots } from './components/segmented-button/segmented-button'
+export { default as MSegmentedButton } from './components/segmented-button/SegmentedButton.vue'
 export type { AutocompleteProps, ComboboxProps, SelectDivider, SelectEntry, SelectGroup, SelectOption, SelectProps, SelectSlots, SelectValue } from './components/select/select'
 export { default as MSelect } from './components/select/Select.vue'
 export type { SidebarProps, SidebarSection, SidebarSlots, SidebarVariant } from './components/sidebar/sidebar'
@@ -222,6 +226,11 @@ export type {
 } from './components/snackbar/snackbar'
 export { default as MSnackbar } from './components/snackbar/Snackbar.vue'
 export { default as MSnackbarHost } from './components/snackbar/SnackbarHost.vue'
+export type { StatusDotProps, StatusDotSize, StatusDotSlots, StatusName } from './components/status-dot/status-dot'
+export { STATUS_COLOR, STATUS_TEXT } from './components/status-dot/status-dot'
+export { default as MStatusDot } from './components/status-dot/StatusDot.vue'
+export type { StatusTrackerItem, StatusTrackerItemSlots, StatusTrackerProps, StatusTrackerSize, StatusTrackerSlots } from './components/status-tracker/status-tracker'
+export { default as MStatusTracker } from './components/status-tracker/StatusTracker.vue'
 export type { StepData, StepPanelScope, StepperMount, StepperOrientation, StepperProps, StepperSize, StepperSlots, StepperVariant, StepState, StepValue } from './components/stepper/stepper'
 export { default as MStepper } from './components/stepper/Stepper.vue'
 export type { SwitchProps, SwitchTrack } from './components/switch/switch'
@@ -247,7 +256,9 @@ export type {
 export { default as MTabs } from './components/tabs/Tabs.vue'
 export type { TagData, TagGroupProps, TagGroupSlots, TagLookProps, TagProps, TagSize, TagSlots, TagVariant } from './components/tag/tag'
 export { default as MTag } from './components/tag/Tag.vue'
+
 export { default as MTagGroup } from './components/tag/TagGroup.vue'
+
 export type { TextFieldProps, TextFieldType } from './components/text-field/text-field'
 export { default as MTextField } from './components/text-field/TextField.vue'
 export type { TextareaProps, TextareaResize } from './components/textarea/textarea'
@@ -255,11 +266,10 @@ export type { TextareaSlots } from './components/textarea/textarea'
 export { default as MTextarea } from './components/textarea/Textarea.vue'
 export type { TimeFieldProps, TimeRangeFieldProps } from './components/time-field/time-field'
 export { default as MTimeField } from './components/time-field/TimeField.vue'
-
 export { default as MTimeRangeField } from './components/time-field/TimeRangeField.vue'
-
 export type { TimelineAlign, TimelineDotVariant, TimelineItemData, TimelineItemProps, TimelineItemSlots, TimelineLine, TimelineLookProps, TimelineOrientation, TimelineProps, TimelineSide, TimelineSize, TimelineSlots, TimelineTimePlacement, TimelineVariant } from './components/timeline/timeline'
 export { default as MTimeline } from './components/timeline/Timeline.vue'
+
 export { default as MTimelineItem } from './components/timeline/TimelineItem.vue'
 export type {
   TooltipAlign,
@@ -290,7 +300,6 @@ export type {
 export type { RemoveButtonSlots } from './internal/remove-button'
 export type { SpinnerSlots } from './internal/spinner'
 export { createMuz, localStorageAdapter } from './plugin'
-
 export type { Muz, MuzPluginOptions } from './plugin'
 export { cohortHeat, cohortMeans, cohortShown } from './utils/cohort'
 export { addToDate, endOfDate, formatDate, formatDateRange, formatTime, startOfDate, todayDate } from './utils/date'
@@ -299,6 +308,11 @@ export { appliedFilters, filtersFromQuery, filtersToQuery, isFilterActive } from
 export type { FilterQuery } from './utils/filters'
 export type { GeoArea, GeoColorScale, GeoFeature, GeoFeatureCollection, GeoFeatureField, GeoGeometry, GeoKey, GeoProjectionLike, GeoProjectionName, GeoScale, GeoScaleOptions, GeoShape, GeoShapes } from './utils/geo'
 export { geoAreas, geoScale, geoShapes } from './utils/geo'
+
+/** Identity helper for a shared config file used by both the app and the build. */
+export function defineMuzConfig<T extends import('./config').MuzConfig>(config: T): T {
+  return config
+}
 export type { HeatmapCell, HeatmapGrid, HeatmapKey, HeatmapScaleOptions } from './utils/heatmap'
 export { heatmapGrid, heatmapScale } from './utils/heatmap'
 export { histogramInterval } from './utils/histogram'
@@ -307,11 +321,6 @@ export { formatLogTime, LOG_SEVERITIES, logSeverity, severityRank } from './util
 export type { TextMask } from './utils/mask'
 export { metricChange } from './utils/metric'
 export type { MetricChange } from './utils/metric'
-
-/** Identity helper for a shared config file used by both the app and the build. */
-export function defineMuzConfig<T extends import('./config').MuzConfig>(config: T): T {
-  return config
-}
 export { pageCount, pageItems } from './utils/pagination'
 // Authoring helpers (for building your own components on the same system)
 export { RADIUS_CLASS } from './utils/radius'

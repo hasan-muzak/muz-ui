@@ -13,6 +13,7 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 
 - [Button](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/button.vue): Buttons let people take an action or make a choice with one tap. `MButton`
 - [Chip](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/chip.vue): A small control for filters, suggestions and actions that belong to the content. `MChip`, `MChipGroup`
+- [Segmented button](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/segmented-button.vue): Two to five options side by side in one control: pick one, or several. `MSegmentedButton`
 - [Copy button](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/copy-button.vue): Copies a value, and says so. `MCopyButton`
 - [FAB](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/fab.vue): The one main action of a screen, floating over it. `MFab`, `MFabMenu`
 - [Menu](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/menu.vue): Actions and choices that open from a button or a right click. `MMenu`
@@ -48,6 +49,7 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 - [Area chart](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/area-chart.vue): How something changes, and how much of it there is. `MAreaChart`
 - [Bar chart](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/bar-chart.vue): Amounts beside each other, or on top of each other. `MBarChart`
 - [Bar list](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/bar-list.vue): How many of each, with a bar for its share: the top statistics of a dashboard. `MBarList`
+- [Category bar](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/category-bar.vue): One bar in the parts of a whole: a quota, a budget, a disk by kind of file, a score in its bands. `MCategoryBar`
 - [Chart card](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/chart-card.vue): The large chart of a dashboard: a card with what it shows, the totals in its legend and room for what to group by. `MChartCard`
 - [Cohort table](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/cohort-table.vue): How groups that started together go on: retention, revenue and more by period. `MCohortTable`
 - [Donut chart](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/donut-chart.vue): Parts of a whole, and how large each is. `MDonutChart`
@@ -72,6 +74,8 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 - [Avatar](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/avatar.vue): Someone or something as a picture, their initials or an icon. `MAvatar`, `MAvatarGroup`
 - [Badge](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/badge.vue): A short label for a status, a count or something new. `MBadge`
 - [Description list](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/description-list.vue): Labels and their values, on the page of one thing. `MDescriptionList`
+- [Status tracker](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/status-tracker.vue): A row of small bars, one per day or check: the history of a status. `MStatusTracker`
+- [Status dot](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/status-dot.vue): A small dot in the colour of a state, with or without its name. `MStatusDot`
 - [Filters](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/filters.vue): Narrow a list down: a panel of every filter, and a tag for each one that is set. `MFilters`
 - [Code block](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/code-block.vue): Syntax-highlighted code whose colours follow the theme and colour scheme. `MCodeBlock`
 - [Highlight](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/highlight.vue): Marks what someone searched for in a text. `MHighlight`
