@@ -337,6 +337,13 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'filter_list',
       },
       {
+        title: 'Gantt chart',
+        to: '/components/gantt-chart',
+        badge: 'New',
+        description: 'Tasks on a timeline: when each starts and ends, how far it is, and what waits for it.',
+        icon: 'view_timeline',
+      },
+      {
         title: 'Sankey chart',
         to: '/components/sankey-chart',
         badge: 'New',

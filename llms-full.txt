@@ -2238,6 +2238,55 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 Parts for `ui`: `root`, `plot`, `step`, `label`, `figures`, `value`, `share`, `conversion`, `track`, `dropped`, `bar`, `ghost`, `ghostBar`, `empty`, `emptyLabel`, `emptyText`, `skeleton`, `tooltip`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`, `swatch`, `skeletonContent`, `skeletonBar`.
 
+### Gantt chart
+
+Tasks on a timeline: when each starts and ends, how far it is, and what waits for it.
+
+#### MGanttChart
+
+```ts
+import { MGanttChart } from '@badelellc/ui'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/gantt-chart/GanttChart.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `tasks` | `GanttTask[] \| null` |  | The tasks, in the order of their rows. Can be missing while they are on their way. |
+| `label` | `string` |  | Name for screen readers, such as `Release plan`. |
+| `from` | `string` |  | The first day shown, such as `2026-12-01`. The first task's when not set. |
+| `to` | `string` |  | The last day shown. The last task's when not set. |
+| `scale` | `'month' \| 'day' \| 'week'` |  | The steps of the timeline. Days up to five weeks, weeks up to about seven months, and months beyond, when not set. |
+| `today` | `string` |  | A line at this day, such as `2026-12-08`. Not read from the clock, which differs between the server and the browser. |
+| `firstDay` | `number` |  | First day of the week, for the week scale. 0 is Sunday. The language's when not set. |
+| `color` | `ChartColor` | `1` | Of every bar, unless a task has its own. A colour of the theme, `1` to `8` for the charts' own, or any CSS colour. |
+| `labelWidth` | `string` | `'12rem'` | Of the column with the names: any CSS length. |
+| `showProgress` | `boolean` | `true` | Show what is done of each task inside its bar. |
+| `showLinks` | `boolean` | `true` | Draw arrows from tasks to those that wait for them. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Height of the rows and the text. Takes the card's when it is in one. |
+| `tooltip` | `boolean` | `true` | Show a tooltip at the task that is pointed at. |
+| `progressLabel` | `string` | `'Done'` | The tooltip's line with what is done, and what a screen reader says before it. |
+| `loading` | `boolean` |  | Tasks are on their way. Without tasks there are made-up rows. |
+| `placeholderRows` | `number` | `5` | Rows that stand in while it loads, and behind `emptyText` without any. |
+| `emptyText` | `string` | `'No tasks'` | Shown without tasks. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `GanttChartSlots` |  | Extra classes per part. |
+| `active` | `string \| number \| null` | `null` | The key of the task that is pointed at. The others step back. |
+
+| Slot | Description |
+|---|---|
+| `label` | Replaces the name of a task. |
+| `group` | Replaces the name of a group. |
+| `tooltip` | Replaces what is in the tooltip. Receives `index`, `row` (the task), `title`, `items` and `total` (what is done). |
+| `empty` | Replaces `emptyText`. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `select` | `[selection: GanttChartSelection]` |  |
+| `update:active` | `[value: string \| number \| null]` |  |
+
+Parts for `ui`: `root`, `scroll`, `plot`, `corner`, `scale`, `periods`, `period`, `ticks`, `tick`, `groupLabel`, `groupRow`, `groupBar`, `label`, `row`, `bar`, `progress`, `milestone`, `canvas`, `line`, `today`, `links`, `link`, `arrow`, `ghost`, `empty`, `emptyLabel`, `emptyText`, `tooltip`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`, `swatch`.
+
 ### Sankey chart
 
 How much flows from what to what: where visitors come from and go, where money comes in and goes out.

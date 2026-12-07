@@ -1,0 +1,120 @@
+import type { GanttTask } from '@badelellc/ui'
+
+/** A release in December 2026. */
+export const release: GanttTask[] = [
+  {
+    key: 'brief',
+    label: 'Write the brief',
+    start: '2026-12-01',
+    end: '2026-12-02',
+    progress: 1,
+    group: 'Design',
+  },
+  {
+    key: 'flows',
+    label: 'User flows',
+    start: '2026-12-03',
+    end: '2026-12-07',
+    progress: 1,
+    group: 'Design',
+    dependsOn: ['brief'],
+  },
+  {
+    key: 'mockups',
+    label: 'Mockups',
+    start: '2026-12-07',
+    end: '2026-12-11',
+    progress: 0.6,
+    group: 'Design',
+    dependsOn: ['flows'],
+  },
+  {
+    key: 'schema',
+    label: 'Database schema',
+    start: '2026-12-03',
+    end: '2026-12-05',
+    progress: 1,
+    group: 'Build',
+    dependsOn: ['brief'],
+  },
+  {
+    key: 'api',
+    label: 'API',
+    start: '2026-12-07',
+    end: '2026-12-16',
+    progress: 0.3,
+    group: 'Build',
+    dependsOn: ['schema'],
+  },
+  {
+    key: 'app',
+    label: 'App screens',
+    start: '2026-12-12',
+    end: '2026-12-22',
+    group: 'Build',
+    dependsOn: ['mockups'],
+  },
+  {
+    key: 'qa',
+    label: 'Testing',
+    start: '2026-12-21',
+    end: '2026-12-28',
+    group: 'Ship',
+    color: 'warning',
+    dependsOn: ['api', 'app'],
+  },
+  {
+    key: 'launch',
+    label: 'Launch',
+    start: '2026-12-29',
+    milestone: true,
+    group: 'Ship',
+    color: 'success',
+    dependsOn: ['qa'],
+  },
+]
+
+/** A year of a roadmap. */
+export const roadmap: GanttTask[] = [
+  {
+    label: 'Research',
+    start: '2026-01-05',
+    end: '2026-02-20',
+    progress: 1,
+    color: 1,
+  },
+  {
+    label: 'Prototype',
+    start: '2026-02-16',
+    end: '2026-04-10',
+    progress: 1,
+    color: 2,
+  },
+  {
+    label: 'Private beta',
+    start: '2026-04-13',
+    end: '2026-07-03',
+    progress: 1,
+    color: 3,
+  },
+  {
+    label: 'Public beta',
+    start: '2026-07-06',
+    end: '2026-10-09',
+    progress: 0.8,
+    color: 4,
+  },
+  {
+    label: 'Version 1.0',
+    start: '2026-10-15',
+    milestone: true,
+    color: 'success',
+  },
+  {
+    label: 'Enterprise',
+    start: '2026-10-12',
+    end: '2026-12-31',
+    progress: 0.2,
+    color: 5,
+  },
+]

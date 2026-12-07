@@ -36,6 +36,7 @@ import type { FileUploadProps } from './components/file-upload/file-upload'
 import type { FiltersProps } from './components/filters/filters'
 import type { FormFieldProps, FormProps } from './components/form/form'
 import type { FunnelChartProps } from './components/funnel-chart/funnel-chart'
+import type { GanttChartProps } from './components/gantt-chart/gantt-chart'
 import type { GaugeProps } from './components/gauge/gauge'
 import type { HighlightProps } from './components/highlight/highlight'
 import type { HistogramControlsProps, HistogramProps } from './components/histogram/histogram'
@@ -202,6 +203,7 @@ export interface ComponentDefaults {
   MProgressBar?: Partial<ProgressBarProps>
   MScatterChart?: Partial<ScatterChartProps>
   MFunnelChart?: Partial<FunnelChartProps>
+  MGanttChart?: Partial<GanttChartProps>
   MSankeyChart?: Partial<SankeyChartProps>
   MTreemap?: Partial<TreemapProps>
   MGauge?: Partial<GaugeProps>
