@@ -8,9 +8,24 @@ useHead({ title: '@badelellc/ui' })
       @badelellc/ui
     </h1>
     <p class="mt-2 max-w-prose text-body-lg text-on-surface-variant">
+      A Vue 3 and Nuxt 4 UI framework on Tailwind CSS v4: over 90 components with a Material and a Normal theme, light and dark, server rendering, and every part open to your classes.
+    </p>
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <MButton to="/getting-started/installation" icon="arrow_forward">
+        Get started
+      </MButton>
+      <MButton to="/getting-started/quickstart" variant="outlined">
+        Quickstart
+      </MButton>
+      <MCopyButton value="pnpm add @badelellc/ui" variant="text" :ui="{ buttonLabel: 'font-mono' }">
+        pnpm add @badelellc/ui
+      </MCopyButton>
+    </div>
+    <p class="mt-4 max-w-prose text-xs text-on-surface-variant">
       Every page has a playground for props and slots, live examples whose code you can edit, and an API table generated from the source. The switches in the header change theme, colour scheme, shape and ripple for the whole site.
     </p>
-    <section v-for="group in PAGE_GROUPS" :key="group.title" class="mt-10">
+
+    <section v-for="group in [...GUIDE_SECTIONS, ...PAGE_GROUPS]" :key="group.title" class="mt-10">
       <h2 class="text-title-lg">
         {{ group.title }}
       </h2>

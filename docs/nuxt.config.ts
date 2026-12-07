@@ -16,6 +16,7 @@ export default defineNuxtConfig({
   // Order matters: the longer key must match first.
   alias: {
     '@badelellc/ui/code': ui('runtime/code/index.ts'),
+    '@badelellc/ui/editor': ui('runtime/editor/index.ts'),
     '@badelellc/ui/geo': ui('runtime/geo/index.ts'),
     '@badelellc/ui': ui('runtime/index.ts'),
   },

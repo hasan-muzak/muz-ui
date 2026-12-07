@@ -22,7 +22,7 @@ styled through its `ui` prop.
 - [Default props](#default-props)
 - [Snackbars](#snackbars)
 - [Forms](#forms)
-- [Code blocks and maps](#code-blocks-and-maps)
+- [Code blocks, JSON editor and maps](#code-blocks-json-editor-and-maps)
 - [Server rendering](#server-rendering)
 
 ## Requirements
@@ -418,15 +418,36 @@ async function send(data: typeof form.value) {
 </template>
 ```
 
-## Code blocks and maps
+## Code blocks, JSON editor and maps
 
-Two larger components live in their own entries, so apps that don't use them
+Three larger components live in their own entries, so apps that don't use them
 don't pay for them:
 
 ```ts
 import { MCodeBlock } from '@badelellc/ui/code' // Shiki highlighting
+import { MJsonEditor } from '@badelellc/ui/editor' // CodeMirror 6
 import { world } from '@badelellc/ui/geo' // countries for MGeoChart
 ```
+
+In Nuxt and with the Vite plugin they are auto-imported like the rest.
+
+`MJsonEditor` is a real code editor for JSON: Tab indents, Enter splits brackets,
+brackets and quotes close themselves, objects fold, errors are marked where they
+are, and Format (Shift+Alt+F) lays the text out. `v-model` is the text; `@change`
+gives the parsed value:
+
+```vue
+<script setup lang="ts">
+const json = ref('{ "retries": 3 }')
+const config = ref<unknown>()
+</script>
+
+<template>
+  <MJsonEditor v-model="json" label="Config" :max-height="400" @change="config = $event" />
+</template>
+```
+
+Keyboard users leave the editor with Escape, then Tab.
 
 ## Server rendering
 

@@ -1251,6 +1251,24 @@ are already the text fields' shared box.
   background is the block's own role. Built-in grammars: `vue`, `vue-html`
   (template fragments), `html`, `css`, `js`, `ts`, `json`, `bash`; more through
   `registerLanguages()`. Still to add: inline `MCode`, line highlighting.
+- `@badelellc/ui/editor` (**built** 2026-12-07): `MJsonEditor`, a real JSON editor on
+  **CodeMirror 6** (its packages one by one, not the `codemirror` bundle; no Monaco, about
+  ten times larger; no `vue-codemirror`, a thin wrapper of our own in
+  `components/json-editor/editor.ts`). About 128 KB gzip, only in that entry.
+  - `v-model` is the **text**, as typed, also while it does not parse: a parsed `v-model`
+    would lose the user's layout and every half-typed state. `@change` gives the value
+    after each change that parses, `@parse-error` where it stops parsing.
+  - Tab indents (`indentWithTab`); keyboard users leave with Escape, then Tab, CodeMirror's
+    own way out. Enter splits brackets, brackets and quotes close, folding, search
+    (Mod-F), history, Shift+Alt+F formats. Format and Minify are `JSON.stringify`, so very
+    large integers lose precision.
+  - Errors: `JSON.parse`'s message without the engine's place; the place from the
+    message (V8, Firefox) or else from the syntax tree's first error node (Safari, some V8
+    messages). Lint underline and gutter dot, plus the field's error row.
+  - Server: a `<pre>` of the text at the same size; the view starts in `onMounted`.
+  - Look: frame, toolbar and support row are recipe slots. CodeMirror's own DOM is themed
+    with `EditorView.theme` from `--mz-*` tokens, so it follows theme and scheme; syntax
+    colours are `--mz-syntax-key/-string/-number/-keyword`, Light+ and Dark+ as Shiki's.
 
 ### 5.12 Layout system (Phase 4)
 
@@ -1710,7 +1728,7 @@ The CSS file is the same three imports as above.
 | **4. Layout** | Navigation rail and sidebar (**done**), notifications (**done**), app layout and app bar with drawer and kept state (**done**), page header (**done**), ready-made layouts (5.12): auth page (**done**), settings; landing pages (5.12a): frame, section, section header, hero and shader (**done**); landing components (5.12): site header with mega menus (**done**) | |
 | **4b. Landing blocks** | Removed on 2026-12-07, to be written again (5.12a) | — |
 | **5. Data** | Cohort table (**done**), Table (**done**, our own, see Table above), virtual list (VueUse `useVirtualList`), Pagination (**done**), Empty state (**done**), Filters (**done**), table toolbar and bulk actions (**done**), Description list (**done**), Log viewer (**done**, virtual, loads at both ends, live), sortable list and kanban (**done**, our own drag engine `internal/useDragSort.ts`: sortablejs has no keyboard and moves the DOM under Vue), tree (**done**, Reka Tree), status tracker and dot (**done**) | |
-| **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); scatter/bubble, funnel and category bar (**done**); geo chart with `@badelellc/ui/geo` (**done**); inline `MCode` and line highlighting for `@badelellc/ui/code` (5.11) | Code block done |
+| **6. Charts and code** | Line, area, bar, donut, radar and heatmap chart, histogram, metric, chart card (done); scatter/bubble, funnel and category bar (**done**); geo chart with `@badelellc/ui/geo` (**done**); inline `MCode` and line highlighting for `@badelellc/ui/code` (5.11); JSON editor `@badelellc/ui/editor` (**done**) | Code block done |
 | **7. Normal theme** | Final token values and every recipe, from the Cloudflare references | Blocked on references; can run in parallel with 1–6 |
 | **Landing: pricing** | Removed on 2026-12-07, to be written again (5.12a) | — |
 | **8. Hardening** | Automatic icon-name detection for subsetting, docs sidebar and search, visual regression tests, CI, first SaaS migration | |

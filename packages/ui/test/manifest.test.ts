@@ -3,6 +3,7 @@ import { COMPONENTS, COMPOSABLES, ENTRY_COMPONENTS } from '../src/build/manifest
 import { generateAppCss, runtimeConfig, symbolFontFamilies } from '../src/build/options'
 import * as runtime from '../src/runtime'
 import * as code from '../src/runtime/code'
+import * as editor from '../src/runtime/editor'
 import { MuzResolver } from '../src/vite'
 
 describe('auto-import manifest', () => {
@@ -17,9 +18,13 @@ describe('auto-import manifest', () => {
   })
 
   it('lists the components of the separate entries', () => {
-    const exported = Object.keys(code).filter(name => /^M[A-Z]/.test(name)).map(name => name.slice(1))
+    const exported = [
+      ...Object.keys(code),
+      ...Object.keys(editor),
+    ].filter(name => /^M[A-Z]/.test(name)).map(name => name.slice(1))
     expect(Object.keys(ENTRY_COMPONENTS)).toEqual(exported)
     expect(MuzResolver().resolve('MCodeBlock')).toEqual({ name: 'MCodeBlock', from: '@badelellc/ui/code' })
+    expect(MuzResolver().resolve('MJsonEditor')).toEqual({ name: 'MJsonEditor', from: '@badelellc/ui/editor' })
   })
 
   it('resolves prefixed names and leaves others alone', () => {
@@ -77,9 +82,11 @@ describe('build options', () => {
       'check',
       'check_circle',
       'close',
+      'compress',
       'content_copy',
       'error',
       'expand_more',
+      'format_align_left',
       'home',
       'hourglass_top',
       'info',

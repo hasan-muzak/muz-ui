@@ -308,6 +308,15 @@
     --mz-row-pressed: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.07));
 
     /*
+     * Syntax colours of the JSON editor: VS Code's Light+ and Dark+, as code blocks have
+     * through Shiki, so an editor beside a code block reads the same.
+     */
+    --mz-syntax-key: light-dark(#0451a5, #9cdcfe);
+    --mz-syntax-string: light-dark(#a31515, #ce9178);
+    --mz-syntax-number: light-dark(#098658, #b5cea8);
+    --mz-syntax-keyword: light-dark(#0000ff, #569cd6);
+
+    /*
      * The two shadows of every elevation, near and far. The colour is the scheme's shadow
      * (a blue-black in light, black in dark); dark needs far more of it to be seen.
      */

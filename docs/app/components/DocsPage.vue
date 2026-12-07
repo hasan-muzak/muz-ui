@@ -25,9 +25,12 @@ const component = props.component ? meta[props.component] : undefined
         [&_:not(pre)>code]:rounded-xs [&_:not(pre)>code]:bg-surface-container-high [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[0.8125em] [&_:not(pre)>code]:text-on-surface"
     >
       <header>
-        <h1 class="text-headline-lg">
-          {{ props.title }}
-        </h1>
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <h1 class="text-headline-lg">
+            {{ props.title }}
+          </h1>
+          <DocsPageActions class="mt-1" />
+        </div>
         <p class="text-body-lg">
           {{ props.description }}
         </p>

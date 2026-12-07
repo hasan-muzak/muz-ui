@@ -113,6 +113,7 @@ export const COMPONENTS = [
 /** Components that live in a separate entry so their dependencies stay out of the main bundle. */
 export const ENTRY_COMPONENTS: Record<string, string> = {
   CodeBlock: '@badelellc/ui/code',
+  JsonEditor: '@badelellc/ui/editor',
 }
 
 export const COMPOSABLES = [

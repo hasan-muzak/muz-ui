@@ -9,6 +9,25 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 - [Full reference](https://github.com/hasan-muzak/muz-ui/blob/main/llms-full.txt): setup, conventions and the API of every component
 - [Project definition](https://github.com/hasan-muzak/muz-ui/blob/main/project.md): architecture, decisions and roadmap
 
+## Getting started
+
+- [Introduction](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/getting-started/index.vue): What the library is and what it gives an app.
+- [Installation](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/getting-started/installation.vue): Add it to a Nuxt app: one module, one stylesheet.
+- [Vite and Vue](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/getting-started/vite.vue): Add it to a Vue app built with Vite, without Nuxt.
+- [Quickstart](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/getting-started/quickstart.vue): A first screen with fields, a choice and buttons.
+- [AI agents](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/getting-started/ai.vue): Every page as Markdown, and llms.txt for coding agents.
+
+## Guides
+
+- [Configuration](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/guides/configuration.vue): Every setting, at build time and at runtime.
+- [Colours and themes](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/guides/colours.vue): A brand colour, the colour roles, and switching themes.
+- [Light and dark](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/guides/dark-mode.vue): The visitor's scheme, remembered and applied before paint.
+- [Styling](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/guides/styling.vue): class and ui: any element of any component.
+- [Default props](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/guides/defaults.vue): Change a component everywhere, or in part of a page.
+- [Icons](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/guides/icons.vue): Material Symbols, self-hosted and cut down.
+- [Forms](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/guides/forms.vue): Validation with Regle, errors under fields.
+- [Server rendering](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/guides/server-rendering.vue): What renders where, and how it stays in step.
+
 ## Actions
 
 - [Button](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/button.vue): Buttons let people take an action or make a choice with one tap. `MButton`
@@ -34,6 +53,7 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 - [Switch](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/switch.vue): Turns one thing on or off, at once. `MSwitch`
 - [Text field](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/text-field.vue): One line of text: names, addresses, passwords and searches. `MTextField`
 - [Textarea](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/textarea.vue): More than one line of text. It grows with what is in it. `MTextarea`
+- [JSON editor](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/json-editor.vue): Edit JSON as code: indenting, brackets, folding, errors where they are, and Format. `MJsonEditor`
 
 ## Date and time
 

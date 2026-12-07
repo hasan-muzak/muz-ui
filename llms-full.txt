@@ -1421,6 +1421,61 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 
 Parts for `ui`: `root`, `label`, `required`, `main`, `container`, `outline`, `notch`, `notchLabel`, `leading`, `leadingIcon`, `content`, `prefix`, `input`, `placeholder`, `tag`, `suffix`, `trailing`, `trailingIcon`, `spinner`, `button`, `buttonIcon`, `steps`, `step`, `stepIcon`, `support`, `description`, `error`, `errorIcon`, `errorText`, `counter`, `spinnerTrack`, `spinnerArc`, `buttonRipple`, `buttonRippleWave`, `area`, `mirror`.
 
+### JSON editor
+
+Edit JSON as code: indenting, brackets, folding, errors where they are, and Format.
+
+#### MJsonEditor
+
+```ts
+import { MJsonEditor } from '@badelellc/ui/editor'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/json-editor/JsonEditor.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `string` |  | Name of the field, above it. Use the `label` slot for markup. Without either, set `aria-label`. |
+| `description` | `string` |  | Text below the editor. |
+| `error` | `string` |  | Message in place of the description. Also marks it as invalid. Text that does not parse shows its own. |
+| `invalid` | `boolean` |  | Marks it as invalid without a message. |
+| `required` | `boolean` |  |  |
+| `readonly` | `boolean` |  | Can be read, selected and copied, not changed. |
+| `disabled` | `boolean` |  |  |
+| `placeholder` | `string` |  | Shown while it is empty. |
+| `name` | `string` |  | Name in a submitted form: a hidden input carries the text. |
+| `indent` | `2 \| 4 \| '	'` | `2` | Spaces per level, or `'\t'`, for Enter, Tab and Format. |
+| `lineNumbers` | `boolean` | `true` | Line numbers in the gutter. |
+| `folding` | `boolean` | `true` | Arrows in the gutter to fold objects and lists. |
+| `wrap` | `boolean` |  | Long lines wrap instead of scrolling sideways. |
+| `toolbar` | `boolean` | `true` | The row of Format, Minify and Copy above the text, with the cursor's place. |
+| `formatOnBlur` | `boolean` |  | Format the text when it is left, if it parses. |
+| `height` | `string \| number` |  | Fixed height. A number is pixels, written in rem. Without it the editor grows with the text between `minHeight` and `maxHeight`. |
+| `minHeight` | `string \| number` | `160` | Least height. |
+| `maxHeight` | `string \| number` | `480` | Most height; then it scrolls. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Text size: `xs` 12px, `sm` 13px, `md` 14px, `lg` 15px, `xl` 16px. |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info'` | `'primary'` | Accent family of the line around it and the cursor, while it has focus. |
+| `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The theme decides when not set. |
+| `formatLabel` | `string` | `'Format'` | Label of the Format button. |
+| `minifyLabel` | `string` | `'Minify'` | Label of the Minify button. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `JsonEditorSlots` |  | Extra classes per part. |
+| `modelValue` | `string \| null` | `''` | The JSON as text, as it is typed: also while it does not parse, and with its own layout. The value comes with `@change`. |
+
+| Slot | Description |
+|---|---|
+| `label` | Replaces the label text. |
+| `description` | Replaces `description`. |
+| `actions` | More actions in the toolbar, after Format, Minify and Copy. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `update:modelValue` | `[value: string \| null]` |  |
+| `change` | `[value: unknown]` |  |
+| `parseError` | `[error: JsonEditorError \| undefined]` |  |
+
+Parts for `ui`: `root`, `label`, `required`, `frame`, `toolbar`, `actions`, `position`, `editor`, `fallback`, `support`, `description`, `error`, `errorIcon`, `errorText`, `errorPlace`, `formatRipple`, `format`, `formatRippleWave`, `formatIcon`, `formatSpinner`, `formatSpinnerTrack`, `formatSpinnerArc`, `formatLabel`, `formatLeadingIcon`, `formatTrailingIcon`, `minifyRipple`, `minify`, `minifyRippleWave`, `minifyIcon`, `minifySpinner`, `minifySpinnerTrack`, `minifySpinnerArc`, `minifyLabel`, `minifyLeadingIcon`, `minifyTrailingIcon`, `copy`, `copyButtonRipple`, `copyButtonRippleWave`, `copyButton`, `copyButtonIcon`, `copyTooltip`, `copyTooltipArrow`, `copyButtonSpinner`, `copyButtonSpinnerTrack`, `copyButtonSpinnerArc`, `copyButtonLabel`, `copyButtonLeadingIcon`, `copyButtonTrailingIcon`.
+
 ## Date and time
 
 ### Calendar

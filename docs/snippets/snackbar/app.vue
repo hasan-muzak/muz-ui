@@ -1,0 +1,4 @@
+<template>
+  <NuxtPage />
+  <MSnackbarHost />
+</template>

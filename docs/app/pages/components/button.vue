@@ -28,7 +28,7 @@
 
     <DocsSection title="Sizes">
       <p>
-        <code>sm</code> is 28px tall, <code>md</code> 32px and <code>lg</code> 40px. Small and medium use 12px text, which suits dense product screens; <code>lg</code> is the size Material specifies.
+        <code>xs</code> is 28px tall, <code>sm</code> 36px, <code>md</code> 42px, <code>lg</code> 48px and <code>xl</code> 56px, the same heights as fields, so a button and a field sit side by side. Text is 14px from <code>sm</code> to <code>lg</code>, 12px at <code>xs</code> and 16px at <code>xl</code>.
       </p>
       <DocsDemo name="button/Sizes" />
     </DocsSection>

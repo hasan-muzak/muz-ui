@@ -38,6 +38,7 @@ import type { FunnelChartProps } from './components/funnel-chart/funnel-chart'
 import type { HighlightProps } from './components/highlight/highlight'
 import type { HistogramControlsProps, HistogramProps } from './components/histogram/histogram'
 import type { IconProps } from './components/icon/icon'
+import type { JsonEditorProps } from './components/json-editor/json-editor'
 import type { KanbanProps } from './components/kanban/kanban'
 import type { KbdProps } from './components/kbd/kbd'
 import type { ListGroupProps, ListItemProps, ListProps } from './components/list/list'
@@ -146,6 +147,7 @@ export interface ComponentDefaults {
   MHistogram?: Partial<HistogramProps>
   MHistogramControls?: Partial<HistogramControlsProps>
   MIcon?: Partial<IconProps>
+  MJsonEditor?: Partial<JsonEditorProps>
   MKbd?: Partial<KbdProps>
   MLineChart?: Partial<LineChartProps>
   MList?: Partial<ListProps>

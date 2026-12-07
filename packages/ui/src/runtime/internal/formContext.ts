@@ -36,6 +36,7 @@ export const CONTROLS: ReadonlySet<keyof ComponentDefaults> = new Set<keyof Comp
   'MDateRangeField',
   'MFileField',
   'MFileUpload',
+  'MJsonEditor',
   'MNumberField',
   'MOtpField',
   'MRadioGroup',

@@ -12,8 +12,10 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { COMPONENTS, COMPOSABLES, PACKAGE_NAME } from '../../packages/ui/src/build/manifest'
 import { ACCENT_FAMILIES, SURFACE_ROLES } from '../../packages/ui/src/runtime/color/roles'
-import { PAGE_GROUPS } from '../app/utils/nav'
+import { GUIDE_SECTIONS, PAGE_GROUPS } from '../app/utils/nav'
+import { apiMarkdown } from '../shared/api-markdown'
 import { collect } from '../shared/collect-meta'
+import { markdownProblems } from '../shared/page-markdown'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const pages = fileURLToPath(new URL('../app/pages', import.meta.url))
@@ -66,40 +68,7 @@ function setup(): string {
   return text.slice(start, end).replace('## 6. Usage', '## Setup').replace(/^### /gm, '### ').trim()
 }
 
-const cell = (text: string | undefined): string => (text ?? '').replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ').trim()
-
-function api(meta: ComponentMeta): string {
-  const out = [
-    `#### ${meta.name}`,
-    '',
-    '```ts',
-    `import { ${meta.name} } from '${meta.from}'`,
-    '```',
-    '',
-    `Source: ${source(`packages/ui/src/runtime/${meta.file}`)}`,
-  ]
-  if (meta.props.length) {
-    out.push('', '| Prop | Type | Default | Description |', '|---|---|---|---|')
-    for (const prop of meta.props) {
-      out.push(`| \`${prop.name}\`${prop.required ? ' (required)' : ''} | \`${cell(prop.type)}\` | ${prop.default
-        ? `\`${cell(prop.default)}\``
-        : ''} | ${cell(prop.description)} |`)
-    }
-  }
-  if (meta.slots.length) {
-    out.push('', '| Slot | Description |', '|---|---|')
-    for (const slot of meta.slots)
-      out.push(`| \`${slot.name}\` | ${cell(slot.description)} |`)
-  }
-  if (meta.events.length) {
-    out.push('', '| Event | Payload | Description |', '|---|---|---|')
-    for (const event of meta.events)
-      out.push(`| \`${event.name}\` | \`${cell(event.type)}\` | ${cell(event.description)} |`)
-  }
-  if (meta.parts.length)
-    out.push('', `Parts for \`ui\`: ${meta.parts.map(part => `\`${part}\``).join(', ')}.`)
-  return out.join('\n')
-}
+const api = (meta: ComponentMeta): string => apiMarkdown(meta, { heading: 4, source })
 
 const CONVENTIONS = `## How the components work
 
@@ -169,6 +138,16 @@ function index(groups: ReturnType<typeof pagesOf>): string {
     `- [Full reference](${source('llms-full.txt')}): setup, conventions and the API of every component`,
     `- [Project definition](${source('project.md')}): architecture, decisions and roadmap`,
   ]
+  // The guides, read in order. On the docs site every page is also Markdown at its path + `.md`.
+  for (const section of GUIDE_SECTIONS) {
+    out.push('', `## ${section.title}`, '')
+    for (const page of section.pages) {
+      const file = existsSync(join(pages, `${page.to}.vue`))
+        ? `${page.to}.vue`
+        : `${page.to}/index.vue`
+      out.push(`- [${page.title}](${source(`docs/app/pages${file}`)}): ${page.description}`)
+    }
+  }
   for (const group of groups) {
     out.push('', `## ${group.title}`, '')
     for (const page of group.pages)
@@ -198,5 +177,14 @@ for (const [name, content] of Object.entries(files)) {
     console.log(`wrote ${name} (${(content.length / 1024).toFixed(0)} KB)`)
   }
 }
-if (stale)
+// Every page is served as Markdown too (`shared/page-markdown.ts`); none may lose its text.
+const problems = markdownProblems({
+  pages,
+  demos: fileURLToPath(new URL('../app/demos', import.meta.url)),
+  snippets: fileURLToPath(new URL('../snippets', import.meta.url)),
+  source,
+}, meta)
+for (const problem of problems)
+  console.error(problem)
+if (stale || problems.length)
   process.exit(1)

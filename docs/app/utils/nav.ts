@@ -10,7 +10,104 @@ export interface NavGroup {
   pages: NavItem[]
 }
 
-/** Every page, by what it is for. In the order of the sidebar and the start page. */
+/** Pages that are read in order, above the components in the sidebar. */
+export interface NavSection {
+  title: string
+  pages: NavItem[]
+}
+
+export const GUIDE_SECTIONS: NavSection[] = [
+  {
+    title: 'Getting started',
+    pages: [
+      {
+        title: 'Introduction',
+        to: '/getting-started',
+        description: 'What the library is and what it gives an app.',
+        icon: 'waving_hand',
+      },
+      {
+        title: 'Installation',
+        to: '/getting-started/installation',
+        description: 'Add it to a Nuxt app: one module, one stylesheet.',
+        icon: 'download',
+      },
+      {
+        title: 'Vite and Vue',
+        to: '/getting-started/vite',
+        description: 'Add it to a Vue app built with Vite, without Nuxt.',
+        icon: 'bolt',
+      },
+      {
+        title: 'Quickstart',
+        to: '/getting-started/quickstart',
+        description: 'A first screen with fields, a choice and buttons.',
+        icon: 'rocket_launch',
+      },
+      {
+        title: 'AI agents',
+        to: '/getting-started/ai',
+        description: 'Every page as Markdown, and llms.txt for coding agents.',
+        icon: 'smart_toy',
+      },
+    ],
+  },
+  {
+    title: 'Guides',
+    pages: [
+      {
+        title: 'Configuration',
+        to: '/guides/configuration',
+        description: 'Every setting, at build time and at runtime.',
+        icon: 'settings',
+      },
+      {
+        title: 'Colours and themes',
+        to: '/guides/colours',
+        description: 'A brand colour, the colour roles, and switching themes.',
+        icon: 'palette',
+      },
+      {
+        title: 'Light and dark',
+        to: '/guides/dark-mode',
+        description: 'The visitor\'s scheme, remembered and applied before paint.',
+        icon: 'dark_mode',
+      },
+      {
+        title: 'Styling',
+        to: '/guides/styling',
+        description: 'class and ui: any element of any component.',
+        icon: 'brush',
+      },
+      {
+        title: 'Default props',
+        to: '/guides/defaults',
+        description: 'Change a component everywhere, or in part of a page.',
+        icon: 'tune',
+      },
+      {
+        title: 'Icons',
+        to: '/guides/icons',
+        description: 'Material Symbols, self-hosted and cut down.',
+        icon: 'interests',
+      },
+      {
+        title: 'Forms',
+        to: '/guides/forms',
+        description: 'Validation with Regle, errors under fields.',
+        icon: 'checklist',
+      },
+      {
+        title: 'Server rendering',
+        to: '/guides/server-rendering',
+        description: 'What renders where, and how it stays in step.',
+        icon: 'dns',
+      },
+    ],
+  },
+]
+
+/** The components, by what they are for. In the order of the sidebar and the start page. */
 export const PAGE_GROUPS: NavGroup[] = [
   {
     title: 'Actions',
@@ -141,6 +238,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         to: '/components/textarea',
         description: 'More than one line of text. It grows with what is in it.',
         icon: 'notes',
+      },
+      {
+        title: 'JSON editor',
+        to: '/components/json-editor',
+        description: 'Edit JSON as code: indenting, brackets, folding, errors where they are, and Format.',
+        icon: 'data_object',
       },
     ],
   },

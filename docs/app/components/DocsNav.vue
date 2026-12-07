@@ -9,7 +9,11 @@ watch(() => route.path, (path) => {
   if (group && !opened.value.includes(group))
     opened.value = [...opened.value, group]
 })
-const items = PAGE_GROUPS.map(({ title, icon, pages }) => ({
+const sections = GUIDE_SECTIONS.map(({ title, pages }) => ({
+  title,
+  items: pages.map(page => ({ title: page.title, to: page.to, icon: page.icon })),
+}))
+const groups = PAGE_GROUPS.map(({ title, icon, pages }) => ({
   title,
   icon,
   value: title,
@@ -18,7 +22,16 @@ const items = PAGE_GROUPS.map(({ title, icon, pages }) => ({
 </script>
 
 <template>
-  <nav aria-label="Components">
-    <MList v-model:opened="opened" guides navigation color="secondary" :items="items" />
+  <nav aria-label="Documentation">
+    <template v-for="section in sections" :key="section.title">
+      <p class="px-3 pt-4 pb-1 text-xs font-medium text-on-surface-variant first:pt-2">
+        {{ section.title }}
+      </p>
+      <MList navigation color="secondary" :items="section.items" />
+    </template>
+    <p class="px-3 pt-4 pb-1 text-xs font-medium text-on-surface-variant">
+      Components
+    </p>
+    <MList v-model:opened="opened" guides navigation color="secondary" :items="groups" />
   </nav>
 </template>
