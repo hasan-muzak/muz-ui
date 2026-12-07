@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { h } from 'vue'
 import { MAccordion, MAccordionItem, MAlert, MButton, MDialog, MDrawer, MPopover, MTooltip } from '../src/runtime'
 import MCodeBlock from '../src/runtime/components/code-block/CodeBlock.vue'
+import MCodeGroup from '../src/runtime/components/code-group/CodeGroup.vue'
 import { settle, withMuz } from './overlay-utils'
 
 enableAutoUnmount(afterEach)
@@ -19,6 +20,15 @@ const surfaces = {
     MCodeBlock,
     '[data-lang]',
     { code: 'x' },
+  ],
+  MCodeGroup: [
+    MCodeGroup,
+    '[data-mz-code-group]',
+    {
+      files: [
+        { name: 'x.ts', code: 'x' },
+      ],
+    },
   ],
   MDialog: [
     MDialog,

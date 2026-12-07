@@ -19,6 +19,7 @@ import type { CheckboxGroupProps, CheckboxProps } from './components/checkbox/ch
 import type { ChipGroupProps, ChipProps } from './components/chip/chip'
 import type { ClockProps } from './components/clock/clock'
 import type { CodeBlockProps } from './components/code-block/code-block'
+import type { CodeGroupProps } from './components/code-group/code-group'
 import type { CohortTableProps } from './components/cohort-table/cohort-table'
 import type { CommandCenterProps } from './components/command-center/command-center'
 import type { CopyButtonProps } from './components/copy-button/copy-button'
@@ -147,6 +148,7 @@ export interface ComponentDefaults {
   MCohortTable?: Partial<CohortTableProps>
   MChipGroup?: Partial<ChipGroupProps>
   MCodeBlock?: Partial<CodeBlockProps>
+  MCodeGroup?: Partial<CodeGroupProps>
   MDateField?: Partial<DateFieldProps>
   MDateRangeField?: Partial<DateRangeFieldProps>
   MDialog?: Partial<DialogProps>

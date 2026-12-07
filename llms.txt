@@ -103,6 +103,7 @@ Components are `M` + their name and are auto-imported in Nuxt. Style with the co
 - [Kanban](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/kanban.vue): Columns of cards that move between them as their state changes. `MKanban`
 - [Filters](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/filters.vue): Narrow a list down: a panel of every filter, and a tag for each one that is set. `MFilters`
 - [Code block](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/code-block.vue): Syntax-highlighted code whose colours follow the theme and colour scheme. `MCodeBlock`
+- [Code group](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/code-group.vue): Several files of code in one block, a tab for each, with the logo of its kind. `MCodeGroup`
 - [Highlight](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/highlight.vue): Marks what someone searched for in a text. `MHighlight`
 - [Icon](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/icon.vue): Material Symbols as a variable font, with fill, weight and grade. `MIcon`
 - [Kbd](https://github.com/hasan-muzak/muz-ui/blob/main/docs/app/pages/components/kbd.vue): Keys of the keyboard, alone or as a shortcut. `MKbd`

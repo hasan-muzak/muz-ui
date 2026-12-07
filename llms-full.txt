@@ -819,7 +819,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `uploading` | `[uploading: boolean]` |  |
 | `update:modelValue` | `[value: T \| undefined]` |  |
 
-Parts for `ui`: `root`, `label`, `required`, `zone`, `input`, `icon`, `text`, `title`, `hint`, `button`, `support`, `description`, `error`, `list`, `file`, `thumb`, `preview`, `details`, `name`, `meta`, `size`, `note`, `doneIcon`, `progress`, `actions`, `remove`, `circle`, `buttonRipple`, `buttonRippleWave`, `buttonIcon`, `buttonSpinner`, `buttonSpinnerTrack`, `buttonSpinnerArc`, `buttonLabel`, `buttonLeadingIcon`, `buttonTrailingIcon`, `retryRipple`, `retry`, `retryRippleWave`, `retryIcon`, `retrySpinner`, `retrySpinnerTrack`, `retrySpinnerArc`, `retryLabel`, `retryLeadingIcon`, `retryTrailingIcon`, `removeButtonRipple`, `removeButton`, `removeButtonRippleWave`, `removeButtonIcon`, `removeButtonSpinner`, `removeButtonSpinnerTrack`, `removeButtonSpinnerArc`, `removeButtonLabel`, `removeButtonLeadingIcon`, `removeButtonTrailingIcon`, `fileIcon`, `fileIconFormat`, `fileIconPaper`, `progressValue`, `progressTrack`, `progressLabel`, `progressHeader`, `progressBar`, `progressBuffer`, `progressMover`, `progressRest`, `progressStop`, `progressLongBar`, `progressShortBar`, `circleIcon`, `circleContent`, `circleTrack`, `circleBar`, `circleSvg`.
+Parts for `ui`: `root`, `label`, `required`, `zone`, `input`, `icon`, `text`, `title`, `hint`, `button`, `support`, `description`, `error`, `list`, `file`, `thumb`, `preview`, `details`, `name`, `meta`, `size`, `note`, `doneIcon`, `progress`, `actions`, `remove`, `circle`, `buttonRipple`, `buttonRippleWave`, `buttonIcon`, `buttonSpinner`, `buttonSpinnerTrack`, `buttonSpinnerArc`, `buttonLabel`, `buttonLeadingIcon`, `buttonTrailingIcon`, `retryRipple`, `retry`, `retryRippleWave`, `retryIcon`, `retrySpinner`, `retrySpinnerTrack`, `retrySpinnerArc`, `retryLabel`, `retryLeadingIcon`, `retryTrailingIcon`, `removeButtonRipple`, `removeButton`, `removeButtonRippleWave`, `removeButtonIcon`, `removeButtonSpinner`, `removeButtonSpinnerTrack`, `removeButtonSpinnerArc`, `removeButtonLabel`, `removeButtonLeadingIcon`, `removeButtonTrailingIcon`, `fileIcon`, `fileIconLogo`, `fileIconFormat`, `fileIconPaper`, `progressValue`, `progressTrack`, `progressLabel`, `progressHeader`, `progressBar`, `progressBuffer`, `progressMover`, `progressRest`, `progressStop`, `progressLongBar`, `progressShortBar`, `circleIcon`, `circleContent`, `circleTrack`, `circleBar`, `circleSvg`.
 
 #### MFileIcon
 
@@ -835,9 +835,10 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `format` | `string` |  | Text in place of the extension, such as `CSV`. Up to four letters fit. |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error' \| 'success' \| 'warning' \| 'info' \| 'neutral'` |  | By the kind of file when not set. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | `xs` 20px, `sm` 24px, `md` 32px, `lg` 40px, `xl` 48px. |
+| `logos` | `FileLogoResolver` |  | The logo of a file by its name, shown in place of the sheet when there is one: `fileLogo` from `@badelellc/ui/code`, or the app's own. Not with `format`. |
 | `ui` | `FileIconSlots` |  | Extra classes per part. |
 
-Parts for `ui`: `root`, `paper`, `format`.
+Parts for `ui`: `root`, `paper`, `format`, `logo`.
 
 ### Form
 
@@ -3526,6 +3527,37 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `ui` | `CodeBlockSlots` |  | Extra classes per part. |
 
 Parts for `ui`: `root`, `header`, `filename`, `body`, `copy`, `button`, `copyButtonRipple`, `copyButtonRippleWave`, `copyButton`, `copyButtonIcon`, `copyTooltip`, `copyTooltipArrow`, `copyButtonSpinner`, `copyButtonSpinnerTrack`, `copyButtonSpinnerArc`, `copyButtonLabel`, `copyButtonLeadingIcon`, `copyButtonTrailingIcon`.
+
+### Code group
+
+Several files of code in one block, a tab for each, with the logo of its kind.
+
+#### MCodeGroup
+
+```ts
+import { MCodeGroup } from '@badelellc/ui/code'
+```
+
+Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/components/code-group/CodeGroup.vue
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `files` (required) | `CodeGroupFile[]` |  | The files, one tab each. |
+| `syncKey` | `string` |  | Groups with the same key show the same tab: picking `pnpm` in one picks it in all of them, and the choice is remembered in the browser. Tabs are matched by their text. |
+| `logos` | `false \| FileLogoResolver` |  | The logo of a file by its name. `false` shows no icons. The built-in set when not set. |
+| `copyable` | `boolean` | `true` | Show a copy-to-clipboard button for the selected file. |
+| `radius` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | Corner size, from the theme's shape scale. The theme decides when not set. Always square in `sharp` mode. |
+| `elevation` | `0 \| 1 \| 2 \| 3 \| 4 \| 5` |  | Shadow depth, from the theme's scale. `0` removes the shadow. The theme decides when not set. |
+| `bordered` | `boolean` |  | Draw a thin line around it, or remove the theme's with `false`. Goes well with `:elevation="0"`. The theme decides when not set. |
+| `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
+| `ui` | `CodeGroupSlots` |  | Extra classes per part. |
+| `modelValue` | `string` |  | The name of the selected file. The first one when not set. |
+
+| Event | Payload | Description |
+|---|---|---|
+| `update:modelValue` | `[value: string \| undefined]` |  |
+
+Parts for `ui`: `root`, `header`, `list`, `tab`, `tabIcon`, `tabLogo`, `tabSymbol`, `tabLabel`, `body`, `copy`, `button`, `copyButtonRipple`, `copyButtonRippleWave`, `copyButton`, `copyButtonIcon`, `copyTooltip`, `copyTooltipArrow`, `copyButtonSpinner`, `copyButtonSpinnerTrack`, `copyButtonSpinnerArc`, `copyButtonLabel`, `copyButtonLeadingIcon`, `copyButtonTrailingIcon`.
 
 ### Highlight
 

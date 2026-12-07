@@ -12,6 +12,8 @@ import { chipFab } from '../../components/chip/chip.fab'
 import { chipMaterial } from '../../components/chip/chip.material'
 import { codeBlockFab } from '../../components/code-block/code-block.fab'
 import { codeBlockMaterial } from '../../components/code-block/code-block.material'
+import { codeGroupFab } from '../../components/code-group/code-group.fab'
+import { codeGroupMaterial } from '../../components/code-group/code-group.material'
 import { copyButtonFab } from '../../components/copy-button/copy-button.fab'
 import { copyButtonMaterial } from '../../components/copy-button/copy-button.material'
 import { descriptionListFab } from '../../components/description-list/description-list.fab'
@@ -70,6 +72,7 @@ export const displayRecipes: ThemeRecipe[] = [
   themeRecipe(progressCircleMaterial, progressCircleFab),
   themeRecipe(highlightMaterial, highlightFab),
   themeRecipe(codeBlockMaterial, codeBlockFab),
+  themeRecipe(codeGroupMaterial, codeGroupFab),
   themeRecipe(logViewerMaterial, logViewerFab),
   themeRecipe(fileIconMaterial, fileIconFab),
   themeRecipe(copyButtonMaterial, copyButtonFab),

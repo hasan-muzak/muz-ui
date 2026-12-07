@@ -243,10 +243,10 @@ export type { StepData, StepPanelScope, StepperMount, StepperOrientation, Steppe
 export { default as MStepper } from './components/stepper/Stepper.vue'
 export type { SwitchProps, SwitchTrack } from './components/switch/switch'
 export { default as MSwitch } from './components/switch/Switch.vue'
-
 export type { TableAlign, TableColumn, TableFixed, TableKey, TableProps, TableRow, TableSelectable, TableSize, TableSlots, TableSort, TableStack } from './components/table/table'
 
 export { default as MTable } from './components/table/Table.vue'
+
 export { default as MTab } from './components/tabs/Tab.vue'
 export { default as MTabPanel } from './components/tabs/TabPanel.vue'
 export type {
@@ -269,8 +269,8 @@ export { default as MTag } from './components/tag/Tag.vue'
 export { default as MTagGroup } from './components/tag/TagGroup.vue'
 export type { TextFieldProps, TextFieldType } from './components/text-field/text-field'
 export { default as MTextField } from './components/text-field/TextField.vue'
-
 export type { TextareaProps, TextareaResize } from './components/textarea/textarea'
+
 export type { TextareaSlots } from './components/textarea/textarea'
 export { default as MTextarea } from './components/textarea/Textarea.vue'
 export type { TimeFieldProps, TimeRangeFieldProps } from './components/time-field/time-field'
@@ -310,17 +310,18 @@ export type {
   TokenOverrides,
 } from './config'
 export type { RemoveButtonSlots } from './internal/remove-button'
+export type { SpinnerSlots } from './internal/spinner'
 
 /** Identity helper for a shared config file used by both the app and the build. */
 export function defineMuzConfig<T extends import('./config').MuzConfig>(config: T): T {
   return config
 }
-export type { SpinnerSlots } from './internal/spinner'
 export { createMuz, localStorageAdapter } from './plugin'
 export type { Muz, MuzPluginOptions } from './plugin'
 export { cohortHeat, cohortMeans, cohortShown } from './utils/cohort'
 export { addToDate, endOfDate, formatDate, formatDateRange, formatTime, startOfDate, todayDate } from './utils/date'
 export type { DateRange, DateUnit } from './utils/date'
+export type { FileLogo, FileLogoResolver } from './utils/file-logo'
 export { appliedFilters, filtersFromQuery, filtersToQuery, isFilterActive } from './utils/filters'
 export type { FilterQuery } from './utils/filters'
 export type { GeoArea, GeoColorScale, GeoFeature, GeoFeatureCollection, GeoFeatureField, GeoGeometry, GeoKey, GeoProjectionLike, GeoProjectionName, GeoScale, GeoScaleOptions, GeoShape, GeoShapes } from './utils/geo'

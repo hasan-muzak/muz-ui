@@ -504,6 +504,12 @@ export const PAGE_GROUPS: NavGroup[] = [
         icon: 'code',
       },
       {
+        title: 'Code group',
+        to: '/components/code-group',
+        description: 'Several files of code, a tab for each with its logo.',
+        icon: 'tab_group',
+      },
+      {
         title: 'Highlight',
         to: '/components/highlight',
         description: 'Marks what was searched for.',
