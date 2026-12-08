@@ -8,6 +8,8 @@ export const ganttChartFab = tv({
     corner: 'border-on-surface/10',
     scale: 'border-on-surface/10',
     period: 'border-on-surface/10',
+    loadingCorner: 'border-on-surface/10',
+    loadingScale: 'border-on-surface/10',
     emptyText: 'tracking-tight',
   },
 })

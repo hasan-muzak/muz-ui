@@ -2286,7 +2286,7 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `select` | `[selection: GanttChartSelection]` |  |
 | `update:active` | `[value: string \| number \| null]` |  |
 
-Parts for `ui`: `root`, `scroll`, `plot`, `corner`, `scale`, `periods`, `period`, `ticks`, `tick`, `groupLabel`, `groupRow`, `groupBar`, `label`, `row`, `bar`, `progress`, `milestone`, `canvas`, `line`, `today`, `links`, `link`, `arrow`, `loading`, `loadingRow`, `loadingName`, `loadingLine`, `loadingTrack`, `loadingBar`, `empty`, `emptyArt`, `emptyDrawing`, `emptyAccent`, `emptyBar`, `emptyLine`, `emptyLink`, `emptyLabel`, `emptyText`, `emptyDescription`, `skeleton`, `tooltip`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`, `swatch`, `skeletonContent`, `skeletonBar`.
+Parts for `ui`: `root`, `scroll`, `plot`, `corner`, `scale`, `periods`, `period`, `ticks`, `tick`, `groupLabel`, `groupRow`, `groupBar`, `label`, `row`, `bar`, `progress`, `milestone`, `canvas`, `line`, `today`, `links`, `link`, `arrow`, `loading`, `loadingCorner`, `loadingScale`, `loadingTick`, `loadingGrid`, `loadingGridLine`, `loadingRow`, `loadingName`, `loadingLine`, `loadingTrack`, `loadingBar`, `loadingMilestone`, `empty`, `emptyArt`, `emptyDrawing`, `emptyAccent`, `emptyBar`, `emptyLine`, `emptyLink`, `emptyLabel`, `emptyText`, `emptyDescription`, `skeleton`, `tooltip`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`, `swatch`, `skeletonContent`, `skeletonBar`.
 
 ### Sankey chart
 

@@ -76,9 +76,19 @@ export type GanttChartSlots = {
   link?: string
   /** An arrow's head. */
   arrow?: string
-  /** What stands in while it loads: made-up rows. */
+  /** What stands in while it loads: a made-up scale and made-up rows, as the chart is laid out. */
   loading?: string
-  /** A made-up row. */
+  /** The empty cell above the made-up names. */
+  loadingCorner?: string
+  /** The made-up scale above the made-up bars. */
+  loadingScale?: string
+  /** A made-up date on it. */
+  loadingTick?: string
+  /** The faint lines down from the made-up dates. */
+  loadingGrid?: string
+  /** One of them. */
+  loadingGridLine?: string
+  /** A made-up row, across both columns. */
   loadingRow?: string
   /** Where its made-up name is. */
   loadingName?: string
@@ -88,6 +98,8 @@ export type GanttChartSlots = {
   loadingTrack?: string
   /** Its made-up bar. */
   loadingBar?: string
+  /** A made-up milestone, in place of a bar. */
+  loadingMilestone?: string
   /** What shows without tasks: a drawing of a plan and the text beside it. */
   empty?: string
   /** Where the drawing is. */

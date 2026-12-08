@@ -218,6 +218,12 @@ describe('mGanttChart', () => {
       expect(!!empty.element.querySelector(`.${name}`), name).toBe(true)
     const loadingUi = {
       loading: 'z-loading',
+      loadingCorner: 'z-lcorner',
+      loadingScale: 'z-lscale',
+      loadingTick: 'z-ltick',
+      loadingGrid: 'z-lgrid',
+      loadingGridLine: 'z-lgline',
+      loadingMilestone: 'z-lmilestone',
       loadingRow: 'z-lrow',
       loadingName: 'z-lname',
       loadingLine: 'z-lline',

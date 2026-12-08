@@ -347,23 +347,40 @@ function stateOf(at: number): Record<string, string | undefined> {
 }
 const swatchOf = (key: string): Record<string, string> => ({ '--mz-series': tasks.value.find(row => String(row.key) === key)?.css ?? '' })
 
-/** Made-up bars while it loads, as a plan has them: one after the other, some side by side. */
-const GHOSTS = [
-  [0, 0.3],
-  [0.22, 0.5],
-  [0.45, 0.68],
-  [0.5, 0.85],
-  [0.8, 1],
+/**
+ * Made-up rows while it loads, as a plan has them: names of different lengths, bars one
+ * after the other and some side by side, and a milestone at the end.
+ */
+const GHOSTS: { name: number, from: number, to?: number }[] = [
+  { name: 0.7, from: 0, to: 0.3 },
+  { name: 0.5, from: 0.2, to: 0.48 },
+  { name: 0.62, from: 0.42, to: 0.66 },
+  { name: 0.45, from: 0.5, to: 0.84 },
+  { name: 0.56, from: 0.9 },
 ]
 const ghosts = computed(() => Array.from({
   length: Math.max(1, props.placeholderRows),
 }, (_, at) => {
-  const [left, right] = GHOSTS[at % GHOSTS.length]!
+  const { name, from, to } = GHOSTS[at % GHOSTS.length]!
   return {
-    left: percent(left!),
-    width: percent(right! - left!),
+    name: {
+      width: percent(name),
+    },
+    bar: to === undefined
+      ? undefined
+      : {
+          left: percent(from),
+          width: percent(to - from),
+        },
+    milestone: to === undefined
+      ? {
+          left: percent(from),
+        }
+      : undefined,
   }
 }))
+/** Where the made-up dates and the lines below them are. */
+const GHOST_TICKS = [0, 1, 2, 3, 4, 5].map(at => percent(at / 6))
 const skeletonUi = computed(() => ({
   ...forwardUi<SkeletonSlots>(props.ui, 'skeleton'),
   root: undefined,
@@ -407,14 +424,30 @@ const ART = (() => {
     :data-mz-motion="motionAttr"
     :data-empty="isEmpty && !props.loading ? '' : undefined"
   >
-    <!-- While it loads: made-up rows, a name and a bar each. -->
-    <div v-if="isEmpty && props.loading" aria-hidden="true" :class="cls('loading')">
-      <div v-for="(ghost, at) in ghosts" :key="at" :class="cls('loadingRow')">
-        <div :class="cls('loadingName')" :style="{ width: props.labelWidth }">
-          <MSkeleton shape="box" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingLine')]" />
+    <!-- While it loads: a made-up scale and rows, laid out as the chart will be. -->
+    <div
+      v-if="isEmpty && props.loading"
+      aria-hidden="true"
+      :class="cls('loading')"
+      :style="{
+        gridTemplateColumns: `${props.labelWidth} minmax(0, 1fr)`,
+        gridTemplateRows: `auto repeat(${ghosts.length}, var(--mz-row))`,
+      }"
+    >
+      <div :class="cls('loadingCorner')" />
+      <div :class="cls('loadingScale')">
+        <MSkeleton v-for="left in GHOST_TICKS" :key="left" shape="box" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingTick')]" :style="{ left }" />
+      </div>
+      <div :class="cls('loadingGrid')" :style="{ gridRow: `2 / span ${ghosts.length}` }">
+        <span v-for="left in GHOST_TICKS.slice(1)" :key="left" :class="cls('loadingGridLine')" :style="{ left }" />
+      </div>
+      <div v-for="(ghost, at) in ghosts" :key="at" :class="cls('loadingRow')" :style="{ gridRow: at + 2 }">
+        <div :class="cls('loadingName')">
+          <MSkeleton shape="box" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingLine')]" :style="ghost.name" />
         </div>
         <div :class="cls('loadingTrack')">
-          <MSkeleton shape="box" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingBar')]" :style="ghost" />
+          <MSkeleton v-if="ghost.bar" shape="box" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingBar')]" :style="ghost.bar" />
+          <MSkeleton v-else shape="box" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingMilestone')]" :style="ghost.milestone" />
         </div>
       </div>
     </div>
