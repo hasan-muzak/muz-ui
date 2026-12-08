@@ -384,10 +384,10 @@ function swatchOf(key: string): Record<string, string> {
       </svg>
       <div v-for="column in 3" :key="column" :class="cls('loadingColumn')">
         <div v-for="node in 3" :key="node" :class="cls('loadingNode')">
-          <MSkeleton shape="box" animation="wave" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingTile')]" />
+          <MSkeleton shape="box" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingTile')]" />
           <div :class="cls('loadingLines')">
-            <MSkeleton shape="box" animation="wave" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingLine')]" />
-            <MSkeleton shape="box" animation="wave" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingLine')]" />
+            <MSkeleton shape="box" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingLine')]" />
+            <MSkeleton shape="box" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingLine')]" />
           </div>
         </div>
       </div>

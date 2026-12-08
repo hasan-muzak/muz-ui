@@ -22,10 +22,10 @@ export const sankeyChartNormal = tv({
     label: 'pointer-events-none absolute flex max-w-[40%] -translate-y-1/2 flex-col leading-tight transition-[opacity,top] motion-300 ease-standard data-dim:opacity-40',
     labelName: 'truncate font-medium',
     labelValue: 'truncate text-on-surface-variant tabular-nums',
-    loading: 'relative grid min-h-0 grow grid-cols-3 content-center gap-x-[8%] py-2',
+    loading: 'relative grid min-h-0 grow grid-cols-3 opacity-60 content-center gap-x-[8%] py-2',
     loadingFlows: 'pointer-events-none absolute inset-0 size-full blur-[2px]',
     // Its fill is a gradient of the chart's own, which fades it at both ends.
-    loadingFlow: 'animate-skeleton-pulse motion-reduce:animate-none',
+    loadingFlow: 'stroke-none',
     loadingColumn: 'relative grid content-center gap-4',
     loadingNode: 'flex min-w-0 items-center gap-3',
     loadingTile: 'size-11 shrink-0 rounded-lg',
@@ -33,9 +33,9 @@ export const sankeyChartNormal = tv({
     loadingLine: 'h-2.5 rounded-full first:w-[80%] last:h-2 last:w-1/2',
     // Beside each other, or the drawing above the text in a narrow card.
     empty: 'relative flex min-h-0 grow items-center @max-md:flex-col @max-md:justify-center @max-md:gap-3',
-    emptyArt: 'relative flex h-full max-h-56 w-[42%] min-w-48 shrink-0 items-center @max-md:h-36 @max-md:w-full @max-md:max-w-80 @max-md:min-w-0',
+    emptyArt: 'opacity-40 relative flex h-full max-h-56 w-[42%] min-w-48 shrink-0 items-center @max-md:h-36 @max-md:w-full @max-md:max-w-80 @max-md:min-w-0',
     emptyDrawing: 'relative h-auto max-h-full w-full overflow-visible',
-    emptySource: 'fill-primary',
+    emptySource: 'fill-primary/50',
     // Ribbons and nodes are filled with gradients of the drawing's own: from the primary colour to grey, and lit where they turn.
     emptyRibbon: '[shape-rendering:geometricPrecision]',
     emptyRibbonBack: '[shape-rendering:geometricPrecision]',

@@ -324,10 +324,10 @@ const swatchOf = (key: string): Record<string, string> => ({ '--mz-series': leav
     <!-- While it loads: made-up boxes, with made-up lines in those with room. -->
     <div v-if="isEmpty && props.loading" aria-hidden="true" :class="cls('loading')">
       <div v-for="(ghost, at) in ghosts" :key="at" :class="cls('loadingBox')" :style="ghost.style">
-        <MSkeleton shape="box" animation="wave" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingTile')]" />
+        <MSkeleton shape="box" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingTile')]" />
         <div v-if="ghost.hasLines" :class="cls('loadingLines')">
-          <MSkeleton shape="box" animation="wave" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingLine')]" />
-          <MSkeleton shape="box" animation="wave" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingLine')]" />
+          <MSkeleton shape="box" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingLine')]" />
+          <MSkeleton shape="box" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingLine')]" />
         </div>
       </div>
     </div>
@@ -338,8 +338,8 @@ const swatchOf = (key: string): Record<string, string> => ({ '--mz-series': leav
         <svg viewBox="0 0 300 200" :class="cls('emptyDrawing')">
           <defs>
             <linearGradient :id="gradient.accent" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" style="stop-color: var(--mz-color-primary); stop-opacity: 0.85" />
-              <stop offset="1" style="stop-color: var(--mz-color-primary); stop-opacity: 0.45" />
+              <stop offset="0" style="stop-color: var(--mz-color-primary); stop-opacity: 0.4" />
+              <stop offset="1" style="stop-color: var(--mz-color-primary); stop-opacity: 0.2" />
             </linearGradient>
             <linearGradient :id="gradient.box" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" style="stop-color: var(--mz-color-on-surface); stop-opacity: 0.26" />
