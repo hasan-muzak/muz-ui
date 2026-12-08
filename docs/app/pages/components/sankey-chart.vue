@@ -45,14 +45,14 @@ const links = [
 
     <DocsSection title="Loading and empty">
       <p>
-        While <code>loading</code> without links, a made-up flow stands in. Without links it stands behind <code>emptyText</code>, or the <code>#empty</code> slot.
+        While <code>loading</code> without links, columns of made-up nodes stand in, with faint flows between them. Without links there is a drawing of a flow beside <code>emptyText</code> and <code>emptyDescription</code>, or the <code>#empty</code> slot in their place; in a narrow card the drawing is above them. The drawing takes the theme's primary colour.
       </p>
       <DocsDemo name="sankey-chart/States" />
     </DocsSection>
 
     <DocsSection title="Styling">
       <p>
-        The <code>#label</code> slot replaces what is beside a node, with its <code>node</code>, <code>value</code> and <code>text</code>. <code>ui</code> reaches every part: <code>plot</code>, <code>svg</code>, <code>link</code>, <code>node</code>, <code>label</code>, <code>labelName</code>, <code>labelValue</code>, the made-up drawing (<code>ghost</code>, <code>empty</code>, <code>emptyLabel</code>, <code>emptyText</code>) and the tooltip's parts as in the other charts.
+        The <code>#label</code> slot replaces what is beside a node, with its <code>node</code>, <code>value</code> and <code>text</code>. <code>ui</code> reaches every part: <code>plot</code>, <code>svg</code>, <code>link</code>, <code>node</code>, <code>label</code>, <code>labelName</code>, <code>labelValue</code>, what stands in while loading (<code>loading</code>, <code>loadingFlows</code>, <code>loadingFlow</code>, <code>loadingColumn</code>, <code>loadingNode</code>, <code>loadingTile</code>, <code>loadingLines</code>, <code>loadingLine</code>, and <code>skeleton</code> with the skeleton's own parts under it), the drawing without links (<code>empty</code>, <code>emptyArt</code>, <code>emptySource</code>, <code>emptyRibbon</code>, <code>emptyRibbonBack</code>, <code>emptyNode</code>, <code>emptyLabel</code>, <code>emptyText</code>, <code>emptyDescription</code>) and the tooltip's parts as in the other charts.
       </p>
       <DocsDemo name="sankey-chart/Styling" />
     </DocsSection>

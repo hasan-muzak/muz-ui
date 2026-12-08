@@ -7,7 +7,17 @@ const loading = ref(true)
 <template>
   <div class="grid w-full gap-6">
     <MSwitch v-model="loading" label="Loading" />
-    <MSankeyChart :links="loading ? null : visitors" :loading="loading" :height="200" label="Visitors" />
-    <MSankeyChart :links="[]" :height="200" label="No visitors" empty-text="No visitors yet" />
+    <MCard title="Visitor flow" class="w-full">
+      <MSankeyChart :links="loading ? null : visitors" :loading="loading" :height="240" label="Visitors" />
+    </MCard>
+    <MCard title="Visitor flow" class="w-full">
+      <MSankeyChart
+        :links="[]"
+        :height="240"
+        label="Visitors"
+        empty-text="Visitor journeys will appear here"
+        empty-description="Once visitors move between pages, you'll see how their journeys connect."
+      />
+    </MCard>
   </div>
 </template>

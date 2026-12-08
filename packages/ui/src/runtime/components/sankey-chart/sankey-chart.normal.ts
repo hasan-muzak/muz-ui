@@ -6,7 +6,7 @@ import { tv } from '../../utils/tv'
  */
 export const sankeyChartNormal = tv({
   slots: {
-    root: 'relative flex w-full min-w-0 flex-col text-start text-on-surface',
+    root: '@container relative flex w-full min-w-0 flex-col text-start text-on-surface',
     plot: 'relative min-h-0 grow rounded-xs outline-none focus-ring [--mz-focus-ring-offset:4px]',
     svg: 'absolute inset-0 size-full overflow-visible',
     // Opaque, mixed with the background, so bands that cross lie over each other instead of muddying, with a hairline between.
@@ -22,11 +22,28 @@ export const sankeyChartNormal = tv({
     label: 'pointer-events-none absolute flex max-w-[40%] -translate-y-1/2 flex-col leading-tight transition-[opacity,top] motion-300 ease-standard data-dim:opacity-40',
     labelName: 'truncate font-medium',
     labelValue: 'truncate text-on-surface-variant tabular-nums',
-    ghost: 'fill-on-surface/6',
-    empty: 'relative min-h-0 grow',
-    // A soft clearing in the made-up drawing, so the text reads without a box around it.
-    emptyLabel: 'absolute inset-0 grid place-items-center bg-[radial-gradient(closest-side,var(--mz-card-bg,var(--mz-color-background))_55%,transparent)]',
-    emptyText: 'px-4 text-center text-xs/4 font-medium text-on-surface-variant',
+    loading: 'relative grid min-h-0 grow grid-cols-3 content-center gap-x-[8%] py-2',
+    loadingFlows: 'pointer-events-none absolute inset-0 size-full blur-[2px]',
+    // Its fill is a gradient of the chart's own, which fades it at both ends.
+    loadingFlow: 'animate-skeleton-pulse motion-reduce:animate-none',
+    loadingColumn: 'relative grid content-center gap-4',
+    loadingNode: 'flex min-w-0 items-center gap-3',
+    loadingTile: 'size-11 shrink-0 rounded-lg',
+    loadingLines: 'grid min-w-0 grow gap-2',
+    loadingLine: 'h-2.5 rounded-full first:w-[80%] last:h-2 last:w-1/2',
+    // Beside each other, or the drawing above the text in a narrow card.
+    empty: 'relative flex min-h-0 grow items-center @max-md:flex-col @max-md:justify-center @max-md:gap-3',
+    emptyArt: 'relative flex h-full max-h-56 w-[42%] min-w-48 shrink-0 items-center @max-md:h-36 @max-md:w-full @max-md:max-w-80 @max-md:min-w-0',
+    emptyDrawing: 'relative h-auto max-h-full w-full overflow-visible',
+    emptySource: 'fill-primary',
+    // Ribbons and nodes are filled with gradients of the drawing's own: from the primary colour to grey, and lit where they turn.
+    emptyRibbon: '[shape-rendering:geometricPrecision]',
+    emptyRibbonBack: '[shape-rendering:geometricPrecision]',
+    emptyNode: 'stroke-on-surface/15 [stroke-width:1] [vector-effect:non-scaling-stroke]',
+    emptyLabel: 'flex min-w-0 grow flex-col justify-center gap-1.5 ps-[6%] pe-2 @max-md:grow-0 @max-md:items-center @max-md:px-4 @max-md:text-center',
+    emptyText: 'text-xl/7 font-semibold text-balance text-on-surface',
+    emptyDescription: 'max-w-md text-sm/5 text-pretty text-on-surface-variant',
+    skeleton: 'block',
   },
   variants: {
     size: {
@@ -35,9 +52,6 @@ export const sankeyChartNormal = tv({
       md: { root: 'text-xs/4' },
       lg: { root: 'text-sm/5' },
       xl: { root: 'text-base/6' },
-    },
-    loading: {
-      true: { empty: 'animate-pulse' },
     },
     linkColor: {
       source: {},

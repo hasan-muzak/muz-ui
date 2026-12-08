@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { ChartTooltipScope } from '../chart/chart'
+import type { SkeletonSlots } from '../skeleton/skeleton'
 import type { SankeyChartLink, SankeyChartNode, SankeyChartProps, SankeyChartSelection, SankeyChartSlots } from './sankey-chart'
 import { useElementSize } from '@vueuse/core'
-import { computed, inject, useTemplateRef } from 'vue'
+import { computed, inject, useId, useTemplateRef } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useMuzContext } from '../../composables/useMuz'
@@ -14,9 +15,11 @@ import { withParts } from '../../utils/chart-parts'
 import { plainSpaces } from '../../utils/date'
 import { toLength } from '../../utils/length'
 import { sankeyLayout, sankeyPath } from '../../utils/sankey'
+import { forwardUi } from '../../utils/ui'
 import { CARD } from '../card/context'
 import { chartMaterial } from '../chart/chart.material'
 import { chartNormal } from '../chart/chart.normal'
+import MSkeleton from '../skeleton/Skeleton.vue'
 import { sankeyChartMaterial } from './sankey-chart.material'
 import { sankeyChartNormal } from './sankey-chart.normal'
 
@@ -28,7 +31,8 @@ const _props = withDefaults(defineProps<SankeyChartProps>(), {
   nodeGap: 12,
   tooltip: true,
   toLabel: 'to',
-  emptyText: 'No data',
+  emptyText: 'No flows yet',
+  emptyDescription: 'When something moves from one step to the next, its path will appear here.',
   // Would otherwise be `false` when absent.
   disableAnimation: undefined,
 })
@@ -41,7 +45,7 @@ defineSlots<{
   label?: (props: { node: SankeyChartNode, value: number, text: string }) => unknown
   /** Replaces what is in the tooltip. Receives `index`, `row` (the node or link), `title`, `items` and `total`. */
   tooltip?: (props: ChartTooltipScope) => unknown
-  /** Replaces `emptyText`. */
+  /** Replaces `emptyText` and `emptyDescription`. */
   empty?: () => unknown
 }>()
 /** What is pointed at: the key of a node, or `source→target` for a link. The rest steps back. */
@@ -54,8 +58,11 @@ const card = inject(CARD, undefined)
 const recipe = useThemeRecipe({ material: sankeyChartMaterial, normal: sankeyChartNormal })
 const look = computed(() => recipe.value({
   size: props.size ?? card?.size.value ?? 'md',
-  loading: !!props.loading,
   linkColor: props.linkColor,
+}))
+const skeletonUi = computed(() => ({
+  ...forwardUi<SkeletonSlots>(props.ui, 'skeleton'),
+  root: undefined,
 }))
 /** The tooltip is the one of the other charts, with its parts. */
 const chartRecipe = useThemeRecipe({ material: chartMaterial, normal: chartNormal })
@@ -142,27 +149,69 @@ const links = computed(() => layout.value.links.map((box) => {
 }))
 const isEmpty = computed(() => !nodes.value.length)
 
-/** A made-up flow, drawn with the same layout. */
-const ghosts = computed(() => {
-  const made = sankeyLayout([
-    { source: 'a', target: 'c', value: 5 },
-    { source: 'a', target: 'd', value: 3 },
-    { source: 'b', target: 'c', value: 2 },
-    { source: 'b', target: 'e', value: 3 },
-    { source: 'c', target: 'f', value: 4 },
-    { source: 'c', target: 'g', value: 3 },
-    { source: 'd', target: 'g', value: 3 },
-  ], {
-    width: width.value,
-    height: height.value,
-    nodeWidth: props.nodeWidth,
-    gap: props.nodeGap,
+/* ── Without links ── */
+
+// Ids of this chart's own gradients, so that two charts on a page do not share them.
+const id = useId()
+const gradient = {
+  fade: `${id}-fade`,
+  front: `${id}-front`,
+  back: `${id}-back`,
+  node: `${id}-node`,
+}
+
+/** Made-up flows while it loads, between the columns of made-up nodes, in a box 100 wide and high. */
+const LOADING_FLOWS = [
+  [16, 22, 36, 26],
+  [16, 50, 36, 56],
+  [16, 78, 36, 70],
+  [52, 24, 72, 30],
+  [52, 52, 72, 50],
+  [52, 78, 72, 76],
+].map(([x0, y0, x1, y1]) => {
+  const w = 9
+  const xm = (x0! + x1!) / 2
+  return `M${x0} ${y0! - w / 2}C${xm} ${y0! - w / 2} ${xm} ${y1! - w / 2} ${x1} ${y1! - w / 2}L${x1} ${y1! + w / 2}C${xm} ${y1! + w / 2} ${xm} ${y0! + w / 2} ${x0} ${y0! + w / 2}Z`
+})
+
+/**
+ * The drawing without links, in a box 320 by 200: a source, and three ribbons that leave it
+ * one above the other, turn over on the way and reach three nodes. Each is two faces: the
+ * one it leaves with, and the one it shows after it turns.
+ */
+const ART = (() => {
+  const source = { x: 14, y: 58, w: 18, h: 84 }
+  const node = { x: 254, w: 54, h: 40 }
+  const ends = [40, 100, 160]
+  const starts = [77, 100, 123]
+  const turns = [0.58, 0.72, 0.45]
+  const START = 24
+  const END = 30
+  /** Half its width where it turns: seen from the side. */
+  const PINCH = 1.5
+  const x0 = source.x + source.w - 2
+  const x1 = node.x + 1
+  const ribbons = ends.map((y1, at) => {
+    const y0 = starts[at]!
+    const xp = x0 + (x1 - x0) * turns[at]!
+    const yp = y0 + (y1 - y0) * 0.6
+    const a = (xp - x0) / 2
+    const b = (x1 - xp) / 2
+    const front = `M${x0} ${y0 - START / 2}C${x0 + a} ${y0 - START / 2} ${xp - a / 4} ${yp - PINCH} ${xp} ${yp - PINCH}L${xp} ${yp + PINCH}C${xp - a / 4} ${yp + PINCH} ${x0 + a} ${y0 + START / 2} ${x0} ${y0 + START / 2}Z`
+    const back = `M${xp} ${yp - PINCH}C${xp + b / 4} ${yp - PINCH} ${x1 - b} ${y1 - END / 2} ${x1} ${y1 - END / 2}L${x1} ${y1 + END / 2}C${x1 - b} ${y1 + END / 2} ${xp + b / 4} ${yp + PINCH} ${xp} ${yp + PINCH}Z`
+    return { front, back }
   })
   return {
-    nodes: made.nodes,
-    links: made.links.map(link => sankeyPath(link, props.nodeWidth)),
+    source,
+    ribbons,
+    nodes: ends.map(y => ({
+      x: node.x,
+      y: y - node.h / 2,
+      w: node.w,
+      h: node.h,
+    })),
   }
-})
+})()
 
 const rootStyle = computed(() => ({
   height: toLength(props.height),
@@ -321,17 +370,62 @@ function swatchOf(key: string): Record<string, string> {
     :data-mz-motion="motionAttr"
     :data-empty="isEmpty && !props.loading ? '' : undefined"
   >
-    <div v-if="isEmpty" :class="cls('empty')">
-      <svg aria-hidden="true" :viewBox="`0 0 ${width} ${height}`" preserveAspectRatio="none" :class="cls('svg')">
-        <path v-for="(path, at) in ghosts.links" :key="`l${at}`" :d="path" :class="cls('ghost')" />
-        <rect v-for="node in ghosts.nodes" :key="node.key" :x="node.x" :y="node.y" :width="props.nodeWidth" :height="node.h" :class="cls('ghost')" />
+    <!-- While it loads: columns of made-up nodes, with faint flows between them. -->
+    <div v-if="isEmpty && props.loading" aria-hidden="true" :class="cls('loading')">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" :class="cls('loadingFlows')">
+        <defs>
+          <linearGradient :id="gradient.fade">
+            <stop offset="0" style="stop-color: var(--mz-color-on-surface); stop-opacity: 0" />
+            <stop offset="0.45" style="stop-color: var(--mz-color-on-surface); stop-opacity: 0.09" />
+            <stop offset="1" style="stop-color: var(--mz-color-on-surface); stop-opacity: 0" />
+          </linearGradient>
+        </defs>
+        <path v-for="(path, at) in LOADING_FLOWS" :key="at" :d="path" :fill="`url(#${gradient.fade})`" :class="cls('loadingFlow')" />
       </svg>
-      <div v-if="!props.loading" :class="cls('emptyLabel')">
-        <span :class="cls('emptyText')">
-          <slot name="empty">
-            {{ props.emptyText }}
-          </slot>
-        </span>
+      <div v-for="column in 3" :key="column" :class="cls('loadingColumn')">
+        <div v-for="node in 3" :key="node" :class="cls('loadingNode')">
+          <MSkeleton shape="box" animation="wave" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingTile')]" />
+          <div :class="cls('loadingLines')">
+            <MSkeleton shape="box" animation="wave" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingLine')]" />
+            <MSkeleton shape="box" animation="wave" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingLine')]" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Without links: a drawing of a flow, and what will be here. -->
+    <div v-else-if="isEmpty" :class="cls('empty')">
+      <div aria-hidden="true" :class="cls('emptyArt')">
+        <svg viewBox="0 0 320 200" :class="cls('emptyDrawing')">
+          <defs>
+            <linearGradient :id="gradient.front">
+              <stop offset="0" style="stop-color: var(--mz-color-primary); stop-opacity: 0.75" />
+              <stop offset="0.55" style="stop-color: var(--mz-color-on-surface-variant); stop-opacity: 0.45" />
+              <stop offset="1" style="stop-color: var(--mz-color-on-surface); stop-opacity: 0.85" />
+            </linearGradient>
+            <linearGradient :id="gradient.back">
+              <stop offset="0" style="stop-color: var(--mz-color-on-surface); stop-opacity: 0.8" />
+              <stop offset="0.35" style="stop-color: var(--mz-color-primary); stop-opacity: 0.35" />
+              <stop offset="1" style="stop-color: var(--mz-color-on-surface-variant); stop-opacity: 0.3" />
+            </linearGradient>
+            <linearGradient :id="gradient.node" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" style="stop-color: var(--mz-color-on-surface); stop-opacity: 0.3" />
+              <stop offset="1" style="stop-color: var(--mz-color-on-surface); stop-opacity: 0.14" />
+            </linearGradient>
+          </defs>
+          <g v-for="(ribbon, at) in ART.ribbons" :key="at">
+            <path :d="ribbon.front" :fill="`url(#${gradient.front})`" :class="cls('emptyRibbon')" />
+            <path :d="ribbon.back" :fill="`url(#${gradient.back})`" :class="cls('emptyRibbonBack')" />
+          </g>
+          <rect :x="ART.source.x" :y="ART.source.y" :width="ART.source.w" :height="ART.source.h" :rx="ART.source.w / 2" :class="cls('emptySource')" />
+          <rect v-for="(node, at) in ART.nodes" :key="at" :x="node.x" :y="node.y" :width="node.w" :height="node.h" rx="9" :fill="`url(#${gradient.node})`" :class="cls('emptyNode')" />
+        </svg>
+      </div>
+      <div :class="cls('emptyLabel')">
+        <slot name="empty">
+          <span :class="cls('emptyText')">{{ props.emptyText }}</span>
+          <span v-if="props.emptyDescription" :class="cls('emptyDescription')">{{ props.emptyDescription }}</span>
+        </slot>
       </div>
     </div>
 

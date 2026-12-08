@@ -1,5 +1,7 @@
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
 import type { ChartColor, ChartFormat, ChartTooltipSlots } from '../chart/chart'
+import type { SkeletonSlots } from '../skeleton/skeleton'
 
 export type SankeyChartSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 /** The colour of a link: that of the node it leaves, the one it reaches, or a quiet grey. */
@@ -42,15 +44,45 @@ export type SankeyChartSlots = {
   labelName?: string
   /** The value. */
   labelValue?: string
-  /** A made-up node or link, while it loads or without links. */
-  ghost?: string
-  /** The made-up drawing with `emptyText` over it. */
+  /** What stands in while it loads: columns of made-up nodes with faint flows between them. */
+  loading?: string
+  /** The faint flows behind the made-up nodes. */
+  loadingFlows?: string
+  /** One of them. */
+  loadingFlow?: string
+  /** A column of made-up nodes. */
+  loadingColumn?: string
+  /** A made-up node: a tile and two lines. */
+  loadingNode?: string
+  /** Its tile. */
+  loadingTile?: string
+  /** Its two lines together. */
+  loadingLines?: string
+  /** One of the lines. */
+  loadingLine?: string
+  /** What shows without links: a drawing of a flow and the text beside it. */
   empty?: string
-  /** What holds the text over it, in the middle. */
+  /** Where the drawing is. */
+  emptyArt?: string
+  /** The drawing. */
+  emptyDrawing?: string
+  /** Where the drawn flow begins, in the primary colour. */
+  emptySource?: string
+  /** A drawn ribbon, which turns over halfway. */
+  emptyRibbon?: string
+  /** The face it shows after it turns. */
+  emptyRibbonBack?: string
+  /** A drawn node it reaches. */
+  emptyNode?: string
+  /** What holds the text. */
   emptyLabel?: string
-  /** The text over it. */
+  /** The title, `emptyText`. */
   emptyText?: string
-} & ChartTooltipSlots
+  /** The line below it, `emptyDescription`. */
+  emptyDescription?: string
+  /** A tile or a line while loading. Its parts are `skeleton…` (`skeletonBar`). */
+  skeleton?: string
+} & ChartTooltipSlots & PrefixedSlots<'skeleton', SkeletonSlots>
 
 /** What `@select` gives: the node or the link that was clicked, or chosen with Enter. */
 export type SankeyChartSelection
@@ -82,10 +114,12 @@ export interface SankeyChartProps {
   tooltip?: boolean
   /** The tooltip's word between two nodes, and what a screen reader says. @default 'to' */
   toLabel?: string
-  /** Links are on their way. Without links there is a made-up drawing. */
+  /** Links are on their way. Without links, made-up nodes stand in. */
   loading?: boolean
-  /** Shown without links. @default 'No data' */
+  /** The title shown without links. @default 'No flows yet' */
   emptyText?: string
+  /** The line below it. @default 'When something moves from one step to the next, its path will appear here.' */
+  emptyDescription?: string
   /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
   disableAnimation?: boolean
   /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */

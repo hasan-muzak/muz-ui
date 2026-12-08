@@ -2313,8 +2313,9 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Text and space. Takes the card's when it is in one. |
 | `tooltip` | `boolean` | `true` | Show a tooltip at the node or link that is pointed at. |
 | `toLabel` | `string` | `'to'` | The tooltip's word between two nodes, and what a screen reader says. |
-| `loading` | `boolean` |  | Links are on their way. Without links there is a made-up drawing. |
-| `emptyText` | `string` | `'No data'` | Shown without links. |
+| `loading` | `boolean` |  | Links are on their way. Without links, made-up nodes stand in. |
+| `emptyText` | `string` | `'No flows yet'` | The title shown without links. |
+| `emptyDescription` | `string` | `'When something moves from one step to the next, its path will appear here.'` | The line below it. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `ui` | `SankeyChartSlots` |  | Extra classes per part. |
 | `active` | `string \| number \| null` | `null` | What is pointed at: the key of a node, or `source→target` for a link. The rest steps back. |
@@ -2323,14 +2324,14 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|
 | `label` | Replaces the name and value beside a node. |
 | `tooltip` | Replaces what is in the tooltip. Receives `index`, `row` (the node or link), `title`, `items` and `total`. |
-| `empty` | Replaces `emptyText`. |
+| `empty` | Replaces `emptyText` and `emptyDescription`. |
 
 | Event | Payload | Description |
 |---|---|---|
 | `select` | `[selection: SankeyChartSelection]` |  |
 | `update:active` | `[value: string \| number \| null]` |  |
 
-Parts for `ui`: `root`, `plot`, `svg`, `link`, `node`, `label`, `labelName`, `labelValue`, `ghost`, `empty`, `emptyLabel`, `emptyText`, `tooltip`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`, `swatch`.
+Parts for `ui`: `root`, `plot`, `svg`, `link`, `node`, `label`, `labelName`, `labelValue`, `loading`, `loadingFlows`, `loadingFlow`, `loadingColumn`, `loadingNode`, `loadingTile`, `loadingLines`, `loadingLine`, `empty`, `emptyArt`, `emptyDrawing`, `emptySource`, `emptyRibbon`, `emptyRibbonBack`, `emptyNode`, `emptyLabel`, `emptyText`, `emptyDescription`, `skeleton`, `tooltip`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`, `swatch`, `skeletonContent`, `skeletonBar`.
 
 ### Treemap
 

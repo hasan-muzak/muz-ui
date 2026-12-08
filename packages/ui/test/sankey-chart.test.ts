@@ -131,12 +131,21 @@ describe('mSankeyChart', () => {
       ],
     }).text()).toBe('a50%b50%')
     expect(create({ showValues: false }).text()).not.toContain('100')
-    const empty = create({ links: [], emptyText: 'Nothing yet' })
-    expect(empty.text()).toBe('Nothing yet')
-    expect(empty.findAll('path').length).toBeGreaterThan(3)
-    const loading = create({ links: null, loading: true })
+    const empty = create({ links: [], emptyText: 'No journeys yet', emptyDescription: 'They will show here.' })
+    expect(empty.text()).toBe('No journeys yetThey will show here.')
+    // The drawing: a source, three ribbons of two faces each, three nodes.
+    expect(empty.findAll('path')).toHaveLength(6)
+    expect(empty.findAll('rect')).toHaveLength(4)
+    expect(create({ links: [], emptyDescription: '' }).text()).toBe('No flows yet')
+    const loading = create({
+      links: null,
+      loading: true,
+      ui: { loadingNode: 'z-node', loadingLine: 'z-line' },
+    })
     expect(loading.text()).toBe('')
     expect(loading.attributes('aria-busy')).toBe('true')
+    expect(loading.findAll('.z-node')).toHaveLength(9)
+    expect(loading.findAll('.z-line')).toHaveLength(18)
   })
 
   it('reaches every part through ui', () => {
@@ -153,17 +162,36 @@ describe('mSankeyChart', () => {
     const wrapper = create({ ui })
     for (const name of Object.values(ui))
       expect(wrapper.element.matches(`.${name}`) || !!wrapper.element.querySelector(`.${name}`), name).toBe(true)
-    const empty = create({
-      links: [],
-      ui: {
-        ghost: 'z-ghost',
-        empty: 'z-empty',
-        emptyLabel: 'z-el',
-        emptyText: 'z-et',
-      },
-    })
-    for (const name of ['z-ghost', 'z-empty', 'z-el', 'z-et'])
+    const emptyUi = {
+      empty: 'z-empty',
+      emptyArt: 'z-art',
+      emptyDrawing: 'z-drawing',
+      emptySource: 'z-source',
+      emptyRibbon: 'z-ribbon',
+      emptyRibbonBack: 'z-back',
+      emptyNode: 'z-enode',
+      emptyLabel: 'z-el',
+      emptyText: 'z-et',
+      emptyDescription: 'z-ed',
+    }
+    const empty = create({ links: [], ui: emptyUi })
+    for (const name of Object.values(emptyUi))
       expect(!!empty.element.querySelector(`.${name}`), name).toBe(true)
+    const loadingUi = {
+      loading: 'z-loading',
+      loadingFlows: 'z-flows',
+      loadingFlow: 'z-flow',
+      loadingColumn: 'z-column',
+      loadingNode: 'z-lnode',
+      loadingTile: 'z-tile',
+      loadingLines: 'z-lines',
+      loadingLine: 'z-line',
+      skeleton: 'z-skeleton',
+      skeletonBar: 'z-bar',
+    }
+    const loading = create({ links: null, loading: true, ui: loadingUi })
+    for (const name of Object.values(loadingUi))
+      expect(!!loading.element.querySelector(`.${name}`), name).toBe(true)
   })
 
   it('takes the Fab look', () => {
@@ -171,7 +199,7 @@ describe('mSankeyChart', () => {
       theme: 'fab',
       addons: [fabTheme],
     })
-    expect(wrapper.find('path').classes()).toContain('fill-on-surface/10')
+    expect(wrapper.find('.font-semibold').classes()).toContain('tracking-tight')
   })
 
   it('renders identical markup on the server and hydrates cleanly', async () => {
