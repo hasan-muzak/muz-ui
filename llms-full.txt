@@ -2355,8 +2355,9 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Text and space. Takes the card's when it is in one. |
 | `showValues` | `boolean` | `true` | Write the value below the name in each box with room. |
 | `tooltip` | `boolean` | `true` | Show a tooltip at the box that is pointed at. |
-| `loading` | `boolean` |  | Items are on their way. Without items there are made-up boxes. |
-| `emptyText` | `string` | `'No data'` | Shown without items, or when they are all nothing. |
+| `loading` | `boolean` |  | Items are on their way. Without items, made-up boxes stand in. |
+| `emptyText` | `string` | `'Nothing to show yet'` | The title shown without items, or when they are all nothing. |
+| `emptyDescription` | `string` | `'Once there is something to measure, each part will be a box as large as its share.'` | The line below it. |
 | `disableAnimation` | `boolean` |  | Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. |
 | `ui` | `TreemapSlots` |  | Extra classes per part. |
 | `active` | `string \| number \| null` | `null` | The key of the box that is pointed at. The others step back. |
@@ -2365,14 +2366,14 @@ Source: https://github.com/hasan-muzak/muz-ui/blob/main/packages/ui/src/runtime/
 |---|---|
 | `tile` | Replaces the name and value in a box. |
 | `tooltip` | Replaces what is in the tooltip. Receives `index`, `row` (the item), `title` (its group), `items` and `total`. |
-| `empty` | Replaces `emptyText`. |
+| `empty` | Replaces `emptyText` and `emptyDescription`. |
 
 | Event | Payload | Description |
 |---|---|---|
 | `select` | `[selection: TreemapSelection]` |  |
 | `update:active` | `[value: string \| number \| null]` |  |
 
-Parts for `ui`: `root`, `plot`, `group`, `groupHeader`, `groupLabel`, `groupValue`, `groupBody`, `tile`, `tileBox`, `tileLabel`, `tileValue`, `ghost`, `empty`, `emptyLabel`, `emptyText`, `tooltip`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`, `swatch`.
+Parts for `ui`: `root`, `plot`, `group`, `groupHeader`, `groupLabel`, `groupValue`, `groupBody`, `tile`, `tileBox`, `tileLabel`, `tileValue`, `loading`, `loadingBox`, `loadingTile`, `loadingLines`, `loadingLine`, `empty`, `emptyArt`, `emptyDrawing`, `emptyAccent`, `emptyBox`, `emptyLine`, `emptyLabel`, `emptyText`, `emptyDescription`, `skeleton`, `tooltip`, `tooltipTitle`, `tooltipItems`, `tooltipName`, `tooltipValue`, `tooltipTotal`, `tooltipTotalValue`, `swatch`, `skeletonContent`, `skeletonBar`.
 
 ### Gauge
 

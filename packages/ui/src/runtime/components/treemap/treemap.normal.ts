@@ -6,7 +6,7 @@ import { tv } from '../../utils/tv'
  */
 export const treemapNormal = tv({
   slots: {
-    root: 'relative flex w-full min-w-0 flex-col text-start text-on-surface',
+    root: '@container relative flex w-full min-w-0 flex-col text-start text-on-surface',
     plot: 'relative min-h-0 grow overflow-hidden rounded-(--mz-box-radius) outline-none focus-ring shape-sharp:rounded-none',
     group: 'absolute flex flex-col p-px transition-[left,top,width,height,opacity] motion-300 ease-standard',
     groupHeader: 'flex min-w-0 shrink-0 items-baseline gap-1.5 px-1.5 pt-1 pb-0.5',
@@ -21,11 +21,23 @@ export const treemapNormal = tv({
     ],
     tileLabel: 'max-w-full truncate font-medium',
     tileValue: 'max-w-full truncate text-on-surface-variant tabular-nums',
-    ghost: 'absolute p-px before:block before:size-full before:rounded-(--mz-box-radius) before:bg-on-surface/6 shape-sharp:before:rounded-none',
-    empty: 'relative min-h-0 grow',
-    // A soft clearing in the made-up boxes, so the text reads without a box around it.
-    emptyLabel: 'absolute inset-0 grid place-items-center bg-[radial-gradient(closest-side,var(--mz-card-bg,var(--mz-color-background))_55%,transparent)]',
-    emptyText: 'px-4 text-center text-xs/4 font-medium text-on-surface-variant',
+    loading: 'relative min-h-0 grow',
+    loadingBox: 'absolute p-px',
+    loadingTile: 'size-full rounded-(--mz-box-radius) shape-sharp:rounded-none',
+    loadingLines: 'absolute inset-x-px top-px grid w-3/5 max-w-28 gap-1.5 p-2',
+    loadingLine: 'h-2 rounded-full first:w-full last:w-3/5',
+    // Beside each other, or the drawing above the text in a narrow card.
+    empty: 'relative flex min-h-0 grow items-center @max-md:flex-col @max-md:justify-center @max-md:gap-3',
+    emptyArt: 'relative flex h-full max-h-56 w-[42%] min-w-48 shrink-0 items-center @max-md:h-36 @max-md:w-full @max-md:max-w-80 @max-md:min-w-0',
+    emptyDrawing: 'relative h-auto max-h-full w-full overflow-visible',
+    // Boxes are filled with gradients of the drawing's own: the primary colour, and grey lit from the top.
+    emptyAccent: 'stroke-primary/40 [stroke-width:1] [vector-effect:non-scaling-stroke]',
+    emptyBox: 'stroke-on-surface/15 [stroke-width:1] [vector-effect:non-scaling-stroke]',
+    emptyLine: 'fill-on-surface/30',
+    emptyLabel: 'flex min-w-0 grow flex-col justify-center gap-1.5 ps-[6%] pe-2 @max-md:grow-0 @max-md:items-center @max-md:px-4 @max-md:text-center',
+    emptyText: 'text-xl/7 font-semibold text-balance text-on-surface',
+    emptyDescription: 'max-w-md text-sm/5 text-pretty text-on-surface-variant',
+    skeleton: 'block',
   },
   variants: {
     size: {
@@ -36,7 +48,7 @@ export const treemapNormal = tv({
       xl: { root: 'text-base/6' },
     },
     loading: {
-      true: { plot: 'opacity-50', empty: 'animate-pulse' },
+      true: { plot: 'opacity-50' },
     },
   },
   defaultVariants: {

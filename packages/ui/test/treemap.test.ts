@@ -114,8 +114,15 @@ describe('mTreemap', () => {
   })
 
   it('stands in made-up boxes while loading, and says there is nothing without items', () => {
-    const loading = create({ data: null, loading: true })
-    expect(loading.findAll('[class*="before:bg-on-surface"]').length).toBeGreaterThan(3)
+    const loading = create({
+      data: null,
+      loading: true,
+      ui: { loadingBox: 'z-box', loadingLines: 'z-lines' },
+    })
+    expect(loading.findAll('.z-box')).toHaveLength(8)
+    // Only the larger made-up boxes have made-up lines.
+    expect(loading.findAll('.z-lines').length).toBeGreaterThan(0)
+    expect(loading.findAll('.z-lines').length).toBeLessThan(8)
     expect(loading.text()).toBe('')
     expect(loading.attributes('aria-busy')).toBe('true')
     const empty = create({
@@ -123,8 +130,12 @@ describe('mTreemap', () => {
         { label: 'a', value: 0 },
       ],
       emptyText: 'Nothing yet',
+      emptyDescription: 'Soon.',
     })
-    expect(empty.text()).toBe('Nothing yet')
+    expect(empty.text()).toBe('Nothing yetSoon.')
+    // The drawing: six boxes, the largest in the primary colour, and lines in those with room.
+    expect(empty.findAll('rect[rx="10"]')).toHaveLength(6)
+    expect(create({ data: [], emptyDescription: '' }).text()).toBe('Nothing to show yet')
     expect(empty.attributes('data-empty')).toBe('')
   })
 
@@ -145,17 +156,32 @@ describe('mTreemap', () => {
     const wrapper = create({ ui })
     for (const name of Object.values(ui))
       expect(wrapper.element.matches(`.${name}`) || !!wrapper.element.querySelector(`.${name}`), name).toBe(true)
-    const empty = create({
-      data: [],
-      ui: {
-        ghost: 'z-ghost',
-        empty: 'z-empty',
-        emptyLabel: 'z-el',
-        emptyText: 'z-et',
-      },
-    })
-    for (const name of ['z-ghost', 'z-empty', 'z-el', 'z-et'])
+    const emptyUi = {
+      empty: 'z-empty',
+      emptyArt: 'z-art',
+      emptyDrawing: 'z-drawing',
+      emptyAccent: 'z-accent',
+      emptyBox: 'z-ebox',
+      emptyLine: 'z-line',
+      emptyLabel: 'z-el',
+      emptyText: 'z-et',
+      emptyDescription: 'z-ed',
+    }
+    const empty = create({ data: [], ui: emptyUi })
+    for (const name of Object.values(emptyUi))
       expect(!!empty.element.querySelector(`.${name}`), name).toBe(true)
+    const loadingUi = {
+      loading: 'z-loading',
+      loadingBox: 'z-lbox',
+      loadingTile: 'z-tile',
+      loadingLines: 'z-lines',
+      loadingLine: 'z-lline',
+      skeleton: 'z-skeleton',
+      skeletonBar: 'z-bar',
+    }
+    const loading = create({ data: null, loading: true, ui: loadingUi })
+    for (const name of Object.values(loadingUi))
+      expect(!!loading.element.querySelector(`.${name}`), name).toBe(true)
   })
 
   it('takes the Fab look', () => {
@@ -163,7 +189,7 @@ describe('mTreemap', () => {
       theme: 'fab',
       addons: [fabTheme],
     })
-    expect(wrapper.find('[class*="before:bg-on-surface"]').classes()).toContain('before:bg-on-surface/10')
+    expect(wrapper.find('.font-semibold').classes()).toContain('tracking-tight')
   })
 
   it('renders identical markup on the server and hydrates cleanly', async () => {

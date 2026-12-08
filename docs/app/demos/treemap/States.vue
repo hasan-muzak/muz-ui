@@ -7,7 +7,17 @@ const loading = ref(true)
 <template>
   <div class="grid w-full gap-6">
     <MSwitch v-model="loading" label="Loading" />
-    <MTreemap :data="loading ? null : regions" :loading="loading" :height="200" label="Revenue" />
-    <MTreemap :data="[]" :height="200" label="No revenue" empty-text="No sales yet" />
+    <MCard title="Revenue by region" class="w-full">
+      <MTreemap :data="loading ? null : regions" :loading="loading" :height="240" label="Revenue" />
+    </MCard>
+    <MCard title="Revenue by region" class="w-full">
+      <MTreemap
+        :data="[]"
+        :height="240"
+        label="Revenue"
+        empty-text="Revenue will appear here"
+        empty-description="Once your first sales come in, you'll see which regions they come from."
+      />
+    </MCard>
   </div>
 </template>

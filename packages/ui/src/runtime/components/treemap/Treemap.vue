@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { TreemapBox } from '../../utils/treemap'
 import type { ChartTooltipScope } from '../chart/chart'
+import type { SkeletonSlots } from '../skeleton/skeleton'
 import type { TreemapItem, TreemapProps, TreemapSelection, TreemapSlots } from './treemap'
 import { useElementSize } from '@vueuse/core'
-import { computed, inject, useTemplateRef } from 'vue'
+import { computed, inject, useId, useTemplateRef } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useMuzContext } from '../../composables/useMuz'
@@ -15,9 +16,11 @@ import { withParts } from '../../utils/chart-parts'
 import { plainSpaces } from '../../utils/date'
 import { toLength } from '../../utils/length'
 import { squarify } from '../../utils/treemap'
+import { forwardUi } from '../../utils/ui'
 import { CARD } from '../card/context'
 import { chartMaterial } from '../chart/chart.material'
 import { chartNormal } from '../chart/chart.normal'
+import MSkeleton from '../skeleton/Skeleton.vue'
 import { treemapMaterial } from './treemap.material'
 import { treemapNormal } from './treemap.normal'
 
@@ -26,7 +29,8 @@ const _props = withDefaults(defineProps<TreemapProps>(), {
   radius: 'xs',
   showValues: true,
   tooltip: true,
-  emptyText: 'No data',
+  emptyText: 'Nothing to show yet',
+  emptyDescription: 'Once there is something to measure, each part will be a box as large as its share.',
   // Would otherwise be `false` when absent.
   disableAnimation: undefined,
 })
@@ -39,7 +43,7 @@ defineSlots<{
   tile?: (props: { item: TreemapItem, group?: TreemapItem, value: number, text: string, share: number }) => unknown
   /** Replaces what is in the tooltip. Receives `index`, `row` (the item), `title` (its group), `items` and `total`. */
   tooltip?: (props: ChartTooltipScope) => unknown
-  /** Replaces `emptyText`. */
+  /** Replaces `emptyText` and `emptyDescription`. */
   empty?: () => unknown
 }>()
 /** The key of the box that is pointed at. The others step back. */
@@ -57,6 +61,10 @@ const look = computed(() => recipe.value({
 /** The tooltip is the one of the other charts, with its parts. */
 const chartRecipe = useThemeRecipe({ material: chartMaterial, normal: chartNormal })
 const chartUi = computed(() => withParts(chartRecipe.value({ type: 'bar', animated: !animationDisabled.value }), props.ui))
+const skeletonUi = computed(() => ({
+  ...forwardUi<SkeletonSlots>(props.ui, 'skeleton'),
+  root: undefined,
+}))
 
 type Part = keyof TreemapSlots & keyof ReturnType<typeof treemapMaterial>
 function cls(name: Part, extra?: string | false): string {
@@ -201,13 +209,32 @@ const layout = computed(() => {
 const leaves = computed(() => layout.value.leaves)
 const isEmpty = computed(() => !(layout.value.total > 0))
 
-/** Made-up boxes: a few large and some small, as a real treemap has. */
+/** Made-up boxes while it loads: a few large and some small, as a real treemap has. Lines in those with room. */
 const ghosts = computed(() => {
   const values = [8, 5, 4, 3, 2, 2, 1.5, 1]
   const H = plotHeight.value
   const W = width.value
-  return squarify(values, W, H).map(box => percent(box, W, H))
+  return squarify(values, W, H).map(box => ({
+    style: percent(box, W, H),
+    hasLines: box.w >= 96 && box.h >= 56,
+  }))
 })
+
+// Ids of this chart's own gradients, so that two charts on a page do not share them.
+const id = useId()
+const gradient = { accent: `${id}-accent`, box: `${id}-box` }
+/** The drawing without items, in a box 300 by 200: boxes with a gap, the largest first. */
+const ART = (() => {
+  const GAP = 6
+  return squarify([9, 5, 4, 3, 2.5, 1.5], 300, 200).map((box, at) => ({
+    x: box.x + GAP / 2,
+    y: box.y + GAP / 2,
+    w: box.w - GAP,
+    h: box.h - GAP,
+    isAccent: at === 0,
+    hasLines: box.w >= 70 && box.h >= 50,
+  }))
+})()
 
 const rootStyle = computed(() => ({
   '--mz-box-radius': props.radius === 'none'
@@ -294,14 +321,45 @@ const swatchOf = (key: string): Record<string, string> => ({ '--mz-series': leav
     :data-mz-motion="motionAttr"
     :data-empty="isEmpty && !props.loading ? '' : undefined"
   >
-    <div v-if="isEmpty" :class="cls('empty')">
-      <span v-for="(style, at) in ghosts" :key="at" aria-hidden="true" :class="cls('ghost')" :style="style" />
-      <div v-if="!props.loading" :class="cls('emptyLabel')">
-        <span :class="cls('emptyText')">
-          <slot name="empty">
-            {{ props.emptyText }}
-          </slot>
-        </span>
+    <!-- While it loads: made-up boxes, with made-up lines in those with room. -->
+    <div v-if="isEmpty && props.loading" aria-hidden="true" :class="cls('loading')">
+      <div v-for="(ghost, at) in ghosts" :key="at" :class="cls('loadingBox')" :style="ghost.style">
+        <MSkeleton shape="box" animation="wave" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingTile')]" />
+        <div v-if="ghost.hasLines" :class="cls('loadingLines')">
+          <MSkeleton shape="box" animation="wave" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingLine')]" />
+          <MSkeleton shape="box" animation="wave" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingLine')]" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Without items: a drawing of boxes, and what will be here. -->
+    <div v-else-if="isEmpty" :class="cls('empty')">
+      <div aria-hidden="true" :class="cls('emptyArt')">
+        <svg viewBox="0 0 300 200" :class="cls('emptyDrawing')">
+          <defs>
+            <linearGradient :id="gradient.accent" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" style="stop-color: var(--mz-color-primary); stop-opacity: 0.85" />
+              <stop offset="1" style="stop-color: var(--mz-color-primary); stop-opacity: 0.45" />
+            </linearGradient>
+            <linearGradient :id="gradient.box" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" style="stop-color: var(--mz-color-on-surface); stop-opacity: 0.26" />
+              <stop offset="1" style="stop-color: var(--mz-color-on-surface); stop-opacity: 0.1" />
+            </linearGradient>
+          </defs>
+          <g v-for="(box, at) in ART" :key="at">
+            <rect :x="box.x" :y="box.y" :width="box.w" :height="box.h" rx="10" :fill="`url(#${box.isAccent ? gradient.accent : gradient.box})`" :class="cls(box.isAccent ? 'emptyAccent' : 'emptyBox')" />
+            <template v-if="box.hasLines">
+              <rect :x="box.x + 12" :y="box.y + 14" :width="Math.min(56, box.w * 0.5)" height="6" rx="3" :class="cls('emptyLine')" />
+              <rect :x="box.x + 12" :y="box.y + 26" :width="Math.min(32, box.w * 0.3)" height="6" rx="3" :class="cls('emptyLine')" />
+            </template>
+          </g>
+        </svg>
+      </div>
+      <div :class="cls('emptyLabel')">
+        <slot name="empty">
+          <span :class="cls('emptyText')">{{ props.emptyText }}</span>
+          <span v-if="props.emptyDescription" :class="cls('emptyDescription')">{{ props.emptyDescription }}</span>
+        </slot>
       </div>
     </div>
 

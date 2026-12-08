@@ -46,14 +46,14 @@ const data = [
 
     <DocsSection title="Loading and empty">
       <p>
-        While <code>loading</code> without items, made-up boxes stand in. Without items, or when they are all nothing, they stand behind <code>emptyText</code>, or the <code>#empty</code> slot.
+        While <code>loading</code> without items, made-up boxes stand in, with made-up lines in the larger ones. Without items, or when they are all nothing, there is a drawing of boxes beside <code>emptyText</code> and <code>emptyDescription</code>, or the <code>#empty</code> slot in their place; in a narrow card the drawing is above them. The drawing takes the theme's primary colour.
       </p>
       <DocsDemo name="treemap/States" />
     </DocsSection>
 
     <DocsSection title="Styling">
       <p>
-        The <code>#tile</code> slot replaces what a box says, with its <code>item</code>, <code>group</code>, <code>value</code>, <code>text</code> and <code>share</code>. <code>ui</code> reaches every part: <code>plot</code>, <code>group</code>, <code>groupHeader</code>, <code>groupLabel</code>, <code>groupValue</code>, <code>groupBody</code>, <code>tile</code>, <code>tileBox</code>, <code>tileLabel</code>, <code>tileValue</code>, the made-up boxes (<code>ghost</code>, <code>empty</code>, <code>emptyLabel</code>, <code>emptyText</code>) and the tooltip's parts as in the other charts.
+        The <code>#tile</code> slot replaces what a box says, with its <code>item</code>, <code>group</code>, <code>value</code>, <code>text</code> and <code>share</code>. <code>ui</code> reaches every part: <code>plot</code>, <code>group</code>, <code>groupHeader</code>, <code>groupLabel</code>, <code>groupValue</code>, <code>groupBody</code>, <code>tile</code>, <code>tileBox</code>, <code>tileLabel</code>, <code>tileValue</code>, what stands in while loading (<code>loading</code>, <code>loadingBox</code>, <code>loadingTile</code>, <code>loadingLines</code>, <code>loadingLine</code>, and <code>skeleton</code> with the skeleton's own parts under it), the drawing without items (<code>empty</code>, <code>emptyArt</code>, <code>emptyDrawing</code>, <code>emptyAccent</code>, <code>emptyBox</code>, <code>emptyLine</code>, <code>emptyLabel</code>, <code>emptyText</code>, <code>emptyDescription</code>) and the tooltip's parts as in the other charts.
       </p>
       <DocsDemo name="treemap/Styling" />
     </DocsSection>

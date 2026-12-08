@@ -1,6 +1,8 @@
 import type { Radius } from '../../utils/radius'
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
 import type { ChartColor, ChartFormat, ChartTooltipSlots } from '../chart/chart'
+import type { SkeletonSlots } from '../skeleton/skeleton'
 
 export type TreemapSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
@@ -41,15 +43,37 @@ export type TreemapSlots = {
   tileLabel?: string
   /** The value in a box. */
   tileValue?: string
-  /** A made-up box, while it loads or without items. */
-  ghost?: string
-  /** The made-up boxes with `emptyText` over them. */
+  /** What stands in while it loads: made-up boxes. */
+  loading?: string
+  /** A made-up box: where it is, with the gap around it. */
+  loadingBox?: string
+  /** Its fill. */
+  loadingTile?: string
+  /** Its two made-up lines, at its top. */
+  loadingLines?: string
+  /** One of them. */
+  loadingLine?: string
+  /** What shows without items: a drawing of boxes and the text beside it. */
   empty?: string
-  /** What holds the text over them, in the middle. */
+  /** Where the drawing is. */
+  emptyArt?: string
+  /** The drawing. */
+  emptyDrawing?: string
+  /** The largest box drawn, in the primary colour. */
+  emptyAccent?: string
+  /** One of the other boxes drawn. */
+  emptyBox?: string
+  /** A made-up line of text in a drawn box. */
+  emptyLine?: string
+  /** What holds the text. */
   emptyLabel?: string
-  /** The text over them. */
+  /** The title, `emptyText`. */
   emptyText?: string
-} & ChartTooltipSlots
+  /** The line below it, `emptyDescription`. */
+  emptyDescription?: string
+  /** A box or a line while loading. Its parts are `skeleton…` (`skeletonBar`). */
+  skeleton?: string
+} & ChartTooltipSlots & PrefixedSlots<'skeleton', SkeletonSlots>
 
 /** What `@select` gives: the item that was clicked, or chosen with Enter, and its group. */
 export interface TreemapSelection {
@@ -74,10 +98,12 @@ export interface TreemapProps {
   showValues?: boolean
   /** Show a tooltip at the box that is pointed at. @default true */
   tooltip?: boolean
-  /** Items are on their way. Without items there are made-up boxes. */
+  /** Items are on their way. Without items, made-up boxes stand in. */
   loading?: boolean
-  /** Shown without items, or when they are all nothing. @default 'No data' */
+  /** The title shown without items, or when they are all nothing. @default 'Nothing to show yet' */
   emptyText?: string
+  /** The line below it. @default 'Once there is something to measure, each part will be a box as large as its share.' */
+  emptyDescription?: string
   /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
   disableAnimation?: boolean
   /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */
