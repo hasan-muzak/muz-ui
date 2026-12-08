@@ -106,11 +106,21 @@ export type GanttChartSlots = {
   emptyArt?: string
   /** The drawing. */
   emptyDrawing?: string
+  /** The frame of the drawing. */
+  emptyPanel?: string
+  /** The rule below the drawn dates. */
+  emptyRule?: string
+  /** A faint line down from a drawn date. */
+  emptyGridLine?: string
+  /** The drawn line at today. */
+  emptyToday?: string
+  /** A drawn arrow's head. */
+  emptyArrow?: string
   /** The first bar drawn, in the primary colour. */
   emptyAccent?: string
   /** One of the other bars drawn. */
   emptyBar?: string
-  /** A made-up name beside a drawn bar. */
+  /** A made-up name or date in the drawing. */
   emptyLine?: string
   /** A drawn arrow from one bar to the next. */
   emptyLink?: string

@@ -167,8 +167,8 @@ describe('mGanttChart', () => {
     const empty = create({ tasks: [], emptyDescription: 'Soon.' })
     expect(empty.text()).toBe('No tasks yetSoon.')
     // The drawing: four bars with their names, and an arrow between each two.
-    expect(empty.findAll('rect[rx="6"]')).toHaveLength(4)
-    expect(empty.findAll('path')).toHaveLength(3)
+    expect(empty.findAll('rect[rx="4"]')).toHaveLength(4)
+    expect(empty.findAll('g path')).toHaveLength(6)
     expect(empty.attributes('data-empty')).toBe('')
   })
 
@@ -209,6 +209,11 @@ describe('mGanttChart', () => {
       emptyBar: 'z-ebar',
       emptyLine: 'z-eline',
       emptyLink: 'z-elink',
+      emptyPanel: 'z-epanel',
+      emptyRule: 'z-erule',
+      emptyGridLine: 'z-egrid',
+      emptyToday: 'z-etoday',
+      emptyArrow: 'z-earrow',
       emptyLabel: 'z-el',
       emptyText: 'z-et',
       emptyDescription: 'z-ed',

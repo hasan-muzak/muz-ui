@@ -389,31 +389,50 @@ const skeletonUi = computed(() => ({
 // Ids of this chart's own gradients, so that two charts on a page do not share them.
 const id = useId()
 const gradient = { accent: `${id}-accent`, bar: `${id}-bar` }
-/** The drawing without tasks, in a box 300 by 200: names, bars one after the other, and arrows between them. */
+/**
+ * The drawing without tasks, in a box 320 by 200: a small gantt chart, with a scale of
+ * dates, names, bars one after the other with arrows between them, and today.
+ */
 const ART = (() => {
-  const ROW = 40
-  const HEIGHT = 22
+  const TOP = 36
+  const ROW = 38
+  const HEIGHT = 16
   const spans = [
-    [96, 168],
-    [150, 222],
-    [204, 260],
-    [236, 296],
+    [108, 170],
+    [150, 226],
+    [200, 262],
+    [240, 300],
   ]
-  const bars = spans.map(([x0, x1], at) => ({
-    x: x0!,
-    y: 20 + at * ROW + (ROW - HEIGHT) / 2,
-    w: x1! - x0!,
-    h: HEIGHT,
-    isAccent: at === 0,
-    name: { x: 4, y: 20 + at * ROW + ROW / 2 - 3, w: [64, 48, 56, 40][at]! },
-  }))
-  // From the end of each bar down to the start of the next, as the chart draws what waits for what.
+  const bars = spans.map(([x0, x1], at) => {
+    const middle = TOP + 8 + at * ROW + ROW / 2
+    return {
+      x: x0!,
+      y: middle - HEIGHT / 2,
+      w: x1! - x0!,
+      h: HEIGHT,
+      middle,
+      isAccent: at === 0,
+      name: { x: 16, y: middle - 2.5, w: [56, 40, 48, 34][at]! },
+    }
+  })
+  // Down from each bar and round the corner into the next, as the chart draws what waits for what.
   const links = bars.slice(1).map((bar, at) => {
     const from = bars[at]!
-    const x = Math.min(from.x + from.w, bar.x + 10)
-    return `M${x - 10} ${from.y + from.h}V${bar.y + bar.h / 2}H${bar.x}`
+    const x = from.x + 14
+    const end = bar.x - 1
+    return {
+      line: `M${x} ${from.y + from.h}V${bar.middle - 5}Q${x} ${bar.middle} ${x + 5} ${bar.middle}H${end - 5}`,
+      head: `M${end - 6} ${bar.middle - 3.5}L${end} ${bar.middle}L${end - 6} ${bar.middle + 3.5}Z`,
+    }
   })
-  return { bars, links }
+  return {
+    top: TOP,
+    ticks: [112, 154, 196, 238, 280],
+    lines: [146, 188, 230, 272],
+    today: 186,
+    bars,
+    links,
+  }
 })()
 </script>
 
@@ -455,21 +474,29 @@ const ART = (() => {
     <!-- Without tasks: a drawing of a plan, and what will be here. -->
     <div v-else-if="isEmpty" :class="cls('empty')">
       <div aria-hidden="true" :class="cls('emptyArt')">
-        <svg viewBox="0 0 300 200" :class="cls('emptyDrawing')">
+        <svg viewBox="0 0 320 200" :class="cls('emptyDrawing')">
           <defs>
             <linearGradient :id="gradient.accent" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" style="stop-color: var(--mz-color-primary); stop-opacity: 0.4" />
-              <stop offset="1" style="stop-color: var(--mz-color-primary); stop-opacity: 0.2" />
+              <stop offset="0" style="stop-color: var(--mz-color-primary); stop-opacity: 0.7" />
+              <stop offset="1" style="stop-color: var(--mz-color-primary); stop-opacity: 0.4" />
             </linearGradient>
             <linearGradient :id="gradient.bar" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" style="stop-color: var(--mz-color-on-surface); stop-opacity: 0.26" />
-              <stop offset="1" style="stop-color: var(--mz-color-on-surface); stop-opacity: 0.1" />
+              <stop offset="0" style="stop-color: var(--mz-color-on-surface); stop-opacity: 0.32" />
+              <stop offset="1" style="stop-color: var(--mz-color-on-surface); stop-opacity: 0.16" />
             </linearGradient>
           </defs>
-          <path v-for="(link, at) in ART.links" :key="`l${at}`" :d="link" :class="cls('emptyLink')" />
+          <rect x="0.5" y="0.5" width="319" height="199" rx="14" :class="cls('emptyPanel')" />
+          <rect v-for="x in ART.ticks" :key="`t${x}`" :x="x" y="15.5" width="24" height="5" rx="2.5" :class="cls('emptyLine')" />
+          <path :d="`M0.5 ${ART.top}H319.5`" :class="cls('emptyRule')" />
+          <path v-for="x in ART.lines" :key="`g${x}`" :d="`M${x} ${ART.top}V199.5`" :class="cls('emptyGridLine')" />
+          <path :d="`M${ART.today} ${ART.top}V199.5`" :class="cls('emptyToday')" />
+          <g v-for="(link, at) in ART.links" :key="`l${at}`">
+            <path :d="link.line" :class="cls('emptyLink')" />
+            <path :d="link.head" :class="cls('emptyArrow')" />
+          </g>
           <g v-for="(bar, at) in ART.bars" :key="at">
-            <rect :x="bar.name.x" :y="bar.name.y" :width="bar.name.w" height="6" rx="3" :class="cls('emptyLine')" />
-            <rect :x="bar.x" :y="bar.y" :width="bar.w" :height="bar.h" rx="6" :fill="`url(#${bar.isAccent ? gradient.accent : gradient.bar})`" :class="cls(bar.isAccent ? 'emptyAccent' : 'emptyBar')" />
+            <rect :x="bar.name.x" :y="bar.name.y" :width="bar.name.w" height="5" rx="2.5" :class="cls('emptyLine')" />
+            <rect :x="bar.x" :y="bar.y" :width="bar.w" :height="bar.h" rx="4" :fill="`url(#${bar.isAccent ? gradient.accent : gradient.bar})`" :class="cls(bar.isAccent ? 'emptyAccent' : 'emptyBar')" />
           </g>
         </svg>
       </div>
