@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { CalendarDate } from '@internationalized/date'
 import type { ChartTooltipScope } from '../chart/chart'
+import type { SkeletonSlots } from '../skeleton/skeleton'
 import type { GanttChartProps, GanttChartSelection, GanttChartSlots, GanttTask } from './gantt-chart'
-import { computed, inject, useTemplateRef } from 'vue'
+import { computed, inject, useId, useTemplateRef } from 'vue'
 import { useDefaults } from '../../composables/useDefaults'
 import { useMotionSetting } from '../../composables/useMotionSetting'
 import { useMuzContext } from '../../composables/useMuz'
@@ -13,9 +14,11 @@ import { chartColor } from '../../utils/chart'
 import { withParts } from '../../utils/chart-parts'
 import { countText, firstDayFor, formatDate, formatDateRange, plainSpaces, readDate } from '../../utils/date'
 import { ganttAt, ganttDays, ganttRange, ganttTicks } from '../../utils/gantt'
+import { forwardUi } from '../../utils/ui'
 import { CARD } from '../card/context'
 import { chartMaterial } from '../chart/chart.material'
 import { chartNormal } from '../chart/chart.normal'
+import MSkeleton from '../skeleton/Skeleton.vue'
 import { ganttChartMaterial } from './gantt-chart.material'
 import { ganttChartNormal } from './gantt-chart.normal'
 
@@ -27,7 +30,8 @@ const _props = withDefaults(defineProps<GanttChartProps>(), {
   tooltip: true,
   progressLabel: 'Done',
   placeholderRows: 5,
-  emptyText: 'No tasks',
+  emptyText: 'No tasks yet',
+  emptyDescription: 'Once there is a plan, each task will be a bar on its dates, with what waits for what.',
   // Would otherwise be `false` when absent.
   disableAnimation: undefined,
 })
@@ -42,7 +46,7 @@ defineSlots<{
   group?: (props: { group: string, tasks: GanttTask[] }) => unknown
   /** Replaces what is in the tooltip. Receives `index`, `row` (the task), `title`, `items` and `total` (what is done). */
   tooltip?: (props: ChartTooltipScope) => unknown
-  /** Replaces `emptyText`. */
+  /** Replaces `emptyText` and `emptyDescription`. */
   empty?: () => unknown
 }>()
 /** The key of the task that is pointed at. The others step back. */
@@ -343,7 +347,7 @@ function stateOf(at: number): Record<string, string | undefined> {
 }
 const swatchOf = (key: string): Record<string, string> => ({ '--mz-series': tasks.value.find(row => String(row.key) === key)?.css ?? '' })
 
-/** Made-up bars, as a plan has them: one after the other, some side by side. */
+/** Made-up bars while it loads, as a plan has them: one after the other, some side by side. */
 const GHOSTS = [
   [0, 0.3],
   [0.22, 0.5],
@@ -360,6 +364,40 @@ const ghosts = computed(() => Array.from({
     width: percent(right! - left!),
   }
 }))
+const skeletonUi = computed(() => ({
+  ...forwardUi<SkeletonSlots>(props.ui, 'skeleton'),
+  root: undefined,
+}))
+
+// Ids of this chart's own gradients, so that two charts on a page do not share them.
+const id = useId()
+const gradient = { accent: `${id}-accent`, bar: `${id}-bar` }
+/** The drawing without tasks, in a box 300 by 200: names, bars one after the other, and arrows between them. */
+const ART = (() => {
+  const ROW = 40
+  const HEIGHT = 22
+  const spans = [
+    [96, 168],
+    [150, 222],
+    [204, 260],
+    [236, 296],
+  ]
+  const bars = spans.map(([x0, x1], at) => ({
+    x: x0!,
+    y: 20 + at * ROW + (ROW - HEIGHT) / 2,
+    w: x1! - x0!,
+    h: HEIGHT,
+    isAccent: at === 0,
+    name: { x: 4, y: 20 + at * ROW + ROW / 2 - 3, w: [64, 48, 56, 40][at]! },
+  }))
+  // From the end of each bar down to the start of the next, as the chart draws what waits for what.
+  const links = bars.slice(1).map((bar, at) => {
+    const from = bars[at]!
+    const x = Math.min(from.x + from.w, bar.x + 10)
+    return `M${x - 10} ${from.y + from.h}V${bar.y + bar.h / 2}H${bar.x}`
+  })
+  return { bars, links }
+})()
 </script>
 
 <template>
@@ -369,16 +407,44 @@ const ghosts = computed(() => Array.from({
     :data-mz-motion="motionAttr"
     :data-empty="isEmpty && !props.loading ? '' : undefined"
   >
-    <div v-if="isEmpty" :class="cls('empty')">
-      <div v-for="(ghost, at) in ghosts" :key="at" aria-hidden="true" :class="cls('row', 'h-(--mz-row)')">
-        <span :class="cls('ghost')" :style="ghost" />
+    <!-- While it loads: made-up rows, a name and a bar each. -->
+    <div v-if="isEmpty && props.loading" aria-hidden="true" :class="cls('loading')">
+      <div v-for="(ghost, at) in ghosts" :key="at" :class="cls('loadingRow')">
+        <div :class="cls('loadingName')" :style="{ width: props.labelWidth }">
+          <MSkeleton shape="box" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingLine')]" />
+        </div>
+        <div :class="cls('loadingTrack')">
+          <MSkeleton shape="box" :disable-animation="props.disableAnimation" :ui="skeletonUi" :class="[cls('skeleton'), cls('loadingBar')]" :style="ghost" />
+        </div>
       </div>
-      <div v-if="!props.loading" :class="cls('emptyLabel')">
-        <span :class="cls('emptyText')">
-          <slot name="empty">
-            {{ props.emptyText }}
-          </slot>
-        </span>
+    </div>
+
+    <!-- Without tasks: a drawing of a plan, and what will be here. -->
+    <div v-else-if="isEmpty" :class="cls('empty')">
+      <div aria-hidden="true" :class="cls('emptyArt')">
+        <svg viewBox="0 0 300 200" :class="cls('emptyDrawing')">
+          <defs>
+            <linearGradient :id="gradient.accent" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" style="stop-color: var(--mz-color-primary); stop-opacity: 0.4" />
+              <stop offset="1" style="stop-color: var(--mz-color-primary); stop-opacity: 0.2" />
+            </linearGradient>
+            <linearGradient :id="gradient.bar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" style="stop-color: var(--mz-color-on-surface); stop-opacity: 0.26" />
+              <stop offset="1" style="stop-color: var(--mz-color-on-surface); stop-opacity: 0.1" />
+            </linearGradient>
+          </defs>
+          <path v-for="(link, at) in ART.links" :key="`l${at}`" :d="link" :class="cls('emptyLink')" />
+          <g v-for="(bar, at) in ART.bars" :key="at">
+            <rect :x="bar.name.x" :y="bar.name.y" :width="bar.name.w" height="6" rx="3" :class="cls('emptyLine')" />
+            <rect :x="bar.x" :y="bar.y" :width="bar.w" :height="bar.h" rx="6" :fill="`url(#${bar.isAccent ? gradient.accent : gradient.bar})`" :class="cls(bar.isAccent ? 'emptyAccent' : 'emptyBar')" />
+          </g>
+        </svg>
+      </div>
+      <div :class="cls('emptyLabel')">
+        <slot name="empty">
+          <span :class="cls('emptyText')">{{ props.emptyText }}</span>
+          <span v-if="props.emptyDescription" :class="cls('emptyDescription')">{{ props.emptyDescription }}</span>
+        </slot>
       </div>
     </div>
 

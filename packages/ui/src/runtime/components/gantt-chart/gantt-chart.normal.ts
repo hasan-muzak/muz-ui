@@ -6,7 +6,7 @@ import { tv } from '../../utils/tv'
  */
 export const ganttChartNormal = tv({
   slots: {
-    root: 'relative w-full min-w-0 text-start text-on-surface',
+    root: '@container relative w-full min-w-0 text-start text-on-surface',
     scroll: 'w-full overflow-x-auto overscroll-x-contain',
     plot: 'relative grid rounded-xs outline-none focus-ring [--mz-label-bg:var(--mz-card-bg,var(--mz-color-background))]',
     corner: 'sticky start-0 z-2 border-b border-outline-variant bg-(--mz-label-bg)',
@@ -33,11 +33,25 @@ export const ganttChartNormal = tv({
     links: 'pointer-events-none absolute inset-0 size-full overflow-visible',
     link: 'fill-none stroke-on-surface-variant [stroke-linejoin:round] [stroke-width:1.25] [vector-effect:non-scaling-stroke] opacity-70',
     arrow: 'pointer-events-none absolute size-0 -translate-x-full -translate-y-1/2 border-y-[0.25rem] border-s-[0.375rem] border-y-transparent border-s-on-surface-variant opacity-70 rtl:translate-x-full rtl:rotate-180',
-    ghost: 'absolute inset-y-[22%] rounded-(--mz-shape-xs) bg-on-surface/6',
-    empty: 'relative',
-    // A soft clearing in the made-up rows, so the text reads without a box around it.
-    emptyLabel: 'absolute inset-0 grid place-items-center bg-[radial-gradient(closest-side,var(--mz-card-bg,var(--mz-color-background))_55%,transparent)]',
-    emptyText: 'px-4 text-center text-xs/4 font-medium text-on-surface-variant',
+    loading: 'relative opacity-60',
+    loadingRow: 'flex h-(--mz-row) items-center',
+    loadingName: 'flex h-full shrink-0 items-center ps-3 pe-3',
+    loadingLine: 'h-2 w-3/5 rounded-full',
+    loadingTrack: 'relative h-full grow',
+    loadingBar: 'absolute inset-y-[22%] h-auto rounded-(--mz-shape-xs) shape-sharp:rounded-none',
+    // Beside each other, or the drawing above the text in a narrow card.
+    empty: 'relative flex min-h-56 items-center py-4 @max-md:flex-col @max-md:justify-center @max-md:gap-3',
+    emptyArt: 'relative flex h-full max-h-56 w-[42%] min-w-48 shrink-0 items-center opacity-40 @max-md:h-36 @max-md:w-full @max-md:max-w-80 @max-md:min-w-0',
+    emptyDrawing: 'relative h-auto max-h-full w-full overflow-visible',
+    // Bars are filled with gradients of the drawing's own: the primary colour, and grey lit from the top.
+    emptyAccent: 'stroke-primary/25 [stroke-width:1] [vector-effect:non-scaling-stroke]',
+    emptyBar: 'stroke-on-surface/15 [stroke-width:1] [vector-effect:non-scaling-stroke]',
+    emptyLine: 'fill-on-surface/30',
+    emptyLink: 'fill-none stroke-on-surface/40 [stroke-linejoin:round] [stroke-width:1.25] [vector-effect:non-scaling-stroke]',
+    emptyLabel: 'flex min-w-0 grow flex-col justify-center gap-1.5 ps-[6%] pe-2 @max-md:grow-0 @max-md:items-center @max-md:px-4 @max-md:text-center',
+    emptyText: 'text-xl/7 font-semibold text-balance text-on-surface',
+    emptyDescription: 'max-w-md text-sm/5 text-pretty text-on-surface-variant',
+    skeleton: 'block',
   },
   variants: {
     size: {
@@ -48,7 +62,7 @@ export const ganttChartNormal = tv({
       xl: { root: 'text-base/6 [--mz-row:3.25rem]' },
     },
     loading: {
-      true: { empty: 'animate-pulse' },
+      true: {},
     },
   },
   defaultVariants: {

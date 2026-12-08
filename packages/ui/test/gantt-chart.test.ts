@@ -160,12 +160,15 @@ describe('mGanttChart', () => {
       tasks: null,
       loading: true,
       placeholderRows: 3,
-      ui: { ghost: 'z-ghost' },
+      ui: { loadingRow: 'z-lrow' },
     })
-    expect(loading.findAll('.z-ghost')).toHaveLength(3)
+    expect(loading.findAll('.z-lrow')).toHaveLength(3)
     expect(loading.text()).toBe('')
-    const empty = create({ tasks: [] })
-    expect(empty.text()).toBe('No tasks')
+    const empty = create({ tasks: [], emptyDescription: 'Soon.' })
+    expect(empty.text()).toBe('No tasks yetSoon.')
+    // The drawing: four bars with their names, and an arrow between each two.
+    expect(empty.findAll('rect[rx="6"]')).toHaveLength(4)
+    expect(empty.findAll('path')).toHaveLength(3)
     expect(empty.attributes('data-empty')).toBe('')
   })
 
@@ -198,17 +201,34 @@ describe('mGanttChart', () => {
     const wrapper = create({ ui, today: '2026-12-08' })
     for (const name of Object.values(ui))
       expect(wrapper.element.matches(`.${name}`) || !!wrapper.element.querySelector(`.${name}`), name).toBe(true)
-    const empty = create({
-      tasks: [],
-      ui: {
-        ghost: 'z-ghost',
-        empty: 'z-empty',
-        emptyLabel: 'z-el',
-        emptyText: 'z-et',
-      },
-    })
-    for (const name of ['z-ghost', 'z-empty', 'z-el', 'z-et'])
+    const emptyUi = {
+      empty: 'z-empty',
+      emptyArt: 'z-art',
+      emptyDrawing: 'z-drawing',
+      emptyAccent: 'z-accent',
+      emptyBar: 'z-ebar',
+      emptyLine: 'z-eline',
+      emptyLink: 'z-elink',
+      emptyLabel: 'z-el',
+      emptyText: 'z-et',
+      emptyDescription: 'z-ed',
+    }
+    const empty = create({ tasks: [], ui: emptyUi })
+    for (const name of Object.values(emptyUi))
       expect(!!empty.element.querySelector(`.${name}`), name).toBe(true)
+    const loadingUi = {
+      loading: 'z-loading',
+      loadingRow: 'z-lrow',
+      loadingName: 'z-lname',
+      loadingLine: 'z-lline',
+      loadingTrack: 'z-ltrack',
+      loadingBar: 'z-lbar',
+      skeleton: 'z-skeleton',
+      skeletonBar: 'z-sbar',
+    }
+    const loading = create({ tasks: null, loading: true, ui: loadingUi })
+    for (const name of Object.values(loadingUi))
+      expect(!!loading.element.querySelector(`.${name}`), name).toBe(true)
   })
 
   it('takes the Fab look', () => {
@@ -216,7 +236,7 @@ describe('mGanttChart', () => {
       theme: 'fab',
       addons: [fabTheme],
     })
-    expect(wrapper.find('[class*="bg-on-surface/"]').classes()).toContain('bg-on-surface/10')
+    expect(wrapper.find('.font-semibold').classes()).toContain('tracking-tight')
   })
 
   it('renders identical markup on the server and hydrates cleanly', async () => {

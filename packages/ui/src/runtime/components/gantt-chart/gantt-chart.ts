@@ -1,6 +1,8 @@
 import type { GanttScale } from '../../utils/gantt'
 import type { ClassValue } from '../../utils/tv'
+import type { PrefixedSlots } from '../../utils/ui'
 import type { ChartColor, ChartTooltipSlots } from '../chart/chart'
+import type { SkeletonSlots } from '../skeleton/skeleton'
 
 export type { GanttScale }
 export type GanttChartSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
@@ -74,15 +76,41 @@ export type GanttChartSlots = {
   link?: string
   /** An arrow's head. */
   arrow?: string
-  /** A made-up bar, while it loads or without tasks. */
-  ghost?: string
-  /** The made-up rows with `emptyText` over them. */
+  /** What stands in while it loads: made-up rows. */
+  loading?: string
+  /** A made-up row. */
+  loadingRow?: string
+  /** Where its made-up name is. */
+  loadingName?: string
+  /** Its made-up name. */
+  loadingLine?: string
+  /** Where its made-up bar is. */
+  loadingTrack?: string
+  /** Its made-up bar. */
+  loadingBar?: string
+  /** What shows without tasks: a drawing of a plan and the text beside it. */
   empty?: string
-  /** What holds the text over them, in the middle. */
+  /** Where the drawing is. */
+  emptyArt?: string
+  /** The drawing. */
+  emptyDrawing?: string
+  /** The first bar drawn, in the primary colour. */
+  emptyAccent?: string
+  /** One of the other bars drawn. */
+  emptyBar?: string
+  /** A made-up name beside a drawn bar. */
+  emptyLine?: string
+  /** A drawn arrow from one bar to the next. */
+  emptyLink?: string
+  /** What holds the text. */
   emptyLabel?: string
-  /** The text over them. */
+  /** The title, `emptyText`. */
   emptyText?: string
-} & ChartTooltipSlots
+  /** The line below it, `emptyDescription`. */
+  emptyDescription?: string
+  /** A bar or a name while loading. Its parts are `skeleton…` (`skeletonBar`). */
+  skeleton?: string
+} & ChartTooltipSlots & PrefixedSlots<'skeleton', SkeletonSlots>
 
 /** What `@select` gives: the task that was clicked, or chosen with Enter. */
 export interface GanttChartSelection {
@@ -119,12 +147,14 @@ export interface GanttChartProps {
   tooltip?: boolean
   /** The tooltip's line with what is done, and what a screen reader says before it. @default 'Done' */
   progressLabel?: string
-  /** Tasks are on their way. Without tasks there are made-up rows. */
+  /** Tasks are on their way. Without tasks, made-up rows stand in. */
   loading?: boolean
-  /** Rows that stand in while it loads, and behind `emptyText` without any. @default 5 */
+  /** Rows that stand in while it loads. @default 5 */
   placeholderRows?: number
-  /** Shown without tasks. @default 'No tasks' */
+  /** The title shown without tasks. @default 'No tasks yet' */
   emptyText?: string
+  /** The line below it. @default 'Once there is a plan, each task will be a bar on its dates, with what waits for what.' */
+  emptyDescription?: string
   /** Turn animations off (or back on with `false`) for this component and everything in it. Inherits from the provider. */
   disableAnimation?: boolean
   /** Extra classes for the root. Merged over the theme's classes, so a conflicting class wins. */
