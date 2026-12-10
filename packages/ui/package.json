@@ -1,7 +1,7 @@
 {
   "name": "@badelellc/ui",
   "type": "module",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Vue 3 and Nuxt 4 UI framework: Material and Normal themes, light and dark, Tailwind CSS v4, VueUse, Reka UI, Material Symbols.",
   "license": "MIT",
   "homepage": "https://github.com/hasan-muzak/muz-ui#readme",
@@ -75,6 +75,7 @@
     "build": "nuxt-module-build build",
     "gen:tokens": "jiti scripts/gen-tokens.ts",
     "gen:world": "jiti scripts/gen-world.ts",
+    "prepublishOnly": "node scripts/check-publish.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "vue-tsc --noEmit"

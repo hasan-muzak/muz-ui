@@ -13,6 +13,9 @@ pnpm is not installed globally on this machine; prefix with `npx -y pnpm@12.26.0
 - `pnpm dev` / `pnpm dev:nuxt` — Vite (SPA) / Nuxt (SSR) playground.
 - `pnpm gen:tokens` — regenerate `css/tokens/*.colors.css` after touching
   `src/color/` or a default seed.
+- Publish from `packages/ui` with `npx -y pnpm@12.26.0 publish --access public`, never
+  `npm publish`: only pnpm turns `catalog:` into real versions. A `prepublishOnly` check
+  stops npm.
 - The Nuxt playground and `vite.config.ts` use the built package: run
   `pnpm build` after changing `src/module.ts`, `src/vite.ts` or `src/build/`.
 
